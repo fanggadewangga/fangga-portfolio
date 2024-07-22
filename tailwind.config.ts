@@ -8,11 +8,14 @@ const config: Config = {
   ],
   theme: {
     extend: {
-      backgroundImage: {
-        "gradient-radial": "radial-gradient(var(--tw-gradient-stops))",
-        "gradient-conic":
-          "conic-gradient(from 180deg at 50% 50%, var(--tw-gradient-stops))",
+      fontFamily: {
+        poppins: ['Poppins', 'sans-serif'],
       },
+      colors: {
+        'primary': "#272829",
+        'secondary': "#34353a",
+        'text': "#34353a",
+      }
     },
   },
   plugins: [],
