@@ -17,9 +17,9 @@ export default function RootLayout({
   return (
     <html lang="en">
       <body className={poppins.className}>
-        <main className="app">
+        <main className="app bg-primary">
           <Navbar/>
-          <div className="flex-grow">{children}</div>
+          <div className="flex-grow mt-10">{children}</div>
         </main>
       </body>
     </html>
