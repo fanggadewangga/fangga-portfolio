@@ -13,7 +13,7 @@ const config: Config = {
       },
       colors: {
         'primary': "#272829",
-        'secondary': "#34353a",
+        'secondary': "#e6b867",
         'text': "#34353a",
       }
     },

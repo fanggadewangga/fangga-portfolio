@@ -6,9 +6,7 @@ function About({}: Props) {
   return (
     <section className="w-full h-screen flex flex-col gap-y-3 items-start py-20 px-32">
       <div className="flex justify-center items-center w-full">
-        <h1 className="font-mono text-5xl font-bold text-white text-center">
-          About Me
-        </h1>
+        <h1 className="section-title">About Me</h1>
       </div>
       <h2 className="font-mono text-start text-3xl text-yellow-500 mt-16 mb-3">
         A bit about me
@@ -39,15 +37,16 @@ function About({}: Props) {
           possible. 💡✨
         </p>
         <p className="about-desc mt-6">
-          You can find me immersed in expanding my
-          skill set through various certifications and honing my abilities by
-          participating in competitive events. I&apos;m always eager to connect
-          with like-minded professionals and explore exciting opportunities for
-          collaboration. If you&apos;re working on a project or interested in
-          discussing the latest tech trends, feel free to reach out. Let&apos;s
-          collaborate and create something outstanding together! 🤝🚀
+          You can find me immersed in expanding my skill set through various
+          certifications and honing my abilities by participating in competitive
+          events. I&apos;m always eager to connect with like-minded
+          professionals and explore exciting opportunities for collaboration. If
+          you&apos;re working on a project or interested in discussing the
+          latest tech trends, feel free to reach out. Let&apos;s collaborate and
+          create something outstanding together! 🤝🚀
         </p>
       </div>
+      <div className="w-full mt-24 border-t-2 border-yellow-500"></div>
     </section>
   );
 }

@@ -4,6 +4,7 @@ import { useEffect, useState } from "react";
 import Navbar from "@/components/Navbar";
 import Hero from "@/components/Hero";
 import About from "@/components/About";
+import Stacks from "@/components/Stacks";
 
 export default function Page() {
   const [active, setActive] = useState("home");
@@ -25,8 +26,8 @@ export default function Page() {
         <div id="about" className="component-section">
           <About />
         </div>
-        <div id="portfolio" className="component-section">
-          {/* Add Portfolio Component here */}
+        <div id="technologies" className="component-section">
+          <Stacks />
         </div>
         <div id="contact" className="component-section">
           {/* Add Contact Component here */}
