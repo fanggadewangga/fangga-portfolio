@@ -15,10 +15,10 @@ function Hero({}: Props) {
   });
 
   return (
-    <div className="w-full grid grid-cols-2 items-center shadow-xl p-20">
+    <div className="w-full h-screen grid grid-cols-2 items-center shadow-xl px-20">
       <div className="w-full flex flex-col justify-center gap-y-3 ml-24">
         <h2 className="text-yellow-500 text-4xl font-mono font-bold">
-          Hi there,
+          Hi there 👋,
         </h2>
         <h1 className="text-white text-5xl font-mono font-bold">
         I am Fa&apos;iq Arya Dewangga{" "}

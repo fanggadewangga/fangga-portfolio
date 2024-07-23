@@ -1,13 +1,45 @@
+"use client";
+
 import Link from "next/link";
 import React from "react";
 
+interface NavbarProps {
+  active: string;
+  setActive: React.Dispatch<React.SetStateAction<string>>;
+}
 
-const Navbar = () => {
+const Navbar = (props: NavbarProps) => {
+  const handleClick = (sectionId: string) => {
+    document.getElementById(sectionId)?.scrollIntoView({ behavior: 'smooth' });
+    props.setActive(sectionId);
+  };
+
   return (
-    <div className="w-full flex items-center justify-center gap-x-16 py-6 bg-transparent">
-      <Link href="/" className="text-white font-mono font-medium text-xl">About</Link>
-      <Link href="/" className="text-white font-mono font-medium text-xl">Portfolio</Link>
-      <Link href="/" className="text-white font-mono font-medium text-xl">Contact</Link>
+    <div className="navbar">
+      <button
+        className={`nav-link ${props.active === "home" ? "nav-link-active" : ""}`}
+        onClick={() => handleClick("home")}
+      >
+        Home
+      </button>
+      <button
+        className={`nav-link ${props.active === "about" ? "nav-link-active" : ""}`}
+        onClick={() => handleClick("about")}
+      >
+        About
+      </button>
+      <button
+        className={`nav-link ${props.active === "portfolio" ? "nav-link-active" : ""}`}
+        onClick={() => handleClick("portfolio")}
+      >
+        Portfolio
+      </button>
+      <button
+        className={`nav-link ${props.active === "contact" ? "nav-link-active" : ""}`}
+        onClick={() => handleClick("contact")}
+      >
+        Contact
+      </button>
     </div>
   );
 };

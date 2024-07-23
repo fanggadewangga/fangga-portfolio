@@ -10,6 +10,10 @@
 
 /* Tailwind styles */
 
+html {
+  @apply scroll-smooth;
+}
+
 .app {
   @apply flex flex-col min-h-screen;
 }
@@ -18,10 +22,27 @@
   @apply rounded-full border border-black bg-transparent py-1.5 px-5 text-black transition-all hover:bg-black hover:text-white text-center text-sm font-poppins flex items-center justify-center;
 }
 
+/* Navbar */
+.navbar {
+  @apply w-full flex items-center justify-center gap-x-16 py-6 bg-transparent sticky top-0 z-50;
+}
+
+.nav-link {
+  @apply text-white font-mono font-semibold text-xl cursor-pointer px-2 text-center transition-colors duration-300;
+}
+
+.nav-link-active {
+  @apply text-yellow-500 font-mono font-semibold text-xl;
+}
+
+.nav-link:hover {
+  @apply text-yellow-500;
+}
+
 /* Hero styles */
 
 .socmed-container {
-  @apply w-full flex flex-row items-center justify-start gap-x-3 mt-5
+  @apply w-full flex flex-row items-center justify-start gap-x-3 mt-5;
 }
 
 .socmed-icon {
@@ -30,4 +51,10 @@
 
 .socmed-icon:hover {
   @apply border-2 bg-yellow-600 rounded-full;
+}
+
+/* About */
+
+.about-desc {
+  @apply text-lg text-white text-justify font-mono font-light;
 }
