@@ -17,3 +17,17 @@
 .outline-btn {
   @apply rounded-full border border-black bg-transparent py-1.5 px-5 text-black transition-all hover:bg-black hover:text-white text-center text-sm font-poppins flex items-center justify-center;
 }
+
+/* Hero styles */
+
+.socmed-container {
+  @apply w-full flex flex-row items-center justify-start gap-x-3 mt-5
+}
+
+.socmed-icon {
+  @apply w-[60px] h-[60px] flex items-center justify-center rounded-full transition-all duration-300;
+}
+
+.socmed-icon:hover {
+  @apply border-2 bg-yellow-600 rounded-full;
+}
