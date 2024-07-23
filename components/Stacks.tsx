@@ -10,7 +10,7 @@ function Stacks({}: Props) {
       <div className="flex flex-col">
         <div className="w-full flex flex-col items-center justify-center">
           <h1 className="section-title">Technologies and Tools</h1>
-          <p className="text-lg text-white font-mono text-center mx-40 mt-8">
+          <p className="section-description">
             Explore the cutting-edge technologies and essential tools that fuel
             my creativity and drive my development process. From powerful
             frameworks to innovative solutions, discover the tech stack that

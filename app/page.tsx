@@ -5,6 +5,7 @@ import Navbar from "@/components/Navbar";
 import Hero from "@/components/Hero";
 import About from "@/components/About";
 import Stacks from "@/components/Stacks";
+import Experiences from "@/components/Experiences";
 
 export default function Page() {
   const [active, setActive] = useState("home");
@@ -26,11 +27,11 @@ export default function Page() {
         <div id="about" className="component-section">
           <About />
         </div>
+        <div id="experiences" className="component-section">
+          <Experiences />
+        </div>
         <div id="technologies" className="component-section">
           <Stacks />
-        </div>
-        <div id="contact" className="component-section">
-          {/* Add Contact Component here */}
         </div>
       </div>
     </>

@@ -30,6 +30,10 @@ html {
   @apply font-mono text-5xl font-bold text-white text-center
 }
 
+.section-description {
+  @apply text-lg text-white font-mono text-center mx-72 mt-8
+}
+
 /* Navbar */
 .navbar {
   @apply w-full flex items-center justify-end gap-x-6 p-6 bg-primary sticky top-0 z-50 shadow-lg;
@@ -65,4 +69,46 @@ html {
 
 .about-desc {
   @apply text-lg text-white text-justify font-mono font-light;
+}
+
+/* Experiences */
+
+.experience-item {
+  @apply flex flex-row gap-8 justify-center items-start transition duration-300 ease-in-out p-4 rounded-md;
+}
+
+.experience-item:hover {
+  @apply bg-yellow-600;
+}
+
+.experience-end-year {
+  @apply w-48 bg-secondary flex items-center justify-center rounded-sm font-mono text-lg text-black;
+}
+
+.experience-circle {
+  @apply w-8 h-8 bg-yellow-500 rounded-full;
+}
+
+.experience-line {
+  @apply w-[1.5px] bg-gray-300 h-56;
+}
+
+.experience-content {
+  @apply flex flex-row items-center justify-center gap-x-6;
+}
+
+.experience-title {
+  @apply font-mono text-2xl text-white;
+}
+
+.experience-date {
+  @apply font-mono text-sm text-white;
+}
+
+.experience-description {
+  @apply font-mono text-lg text-white text-justify mt-2;
+}
+
+.experience-stacks {
+  @apply flex flex-row gap-x-2 mt-6;
 }
