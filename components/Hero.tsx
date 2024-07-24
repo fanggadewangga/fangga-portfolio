@@ -9,15 +9,15 @@ type Props = {};
 
 function Hero({}: Props) {
   const [text] = useTypewriter({
-    words: ["Android Developer", "Flutter Developer"],
+    words: ["an Android Developer", "a Flutter Developer"],
     loop: 0,
     delaySpeed: 1500,
   });
 
   return (
-    <div className="w-full h-screen grid grid-cols-2 items-center shadow-xl px-20">
+    <div className="w-full h-screen grid grid-cols-2 items-center shadow-xl px-10">
       <div className="w-full flex flex-col justify-center gap-y-3 ml-24">
-        <h2 className="text-yellow-500 text-4xl font-mono font-bold">
+        <h2 className="text-yellow-500 text-4xl font-bold">
           Hi there 👋,
         </h2>
         <h1 className="text-white text-5xl font-mono font-bold">
@@ -69,12 +69,12 @@ function Hero({}: Props) {
         </div>
       </div>
       <div className="flex items-center justify-center">
-        <div className="rounded-full bg-secondary border-yellow-500 border-2 overflow-hidden w-[450px] h-[450px] flex items-center justify-center">
+        <div className="rounded-full bg-secondary border-yellow-500 border-2 overflow-hidden w-[600px] h-[600px] flex items-center justify-center">
           <Image
             src="/assets/images/user-hero.png"
             alt="Fangga Profile Picture"
-            height={500}
-            width={500}
+            height={700}
+            width={700}
             className="object-cover"
           />
         </div>

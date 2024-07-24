@@ -1,4 +1,5 @@
 import React from "react";
+import Stacks from "./Stacks";
 
 type Props = {};
 
@@ -8,7 +9,7 @@ function About({}: Props) {
       <div className="flex justify-center items-center w-full">
         <h1 className="section-title">About Me</h1>
       </div>
-      <h2 className="font-mono text-start text-3xl text-yellow-500 mt-16 mb-3">
+      <h2 className="text-start text-3xl text-yellow-500 mt-16 mb-3">
         A bit about me
       </h2>
       <div className="w-full pr-40">
@@ -45,6 +46,9 @@ function About({}: Props) {
           latest tech trends, feel free to reach out. Let&apos;s collaborate and
           create something outstanding together! 🤝🚀
         </p>
+      </div>
+      <div className="component-section">
+        <Stacks/>
       </div>
       <div className="w-full mt-24 border-t-2 border-yellow-500"></div>
     </section>

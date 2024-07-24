@@ -6,7 +6,7 @@ type Props = {};
 
 function Stacks({}: Props) {
   return (
-    <section className="w-full h-screen py-20 px-32">
+    <section className="w-full h-fit py-20">
       <div className="flex flex-col">
         <div className="w-full flex flex-col items-center justify-center">
           <h1 className="section-title">Technologies and Tools</h1>

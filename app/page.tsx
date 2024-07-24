@@ -30,9 +30,6 @@ export default function Page() {
         <div id="experiences" className="component-section">
           <Experiences />
         </div>
-        <div id="technologies" className="component-section">
-          <Stacks />
-        </div>
       </div>
     </>
   );
