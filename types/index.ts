@@ -24,3 +24,18 @@ export interface Project {
     webUrl?: string;
     stacks: Technology[];
 }
+
+export interface Achievement {
+    title: string;
+    description: string;
+    imageUrl: string;
+    date: string;
+    issuedBy: string;
+}
+
+export interface Contact {
+    contact: string;
+    type: "email" | "link";
+    icon: string;
+    description: string;
+}

@@ -20,8 +20,7 @@ const Navbar = (props: NavbarProps) => {
         "home",
         "about",
         "experiences",
-        "certificate",
-        "projects",
+        "contact",
       ];
       let activeSection = "home";
 
@@ -70,10 +69,10 @@ const Navbar = (props: NavbarProps) => {
       </button>
       <button
         className={`nav-link ${
-          props.active === "certificate" ? "nav-link-active" : ""
+          props.active === "contact" ? "nav-link-active" : ""
         }`}
-        onClick={() => handleClick("certificate")}>
-        Certificate
+        onClick={() => handleClick("contact")}>
+        Contact
       </button>
     </div>
   );
