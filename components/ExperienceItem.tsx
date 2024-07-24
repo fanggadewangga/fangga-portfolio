@@ -35,9 +35,9 @@ function ExperienceItem({ experience, index }: ExperienceItemProps) {
                 {`${experience.start} - ${experience.end}`}
               </p>
               <p className="experience-description">{experience.description}</p>
-              <div className="experience-stacks flex flex-wrap gap-x-2 gap-y-2 mt-6">
+              <div className="experience-stacks flex flex-wrap gap-y-2 mt-8">
                 {experience.stacks.map((stack, index) => (
-                  <ExperienceStackItem key={index} name={stack} />
+                  <ExperienceStackItem key={index} {...stack}/>
                 ))}
               </div>
             </div>

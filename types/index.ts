@@ -11,10 +11,16 @@ export interface Experience {
     start: string;
     end: string;
     companyLogo: string;
-    stacks: string[];
+    stacks: Technology[];
     attachments?: string[];
 }
 
-export interface projects {
-    
+export interface Project {
+    title: string;
+    description: string;
+    thumbnailUrl: string;
+    githubUrl?: string;
+    playstoreUrl?: string;
+    webUrl?: string;
+    stacks: Technology[];
 }

@@ -1,6 +1,6 @@
-import { Experience } from "@/types";
+import { Experience, Project } from "@/types";
 
-export const experiences: Experience[] = [
+export const workExperiences: Experience[] = [
     { 
         role: 'Android Developer',
         projectUrl: 'https://www.dopalearn.com/',
@@ -10,9 +10,14 @@ export const experiences: Experience[] = [
         end: 'July 2024',
         companyLogo: '/assets/images/lbb.png',
         stacks: [
-            'Kotlin',
-            'Firebase',
-            'Google Play Billing'
+            {
+                name: 'Kotlin',
+                icon: '/assets/icons/kotlin.svg'
+            },
+            {
+                name: 'Firebase',
+                icon: '/assets/icons/firebase.png'
+            },
         ]
     },
     { 
@@ -24,10 +29,193 @@ export const experiences: Experience[] = [
         end: 'June 2024',
         companyLogo: '/assets/images/otak-kanan.png',
         stacks: [
-            'Kotlin',
-            'Dart',
-            'Flutter',
-            'Firebase',
+            {
+                name: 'Kotlin',
+                icon: '/assets/icons/kotlin.svg'
+            },
+            {
+                name: 'Jetpack Compose',
+                icon: '/assets/icons/jetpack-compose.png'
+            },
+            {
+                name: 'Firebase',
+                icon: '/assets/icons/firebase.png'
+            },
+            {
+                name: 'Dart',
+                icon: '/assets/icons/dart.svg'
+            },
+            {
+                name: 'Flutter',
+                icon: '/assets/icons/flutter.svg'
+            },
+        ]
+    },
+]
+
+export const projectExperiences: Project[] = [
+    {
+        title: 'Favorite Gadget',
+        description: 'Favorite Gadget is a web-based catalog designed to showcase and facilitate the sale of pre-owned smartphones by provide a platform for customers to explore and purchase high-quality used phones',
+        githubUrl: 'https://github.com/fanggadewangga/favorite-gadget',
+        thumbnailUrl: '/assets/images/stuntion.png',
+        stacks: [
+            {
+                name: 'NextJs',
+                icon: '/assets/icons/nextjswhite.svg'
+            },
+            {
+                name: 'Tailwind',
+                icon: '/assets/icons/tailwind.svg'
+            },
+            {
+                name: 'Typescript',
+                icon: '/assets/icons/typescript.png'
+            },
+            {
+                name: 'HTML',
+                icon: '/assets/icons/html.svg'
+            },
+            {
+                name: 'MongoDB',
+                icon: '/assets/icons/mongodb.png'
+            },
+        ]
+    },
+    {
+        title: 'Stuntion: Stunting Prevention',
+        description: 'Stuntion is an Android-based application that focuses on the prevention, treatment and education of stunting issues to achieve Sustainable Development Goals (SDGs) point 3 and 4',
+        githubUrl: 'https://github.com/fanggadewangga/Stuntion',
+        thumbnailUrl: '/assets/images/stuntion.png',
+        stacks: [
+            {
+                name: 'Kotlin',
+                icon: '/assets/icons/kotlin.svg'
+            },
+            {
+                name: 'Jetpack Compose',
+                icon: '/assets/icons/jetpack-compose.png'
+            },
+            {
+                name: 'Firebase',
+                icon: '/assets/icons/firebase.png'
+            },
+            {
+                name: 'Ktor',
+                icon: '/assets/icons/ktor.svg'
+            },
+            {
+                name: 'PostgreSQL',
+                icon: '/assets/icons/postgresql.png'
+            },
+        ]
+    },
+    {
+        title: 'Tangkis',
+        description: 'Tangkis: Tangani Kekerasan Seksual is a mental health mobile application that focuses on the prevention, treatment, and reporting of cases of sexual harassment.',
+        githubUrl: 'https://github.com/fanggadewangga/Tangkis',
+        thumbnailUrl: '/assets/images/stuntion.png',
+        stacks: [
+            {
+                name: 'Kotlin',
+                icon: '/assets/icons/kotlin.svg'
+            },
+            {
+                name: 'Jetpack Compose',
+                icon: '/assets/icons/jetpack-compose.png'
+            },
+            {
+                name: 'Firebase',
+                icon: '/assets/icons/firebase.png'
+            },
+            {
+                name: 'Ktor',
+                icon: '/assets/icons/ktor.svg'
+            },
+            {
+                name: 'PostgreSQL',
+                icon: '/assets/icons/postgresql.png'
+            },
+            {
+                name: 'Google Maps',
+                icon: '/assets/icons/gmaps.png'
+            },
+        ]
+    },
+    {
+        title: 'E-Wak',
+        description: 'E-Wak is an innovative educational application designed to equip and empower individuals working in the fisheries sector by provides comprehensive education to enhance skills in this industry',
+        githubUrl: 'https://github.com/fanggadewangga/E-Wak',
+        thumbnailUrl: '/assets/images/stuntion.png',
+        stacks: [
+            {
+                name: 'Dart',
+                icon: '/assets/icons/dart.svg'
+            },
+            {
+                name: 'Flutter',
+                icon: '/assets/icons/flutter.svg'
+            },
+            {
+                name: 'Firebase',
+                icon: '/assets/icons/firebase.png'
+            },
+            {
+                name: 'Google Maps',
+                icon: '/assets/icons/gmaps.png'
+            },
+        ]
+    },
+    {
+        title: 'Bank Sampah Delima',
+        description: 'The Delima Waste Bank App is an innovative solution for residents of RW 5, Dinoyo District, Malang City, to manage waste more efficiently and sustainably.',
+        githubUrl: 'https://github.com/fanggadewangga/Tangkis',
+        thumbnailUrl: '/assets/images/stuntion.png',
+        stacks: [
+            {
+                name: 'Kotlin',
+                icon: '/assets/icons/kotlin.svg'
+            },
+            {
+                name: 'Jetpack Compose',
+                icon: '/assets/icons/jetpack-compose.png'
+            },
+            {
+                name: 'Firebase',
+                icon: '/assets/icons/firebase.png'
+            },
+        ]
+    },
+    {
+        title: 'Kapas',
+        description: 'KAPAS: Kerja Lepas is an Android-based mobile application designed to simplify the search for daily work by providing quick and easy access for workers to find suitable job opportunities ',
+        githubUrl: 'https://github.com/fanggadewangga/Tangkis',
+        thumbnailUrl: '/assets/images/stuntion.png',
+        stacks: [
+            {
+                name: 'Kotlin',
+                icon: '/assets/icons/kotlin.svg'
+            },
+            {
+                name: 'Jetpack Compose',
+                icon: '/assets/icons/jetpack-compose.png'
+            },
+            {
+                name: 'Firebase',
+                icon: '/assets/icons/firebase.png'
+            },
+            {
+                name: 'Ktor',
+                icon: '/assets/icons/ktor.svg'
+            },
+            {
+                name: 'PostgreSQL',
+                icon: '/assets/icons/postgresql.png'
+            },
+            {
+                name: 'Google Maps',
+                icon: '/assets/icons/gmaps.png'
+            },
         ]
     },
 ]

@@ -1,13 +1,16 @@
+import { Technology } from "@/types";
+import Image from "next/image";
 import React from "react";
 
-type Props = {
-  name: string;
-};
-
-function ExperienceStackItem({ name }: Props) {
+function ExperienceStackItem(technology: Technology) {
   return (
-    <div className="experience-stack-item flex items-center justify-center px-3 py-1 font-inter text-sm bg-secondary text-black">
-      {name}
+    <div className="flex items-center justify-center px-1">
+      <Image
+        src={technology.icon}
+        alt={`${technology.name} icon`}
+        width={32}
+        height={32}
+      />
     </div>
   );
 }
