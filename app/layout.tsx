@@ -6,7 +6,7 @@ import { useState } from "react";
 import Hero from "../components/Hero";
 import About from "../components/About";
 
-const poppins = Poppins({ subsets: ["latin"], weight: ["400", "700"] });
+const inter = Inter({ subsets: ["latin"], weight: ["400", "700"] });
 
 export const metadata: Metadata = {
   title: "Fa'iq Arya Dewangga",
@@ -19,7 +19,7 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="en">
-      <body className={poppins.className}>
+      <body className={inter.className}>
         <main className="app bg-primary">{children}</main>
       </body>
     </html>

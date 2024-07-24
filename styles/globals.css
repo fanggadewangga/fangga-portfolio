@@ -27,11 +27,11 @@ html {
 }
 
 .section-title {
-  @apply font-mono text-5xl font-bold text-white text-center
+  @apply text-5xl font-bold text-yellow-500 text-center
 }
 
 .section-description {
-  @apply text-lg text-white font-mono text-center mx-72 mt-8
+  @apply text-lg text-white text-center mx-72 mt-8
 }
 
 /* Navbar */
@@ -40,11 +40,11 @@ html {
 }
 
 .nav-link {
-  @apply text-white font-mono font-semibold text-xl cursor-pointer px-2 text-center transition-colors duration-300;
+  @apply text-white font-semibold text-lg cursor-pointer px-2 text-center transition-colors duration-300;
 }
 
 .nav-link-active {
-  @apply text-yellow-500 font-mono font-semibold text-xl;
+  @apply text-yellow-500 font-semibold text-lg;
 }
 
 .nav-link:hover {
@@ -68,13 +68,13 @@ html {
 /* About */
 
 .about-desc {
-  @apply text-lg text-white text-justify font-mono font-light;
+  @apply text-lg text-white text-justify font-light;
 }
 
 /* Experiences */
 
 .experience-item {
-  @apply flex flex-row gap-8 justify-center items-start transition duration-300 ease-in-out p-4 rounded-md;
+  @apply flex flex-row gap-8 justify-center items-center transition duration-300 ease-in-out p-4 rounded-md;
 }
 
 .experience-item:hover {
@@ -82,7 +82,7 @@ html {
 }
 
 .experience-end-year {
-  @apply w-48 bg-secondary flex items-center justify-center rounded-sm font-mono text-lg text-black;
+  @apply w-48 bg-secondary flex items-center justify-center rounded-sm text-lg text-black;
 }
 
 .experience-circle {
@@ -98,17 +98,21 @@ html {
 }
 
 .experience-title {
-  @apply font-mono text-2xl text-white;
+  @apply text-xl text-white font-bold;
 }
 
 .experience-date {
-  @apply font-mono text-sm text-white;
+  @apply text-sm text-white;
 }
 
 .experience-description {
-  @apply font-mono text-lg text-white text-justify mt-2;
+  @apply w-[400px] text-sm text-white text-justify mt-2;
 }
 
 .experience-stacks {
-  @apply flex flex-row gap-x-2 mt-6;
+  @apply flex flex-wrap gap-x-2 mt-2;
+}
+
+.experience-stacks-item {
+  @apply w-auto max-w-[120px] text-center;
 }

@@ -6,23 +6,24 @@ type Props = {};
 
 function Experiences({}: Props) {
   return (
-    <section className="w-full h-screen mt-24">
-      <div className="w-full flex flex-col gap-y-10 items-center justify-center">
+    <section className="w-full h-fit mb-56">
+      <div className="w-full flex flex-col gap-y-10 items-center justify-center py-20">
         <div className="w-full flex flex-col items-center justify-center">
-          <h1 className="section-title text-start">Experiences</h1>
+          <h1 className="section-title text-start">Work Experiences</h1>
           <p className="section-description text-start">
-            Dive into my professional journey, where I&apos;ve contributed to
-            the development of innovative projects and honed my skills in mobile
-            and web development. From internships to real-world applications,
-            discover the experiences that have shaped my career and fueled my
-            passion for technology.
+            Explore the diverse of my professional journey.
           </p>
         </div>
-        <div className="w-full flex flex-col mt-24 px-52 items-center justify-center gap-y-8">
-          {experiences.map((exp, index) => (
-            <ExperienceItem key={index} {...exp} />
+        <div className="w-full flex relative flex-col mt-8 items-center justify-center gap-y-2">
+          <div className="absolute top-0 left-1/2 transform -translate-x-1/2 w-[4px] bg-white h-full"></div>
+          {experiences.map((experience, index) => (
+            <ExperienceItem key={index} experience={experience} index={index} />
           ))}
         </div>
+        <h1 className="section-title text-start mt-16">Projects Experiences</h1>
+        <p className="section-description text-start">
+          Explore the diverse of my projects journey.
+        </p>
       </div>
     </section>
   );

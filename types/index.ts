@@ -14,3 +14,7 @@ export interface Experience {
     stacks: string[];
     attachments?: string[];
 }
+
+export interface projects {
+    
+}

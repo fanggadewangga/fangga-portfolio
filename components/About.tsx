@@ -4,7 +4,7 @@ type Props = {};
 
 function About({}: Props) {
   return (
-    <section className="w-full h-screen flex flex-col gap-y-3 items-start py-20 px-32">
+    <section className="w-full h-fit flex flex-col gap-y-3 items-start py-20 px-32">
       <div className="flex justify-center items-center w-full">
         <h1 className="section-title">About Me</h1>
       </div>
