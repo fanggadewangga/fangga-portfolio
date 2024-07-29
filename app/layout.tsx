@@ -1,10 +1,6 @@
 import type { Metadata } from "next";
-import { Inter, Poppins } from "next/font/google";
+import { Inter } from "next/font/google";
 import "../styles/globals.css";
-import Navbar from "@/components/Navbar";
-import { useState } from "react";
-import Hero from "../components/Hero";
-import About from "../components/About";
 
 const inter = Inter({ subsets: ["latin"], weight: ["400", "700"] });
 
@@ -20,7 +16,7 @@ export default function RootLayout({
   return (
     <html lang="en">
       <body className={inter.className}>
-        <main className="app bg-primary">{children}</main>
+        <main className="app bg-gainsboro-100">{children}</main>
       </body>
     </html>
   );
