@@ -23,46 +23,66 @@ html {
 }
 
 .component-section {
-  @apply min-h-screen top-0 px-4 py-8;
+  @apply min-h-screen top-0;
 }
 
 .section-title {
-  @apply text-5xl font-bold text-yellow-500 text-center
+  @apply text-5xl font-bold text-yellow-500 text-center;
 }
 
 .section-description {
-  @apply text-lg text-white text-center mx-72 mt-8
+  @apply text-lg text-white text-center mx-72 mt-8 sm:mt-0 md:mt-0;
 }
 
 /* Navbar */
 .navbar {
-  @apply w-full flex items-center justify-end gap-x-6 p-6 bg-primary sticky top-0 z-50 shadow-lg;
+  @apply w-full flex items-center justify-center lg:gap-x-6 py-4 bg-[#222222] sticky top-0 z-50 shadow-lg;
 }
 
 .nav-link {
-  @apply text-white font-semibold text-lg cursor-pointer px-2 text-center transition-colors duration-300;
-}
-
-.nav-link-active {
-  @apply text-yellow-500 font-semibold text-lg;
+  @apply text-white text-[16px] cursor-pointer font-poppins font-medium px-2 text-center transition-colors duration-300;
 }
 
 .nav-link:hover {
-  @apply text-yellow-500;
+  @apply text-gray-400;
+}
+
+.primary-gradient {
+  @apply bg-gradient-to-r from-orange to-purple;
 }
 
 /* Hero styles */
+
+.hero-container {
+  @apply w-full h-screen bg-[#161513] flex flex-col-reverse md:grid md:grid-cols-2 items-center shadow-xl px-10 sm:px-0 md:px-0;
+}
+
+@screen sm {
+  .hero-container {
+    @apply h-fit;
+  }
+}
+
+@screen md {
+  .hero-container {
+    @apply h-screen;
+  }
+}
+
+.hero-intro {
+  @apply w-full flex flex-col justify-center gap-y-4 md:ml-24 mt-4 md:mt-0;
+}
 
 .socmed-container {
   @apply w-full flex flex-row items-center justify-start gap-x-3 mt-5;
 }
 
 .socmed-icon {
-  @apply w-[60px] h-[60px] flex items-center justify-center rounded-full transition-all duration-300;
+  @apply w-[55px] h-[55px] border-white border-2 px-3 flex items-center justify-center rounded-full transition-all duration-300;
 }
 
 .socmed-icon:hover {
-  @apply border-2 bg-yellow-600 rounded-full;
+  @apply border-2 bg-gray-secondary rounded-full;
 }
 
 /* About */
@@ -78,7 +98,7 @@ html {
 }
 
 .experience-item:hover {
-  @apply border-yellow-500
+  @apply border-yellow-500;
 }
 
 .experience-end-year {
@@ -114,13 +134,13 @@ html {
 }
 
 .project-github-btn {
-  @apply w-full flex items-center justify-center bg-gray-600 rounded-xl mt-8 py-2 text-gray-300 text-sm font-bold
+  @apply w-full flex items-center justify-center bg-gray-600 rounded-xl mt-8 py-2 text-gray-300 text-sm font-bold;
 }
 
 .project-published-btn {
-  @apply w-full flex items-center justify-center bg-transparent border-yellow-500 rounded-xl mt-8 py-2 text-yellow-500 text-sm font-bold
+  @apply w-full flex items-center justify-center bg-transparent border-yellow-500 rounded-xl mt-8 py-2 text-yellow-500 text-sm font-bold;
 }
 
 .project-btn-icon {
-  @apply flex items-center justify-center gap-x-2
+  @apply flex items-center justify-center gap-x-2;
 }

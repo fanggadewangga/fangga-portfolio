@@ -15,18 +15,16 @@ function Hero({}: Props) {
   });
 
   return (
-    <div className="w-full h-screen grid grid-cols-2 items-center shadow-xl px-10">
-      <div className="w-full flex flex-col justify-center gap-y-3 ml-24">
-        <h2 className="text-yellow-500 text-4xl font-bold">
-          Hi there 👋,
-        </h2>
+    <div className="hero-container">
+      <div className="hero-intro">
+        <h2 className="text-gray-400 font-poppins text-4xl font-bold">Hi there 👋,</h2>
         <h1 className="text-white text-5xl font-mono font-bold">
-        I am Fa&apos;iq Arya Dewangga{" "}
+          I&apos;m Fa&apos;iq Arya Dewangga{" "}
         </h1>
-        <h2 className="text-yellow-500 text-4xl font-mono font-bold">
+        <h2 className="text-white font-poppins text-4xl font-bold">
           <span>
             {text}
-            <Cursor cursorColor="#FFA500" />
+            <Cursor cursorColor="#0298E5" />
           </span>
         </h2>
         <div className="socmed-container">
@@ -69,9 +67,9 @@ function Hero({}: Props) {
         </div>
       </div>
       <div className="flex items-center justify-center">
-        <div className="rounded-full bg-secondary border-yellow-500 border-2 overflow-hidden w-[600px] h-[600px] flex items-center justify-center">
+        <div className="rounded-full overflow-hidden w-[300px] h-[300px] sm:w-[500px] sm:h-[500px] md:w-[500px] md:h-[500px] lg:w-[400px] lg:h-[400px] xl:w-[550px] xl:h-[550px] flex items-center justify-center">
           <Image
-            src="/assets/images/user-hero.png"
+            src="/assets/images/user-hero.jpg"
             alt="Fangga Profile Picture"
             height={700}
             width={700}

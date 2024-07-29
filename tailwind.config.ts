@@ -13,8 +13,12 @@ const config: Config = {
       },
       colors: {
         'primary': "#272829",
+        'blue-primary': '#0298E5',
         'secondary': "#e6b867",
+        'gray-secondary': '#625b71',
         'text': "#34353a",
+        orange: '#FF8660',
+        purple: '#9A33FF',
       }
     },
   },

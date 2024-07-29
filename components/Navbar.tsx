@@ -1,6 +1,5 @@
 "use client";
 
-import Link from "next/link";
 import React, { useEffect } from "react";
 
 interface NavbarProps {
@@ -16,12 +15,7 @@ const Navbar = (props: NavbarProps) => {
 
   useEffect(() => {
     const updateActiveSection = () => {
-      const sections = [
-        "home",
-        "about",
-        "experiences",
-        "contact",
-      ];
+      const sections = ["home", "about", "experiences", "contact"];
       let activeSection = "home";
 
       sections.forEach((sectionId) => {
@@ -46,32 +40,16 @@ const Navbar = (props: NavbarProps) => {
 
   return (
     <div className="navbar">
-      <button
-        className={`nav-link ${
-          props.active === "home" ? "nav-link-active" : ""
-        }`}
-        onClick={() => handleClick("home")}>
+      <button className="nav-link" onClick={() => handleClick("home")}>
         Home
       </button>
-      <button
-        className={`nav-link ${
-          props.active === "about" ? "nav-link-active" : ""
-        }`}
-        onClick={() => handleClick("about")}>
+      <button className="nav-link" onClick={() => handleClick("about")}>
         About
       </button>
-      <button
-        className={`nav-link ${
-          props.active === "experiences" ? "nav-link-active" : ""
-        }`}
-        onClick={() => handleClick("experiences")}>
+      <button className="nav-link" onClick={() => handleClick("experiences")}>
         Experiences
       </button>
-      <button
-        className={`nav-link ${
-          props.active === "contact" ? "nav-link-active" : ""
-        }`}
-        onClick={() => handleClick("contact")}>
+      <button className="nav-link" onClick={() => handleClick("contact")}>
         Contact
       </button>
     </div>
