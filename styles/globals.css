@@ -36,7 +36,7 @@ html {
 
 /* Navbar */
 .navbar {
-  @apply w-full flex items-center justify-between px-12 lg:gap-x-4 py-3 rounded-2xl bg-white sticky top-0 z-50 shadow-lg;
+  @apply w-[1400px] mx-auto flex items-center justify-between px-12 lg:gap-x-4 py-3 rounded-2xl bg-white;
 }
 
 .nav-link {
@@ -52,37 +52,22 @@ html {
 }
 
 /* Hero styles */
-
-.hero-container {
-  @apply w-full h-screen bg-gray-200 flex flex-col-reverse md:grid md:grid-cols-2 items-center shadow-xl px-10 sm:px-0 md:px-0;
-}
-
-@screen sm {
-  .hero-container {
-    @apply h-fit;
+@keyframes marquee {
+  0% {
+    transform: translateX(0%);
+  }
+  100% {
+    transform: translateX(-100%);
   }
 }
 
-@screen md {
-  .hero-container {
-    @apply h-screen;
-  }
+.marquee-container {
+  @apply flex overflow-hidden whitespace-nowrap;
 }
 
-.hero-intro {
-  @apply w-full flex flex-col justify-center gap-y-4 md:ml-24 mt-4 md:mt-0;
-}
-
-.socmed-container {
-  @apply w-full flex flex-row items-center justify-start gap-x-3 mt-5;
-}
-
-.socmed-icon {
-  @apply w-[55px] h-[55px] border-white border-2 px-3 flex items-center justify-center rounded-full transition-all duration-300;
-}
-
-.socmed-icon:hover {
-  @apply border-2 bg-gray-secondary rounded-full;
+.marquee {
+  @apply inline-block mr-24;
+  animation: marquee 10s linear infinite;
 }
 
 /* About */

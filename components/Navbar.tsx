@@ -16,6 +16,9 @@ const Navbar: React.FC<NavbarProps> = ({ active, setActive }) => {
   };
 
   useEffect(() => {
+    let lastScrollTop = 0;
+    const navbar = document.getElementById("navbar");
+
     const updateActiveSection = debounce(() => {
       const sections = ["home", "about", "experiences", "contact"];
       let activeSection = "home";
@@ -36,8 +39,19 @@ const Navbar: React.FC<NavbarProps> = ({ active, setActive }) => {
       setActive(activeSection);
     }, 100);
 
-    window.addEventListener("scroll", updateActiveSection);
-    return () => window.removeEventListener("scroll", updateActiveSection);
+    const handleScroll = () => {
+      const scrollTop = window.scrollY || document.documentElement.scrollTop;
+      if (scrollTop > lastScrollTop) {
+        navbar!.style.top = "-120px";
+      } else {
+        navbar!.style.top = "0";
+      }
+      lastScrollTop = scrollTop <= 0 ? 0 : scrollTop;
+      updateActiveSection();
+    };
+
+    window.addEventListener("scroll", handleScroll);
+    return () => window.removeEventListener("scroll", handleScroll);
   }, [setActive]);
 
   const getNavLinkClass = (sectionId: string) => {
@@ -45,8 +59,10 @@ const Navbar: React.FC<NavbarProps> = ({ active, setActive }) => {
   };
 
   return (
-    <div className="w-full flex items-center justify-center bg-transparent px-36 py-8">
-      <div className="navbar">
+    <div
+      id="navbar"
+      className="fixed top-0 left-0 right-0 w-[1400px] z-50 bg-white transition-top duration-300  mx-auto flex items-center justify-between px-12 mt-8 lg:gap-x-4 py-3 rounded-2xl">
+      <div className="w-full flex items-center justify-between">
         <div className="w-fit flex flex-row items-center justify-center gap-x-3">
           <Image
             src="/assets/icons/firebase.png"
@@ -81,8 +97,7 @@ const Navbar: React.FC<NavbarProps> = ({ active, setActive }) => {
             Contact
           </button>
         </div>
-        <div className="w-40 h-[58px] bg-gray-300 rounded-2xl">
-        </div>
+        <div className="w-40 h-[58px] bg-gray-300 rounded-2xl"></div>
       </div>
     </div>
   );

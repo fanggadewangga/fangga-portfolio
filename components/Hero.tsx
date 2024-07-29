@@ -1,7 +1,6 @@
 "use client";
 
 import Image from "next/image";
-import Link from "next/link";
 import React from "react";
 import { Cursor, useTypewriter } from "react-simple-typewriter";
 
@@ -15,68 +14,34 @@ function Hero({}: Props) {
   });
 
   return (
-    <div className="hero-container">
-      <div className="hero-intro">
-        <h2 className="text-gray-400 font-poppins text-4xl font-bold">Hi there 👋,</h2>
-        <h1 className="text-white text-5xl font-mono font-bold">
-          I&apos;m Fa&apos;iq Arya Dewangga{" "}
-        </h1>
-        <h2 className="text-white font-poppins text-4xl font-bold">
-          <span>
-            {text}
-            <Cursor cursorColor="#0298E5" />
-          </span>
-        </h2>
-        <div className="socmed-container">
-          <a
-            href="https://www.instagram.com/fanggadewangga"
-            target="_blank"
-            rel="noopener noreferrer"
-            className="socmed-icon">
-            <Image
-              src="/assets/icons/instagram.png"
-              alt="Instagram icon"
-              width={45}
-              height={45}
-            />
-          </a>
-          <a
-            href="https://www.github.com/fanggadewangga"
-            target="_blank"
-            rel="noopener noreferrer"
-            className="socmed-icon">
-            <Image
-              src="/assets/icons/github.png"
-              alt="Github icon"
-              width={40}
-              height={40}
-            />
-          </a>
-          <a
-            href="https://www.linkedin.com/in/faiqaryadewangga"
-            target="_blank"
-            rel="noopener noreferrer"
-            className="socmed-icon">
-            <Image
-              src="/assets/icons/linkedin.png"
-              alt="Linkedin icon"
-              width={40}
-              height={40}
-            />
-          </a>
+    <div className="w-full h-screen py-24 flex justify-center relative overflow-hidden bg-red-400">
+      <div className="flex flex-col w-full relative z-10 mt-28">
+        <h3 className="ml-36 text-3xl font-poppins">
+          Hi, I&apos;m
+          <br />
+          Fa&apos;iq Arya Dewangga
+        </h3>
+        <div className="relative flex overflow-hidden">
+          <div className="pt-20 pb-12 animate-marquee whitespace-nowrap">
+            <h1 className="text-[146px] font-poppins font-extrabold">
+              MOBILE DEVELOPER
+            </h1>
+          </div>
+
+          <div className="absolute top-0 py-20 animate-marquee2 whitespace-nowrap">
+            <h1 className="text-[146px] font-poppins font-extrabold mx-24">
+              MOBILE DEVELOPER
+            </h1>
+          </div>
         </div>
       </div>
-      <div className="flex items-center justify-center">
-        <div className="rounded-full overflow-hidden w-[300px] h-[300px] sm:w-[500px] sm:h-[500px] md:w-[500px] md:h-[500px] lg:w-[400px] lg:h-[400px] xl:w-[550px] xl:h-[550px] flex items-center justify-center">
-          <Image
-            src="/assets/images/user-hero.jpg"
-            alt="Fangga Profile Picture"
-            height={700}
-            width={700}
-            className="object-cover"
-          />
-        </div>
-      </div>
+      <Image
+        src="/assets/images/user-transparent.png"
+        alt="My Picture"
+        width={650}
+        height={650}
+        className="absolute z-20 top-[57%] left-1/2 -translate-x-1/2 -translate-y-1/2"
+      />
     </div>
   );
 }
