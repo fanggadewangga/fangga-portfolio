@@ -5,10 +5,12 @@ import ProjectItem from "./ProjectItem";
 
 function Experiences() {
   return (
-    <section className="w-full h-fit mb-56">
+    <section className="w-full h-fit mt-[134px] mb-56">
       <div className="w-full flex flex-col gap-y-10 items-center justify-center py-20">
         <div className="w-full flex flex-col items-center justify-center">
-          <h1 className="section-title text-start">Work Experiences</h1>
+          <h1 className="text-[40px] font-poppins text-center font-extrabold">
+            EXPERIENCE
+          </h1>
           <p className="section-description text-start">
             Explore the diverse of my professional journey.
           </p>

@@ -61,43 +61,45 @@ const Navbar: React.FC<NavbarProps> = ({ active, setActive }) => {
   return (
     <div
       id="navbar"
-      className="fixed top-0 left-0 right-0 w-[1400px] z-50 bg-white transition-top duration-300  mx-auto flex items-center justify-between px-12 mt-8 lg:gap-x-4 py-3 rounded-2xl">
-      <div className="w-full flex items-center justify-between">
-        <div className="w-fit flex flex-row items-center justify-center gap-x-3">
-          <Image
-            src="/assets/icons/firebase.png"
-            alt="Personal logo"
-            width={32}
-            height={32}
-          />
-          <h3 className="text-lg font-bold font-poppins">FANGGA</h3>
+      className="fixed top-0 left-0 right-0 z-50 px-36 transition-top duration-300">
+      <div className="w-full bg-white mx-auto flex items-center justify-between px-12 mt-8 lg:gap-x-4 py-3 rounded-2xl">
+        <div className="w-full flex items-center justify-between">
+          <div className="w-fit flex flex-row items-center justify-center gap-x-3">
+            <Image
+              src="/assets/icons/firebase.png"
+              alt="Personal logo"
+              width={32}
+              height={32}
+            />
+            <h3 className="text-lg font-bold font-poppins">FANGGA</h3>
+          </div>
+          <div className="flex flex-row gap-x-2 items-center justify-center">
+            <button
+              className={getNavLinkClass("home")}
+              onClick={() => handleClick("home")}>
+              Home
+            </button>
+            <p>/</p>
+            <button
+              className={getNavLinkClass("about")}
+              onClick={() => handleClick("about")}>
+              About
+            </button>
+            <p>/</p>
+            <button
+              className={getNavLinkClass("experiences")}
+              onClick={() => handleClick("experiences")}>
+              Experiences
+            </button>
+            <p>/</p>
+            <button
+              className={getNavLinkClass("contact")}
+              onClick={() => handleClick("contact")}>
+              Contact
+            </button>
+          </div>
+          <div className="w-40 h-[58px] bg-gray-300 rounded-2xl"></div>
         </div>
-        <div className="flex flex-row gap-x-2 items-center justify-center">
-          <button
-            className={getNavLinkClass("home")}
-            onClick={() => handleClick("home")}>
-            Home
-          </button>
-          <p>/</p>
-          <button
-            className={getNavLinkClass("about")}
-            onClick={() => handleClick("about")}>
-            About
-          </button>
-          <p>/</p>
-          <button
-            className={getNavLinkClass("experiences")}
-            onClick={() => handleClick("experiences")}>
-            Experiences
-          </button>
-          <p>/</p>
-          <button
-            className={getNavLinkClass("contact")}
-            onClick={() => handleClick("contact")}>
-            Contact
-          </button>
-        </div>
-        <div className="w-40 h-[58px] bg-gray-300 rounded-2xl"></div>
       </div>
     </div>
   );

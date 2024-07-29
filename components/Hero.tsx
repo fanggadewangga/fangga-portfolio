@@ -2,7 +2,7 @@
 
 import Image from "next/image";
 import React from "react";
-import { Cursor, useTypewriter } from "react-simple-typewriter";
+import { useTypewriter } from "react-simple-typewriter";
 
 type Props = {};
 
@@ -14,7 +14,7 @@ function Hero({}: Props) {
   });
 
   return (
-    <div className="w-full h-screen py-24 flex justify-center relative overflow-hidden bg-red-400">
+    <section className="w-full h-screen py-24 flex justify-center relative overflow-hidden bg-gainsboro-100">
       <div className="flex flex-col w-full relative z-10 mt-28">
         <h3 className="ml-36 text-3xl font-poppins">
           Hi, I&apos;m
@@ -42,7 +42,7 @@ function Hero({}: Props) {
         height={650}
         className="absolute z-20 top-[57%] left-1/2 -translate-x-1/2 -translate-y-1/2"
       />
-    </div>
+    </section>
   );
 }
 

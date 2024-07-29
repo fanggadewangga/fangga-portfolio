@@ -1,56 +1,79 @@
-import React from "react";
+import React, { useRef } from "react";
+import Image from "next/image";
+import useEmblaCarousel from "embla-carousel-react";
+import ClassNames from "embla-carousel-class-names";
+import Autoplay from "embla-carousel-autoplay";
 import Stacks from "./Stacks";
 
 type Props = {};
 
 function About({}: Props) {
+  const images = [
+    "/assets/images/about2.jpg",
+    "/assets/images/about1.jpeg",
+    "/assets/images/gscprep2.jpg",
+  ];
+
+  const [emblaRef] = useEmblaCarousel({ loop: true }, [
+    ClassNames(),
+    Autoplay({ playOnInit: true, delay: 1500 }),
+  ]);
+
+  const tweenFactor = useRef(0)
+  const tweenNodes = useRef<HTMLElement[]>([])
+
   return (
-    <section className="w-full h-fit flex flex-col gap-y-3 items-start py-20 px-32">
-      <div className="flex justify-center items-center w-full">
-        <h1 className="section-title">About Me</h1>
+    <section className="w-full h-fit flex flex-col gap-x-8">
+      <div className="w-full h-fit grid grid-cols-[2fr_3fr] place-items-center">
+        <div className=" w-full h-full flex items-center justify-center">
+          <div className="about-embla">
+            <div className="about-embla__viewport" ref={emblaRef}>
+              <div className="about-embla__container">
+                {images.map((image, index) => (
+                  <div
+                    className="about-embla__slide embla__class-names"
+                    key={index}>
+                    <Image
+                      className="about-embla__slide__img"
+                      src={image}
+                      width={300}
+                      height={450}
+                      alt="Experience images"
+                    />
+                  </div>
+                ))}
+              </div>
+            </div>
+          </div>
+        </div>
+        <div className="h-full flex flex-col gap-y-8 py-24 px-32">
+          <h2 className="text-[40px] font-poppins font-semibold">
+            FA&apos;IQ ARYA DEWANGGA
+          </h2>
+          <p className="text-justify">
+            A passionate and dedicated Mobile Developer with a knack for
+            creating sleek and functional mobile applications and currently
+            learn about web development . I am originally from Lamongan,
+            Indonesia, and I hold a degree in Computer Science from University
+            of Brawijaya. My educational background has provided me with a
+            strong foundation in software development and fueled my passion for
+            technology.
+          </p>
+          <p className="text-justify">
+            With experience in both Android and Flutter, I specialize in
+            building crossplatform solutions that deliver seamless user
+            experiences . I love diving into new technologies and am constantly
+            exploring the latest trends in mobile development. From tackling
+            complex technical challenges to crafting intuitive user interfaces,
+            I am committed to pushing the boundaries of what&apos;s possible.
+          </p>
+          <p className="text-justify">
+            One last thing, I&apos;m available for freelance work, so feel free
+            to reach out and say hello! I promise I don&apos;t bite
+          </p>
+        </div>
       </div>
-      <h2 className="text-start text-3xl text-yellow-500 mt-16 mb-3">
-        A bit about me
-      </h2>
-      <div className="w-full pr-40">
-        <p className="about-desc">
-          Hello! I&apos;m Fa&apos;iq Arya Dewangga, a passionate and dedicated
-          <strong className="text-yellow-500 font-extrabold">
-            {" "}
-            Mobile Developer{" "}
-          </strong>
-          with a knack for creating sleek and functional mobile applications 📱.
-          I am originally from Lamongan, Indonesia, and I hold a degree in
-          Computer Science from University of Brawijaya. My educational
-          background has provided me with a strong foundation in software
-          development and fueled my passion for technology.
-        </p>
-        <p className="about-desc mt-6">
-          With experience in both{" "}
-          <strong className="text-yellow-500 font-extrabold">Android</strong>{" "}
-          and{" "}
-          <strong className="text-yellow-500 font-extrabold">Flutter</strong>, I
-          specialize in building cross-platform solutions that deliver seamless
-          user experiences 🚀. I love diving into new technologies and am
-          constantly exploring the latest trends in mobile development. From
-          tackling complex technical challenges to crafting intuitive user
-          interfaces, I am committed to pushing the boundaries of what&apos;s
-          possible. 💡✨
-        </p>
-        <p className="about-desc mt-6">
-          You can find me immersed in expanding my skill set through various
-          certifications and honing my abilities by participating in competitive
-          events. I&apos;m always eager to connect with like-minded
-          professionals and explore exciting opportunities for collaboration. If
-          you&apos;re working on a project or interested in discussing the
-          latest tech trends, feel free to reach out. Let&apos;s collaborate and
-          create something outstanding together! 🤝🚀
-        </p>
-      </div>
-      <div className="component-section">
-        <Stacks/>
-      </div>
-      <div className="w-full mt-24 border-t-2 border-yellow-500"></div>
+      <Stacks />
     </section>
   );
 }

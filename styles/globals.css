@@ -23,7 +23,7 @@ html {
 }
 
 .component-section {
-  @apply min-h-screen top-0;
+  @apply min-h-screen;
 }
 
 .section-title {
@@ -71,9 +71,38 @@ html {
 }
 
 /* About */
+.about-embla {
+  @apply w-full h-full flex items-center justify-center mx-auto;
+  --slide-height: 450px;
+  --slide-spacing: 4px;
+  --slide-size: 55%;
+}
 
-.about-desc {
-  @apply text-lg text-white text-justify font-light;
+.about-embla__viewport {
+  @apply overflow-hidden;
+}
+
+.about-embla__container {
+  @apply flex touch-pan-y touch-pinch-zoom h-[450px];
+  backface-visibility: hidden;
+}
+
+.about-embla__slide {
+  @apply flex-none;
+  flex: 0 0 var(--slide-size);
+  min-width: 0;
+  padding-left: var(--slide-spacing);
+  transition: opacity 0.2s ease-in-out;
+}
+
+.about-embla__slide__img {
+  @apply block rounded-xl h-full w-[340px];
+  height: var(--slide-height);
+  object-fit: cover;
+}
+
+.about-embla__slide:not(.is-snapped) {
+  opacity: 0.16;
 }
 
 /* Experiences */

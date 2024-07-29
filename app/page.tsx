@@ -21,7 +21,7 @@ export default function Page() {
   return (
     <>
       <Navbar active={active} setActive={setActive} />
-      <div className="flex-grow">
+      <div className="flex-grow bg-white">
         <div id="home" className="component-section">
           <Hero />
         </div>

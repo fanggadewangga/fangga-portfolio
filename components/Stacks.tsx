@@ -1,26 +1,21 @@
 import { technologies } from "@/data/Technologies";
 import React from "react";
 import StackItem from "./StackItem";
+import useEmblaCarousel from "embla-carousel-react";
 
 type Props = {};
 
 function Stacks({}: Props) {
+  const [emblaRef] = useEmblaCarousel({ loop: false });
+
   return (
-    <section className="w-full h-fit py-20">
-      <div className="flex flex-col">
-        <div className="w-full flex flex-col items-center justify-center">
-          <h1 className="section-title">Technologies and Tools</h1>
-          <p className="section-description">
-            Explore the cutting-edge technologies and essential tools that fuel
-            my creativity and drive my development process. From powerful
-            frameworks to innovative solutions, discover the tech stack that
-            powers my projects and keeps me at the forefront of mobile and web
-            development.
-          </p>
-        </div>
-        <div className="mt-12 mx-12 grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5 gap-6">
-          {technologies.map((tech) => (
-            <StackItem key={tech.name} {...tech} />
+    <section className="w-full h-fit py-12 bg-gainsboro-100 mt-[110px] mb-[134px]">
+      <div className="overflow-hidden" ref={emblaRef}>
+        <div className="flex flex-row gap-x-12 px-12">
+          {technologies.map((tech, index) => (
+            <div className="w-[195px] h-[106px] gap-x-12" key={index}>
+              <StackItem key={tech.name} {...tech} />
+            </div>
           ))}
         </div>
       </div>

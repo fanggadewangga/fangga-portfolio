@@ -35,6 +35,7 @@ const config: Config = {
           "100": "#d9dcdf",
           "200": "#d9d9d9"
         },
+        "lightgray": "#cbcbcb",
         orange: '#FF8660',
         purple: '#9A33FF',
       }

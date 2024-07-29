@@ -4,7 +4,7 @@ import React from "react";
 
 export default function StackItem(technology: Technology) {
   return (
-    <div className="bg-gray-300 rounded-md pl-8 py-2 flex flex-row gap-x-3 items-center justify-start">
+    <div className="w-[195px] h-[106px] bg-lightgray rounded-md flex flex-col gap-y-3 items-center justify-center select-none">
       <Image
         src={technology.icon}
         alt={`${technology.name} icon`}
