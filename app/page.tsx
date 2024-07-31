@@ -25,9 +25,9 @@ export default function Page() {
         <div id="home" className="component-section">
           <Hero />
         </div>
-        {/* <div id="about" className="component-section">
+        <div id="about" className="component-section">
           <About />
-        </div> */}
+        </div>
         {/* <div id="experiences" className="component-section">
           <Experiences />
         </div> */}
