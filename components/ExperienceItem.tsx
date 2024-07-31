@@ -44,7 +44,7 @@ function ExperienceItem({ experience, index }: ExperienceItemProps) {
           </div>
         </a>
       </div>
-      <div className="absolute top-1/2 left-1/2 transform -translate-x-1/2 w-6 h-6 bg-white rounded-full"></div>
+      <div className="absolute top-1/2 left-1/2 transform -translate-x-1/2 w-6 h-6 bg-black rounded-full"></div>
     </div>
   );
 }

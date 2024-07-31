@@ -19,9 +19,6 @@ function About({}: Props) {
     Autoplay({ playOnInit: true, delay: 1500 }),
   ]);
 
-  const tweenFactor = useRef(0)
-  const tweenNodes = useRef<HTMLElement[]>([])
-
   return (
     <section className="w-full h-fit flex flex-col gap-x-8">
       <div className="w-full h-fit grid grid-cols-[2fr_3fr] place-items-center">

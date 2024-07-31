@@ -108,19 +108,15 @@ html {
 /* Experiences */
 
 .experience-item {
-  @apply flex flex-row gap-8 justify-center border-2 border-yellow-500 items-center transition duration-300 ease-in-out p-4 rounded-xl;
-}
-
-.experience-item:hover {
-  @apply border-yellow-500;
+  @apply flex flex-row gap-8 justify-center border-[1px] border-black items-center transition duration-300 ease-in-out p-4 rounded-xl;
 }
 
 .experience-end-year {
-  @apply w-48 bg-secondary flex items-center justify-center rounded-sm text-lg text-black;
+  @apply w-48 bg-black flex items-center justify-center rounded-sm text-lg text-black;
 }
 
 .experience-circle {
-  @apply w-8 h-8 bg-yellow-500 rounded-full;
+  @apply w-8 h-8 bg-black rounded-full;
 }
 
 .experience-line {
@@ -132,15 +128,15 @@ html {
 }
 
 .experience-title {
-  @apply text-xl text-white font-bold;
+  @apply text-xl text-black font-bold;
 }
 
 .experience-date {
-  @apply text-sm text-white;
+  @apply text-[16px] text-black;
 }
 
 .experience-description {
-  @apply w-[400px] text-sm text-white text-justify mt-2;
+  @apply w-[400px] text-sm text-black text-justify mt-2;
 }
 
 .experience-stacks {

@@ -2,16 +2,10 @@
 
 import Image from "next/image";
 import React from "react";
-import { useTypewriter } from "react-simple-typewriter";
 
 type Props = {};
 
 function Hero({}: Props) {
-  const [text] = useTypewriter({
-    words: ["an Android Developer", "a Flutter Developer"],
-    loop: 0,
-    delaySpeed: 1500,
-  });
 
   return (
     <section className="w-full h-screen py-24 flex justify-center relative overflow-hidden bg-gainsboro-100">
