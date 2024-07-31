@@ -20,8 +20,8 @@ function About({}: Props) {
   ]);
 
   return (
-    <section className="w-full h-fit flex flex-col gap-x-8">
-      <div className="w-full h-fit grid grid-cols-[2fr_3fr] place-items-center">
+    <section className="w-full h-fit flex flex-col gap-x-8 mt-12 lg:mt-32">
+      <div className="w-full h-fit grid grid-cols-1 lg:grid-cols-[2fr_3fr] place-items-center">
         <div className=" w-full h-full flex items-center justify-center">
           <div className="about-embla">
             <div className="about-embla__viewport" ref={emblaRef}>
@@ -43,8 +43,8 @@ function About({}: Props) {
             </div>
           </div>
         </div>
-        <div className="h-full flex flex-col gap-y-8 py-24 px-32">
-          <h2 className="text-[40px] font-poppins font-semibold">
+        <div className="h-full flex flex-col justify-center gap-y-8 px-8 lg:px-32  mt-24 lg:mt-0">
+          <h2 className="text-3xl lg:text-[40px] font-poppins font-semibold text-center lg:text-start">
             FA&apos;IQ ARYA DEWANGGA
           </h2>
           <p className="text-justify">

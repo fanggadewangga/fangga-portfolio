@@ -73,8 +73,7 @@ html {
 /* About */
 .about-embla {
   @apply w-full h-full flex items-center justify-center mx-auto;
-  --slide-height: 450px;
-  --slide-spacing: 4px;
+  --slide-spacing: 20px;
   --slide-size: 55%;
 }
 
@@ -83,7 +82,7 @@ html {
 }
 
 .about-embla__container {
-  @apply flex touch-pan-y touch-pinch-zoom h-[450px];
+  @apply flex touch-pan-y touch-pinch-zoom h-[250px] lg:h-[450px];
   backface-visibility: hidden;
 }
 
@@ -96,8 +95,8 @@ html {
 }
 
 .about-embla__slide__img {
-  @apply block rounded-xl h-full w-[340px];
-  height: var(--slide-height);
+  @apply block rounded-xl w-full lg:w-[340px];
+  @apply h-full;
   object-fit: cover;
 }
 
