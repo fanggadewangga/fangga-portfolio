@@ -25,12 +25,12 @@ export default function Page() {
         <div id="home" className="component-section">
           <Hero />
         </div>
-        <div id="about" className="component-section">
+        {/* <div id="about" className="component-section">
           <About />
-        </div>
-        <div id="experiences" className="component-section">
+        </div> */}
+        {/* <div id="experiences" className="component-section">
           <Experiences />
-        </div>
+        </div> */}
         <div id="contact" className="h-fit top-0 px-4 py-8">
           <Contact />
         </div>
