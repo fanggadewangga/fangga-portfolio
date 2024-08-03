@@ -1,50 +1,58 @@
 import { Experience } from "@/types";
 import Image from "next/image";
-import React from "react";
+import React, { useState } from "react";
 import ExperienceStackItem from "./ExperienceStackItem";
 
-interface ExperienceItemProps {
-  experience: Experience;
-  index: number;
-}
-
-function ExperienceItem({ experience, index }: ExperienceItemProps) {
-  const alignmentClass = index % 2 === 0 ? "justify-start" : "justify-end";
+function ExperienceItem(experience: Experience) {
+  const [isHovered, setIsHovered] = useState(false);
 
   return (
-    <div className={`w-full flex ${alignmentClass} relative`}>
-      <div className="w-[840px] h-fit flex flex-row gap-x-4 justify-center items-start">
+    <div
+      className="flex items-center justify-between text-white hover:text-secondary"
+      onMouseEnter={() => setIsHovered(true)}
+      onMouseLeave={() => setIsHovered(false)}
+    >
+      <div
+        className={`absolute left-0 md:left-36 transform -translate-x-1/2 w-[34px] h-[34px] ${
+          isHovered ? "bg-white" : "bg-transparent"
+        } border border-white rounded-full`}
+      ></div>
+      <div className="w-full xl:w-[1050px] px-3 rounded-2xl border-[1px] border-[#808080] bg-transparent hover:bg-white hover:bg-opacity-[0.21] backdrop-blur-lg mt-10 transition duration-300 ease-in-out">
         <a
           href={experience.projectUrl}
           target="_blank"
           rel="noopener noreferrer"
-          className="experience-item">
-          <div className="experience-content flex flex-row items-center justify-center gap-x-6">
+          className="w-full flex flex-row gap-8 justify-center items-center py-8 md:px-6 rounded-xl"
+        >
+          <div className="flex flex-col md:flex-row items-center justify-center gap-y-3 md:gap-x-6">
             <Image
               src={experience.companyLogo}
               alt={`${experience.companyName} logo`}
               width={200}
               height={200}
-              className="object-contain"
+              className="w-48 h-48 md:w-56 md:h-56 object-contain"
             />
-            <div className="flex flex-col gap-y-2">
-              <h2 className="experience-title">
-                {`${experience.role} • ${experience.companyName}`}
-              </h2>
-              <p className="experience-date">
-                {`${experience.start} - ${experience.end}`}
+            <div className="flex flex-col gap-y-2 md:gap-y-5">
+              <div className="flex flex-col md:flex-row md:items-center gap-x-5 justify-between">
+                <h2 className="text-lg md:text-xl font-bold">
+                  {`${experience.role} at ${experience.companyName}`}
+                </h2>
+                <p className="text-sm md:text-base text-white font-semibold">
+                  {`${experience.start} - ${experience.end}`}
+                </p>
+              </div>
+              <p className="w-full text-sm text-white text-justify mt-2 md:line-clamp-3">
+                {experience.description}
               </p>
-              <p className="experience-description">{experience.description}</p>
-              <div className="experience-stacks flex flex-wrap gap-y-2 mt-8">
+              <div className="experience-stacks flex-wrap gap-2 mt-2 hidden md:flex">
                 {experience.stacks.map((stack, index) => (
-                  <ExperienceStackItem key={index} {...stack}/>
+                  <ExperienceStackItem key={index} {...stack} />
                 ))}
               </div>
             </div>
           </div>
         </a>
       </div>
-      <div className="absolute top-1/2 left-1/2 transform -translate-x-1/2 w-6 h-6 bg-black rounded-full"></div>
     </div>
   );
 }
