@@ -20,7 +20,7 @@ function About({}: Props) {
   ]);
 
   return (
-    <section className="w-full h-screen flex flex-col relative gap-x-8 bg-white rounded-t-[40px] md:rounded-t-[48px] py-40">
+    <section className="w-full min-h-screen max-h-fit flex flex-col relative gap-x-8 bg-white rounded-t-[40px] md:rounded-t-[48px] py-40">
       <div className="w-full h-full grid grid-cols-1 lg:grid-cols-[2fr_3fr] place-items-center">
         <div className=" w-full h-full flex items-center justify-center">
           <div className="about-embla">
@@ -70,6 +70,9 @@ function About({}: Props) {
           </p>
         </div>
       </div>
+      <h1 className="text-[48px] text-center mt-[240px]">
+        <span className="font-extrabold">TECH </span> STACKS
+      </h1>
       <Stacks />
       <Image
         src="/assets/icons/curly-left.svg"
@@ -83,7 +86,7 @@ function About({}: Props) {
         alt="Curly left"
         width={120}
         height={100}
-        className="absolute top-1/2 translate-y-10 md:translate-y-28 right-0 w-20 h-16 sm:w-24 sm:h-20 md:w-30 md:h-25"
+        className="absolute top-1/2 md:top-1/3 translate-y-10 right-0 w-20 h-16 sm:w-24 sm:h-20 md:w-30 md:h-25"
       />
     </section>
   );

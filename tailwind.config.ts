@@ -26,9 +26,8 @@ const config: Config = {
         poppins: ['Poppins', 'sans-serif'],
       },
       colors: {
-        'primary': "#272829",
-        'blue-primary': '#0298E5',
-        'secondary': "#e6b867",
+        'primary': "#061f37",
+        "secondary": "#f8e7a1",
         'gray-secondary': '#625b71',
         'text': "#34353a",
         "gainsboro": {
