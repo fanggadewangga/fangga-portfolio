@@ -20,8 +20,8 @@ function About({}: Props) {
   ]);
 
   return (
-    <section className="w-full h-fit flex flex-col gap-x-8 mt-12 lg:mt-32">
-      <div className="w-full h-fit grid grid-cols-1 lg:grid-cols-[2fr_3fr] place-items-center">
+    <section className="w-full h-screen flex flex-col relative gap-x-8 bg-white rounded-t-[40px] md:rounded-t-[48px] py-40">
+      <div className="w-full h-full grid grid-cols-1 lg:grid-cols-[2fr_3fr] place-items-center">
         <div className=" w-full h-full flex items-center justify-center">
           <div className="about-embla">
             <div className="about-embla__viewport" ref={emblaRef}>
@@ -43,7 +43,7 @@ function About({}: Props) {
             </div>
           </div>
         </div>
-        <div className="h-full flex flex-col justify-center gap-y-8 px-8 lg:px-32  mt-24 lg:mt-0">
+        <div className="h-full flex flex-col justify-center gap-y-8 px-8 lg:px-32 mt-24 lg:mt-0">
           <h2 className="text-3xl lg:text-[40px] font-poppins font-semibold text-center lg:text-start">
             FA&apos;IQ ARYA DEWANGGA
           </h2>
@@ -71,6 +71,20 @@ function About({}: Props) {
         </div>
       </div>
       <Stacks />
+      <Image
+        src="/assets/icons/curly-left.svg"
+        alt="Curly left"
+        width={120}
+        height={100}
+        className="absolute top-16 left-0 w-20 h-16 sm:w-24 sm:h-20 md:w-30 md:h-25"
+      />
+      <Image
+        src="/assets/icons/curly-right-gradient.svg"
+        alt="Curly left"
+        width={120}
+        height={100}
+        className="absolute top-1/2 translate-y-10 md:translate-y-28 right-0 w-20 h-16 sm:w-24 sm:h-20 md:w-30 md:h-25"
+      />
     </section>
   );
 }
