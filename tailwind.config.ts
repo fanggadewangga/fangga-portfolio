@@ -36,11 +36,10 @@ const config: Config = {
           "200": "#d9d9d9"
         },
         "lightgray": "#cbcbcb",
-        orange: '#FF8660',
-        purple: '#9A33FF',
       }
     },
   },
-  plugins: [],
+  plugins: [
+  ],
 };
 export default config;

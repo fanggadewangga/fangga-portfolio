@@ -28,9 +28,9 @@ export default function Page() {
         <div id="about" className="component-section">
           <About />
         </div>
-        {/* <div id="experiences" className="component-section">
+        <div id="experiences" className="component-section">
           <Experiences />
-        </div> */}
+        </div>
         <div id="contact" className="h-fit top-0 px-4 py-8">
           <Contact />
         </div>

@@ -42,7 +42,7 @@ const Navbar: React.FC<NavbarProps> = ({ active, setActive }) => {
     const handleScroll = () => {
       const scrollTop = window.scrollY || document.documentElement.scrollTop;
       if (scrollTop > lastScrollTop) {
-        navbar!.style.top = "-120px";
+        navbar!.style.top = "-240px";
       } else {
         navbar!.style.top = "0";
       }
@@ -62,43 +62,45 @@ const Navbar: React.FC<NavbarProps> = ({ active, setActive }) => {
     <div
       id="navbar"
       className="w-screen fixed top-0 left-0 right-0 z-50 px-4 lg:px-36 transition-top duration-300">
-      <div className="w-full bg-white flex items-center justify-center lg:justify-between px-2 lg:px-12 mt-8 lg:gap-x-4 py-5 lg:py-5 rounded-2xl">
-        <div className="w-full flex items-center justify-center lg:justify-between">
-          <div className="w-fit hidden lg:flex flex-row items-center justify-center gap-x-3 ">
+      <div className="w-full bg-white bg-opacity-[0.18] backdrop-blur-lg flex items-center justify-center border-[1px] border-white lg:justify-between px-2 lg:px-12 mt-8 lg:gap-x-4 py-4 lg:py-5 rounded-2xl">
+        <div className="w-full flex items-center justify-center md:justify-between">
+          <div className="w-fit hidden md:flex flex-row items-center justify-center gap-x-3 ">
             <Image
               src="/assets/icons/firebase.png"
               alt="Personal logo"
               width={32}
               height={32}
             />
-            <h3 className="text-lg font-bold font-poppins">FANGGA</h3>
+            <h3 className="text-lg font-bold font-poppins text-white hidden xl:flex">
+              FANGGA
+            </h3>
           </div>
-          <div className="flex flex-row lg:gap-x-2 items-center justify-center">
+          <div className="flex flex-row md:gap-x-7 items-center justify-center">
             <button
               className={getNavLinkClass("home")}
               onClick={() => handleClick("home")}>
               Home
             </button>
-            <p>/</p>
+            <p className="text-white">/</p>
             <button
               className={getNavLinkClass("about")}
               onClick={() => handleClick("about")}>
               About
             </button>
-            <p>/</p>
+            <p className="text-white">/</p>
             <button
               className={getNavLinkClass("experiences")}
               onClick={() => handleClick("experiences")}>
               Experiences
             </button>
-            <p>/</p>
+            <p className="text-white">/</p>
             <button
               className={getNavLinkClass("contact")}
               onClick={() => handleClick("contact")}>
               Contact
             </button>
           </div>
-          <div className="w-40 h-[58px] hidden lg:flex bg-gray-300 rounded-2xl"></div>
+          <div className="w-40 h-[58px] hidden md:flex bg-gray-300 rounded-2xl"></div>
         </div>
       </div>
     </div>
