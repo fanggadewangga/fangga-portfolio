@@ -1,71 +1,24 @@
 import { Project } from "@/types";
 import Image from "next/image";
-import React from "react";
-import ExperienceStackItem from "./ExperienceStackItem";
+import React, { useState } from "react";
 
-function ProjectItem(project: Project) {
+function ProjectItem({ project }: { project: Project }) {
+  const [isHovered, setIsHovered] = useState(false);
+
   return (
-    <div className="w-[400px] h-[540px] flex flex-col gap-y-4 items-center justify-between rounded-xl border-2 border-gray-400">
-      <Image
-        src={project.thumbnailUrl}
-        alt={`${project.title} thumbnail`}
-        width={500}
-        height={100}
-        className="w-full h-50 object-fill rounded-b-2xl rounded-t-md"
-      />
-      <div className="flex flex-col justify-between px-4 py-2 flex-grow">
-        <h1 className="text-xl text-white font-bold">{project.title}</h1>
-        <p className="text-sm text-gray-300 mt-2 text-justify line-clamp-4">
-          {project.description}
-        </p>
-        <div className="flex flex-wrap gap-x-2 mt-3">
-          <div className="experience-stacks flex flex-wrap gap-x-1 gap-y-2">
-            {project.stacks.map((stack, index) => (
-              <ExperienceStackItem key={index} {...stack} />
-            ))}
-          </div>
-        </div>
-        <div className="flex flex-col gap-y-2 mt-4">
-          {project.webUrl && (
-            <a href={project.webUrl} className="project-published-btn">
-              <div className="project-btn-icon">
-                <Image
-                  src="/assets/icons/web.png"
-                  alt="Web icon"
-                  width={28}
-                  height={28}
-                />
-                <p className="text-sm font-bold text-gray-300">Website</p>
-              </div>
-            </a>
-          )}
-          {project.playstoreUrl && (
-            <a href={project.playstoreUrl} className="project-app-btn">
-              <div className="project-btn-icon">
-                <Image
-                  src="/assets/icons/playstore.png"
-                  alt="APK icon"
-                  width={28}
-                  height={28}
-                />
-                <p className="text-sm font-bold text-gray-300">App</p>
-              </div>
-            </a>
-          )}
-          {project.githubUrl && (
-            <a href={project.githubUrl} className="project-github-btn">
-              <div className="project-btn-icon">
-                <Image
-                  src="/assets/icons/github.png"
-                  alt="Github icon"
-                  width={28}
-                  height={28}
-                />
-                <p className="text-sm font-bold text-gray-300">Github</p>
-              </div>
-            </a>
-          )}
-        </div>
+    <div className="w-[360px] h-[384px] bg-[#101B2E4D] backdrop-blur-lg flex flex-col gap-y-3 rounded-2xl">
+      <div className="w-full h-[270px] flex items-center justify-center">
+        <Image
+          src={project.thumbnailUrl}
+          alt={project.title}
+          width={200}
+          height={200}
+          className="object-cover rounded-t-2xl w-full h-full"
+        />
+      </div>
+      <div className="flex flex-col mt-2 px-4 gap-y-2">
+        <h3 className="text-xl text-white">{project.title}</h3>
+        <p className="text-lg font-medium text-gray-500">{project.type}</p>
       </div>
     </div>
   );

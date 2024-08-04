@@ -29,6 +29,7 @@ const config: Config = {
         'primary': "#061f37",
         "secondary": "#f8e7a1",
         'gray-secondary': '#625b71',
+        "darkslateblue": '#434a88',
         'text': "#34353a",
         "gainsboro": {
           "100": "#d9dcdf",

@@ -15,6 +15,11 @@ export interface Experience {
     attachments?: string[];
 }
 
+export enum ProjectType {
+    MobileApp = "MobileApp",
+    Web = "Web"
+}
+
 export interface Project {
     title: string;
     description: string;
@@ -22,6 +27,7 @@ export interface Project {
     githubUrl?: string;
     playstoreUrl?: string;
     webUrl?: string;
+    type: ProjectType;
     stacks: Technology[];
 }
 
