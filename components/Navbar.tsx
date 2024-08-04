@@ -62,13 +62,13 @@ const Navbar: React.FC<NavbarProps> = ({ active, setActive }) => {
   return (
     <div
       id="navbar"
-      className="w-screen fixed top-0 left-0 right-0 z-50 px-4 lg:px-36 transition-top duration-300">
+      className="w-screen fixed top-0 left-0 right-0 z-50 px-4 2xl:px-36 transition-top duration-300 hidden md:flex">
       <div
-        className={`w-full bg-primary bg-opacity-[0.5] backdrop-blur-lg flex items-center justify-center border-[1px] border-white lg:justify-between px-2 lg:px-12 mt-8 lg:gap-x-4 py-4 lg:py-5 rounded-2xl`}>
+        className={`w-full bg-primary bg-opacity-[0.5] px-8 backdrop-blur-lg flex items-center justify-between border-[1px] border-white lg:justify-between xl:px-12 mt-8 lg:gap-x-4 py-4 lg:py-5 rounded-2xl`}>
         <div className="w-full flex items-center justify-center md:justify-between">
           <Link href="/">
             <div className="w-fit hidden md:flex flex-row items-center justify-center gap-x-4">
-              <div className="w-[82px] h-auto flex items-center">
+              <div className="w-10 x:w-20 h-auto flex items-center">
                 <Image
                   src="/assets/icons/logo-dark.svg"
                   alt="Personal logo"
@@ -76,12 +76,12 @@ const Navbar: React.FC<NavbarProps> = ({ active, setActive }) => {
                   height={72}
                 />
               </div>
-              <h3 className="text-2xl font-bold font-poppins text-white hidden xl:flex">
+              <h3 className="text-2xl font-bold font-poppins text-white hidden lg:flex">
                 FANGGA
               </h3>
             </div>
           </Link>
-          <div className="flex flex-row md:gap-x-7 items-center justify-center">
+          <div className="flex flex-row gap-x-1 xl:gap-x-6 2xl:gap-x-7 items-center justify-center">
             <button
               className={getNavLinkClass("home")}
               onClick={() => handleClick("home")}>
@@ -106,7 +106,7 @@ const Navbar: React.FC<NavbarProps> = ({ active, setActive }) => {
               Contact
             </button>
           </div>
-          <div className="flex gap-x-10 items-center justify-between">
+          <div className="hidden md:flex gap-x-2 xl:gap-x-10 items-center justify-center">
             <a
               href="https://www.github.com/fanggadewangga"
               target="_blank"
@@ -116,6 +116,7 @@ const Navbar: React.FC<NavbarProps> = ({ active, setActive }) => {
                 alt="Github icon"
                 width={40}
                 height={40}
+                className="w-8 h-8 xl:w-10 xl:h-10"
               />
             </a>
             <a
@@ -127,6 +128,7 @@ const Navbar: React.FC<NavbarProps> = ({ active, setActive }) => {
                 alt="Linkedin icon"
                 width={40}
                 height={40}
+                className="w-8 h-8 xl:w-10 xl:h-10"
               />
             </a>
             <a
@@ -138,6 +140,7 @@ const Navbar: React.FC<NavbarProps> = ({ active, setActive }) => {
                 alt="Email icon"
                 width={40}
                 height={40}
+                className="w-8 h-8 xl:w-10 xl:h-10"
               />
             </a>
           </div>

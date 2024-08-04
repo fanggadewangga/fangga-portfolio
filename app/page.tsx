@@ -7,6 +7,7 @@ import About from "@/components/About";
 import Experiences from "@/components/Experiences";
 import Contact from "@/components/Contact";
 import Project from "@/components/Project";
+import MobileNav from "@/components/MobileNav";
 
 export default function Page() {
   const [active, setActive] = useState("home");
@@ -21,6 +22,7 @@ export default function Page() {
   return (
     <>
       <Navbar active={active} setActive={setActive} />
+      <MobileNav />
       <div className="flex-grow hero-bg">
         <div id="home" className="component-section">
           <Hero />
