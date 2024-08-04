@@ -18,7 +18,7 @@ const HighlightProjectItem = ({
   return (
     <div className={`w-full h-fit ${otherStyles}`}>
       <div
-        className={`w-full h-full flex justify-center md:justify-between md:items-center flex-col md:flex-row ${
+        className={`w-full h-full flex justify-center md:gap-x-14 md:justify-between md:items-center flex-col md:flex-row ${
           isOdd ? "md:flex-row" : "md:flex-row-reverse"
         } gap-x-2 place-items-center`}>
         <div
