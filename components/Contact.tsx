@@ -4,11 +4,11 @@ import Image from "next/image";
 export default function Contact() {
   return (
     <footer className="w-full bg-darkslateblue">
-      <div className="relative w-full h-full flex flex-col bg-white rounded-t-[40px] md:rounded-t-[48px] items-center gap-y-8 justify-center py-48">
-        <h3 className="text-4xl font-bold text-center">
+      <div className="relative w-full h-full flex flex-col bg-white rounded-t-[40px] md:rounded-t-[48px] items-center gap-y-8 justify-center py-32 md:py-48 px-2">
+        <h3 className="text-3xl md:text-4xl font-bold text-center">
           Interested in collaborating with me?
         </h3>
-        <p className="text-2xl text-center">
+        <p className="text-sm md:text-2xl text-center">
           I&apos;m always open to discussing creative projects, new ideas, or
           potential partnerships.
         </p>
@@ -62,7 +62,7 @@ export default function Contact() {
             />
           </a>
         </div>
-        <p className="absolute bottom-10 text-lg text-center">
+        <p className="absolute bottom-10 text-xs md:text-lg text-center">
           Handcrafted by me © faiqaryadewangga 2024
         </p>
       </div>
