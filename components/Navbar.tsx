@@ -3,6 +3,7 @@
 import React, { useEffect } from "react";
 import { debounce } from "lodash";
 import Image from "next/image";
+import Link from "next/link";
 
 interface NavbarProps {
   active: string;
@@ -64,17 +65,21 @@ const Navbar: React.FC<NavbarProps> = ({ active, setActive }) => {
       className="w-screen fixed top-0 left-0 right-0 z-50 px-4 lg:px-36 transition-top duration-300">
       <div className="w-full bg-white bg-opacity-[0.18] backdrop-blur-lg flex items-center justify-center border-[1px] border-white lg:justify-between px-2 lg:px-12 mt-8 lg:gap-x-4 py-4 lg:py-5 rounded-2xl">
         <div className="w-full flex items-center justify-center md:justify-between">
-          <div className="w-fit hidden md:flex flex-row items-center justify-center gap-x-3 ">
-            <Image
-              src="/assets/icons/firebase.png"
-              alt="Personal logo"
-              width={32}
-              height={32}
-            />
-            <h3 className="text-lg font-bold font-poppins text-white hidden xl:flex">
-              FANGGA
-            </h3>
-          </div>
+          <Link href="/">
+            <div className="w-fit hidden md:flex flex-row items-center justify-center gap-x-4">
+              <div className="w-[82px] h-auto flex items-center">
+                <Image
+                  src="/assets/icons/logo-dark.svg"
+                  alt="Personal logo"
+                  width={72}
+                  height={72}
+                />
+              </div>
+              <h3 className="text-2xl font-bold font-poppins text-white hidden xl:flex">
+                FANGGA
+              </h3>
+            </div>
+          </Link>
           <div className="flex flex-row md:gap-x-7 items-center justify-center">
             <button
               className={getNavLinkClass("home")}
@@ -100,7 +105,41 @@ const Navbar: React.FC<NavbarProps> = ({ active, setActive }) => {
               Contact
             </button>
           </div>
-          <div className="w-40 h-[58px] hidden md:flex bg-gray-300 rounded-2xl"></div>
+          <div className="flex gap-x-10 items-center justify-between">
+            <a
+              href="https://www.github.com/fanggadewangga"
+              target="_blank"
+              rel="noopener noreferrer">
+              <Image
+                src="/assets/icons/github-light.svg"
+                alt="Github icon"
+                width={40}
+                height={40}
+              />
+            </a>
+            <a
+              href="https://www.linkedin.com/in/faiqaryadewangga"
+              target="_blank"
+              rel="noopener noreferrer">
+              <Image
+                src="/assets/icons/linkedin-light.svg"
+                alt="Linkedin icon"
+                width={40}
+                height={40}
+              />
+            </a>
+            <a
+              href="mailto:faiqarya.dev@gmail.com"
+              target="_blank"
+              rel="noopener noreferrer">
+              <Image
+                src="/assets/icons/email-light.svg"
+                alt="Email icon"
+                width={40}
+                height={40}
+              />
+            </a>
+          </div>
         </div>
       </div>
     </div>
