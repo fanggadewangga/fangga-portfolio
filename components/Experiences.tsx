@@ -1,7 +1,6 @@
-import { projectExperiences, workExperiences } from "@/data/Experiences";
+import { workExperiences } from "@/data/Experiences";
 import React from "react";
 import ExperienceItem from "./ExperienceItem";
-import ProjectItem from "./ProjectItem";
 
 function Experiences() {
   return (

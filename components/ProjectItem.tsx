@@ -3,8 +3,6 @@ import Image from "next/image";
 import React, { useState } from "react";
 
 function ProjectItem({ project }: { project: Project }) {
-  const [isHovered, setIsHovered] = useState(false);
-
   return (
     <div className="w-[360px] h-[384px] bg-[#101B2E4D] backdrop-blur-lg flex flex-col gap-y-3 rounded-2xl">
       <div className="w-full h-[270px] flex items-center justify-center">

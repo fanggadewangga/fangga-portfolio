@@ -1,6 +1,4 @@
-import { contacts } from "@/data/Contacts";
 import React from "react";
-import ContactItem from "./ContactItem";
 import Image from "next/image";
 
 export default function Contact() {

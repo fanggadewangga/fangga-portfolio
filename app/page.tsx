@@ -4,7 +4,6 @@ import { useEffect, useState } from "react";
 import Navbar from "@/components/Navbar";
 import Hero from "@/components/Hero";
 import About from "@/components/About";
-import Stacks from "@/components/Stacks";
 import Experiences from "@/components/Experiences";
 import Contact from "@/components/Contact";
 import Project from "@/components/Project";
