@@ -63,7 +63,8 @@ const Navbar: React.FC<NavbarProps> = ({ active, setActive }) => {
     <div
       id="navbar"
       className="w-screen fixed top-0 left-0 right-0 z-50 px-4 lg:px-36 transition-top duration-300">
-      <div className="w-full bg-white bg-opacity-[0.18] backdrop-blur-lg flex items-center justify-center border-[1px] border-white lg:justify-between px-2 lg:px-12 mt-8 lg:gap-x-4 py-4 lg:py-5 rounded-2xl">
+      <div
+        className={`w-full bg-primary bg-opacity-[0.5] backdrop-blur-lg flex items-center justify-center border-[1px] border-white lg:justify-between px-2 lg:px-12 mt-8 lg:gap-x-4 py-4 lg:py-5 rounded-2xl`}>
         <div className="w-full flex items-center justify-center md:justify-between">
           <Link href="/">
             <div className="w-fit hidden md:flex flex-row items-center justify-center gap-x-4">

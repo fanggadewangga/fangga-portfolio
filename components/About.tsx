@@ -3,7 +3,8 @@ import Image from "next/image";
 import useEmblaCarousel from "embla-carousel-react";
 import ClassNames from "embla-carousel-class-names";
 import Autoplay from "embla-carousel-autoplay";
-import Stacks from "./Stacks";
+import { technologies } from "@/data/Technologies";
+import StackItem from "./StackItem";
 
 type Props = {};
 
@@ -70,10 +71,16 @@ function About({}: Props) {
           </p>
         </div>
       </div>
-      <h1 className="text-[48px] text-center mt-[240px]">
+      <h1 id="tech-stacks" className="text-[48px] text-center mt-[240px]">
         <span className="font-extrabold">TECH </span> STACKS
       </h1>
-      <Stacks />
+      <div className="w-full h-fit mt-[60px]">
+        <div className="w-full grid place-items-center grid-cols-2 md:grid-cols-3 xl:grid-cols-5 gap-y-12 md:gap-y-[48px] md:px-12">
+          {technologies.map((tech) => (
+            <StackItem key={tech.name} {...tech} />
+          ))}
+        </div>
+      </div>
       <Image
         src="/assets/icons/curly-left.svg"
         alt="Curly left"

@@ -58,7 +58,7 @@ export const projectExperiences: Project[] = [
         title: 'Favorite Gadget',
         description: 'Favorite Gadget is a web-based catalog designed to showcase and facilitate the sale of pre-owned smartphones. The platform provides a user-friendly interface for customers to explore and purchase high-quality used phones. Key features include advanced search filters, detailed product descriptions, and secure payment options. The project utilizes NextJs for server-side rendering, Tailwind for styling, and MongoDB for data storage, ensuring a seamless and efficient user experience.',
         githubUrl: 'https://github.com/fanggadewangga/favorite-gadget',
-        thumbnailUrl: '/assets/images/stuntion.png',
+        thumbnailUrl: '/assets/images/favorite-gadget.png',
         stacks: [
             {
                 name: 'NextJs',
@@ -116,7 +116,7 @@ export const projectExperiences: Project[] = [
         title: 'Tangkis: Tangani Kekerasan Seksual',
         description: 'Tangkis: Tangani Kekerasan Seksual is a mental health mobile application that focuses on the prevention, treatment, and reporting of cases of sexual harassment. The app offers resources for victims, including emergency contacts, reporting tools, and educational content on mental health and legal rights. Built with Kotlin and Jetpack Compose, Tangkis leverages Firebase for data storage and Google Maps for location-based services, providing a comprehensive support system for users.',
         githubUrl: 'https://github.com/fanggadewangga/Tangkis',
-        thumbnailUrl: '/assets/images/stuntion.png',
+        thumbnailUrl: '/assets/images/tangkis.png',
         stacks: [
             {
                 name: 'Kotlin',
@@ -149,7 +149,7 @@ export const projectExperiences: Project[] = [
         title: 'E-Wak',
         description: 'E-Wak is an innovative educational application designed to equip and empower individuals working in the fisheries sector. The app provides comprehensive education to enhance skills in this industry, including modules on sustainable practices, safety protocols, and market trends. Developed using Flutter and Dart, E-Wak integrates with Firebase for backend services and Google Maps for location-based features, ensuring a user-friendly and informative experience.',
         githubUrl: 'https://github.com/fanggadewangga/E-Wak',
-        thumbnailUrl: '/assets/images/stuntion.png',
+        thumbnailUrl: '/assets/images/e-wak.png',
         stacks: [
             {
                 name: 'Dart',
@@ -195,7 +195,7 @@ export const projectExperiences: Project[] = [
         title: 'Kapas: Kerja Lepas',
         description: 'KAPAS: Kerja Lepas is an Android-based mobile application designed to simplify the search for daily work by providing quick and easy access for workers to find suitable job opportunities. The app features job listings, application tracking, and employer reviews, helping users find and secure employment efficiently. Developed using Kotlin and Jetpack Compose, KAPAS integrates with Firebase for data storage and Google Maps for location-based job searches, ensuring a comprehensive and user-friendly experience.',
         githubUrl: 'https://github.com/fanggadewangga/Tangkis',
-        thumbnailUrl: '/assets/images/stuntion.png',
+        thumbnailUrl: '/assets/images/kapas.png',
         stacks: [
             {
                 name: 'Kotlin',

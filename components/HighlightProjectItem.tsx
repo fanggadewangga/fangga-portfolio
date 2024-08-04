@@ -35,35 +35,36 @@ const HighlightProjectItem = ({
               <p className="w-[640px] text-base text-white">
                 {project.description}
               </p>
-              <div className="flex flex-row gap-x-2 items-center">
+              <div className="flex flex-row gap-x-4 items-center text-lg text-secondary">
+                <Image
+                  src="/assets/icons/open-link.svg"
+                  alt="open-link"
+                  width={24}
+                  height={24}
+                  className="mr-2"
+                />
                 {project.webUrl && (
-                  <a href={project.webUrl}>
-                    <Image
-                      src="/assets/icons/web.png"
-                      alt="Web icon"
-                      width={28}
-                      height={28}
-                    />
+                  <a
+                    href={project.webUrl}
+                    target="_blank"
+                    rel="noopener noreferrer">
+                    Website |
                   </a>
                 )}
                 {project.playstoreUrl && (
-                  <a href={project.playstoreUrl}>
-                    <Image
-                      src="/assets/icons/playstore.png"
-                      alt="APK icon"
-                      width={28}
-                      height={28}
-                    />
+                  <a
+                    href={project.playstoreUrl}
+                    target="_blank"
+                    rel="noopener noreferrer">
+                    APK |
                   </a>
                 )}
                 {project.githubUrl && (
-                  <a href={project.githubUrl}>
-                    <Image
-                      src="/assets/icons/github.png"
-                      alt="Github icon"
-                      width={28}
-                      height={28}
-                    />
+                  <a
+                    href={project.githubUrl}
+                    target="_blank"
+                    rel="noopener noreferrer">
+                    Github
                   </a>
                 )}
               </div>
@@ -77,35 +78,36 @@ const HighlightProjectItem = ({
               <p className="w-[640px] text-base text-white">
                 {project.description}
               </p>
-              <div className="flex flex-row gap-x-2 items-center">
+              <div className="flex flex-row gap-x-4 items-center text-lg text-secondary">
+                <Image
+                  src="/assets/icons/open-link.svg"
+                  alt="open-link"
+                  width={24}
+                  height={24}
+                  className="mr-2"
+                />
                 {project.webUrl && (
-                  <a href={project.webUrl}>
-                    <Image
-                      src="/assets/icons/web.png"
-                      alt="Web icon"
-                      width={28}
-                      height={28}
-                    />
+                  <a
+                    href={project.webUrl}
+                    target="_blank"
+                    rel="noopener noreferrer">
+                    Website |
                   </a>
                 )}
                 {project.playstoreUrl && (
-                  <a href={project.playstoreUrl}>
-                    <Image
-                      src="/assets/icons/playstore.png"
-                      alt="APK icon"
-                      width={28}
-                      height={28}
-                    />
+                  <a
+                    href={project.playstoreUrl}
+                    target="_blank"
+                    rel="noopener noreferrer">
+                    APK |
                   </a>
                 )}
                 {project.githubUrl && (
-                  <a href={project.githubUrl}>
-                    <Image
-                      src="/assets/icons/github.png"
-                      alt="Github icon"
-                      width={28}
-                      height={28}
-                    />
+                  <a
+                    href={project.githubUrl}
+                    target="_blank"
+                    rel="noopener noreferrer">
+                    Github
                   </a>
                 )}
               </div>
