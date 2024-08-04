@@ -44,7 +44,7 @@ function About({}: Props) {
           </div>
         </div>
         <div className="h-full flex flex-col justify-center gap-y-8 px-8 lg:px-32 mt-24 lg:mt-0">
-          <h2 className="text-3xl lg:text-[40px] font-poppins font-semibold text-center lg:text-start">
+          <h2 className="text-3xl lg:text-[40px] font-semibold text-center lg:text-start">
             FA&apos;IQ ARYA DEWANGGA
           </h2>
           <p className="text-justify">
