@@ -45,7 +45,7 @@ function About({}: Props) {
           </div>
         </div>
         <div className="h-full flex flex-col justify-center gap-y-8 px-8 lg:px-32 mt-24 lg:mt-0">
-          <h2 className="text-3xl lg:text-[40px] font-semibold text-center lg:text-start">
+          <h2 className="text-2xl lg:text-[40px] font-semibold text-center lg:text-start">
             FA&apos;IQ ARYA DEWANGGA
           </h2>
           <p className="text-justify">
@@ -71,10 +71,10 @@ function About({}: Props) {
           </p>
         </div>
       </div>
-      <h1 id="tech-stacks" className="text-[48px] text-center mt-[240px]">
+      <h1 id="tech-stacks" className="text-[48px] text-center mt-24 md:mt-[240px]">
         <span className="font-extrabold">TECH </span> STACKS
       </h1>
-      <div className="w-full h-fit mt-[60px]">
+      <div className="w-full h-fit px-4 mt-12 md:px-0 md:mt-[60px]">
         <div className="w-full grid place-items-center grid-cols-2 md:grid-cols-3 xl:grid-cols-5 gap-y-12 md:gap-y-[48px] md:px-12">
           {technologies.map((tech) => (
             <StackItem key={tech.name} {...tech} />
@@ -90,10 +90,10 @@ function About({}: Props) {
       />
       <Image
         src="/assets/icons/curly-right-gradient.svg"
-        alt="Curly left"
+        alt="Curly right"
         width={120}
         height={100}
-        className="absolute top-1/2 md:top-1/3 translate-y-10 right-0 w-20 h-16 sm:w-24 sm:h-20 md:w-30 md:h-25"
+        className="absolute top-1/3 md:top-1/3 translate-y-10 right-0 w-20 h-16 sm:w-24 sm:h-20 md:w-30 md:h-25"
       />
     </section>
   );
