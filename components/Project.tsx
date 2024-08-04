@@ -6,11 +6,11 @@ import ProjectItem from "./ProjectItem";
 const Project = () => {
   return (
     <div className="w-full min-h-screen bg-primary">
-      <div className="w-full h-full flex flex-col bg-darkslateblue rounded-t-[40px] md:rounded-t-[48px] justify-center p-20">
+      <div className="w-full h-full flex flex-col bg-darkslateblue rounded-t-[40px] md:rounded-t-[48px] justify-center py-16 px-6 md:p-20">
         <h1 className="text-[48px] text-center text-white">
           <span className="font-extrabold">AWESOME </span> PROJECTS
         </h1>
-        <div className="w-full flex flex-col px-20 gap-y-36 mt-32">
+        <div className="w-full flex flex-col md:px-20 gap-y-24 md:gap-y-36 mt-32">
           {projectExperiences.slice(0, 3).map((project, index) => {
             const number = index + 1;
             return (
