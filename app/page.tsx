@@ -35,7 +35,7 @@ export default function Page() {
         <div id="projects" className="component-section">
           <Project />
         </div>
-        <div id="contact" className="h-fit top-0 px-4 py-8">
+        <div id="contact">
           <Contact />
         </div>
       </div>
