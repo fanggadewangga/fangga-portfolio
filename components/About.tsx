@@ -93,7 +93,7 @@ function About({}: Props) {
             to reach out and say hello! I promise I don&apos;t bite
           </p>
           <a
-            href="/assets/documents/resume.pdf"
+            href="/assets/documents/Resume - Fa'iq Arya Dewangga.pdf"
             download
             className="w-fit flex items-center px-4 py-3 bg-white border-2 border-primary rounded-lg">
             <div className="w-full h-full flex flex-row gap-x-4 items-center justify-between">
