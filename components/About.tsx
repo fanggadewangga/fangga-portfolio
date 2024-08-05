@@ -69,9 +69,28 @@ function About({}: Props) {
             One last thing, I&apos;m available for freelance work, so feel free
             to reach out and say hello! I promise I don&apos;t bite
           </p>
+          <a
+            href="/assets/documents/resume.pdf"
+            download
+            className="w-fit flex items-center px-4 py-3 bg-white border-2 border-primary rounded-lg">
+            <div className="w-full h-full flex flex-row gap-x-4 items-center justify-between">
+              <p className="text-xs md:text-sm font-bold text-primary">
+                Download My Resume
+              </p>
+              <Image
+                src="/assets/icons/download.svg"
+                alt="download"
+                width={20}
+                height={20}
+                className="hover:filter-white"
+              />
+            </div>
+          </a>
         </div>
       </div>
-      <h1 id="tech-stacks" className="text-[48px] text-center mt-24 md:mt-[240px]">
+      <h1
+        id="tech-stacks"
+        className="text-[48px] text-center mt-24 md:mt-[240px]">
         <span className="font-extrabold">TECH </span> STACKS
       </h1>
       <div className="w-full h-fit px-4 mt-12 md:px-0 md:mt-[60px]">

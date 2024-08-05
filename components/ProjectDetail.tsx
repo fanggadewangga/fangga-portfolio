@@ -11,18 +11,22 @@ const ProjectDetail = ({ project }: { project: Project }) => {
         alt="Project Thumbnail"
         width={1000}
         height={1000}
-        className="w-full h-[300px] object-cover rounded-t-2xl"
+        className="w-full h-[200px] md:[280px] lg:h-[320px] object-cover rounded-t-2xl"
       />
-      <div className="flex flex-col gap-y-5 p-8">
-        <h3 className="text-xl text-white font-semibold">{project.title}</h3>
-        <p className="text-base text-white text-justify">{project.description}</p>
-        <div className="experience-stacks flex-wrap items-center gap-2 mt-2 hidden md:flex">
-          <p className="text-white text-sm">Built with:</p>
+      <div className="flex flex-col gap-y-5 px-4 py-8 md:p-8">
+        <h3 className="text-sm md:text-base lg:text-xl text-white font-semibold">
+          {project.title}
+        </h3>
+        <p className="text-xs md:text-base lg:text-lg text-white text-justify">
+          {project.description}
+        </p>
+        <div className="experience-stacks flex-wrap items-center gap-2 mt-2 flex">
+          <p className="text-white text-xs lg:text-lg">Built with:</p>
           {project.stacks.map((stack, index) => (
             <ExperienceStackItem key={index} {...stack} />
           ))}
         </div>
-        <div className="flex flex-row gap-x-2 mt-8 items-center text-base text-secondary">
+        <div className="flex flex-row gap-x-2 mt-3 md:mt-8 items-center text-sm md:text-base text-secondary">
           <Image
             src="/assets/icons/open-link.svg"
             alt="open-link"
