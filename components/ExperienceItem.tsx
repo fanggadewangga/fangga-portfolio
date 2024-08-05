@@ -8,13 +8,13 @@ function ExperienceItem(experience: Experience) {
 
   return (
     <div
-      className="w-[90%] md:w-[80%] flex items-center justify-start text-white hover:text-secondary"
+      className="w-[90%] md:w-[85%] flex items-center justify-start text-white hover:text-secondary"
       onMouseEnter={() => setIsHovered(true)}
       onMouseLeave={() => setIsHovered(false)}>
       <div
-        className={`absolute left-0 md:left-36 transform -translate-x-1/2 w-6 h-6 md:w-[34px] md:h-[34px] ${
+        className={`absolute left-0 md:left-8 lg:left-20 xl:left-36 transform -translate-x-1/2 w-6 h-6 lg:w-[34px] lg:h-[34px] ${
           isHovered ? "bg-white" : "bg-transparent"
-        } border border-white rounded-full`}></div>
+        } bg-white xl:bg-transparent border border-white rounded-full`}></div>
       <div className="w-[95%] xl:w-[80%] px-3 rounded-2xl border-[1px] border-[#808080] bg-transparent hover:bg-white hover:bg-opacity-[0.21] backdrop-blur-lg mt-10 transition duration-300 ease-in-out">
         <a
           href={experience.projectUrl}
@@ -27,10 +27,10 @@ function ExperienceItem(experience: Experience) {
               alt={`${experience.companyName} logo`}
               width={200}
               height={200}
-              className="w-48 h-48 hidden md:flex md:w-56 md:h-56 object-contain"
+              className="w-48 h-48 hidden md:flex md:w-32 md:h-32 lg:w-56 lg:h-56 object-contain"
             />
-            <div className="flex flex-col gap-y-2 md:gap-y-5">
-              <div className="flex flex-col md:flex-row md:items-center gap-x-5 justify-between">
+            <div className="flex flex-col gap-y-2 lg:gap-y-5">
+              <div className="flex flex-col lg:flex-row lg:items-center gap-y-4 gap-x-5 justify-between">
                 <div className="flex gap-x-2 items-center">
                   <Image
                     src={experience.companyLogo}
@@ -39,12 +39,11 @@ function ExperienceItem(experience: Experience) {
                     height={200}
                     className="w-24 h-24 flex md:hidden object-contain"
                   />
-                  <h2 className="text-sm md:text-xl font-bold">
+                  <h2 className="text-sm lg:text-xl font-bold">
                     {`${experience.role} at ${experience.companyName}`}
                   </h2>
                 </div>
-
-                <p className="text-xs md:text-base text-white md:font-semibold">
+                <p className="text-xs lg:text-basetext-white lg:font-semibold">
                   {`${experience.start} - ${experience.end}`}
                 </p>
               </div>

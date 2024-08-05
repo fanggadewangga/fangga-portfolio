@@ -11,7 +11,7 @@ function Experiences() {
           WORK <span className="font-extrabold"> EXPERIENCE</span>
         </h1>
         <div className="w-full flex relative flex-col mt-8 items-end justify-center gap-y-2">
-          <div className="absolute top-0 left-0 md:left-36 transform -translate-x-1/2 w-[5px] bg-white h-full"></div>
+          <div className="absolute top-0 left-0 md:left-8 lg:left-20 xl:left-36 transform -translate-x-1/2 w-[5px] bg-white h-full"></div>
           {workExperiences.map((experience, index) => (
             <ExperienceItem key={index} {...experience} />
           ))}
