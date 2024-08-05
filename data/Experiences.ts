@@ -173,8 +173,8 @@ export const projectExperiences: Project[] = [
     {
         title: 'Bank Sampah Delima',
         description: 'The Delima Waste Bank App is an innovative solution for residents of RW 5, Dinoyo District, Malang City, to manage waste more efficiently and sustainably. The app allows users to track their waste contributions, earn rewards, and access educational resources on waste management. Built with Kotlin and Jetpack Compose, the app integrates with Firebase for real-time data management, providing a seamless and engaging user experience.',
-        githubUrl: 'https://github.com/fanggadewangga/Tangkis',
-        thumbnailUrl: '/assets/images/stuntion.png',
+        githubUrl: 'https://github.com/fahmigutawan/Jetpack-BankSampahRW5',
+        thumbnailUrl: '/assets/images/delima.png',
         stacks: [
             {
                 name: 'Kotlin',
