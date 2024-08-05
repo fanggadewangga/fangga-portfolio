@@ -41,7 +41,7 @@ const Hero: React.FC<HeroProps> = ({ active, setActive }) => {
           </div>
         </div>
       </div>
-      <p className="hidden xl:block ml-8 md:w-1/4 lg:w-1/3 xl:w-1/4 2xl:w-1/5 z-100 absolute right-20 bottom-12 text-white text-xl text-justify mt-4">
+      <p className="hidden xl:block ml-8 md:w-1/4 lg:w-1/3 xl:w-1/4 2xl:w-1/5 z-100 absolute right-20 bottom-12 text-white text-xl text-right mt-4">
         Expert in web and mobile development, specializing in creating
         responsive, user-friendly applications with a focus on performance and
         scalability.
@@ -58,7 +58,7 @@ const Hero: React.FC<HeroProps> = ({ active, setActive }) => {
         alt="Isolation ornament"
         width={240}
         height={120}
-        className="absolute bottom-32 left-0"
+        className="w-auto h-auto absolute bottom-32 left-0"
       />
       <Image
         src="/assets/icons/circle-white.svg"
@@ -72,7 +72,7 @@ const Hero: React.FC<HeroProps> = ({ active, setActive }) => {
         alt="Isolation ornament"
         width={120}
         height={24}
-        className="absolute top-0 right-0 translate-y-48"
+        className="w-auto h-auto absolute top-0 right-0 translate-y-48"
       />
       <Image
         src="/assets/icons/circle-white.svg"

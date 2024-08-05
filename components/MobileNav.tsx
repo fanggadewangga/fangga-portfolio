@@ -94,7 +94,7 @@ const MobileNav: React.FC<NavbarProps> = ({ setActive }) => {
         </div>
       )}
       <div
-        className={`w-[75%] px-5 fixed top-0 pb-10 right-0 h-fit bg-gray-500 p-4 items-start rounded-b-2xl border-[1px] border-white transition-transform duration-300 ${
+        className={`w-[75%] px-5 fixed top-0 pb-10 right-0 h-fit bg-white bg-opacity-[0.18] backdrop-blur-2xl p-4 items-start rounded-b-2xl border-[1px] border-white transition-transform duration-300 ${
           isMenuOpen ? "transform translate-x-0" : "transform translate-x-full"
         }`}>
         <div className="absolute top-4 right-4">

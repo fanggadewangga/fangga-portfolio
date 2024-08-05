@@ -6,6 +6,7 @@ import About from "@/components/About";
 import Experiences from "@/components/Experiences";
 import Contact from "@/components/Contact";
 import Project from "@/components/Project";
+import PageIndicator from "@/components/PageIndicator";
 
 export default function Page() {
   const [active, setActive] = useState("home");
@@ -19,18 +20,16 @@ export default function Page() {
 
   return (
     <>
+      <PageIndicator active={active} setActive={setActive} />
       <div className="flex-grow hero-bg">
-        <div id="home" className="component-section">
+        <div id="home">
           <Hero active={active} setActive={setActive} />
         </div>
         <div id="about">
           <About />
         </div>
-        <div id="experiences" className="component-section">
+        <div id="experiences">
           <Experiences />
-        </div>
-        <div id="projects" className="component-section">
-          <Project />
         </div>
         <div id="contact">
           <Contact />

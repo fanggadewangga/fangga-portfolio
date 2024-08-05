@@ -1,6 +1,7 @@
 import { workExperiences } from "@/data/Experiences";
 import React from "react";
 import ExperienceItem from "./ExperienceItem";
+import Project from "./Project";
 
 function Experiences() {
   return (
@@ -16,6 +17,7 @@ function Experiences() {
           ))}
         </div>
       </div>
+      <Project />
     </section>
   );
 }
