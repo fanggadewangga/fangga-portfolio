@@ -5,7 +5,10 @@ import "../styles/globals.css";
 const sora = Sora({ subsets: ["latin"], weight: ["400", "700"] });
 
 export const metadata: Metadata = {
-  title: "Fa'iq Arya Dewangga",
+  title: "Dewangga's Portfolio",
+  icons: {
+    icon: "/assets/icons/logo-dark.svg",
+  }
 };
 
 export default function RootLayout({
