@@ -8,7 +8,7 @@ export const metadata: Metadata = {
   title: "Dewangga's Portfolio",
   icons: {
     icon: "/assets/icons/logo-dark.svg",
-  }
+  },
 };
 
 export default function RootLayout({
@@ -19,7 +19,9 @@ export default function RootLayout({
   return (
     <html lang="en">
       <body className={sora.className}>
-        <main className="app bg-gainsboro-100">{children}</main>
+        <main className="app bg-gainsboro-100 overflow-x-hidden">
+          {children}
+        </main>
       </body>
     </html>
   );
