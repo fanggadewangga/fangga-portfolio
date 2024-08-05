@@ -12,6 +12,7 @@
     "embla-carousel-autoplay": "^8.1.7",
     "embla-carousel-class-names": "^8.1.7",
     "embla-carousel-react": "^8.1.7",
+    "framer-motion": "^11.3.21",
     "lodash": "^4.17.21",
     "next": "14.2.5",
     "react": "^18",

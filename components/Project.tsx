@@ -1,9 +1,43 @@
 import { projectExperiences } from "@/data/Experiences";
-import React from "react";
+import React, { useState, useEffect } from "react";
 import HighlightProjectItem from "./HighlightProjectItem";
 import ProjectItem from "./ProjectItem";
+import ProjectDetail from "./ProjectDetail";
+import type { Project } from "@/types";
+import { motion, AnimatePresence } from "framer-motion";
 
 const Project = () => {
+  const [selectedProject, setSelectedProject] = useState<Project | null>(null);
+  const [isModalOpen, setIsModalOpen] = useState(false);
+
+  const handleProjectClick = (project: Project) => {
+    setSelectedProject(project);
+    setIsModalOpen(true);
+  };
+
+  const closeModal = () => {
+    setIsModalOpen(false);
+    setSelectedProject(null);
+  };
+
+  const handleOutsideClick = (e: React.MouseEvent<HTMLDivElement>) => {
+    if (e.target === e.currentTarget) {
+      closeModal();
+    }
+  };
+
+  useEffect(() => {
+    if (isModalOpen) {
+      document.body.classList.add("modal-open");
+    } else {
+      document.body.classList.remove("modal-open");
+    }
+
+    return () => {
+      document.body.classList.remove("modal-open");
+    };
+  }, [isModalOpen]);
+
   return (
     <div className="w-full min-h-screen bg-primary">
       <div className="w-full h-full flex flex-col bg-darkslateblue rounded-t-[40px] md:rounded-t-[48px] justify-center py-16 px-6 lg:p-20">
@@ -29,12 +63,37 @@ const Project = () => {
             </h1>
             <div className="w-full h-fit grid grid-cols-2 xl:grid-cols-3 place-items-center gap-y-3 mt-12 md:mt-24">
               {projectExperiences.slice(3, 6).map((project, index) => {
-                return <ProjectItem key={index} project={project} />;
+                return (
+                  <ProjectItem
+                    key={index}
+                    project={project}
+                    onClick={() => handleProjectClick(project)}
+                  />
+                );
               })}
             </div>
           </div>
         </div>
       </div>
+      <AnimatePresence>
+        {isModalOpen && selectedProject && (
+          <motion.div
+            className="fixed inset-0 bg-black bg-opacity-75 grid place-items-center z-[100]"
+            onClick={handleOutsideClick}
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            exit={{ opacity: 0 }}>
+            <motion.div
+              className="h-fit w-fit p-6 rounded-lg shadow-lg flex items-center justify-center"
+              onClick={handleOutsideClick}
+              initial={{ opacity: 0, scale: 0.5 }}
+              animate={{ opacity: 1, scale: 1 }}
+              exit={{ opacity: 0, scale: 0.5 }}>
+              <ProjectDetail project={selectedProject} />
+            </motion.div>
+          </motion.div>
+        )}
+      </AnimatePresence>
     </div>
   );
 };

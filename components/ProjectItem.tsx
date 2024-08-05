@@ -2,9 +2,17 @@ import { Project } from "@/types";
 import Image from "next/image";
 import React from "react";
 
-function ProjectItem({ project }: { project: Project }) {
+function ProjectItem({
+  project,
+  onClick,
+}: {
+  project: Project;
+  onClick: () => void;
+}) {
   return (
-    <div className="w-[140px] h-[196px] md:w-[220px] md:h-[250px] lg:w-[300px] lg:h-[320px] bg-[#101B2E4D] backdrop-blur-lg flex flex-col gap-y-3 rounded-2xl">
+    <div
+      className="w-[140px] h-[196px] md:w-[220px] md:h-[250px] lg:w-[300px] lg:h-[320px] bg-[#101B2E4D] backdrop-blur-lg flex flex-col gap-y-3 rounded-2xl cursor-pointer"
+      onClick={onClick}>
       <div className="w-full h-2/3 flex items-center justify-center">
         <Image
           src={project.thumbnailUrl}

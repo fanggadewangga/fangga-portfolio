@@ -125,3 +125,7 @@ html {
 .project-btn-icon {
   @apply flex items-center justify-center gap-x-2;
 }
+
+.modal-open {
+  @apply overflow-hidden;
+}
