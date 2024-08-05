@@ -5,10 +5,12 @@ import ProjectItem from "./ProjectItem";
 import ProjectDetail from "./ProjectDetail";
 import type { Project } from "@/types";
 import { motion, AnimatePresence } from "framer-motion";
+import { useInView } from "react-intersection-observer";
 
 const Project = () => {
   const [selectedProject, setSelectedProject] = useState<Project | null>(null);
   const [isModalOpen, setIsModalOpen] = useState(false);
+  const { ref, inView } = useInView({ triggerOnce: true });
 
   const handleProjectClick = (project: Project) => {
     setSelectedProject(project);
@@ -38,8 +40,18 @@ const Project = () => {
     };
   }, [isModalOpen]);
 
+  const slideInFromLeft = {
+    hidden: { opacity: 0, x: -100 },
+    visible: { opacity: 1, x: 0 },
+  };
+
+  const slideInFromRight = {
+    hidden: { opacity: 0, x: 100 },
+    visible: { opacity: 1, x: 0 },
+  };
+
   return (
-    <div className="w-full min-h-screen bg-primary">
+    <div className="w-full min-h-screen bg-primary" ref={ref}>
       <div className="w-full h-full flex flex-col bg-darkslateblue rounded-t-[40px] md:rounded-t-[48px] justify-center py-16 px-6 lg:p-20">
         <h1 className="text-[48px] text-center text-white">
           <span className="font-extrabold">AWESOME </span> PROJECTS
@@ -47,12 +59,19 @@ const Project = () => {
         <div className="w-full flex flex-col lg:px-20 gap-y-24 lg:gap-y-36 mt-32">
           {projectExperiences.slice(0, 3).map((project, index) => {
             const number = index + 1;
+            const isOdd = number % 2 !== 0;
             return (
-              <HighlightProjectItem
+              <motion.div
                 key={index}
-                project={project}
-                index={number.toString()}
-              />
+                initial="hidden"
+                animate={inView ? "visible" : "hidden"}
+                variants={isOdd ? slideInFromLeft : slideInFromRight}
+                transition={{ duration: 0.8 }}>
+                <HighlightProjectItem
+                  project={project}
+                  index={number.toString()}
+                />
+              </motion.div>
             );
           })}
         </div>

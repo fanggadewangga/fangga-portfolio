@@ -5,6 +5,8 @@ import ClassNames from "embla-carousel-class-names";
 import Autoplay from "embla-carousel-autoplay";
 import { technologies } from "@/data/Technologies";
 import StackItem from "./StackItem";
+import { motion } from "framer-motion";
+import { useInView } from "react-intersection-observer";
 
 type Props = {};
 
@@ -19,6 +21,21 @@ function About({}: Props) {
     ClassNames(),
     Autoplay({ playOnInit: true, delay: 1500 }),
   ]);
+
+  const { ref, inView } = useInView({
+    triggerOnce: true,
+    threshold: 0.1,
+  });
+
+  const slideInFromRight = {
+    hidden: { opacity: 0, x: 100 },
+    visible: { opacity: 1, x: 0 },
+  };
+
+  const slideInFromLeft = {
+    hidden: { opacity: 0, x: -100 },
+    visible: { opacity: 1, x: 0 },
+  };
 
   return (
     <section className="w-full min-h-screen max-h-fit flex flex-col relative gap-x-8 bg-white rounded-t-[40px] md:rounded-t-[48px] py-40">
@@ -44,7 +61,13 @@ function About({}: Props) {
             </div>
           </div>
         </div>
-        <div className="h-full flex flex-col justify-center gap-y-8 px-8 lg:px-32 mt-24 lg:mt-0">
+        <motion.div
+          ref={ref}
+          className="h-full flex flex-col justify-center gap-y-8 px-8 lg:px-32 mt-24 lg:mt-0"
+          initial="hidden"
+          animate={inView ? "visible" : "hidden"}
+          variants={slideInFromRight}
+          transition={{ duration: 0.7 }}>
           <h2 className="text-2xl lg:text-[40px] font-semibold text-center lg:text-start">
             FA&apos;IQ ARYA DEWANGGA
           </h2>
@@ -86,7 +109,7 @@ function About({}: Props) {
               />
             </div>
           </a>
-        </div>
+        </motion.div>
       </div>
       <h1
         id="tech-stacks"
