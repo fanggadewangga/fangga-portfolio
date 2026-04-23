@@ -3,9 +3,11 @@ import { Technology } from "@/types";
 export const technologies: Technology[] = [
     { name: 'Kotlin', icon: '/assets/icons/kotlin.svg'},
     { name: 'Jetpack Compose', icon: '/assets/icons/jetpack-compose.png' },
+    { name: 'Compose Multiplatform', icon: '/assets/icons/cmp.svg' },
     { name: 'Ktor', icon: '/assets/icons/ktor.svg' },
     { name: 'Dart', icon: '/assets/icons/dart.svg'},
     { name: 'Flutter', icon: '/assets/icons/flutter.svg'},
+    { name: 'Swift', icon: '/assets/icons/swift.svg' },
     { name: 'Javascript', icon: '/assets/icons/javascript.svg'},
     { name: 'Typescript', icon: '/assets/icons/typescript.png'},
     { name: 'HTML', icon: '/assets/icons/html.svg' },

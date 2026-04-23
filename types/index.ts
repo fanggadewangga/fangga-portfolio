@@ -7,7 +7,7 @@ export interface Experience {
     role: string;
     projectUrl?: string;
     companyName: string;
-    description: string;
+    description: string | string[];
     start: string;
     end: string;
     companyLogo: string;
