@@ -45,3 +45,160 @@ export interface Contact {
     icon: string;
     description: string;
 }
+
+/* ==========================================================================
+   Mistral Redesign — Typed Domain Data Interfaces
+   ========================================================================== */
+
+export type ShippedAppVisualMode = "device" | "schematic";
+
+export type ShippedAppLinkKind = "playstore" | "web" | "github" | "nda";
+
+export interface ShippedAppLink {
+    label: string;
+    url: string;
+    kind: ShippedAppLinkKind;
+}
+
+export interface DeviceMetric {
+    label: string;
+    value: string;
+}
+
+export interface DeviceSpec {
+    themeColor: string;
+    accentColor: string;
+    screenTitle: string;
+    statusBadge: string;
+    metrics: DeviceMetric[];
+    features: string[];
+}
+
+export interface SchematicModule {
+    name: string;
+    role: string;
+    layer: "client" | "security" | "platform" | "delivery";
+}
+
+export interface SchematicSpec {
+    classification: string;
+    architectureTitle: string;
+    modules: SchematicModule[];
+    dataFlow: string[];
+    constraints: string[];
+}
+
+export interface ShippedApp {
+    id: string;
+    index: string;
+    name: string;
+    subtitle: string;
+    marketTag: string;
+    role: string;
+    organization: string;
+    summary: string;
+    highlights: string[];
+    stack: string[];
+    visualMode: ShippedAppVisualMode;
+    deviceSpec?: DeviceSpec;
+    schematicSpec?: SchematicSpec;
+    links: ShippedAppLink[];
+    ndaNote?: string;
+}
+
+export interface ExperienceItem {
+    id: string;
+    role: string;
+    company: string;
+    companyLogo: string;
+    location: string;
+    /** ISO YYYY-MM used for deterministic newest-first sorting */
+    startDate: string;
+    /** ISO YYYY-MM or null when ongoing */
+    endDate: string | null;
+    periodLabel: string;
+    isCurrent: boolean;
+    url?: string;
+    summary: string;
+    highlights: string[];
+    shippedProducts?: string[];
+    stack: string[];
+}
+
+export interface CapabilityGroup {
+    id: string;
+    index: string;
+    title: string;
+    description: string;
+    items: string[];
+}
+
+export interface CodeSnippet {
+    language: string;
+    filename: string;
+    code: string;
+}
+
+export interface OpenSourceAwardItem {
+    id: string;
+    kind: "oss" | "award";
+    badge: string;
+    title: string;
+    subtitle: string;
+    description: string;
+    stack: string[];
+    url?: string;
+    linkLabel?: string;
+    codeSnippet?: CodeSnippet;
+    imageUrl?: string;
+    imageCaption?: string;
+}
+
+export interface ArchiveItem {
+    id: string;
+    title: string;
+    category: "Mobile App" | "Web App";
+    summary: string;
+    stack: string[];
+    githubUrl?: string;
+    repoStatus: "public" | "private";
+    thumbnailUrl: string;
+}
+
+export interface HeroMetric {
+    value: string;
+    label: string;
+}
+
+export interface HeroData {
+    name: string;
+    shortName: string;
+    role: string;
+    eyebrow: string;
+    headline: string;
+    subheadline: string;
+    location: string;
+    education: string;
+    availability: string;
+    metrics: HeroMetric[];
+    aboutPhotos: {
+        src: string;
+        alt: string;
+    }[];
+}
+
+export interface TrustLogo {
+    id: string;
+    name: string;
+    market: string;
+    logoPath: string;
+    url?: string;
+}
+
+export interface SocialLink {
+    id: string;
+    label: string;
+    handle: string;
+    url: string;
+    kind: "github" | "linkedin" | "email" | "instagram";
+}
