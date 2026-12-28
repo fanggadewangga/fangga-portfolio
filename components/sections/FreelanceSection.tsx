@@ -7,7 +7,11 @@ import { FREELANCE_PROJECTS } from "@/data/portfolio";
 import { PixelChevron } from "@/components/layout/PixelMotifs";
 import { AppVisualFrame } from "@/components/sections/AppVisualFrame";
 import { RoleContributionsGrid } from "@/components/sections/RoleContributionsGrid";
-import { PanelTransition, RevealBand } from "@/components/motion/MistralMotion";
+import {
+  MISTRAL_EASE,
+  PanelTransition,
+  RevealBand,
+} from "@/components/motion/MistralMotion";
 
 function SunsetStrip({ reversed = false }: { reversed?: boolean }) {
   const stops = reversed
@@ -62,11 +66,11 @@ export function FreelanceSection() {
     >
       {/* Editorial Header Band */}
       <div className="border-b border-[var(--border-hairline)]">
-        <RevealBand className="mx-auto max-w-7xl px-6 sm:px-10 py-12 sm:py-14">
+        <RevealBand className="mx-auto max-w-7xl xl:border-x xl:border-[var(--border-hairline)] px-6 sm:px-10 py-14 sm:py-16">
           <p className="font-mono text-xs uppercase tracking-widest text-[var(--ink-secondary)]">
             02 · FREELANCE &amp; CLIENT PROJECTS
           </p>
-          <h2 className="mt-2.5 font-display font-medium tracking-[-0.01em] text-[28px] md:text-[42px] leading-[1.1] text-[var(--ink-primary)] max-w-3xl">
+          <h2 className="mt-3 font-display font-medium tracking-[-0.015em] text-[30px] md:text-[44px] leading-[1.08] text-[var(--ink-primary)] max-w-3xl">
             Production delivery for international teams.
           </h2>
         </RevealBand>
@@ -75,14 +79,14 @@ export function FreelanceSection() {
       {/* 2-Column Architectural Rail + Elevated Detail Panel */}
       <RevealBand
         delay={0.06}
-        className="mx-auto max-w-7xl grid grid-cols-1 lg:grid-cols-12"
+        className="mx-auto max-w-7xl xl:border-x xl:border-[var(--border-hairline)] grid grid-cols-1 lg:grid-cols-12"
       >
         {/* Left Full-Height Border Rail with Sticky Inner Tablist */}
         <aside className="lg:col-span-4 lg:border-r lg:border-[var(--border-hairline)] bg-[var(--surface-sand)]">
           <div
             role="tablist"
             aria-label="Freelance and international client projects"
-            className="flex lg:flex-col overflow-x-auto lg:overflow-visible lg:sticky lg:top-12 border-b border-[var(--border-hairline)] lg:-mb-px divide-x lg:divide-x-0 lg:divide-y divide-[var(--border-hairline)]"
+            className="flex lg:flex-col overflow-x-auto lg:overflow-visible lg:sticky lg:top-[var(--sticky-rail-top,3rem)] transition-[top] duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] motion-reduce:transition-none border-b border-[var(--border-hairline)] lg:-mb-px divide-x lg:divide-x-0 lg:divide-y divide-[var(--border-hairline)]"
           >
             {FREELANCE_PROJECTS.map((project, index) => {
               const isActive = project.id === activeProject.id;
@@ -100,7 +104,7 @@ export function FreelanceSection() {
                   aria-controls={`freelance-panel-${project.id}`}
                   onClick={() => setActiveId(project.id)}
                   onKeyDown={(e) => handleTabKeyDown(e, index)}
-                  className={`group relative shrink-0 lg:shrink w-64 sm:w-72 lg:w-full text-left px-5 py-4 lg:px-6 lg:py-5 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-[var(--accent-orange)] ${
+                  className={`group relative shrink-0 lg:shrink w-64 sm:w-72 lg:w-full text-left px-6 sm:px-10 py-4 lg:py-5 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-[var(--accent-orange)] ${
                     isActive
                       ? "bg-[var(--surface-orange-tint)] text-[var(--ink-primary)]"
                       : "bg-[var(--surface-sand)] text-[var(--ink-secondary)] hover:bg-[var(--surface-primary)] hover:text-[var(--ink-primary)]"
@@ -112,9 +116,8 @@ export function FreelanceSection() {
                       aria-hidden="true"
                       className="absolute left-0 right-0 bottom-0 h-[2px] lg:top-0 lg:bottom-0 lg:right-auto lg:w-[2px] lg:h-auto bg-[var(--accent-orange)]"
                       transition={{
-                        type: "spring",
-                        stiffness: 420,
-                        damping: 32,
+                        duration: 0.24,
+                        ease: MISTRAL_EASE,
                       }}
                     />
                   ) : (
@@ -147,11 +150,11 @@ export function FreelanceSection() {
                     {project.clientLabel}
                   </p>
                   <div className="mt-1.5 pl-6 flex items-center gap-2">
-                    <span className="font-mono text-[10px] uppercase tracking-wider text-[var(--ink-secondary)] whitespace-nowrap">
+                    <span className="font-mono text-[11px] uppercase tracking-wider text-[var(--ink-secondary)] whitespace-nowrap">
                       {project.periodLabel}
                     </span>
                     {project.statusBadge && project.statusTone === "ongoing" && (
-                      <span className="inline-flex items-center px-1.5 py-0.5 rounded-[3px] bg-[var(--accent-yellow)] text-[#18181b] font-mono text-[9px] font-medium uppercase tracking-wider shrink-0">
+                      <span className="inline-flex items-center px-1.5 py-0.5 rounded-[3px] bg-[var(--accent-yellow)] text-[var(--ink-on-accent)] font-mono text-[11px] font-bold uppercase tracking-wider shrink-0">
                         {project.statusBadge}
                       </span>
                     )}
@@ -184,10 +187,10 @@ export function FreelanceSection() {
                         alt={`${activeProject.name} app icon`}
                         width={56}
                         height={56}
-                        className="w-14 h-14 shrink-0 rounded-[12px] border border-[var(--border-hairline)] bg-[#fafaf4] object-cover"
+                        className="w-14 h-14 shrink-0 rounded-[12px] border border-[var(--border-hairline)] bg-[var(--surface-logo-plate)] object-cover"
                       />
                       <div className="min-w-0">
-                        <div className="flex items-center gap-2 font-mono text-[10px] uppercase tracking-widest text-[var(--ink-muted)]">
+                        <div className="flex items-center gap-2 font-mono text-[11px] uppercase tracking-widest text-[var(--ink-muted)]">
                           <span>{activeProject.index}</span>
                           <span aria-hidden="true">·</span>
                           <span>{activeProject.marketTag}</span>
@@ -210,20 +213,20 @@ export function FreelanceSection() {
                       >
                         <span>{activeProject.ctaLabel}</span>
                         <ArrowUpRight
-                          className="w-4 h-4 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
+                          className="w-4 h-4 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5 motion-reduce:transition-none motion-reduce:transform-none"
                           aria-hidden="true"
                         />
                       </a>
                     )}
                   </div>
 
-                  {/* Client Partner Chip with Fixed #fafaf4 Logo Plate */}
+                  {/* Client Partner Chip with Invariant Light Logo Plate */}
                   <div className="flex flex-wrap items-center justify-between gap-3 px-3.5 py-2.5 border border-[var(--border-hairline)] bg-[var(--surface-secondary)]">
                     <div className="flex items-center gap-2.5 min-w-0">
                       {activeProject.clientLogo && (
                         <div
                           data-testid="logo-plate"
-                          className="w-7 h-7 p-1 rounded-[4px] bg-[#fafaf4] border border-[var(--border-hairline)] flex items-center justify-center shrink-0"
+                          className="w-7 h-7 p-1 rounded-[4px] bg-[var(--surface-logo-plate)] border border-[var(--border-hairline)] flex items-center justify-center shrink-0"
                         >
                           <img
                             src={activeProject.clientLogo}
@@ -253,7 +256,7 @@ export function FreelanceSection() {
                     {activeProject.clientLogo && (
                       <div
                         data-testid="logo-plate"
-                        className="w-14 h-14 p-2 rounded-[4px] bg-[#fafaf4] border border-[var(--border-hairline)] flex items-center justify-center shrink-0"
+                        className="w-14 h-14 p-2 rounded-[4px] bg-[var(--surface-logo-plate)] border border-[var(--border-hairline)] flex items-center justify-center shrink-0"
                       >
                         <img
                           src={activeProject.clientLogo}
@@ -263,12 +266,12 @@ export function FreelanceSection() {
                       </div>
                     )}
                     <div className="min-w-0">
-                      <div className="flex flex-wrap items-center gap-2 font-mono text-[10px] uppercase tracking-widest text-[var(--ink-muted)]">
+                      <div className="flex flex-wrap items-center gap-2 font-mono text-[11px] uppercase tracking-widest text-[var(--ink-muted)]">
                         <span>{activeProject.index}</span>
                         <span aria-hidden="true">·</span>
                         <span>{activeProject.marketTag}</span>
                         {activeProject.statusBadge && (
-                          <span className="px-1.5 py-0.5 rounded-[3px] bg-[#151524] text-[#fafaf4] font-medium">
+                          <span className="px-1.5 py-0.5 rounded-[3px] bg-[var(--surface-invert)] text-[var(--ink-invert)] border border-[var(--border-invert)] font-medium">
                             {activeProject.statusBadge}
                           </span>
                         )}
@@ -298,7 +301,7 @@ export function FreelanceSection() {
                     >
                       <span>{activeProject.ctaLabel}</span>
                       <ArrowUpRight
-                        className="w-4 h-4 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
+                        className="w-4 h-4 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5 motion-reduce:transition-none motion-reduce:transform-none"
                         aria-hidden="true"
                       />
                     </a>
@@ -318,7 +321,7 @@ export function FreelanceSection() {
                       backgroundSize: "24px 24px",
                     }}
                   >
-                    <div className="border border-[var(--border-secondary)] bg-[#fafaf4] p-2 sm:p-3">
+                    <div className="border border-[var(--border-secondary)] bg-[var(--surface-logo-plate)] p-2 sm:p-3">
                       <img
                         src={activeProject.visualPreview.imagePath}
                         alt={activeProject.visualPreview.alt}
@@ -355,19 +358,19 @@ export function FreelanceSection() {
                   <div className="flex items-center gap-4 min-w-0">
                     <div
                       aria-hidden="true"
-                      className="w-14 h-14 rounded-[4px] bg-[#151524] border border-[var(--border-invert)] text-[var(--accent-yellow)] flex items-center justify-center shrink-0"
+                      className="w-14 h-14 rounded-[4px] bg-[var(--surface-invert)] border border-[var(--border-invert)] text-[var(--accent-yellow)] flex items-center justify-center shrink-0"
                     >
                       <Layers className="w-6 h-6" />
                     </div>
                     <div className="min-w-0">
-                      <div className="flex flex-wrap items-center gap-2 font-mono text-[10px] uppercase tracking-widest text-[var(--ink-muted)]">
+                      <div className="flex flex-wrap items-center gap-2 font-mono text-[11px] uppercase tracking-widest text-[var(--ink-muted)]">
                         <span>{activeProject.index}</span>
                         <span aria-hidden="true">·</span>
                         <span>{activeProject.marketTag}</span>
                         {activeProject.statusBadge && (
                           <span
                             data-testid="detail-ongoing-badge"
-                            className="px-1.5 py-0.5 rounded-[3px] bg-[var(--accent-yellow)] text-[#18181b] font-medium"
+                            className="px-1.5 py-0.5 rounded-[3px] bg-[var(--accent-yellow)] text-[var(--ink-on-accent)] font-bold"
                           >
                             {activeProject.statusBadge}
                           </span>
@@ -405,14 +408,14 @@ export function FreelanceSection() {
                   >
                     <div className="border border-[var(--border-secondary)] bg-[var(--surface-primary)] p-5 sm:p-6 space-y-5">
                       <div className="flex flex-wrap items-center justify-between gap-2">
-                        <span className="inline-flex items-center gap-2 px-2.5 py-1 rounded-[3px] bg-[var(--accent-yellow)] text-[#18181b] font-mono text-[10px] font-medium uppercase tracking-widest">
+                        <span className="inline-flex items-center gap-2 px-2.5 py-1 rounded-[3px] bg-[var(--accent-yellow)] text-[var(--ink-on-accent)] font-mono text-[11px] font-bold uppercase tracking-widest">
                           <span
                             aria-hidden="true"
-                            className="w-1.5 h-1.5 bg-[#18181b]"
+                            className="w-1.5 h-1.5 bg-[var(--ink-on-accent)]"
                           />
                           {activeProject.ongoingSpec.statusLabel}
                         </span>
-                        <span className="font-mono text-[10px] uppercase tracking-widest text-[var(--ink-muted)]">
+                        <span className="font-mono text-[11px] uppercase tracking-widest text-[var(--ink-muted)]">
                           PRIVATE WORKSPACE
                         </span>
                       </div>
@@ -424,7 +427,7 @@ export function FreelanceSection() {
                       <div className="grid grid-cols-1 sm:grid-cols-3 divide-y sm:divide-y-0 sm:divide-x divide-[var(--border-hairline)] border border-[var(--border-hairline)] bg-[var(--surface-secondary)]">
                         {activeProject.ongoingSpec.pillars.map((pillar) => (
                           <div key={pillar.label} className="px-4 py-3">
-                            <p className="font-mono text-[10px] uppercase tracking-wider text-[var(--ink-muted)]">
+                            <p className="font-mono text-[11px] uppercase tracking-wider text-[var(--ink-muted)]">
                               {pillar.label}
                             </p>
                             <p className="mt-1 font-display text-sm font-medium text-[var(--ink-primary)]">
@@ -459,7 +462,7 @@ export function FreelanceSection() {
                   {activeProject.clientLogo && (
                     <div
                       data-testid="logo-plate"
-                      className="w-14 h-14 p-2 rounded-[4px] bg-[#fafaf4] border border-[var(--border-hairline)] flex items-center justify-center shrink-0"
+                      className="w-14 h-14 p-2 rounded-[4px] bg-[var(--surface-logo-plate)] border border-[var(--border-hairline)] flex items-center justify-center shrink-0"
                     >
                       <img
                         src={activeProject.clientLogo}
@@ -469,7 +472,7 @@ export function FreelanceSection() {
                     </div>
                   )}
                   <div className="min-w-0">
-                    <div className="flex items-center gap-2 font-mono text-[10px] uppercase tracking-widest text-[var(--ink-muted)]">
+                    <div className="flex items-center gap-2 font-mono text-[11px] uppercase tracking-widest text-[var(--ink-muted)]">
                       <span>{activeProject.index}</span>
                       <span aria-hidden="true">·</span>
                       <span>{activeProject.marketTag}</span>
@@ -499,7 +502,7 @@ export function FreelanceSection() {
                   >
                     <span>{activeProject.ctaLabel}</span>
                     <ArrowUpRight
-                      className="w-4 h-4 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
+                      className="w-4 h-4 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5 motion-reduce:transition-none motion-reduce:transform-none"
                       aria-hidden="true"
                     />
                   </a>
@@ -511,8 +514,8 @@ export function FreelanceSection() {
             <div className="space-y-4">
               <div className="flex flex-col sm:flex-row sm:items-end sm:justify-between gap-3">
                 <div className="space-y-1">
-                  <div className="flex flex-wrap items-center gap-2 font-mono text-[10px] uppercase tracking-widest">
-                    <span className="text-[var(--accent-orange)]">MY ROLE</span>
+                  <div className="flex flex-wrap items-center gap-2 font-mono text-[11px] uppercase tracking-widest">
+                    <span className="text-[var(--ink-accent)]">MY ROLE</span>
                     <span
                       aria-hidden="true"
                       className="text-[var(--border-secondary)]"
@@ -523,7 +526,7 @@ export function FreelanceSection() {
                       {activeProject.role}
                     </span>
                   </div>
-                  <p className="text-sm text-[var(--ink-secondary)]">
+                  <p className="text-sm sm:text-[15px] leading-[1.55] font-normal text-[var(--ink-secondary)]">
                     {activeProject.roleSummary}
                   </p>
                 </div>
@@ -532,7 +535,7 @@ export function FreelanceSection() {
                   {activeProject.stack.slice(0, 4).map((tech) => (
                     <span
                       key={tech}
-                      className="px-2 py-0.5 rounded-[4px] border border-[var(--border-hairline)] bg-[var(--surface-secondary)] font-mono text-[10px] text-[var(--ink-secondary)]"
+                      className="px-2 py-0.5 rounded-[4px] border border-[var(--border-hairline)] bg-[var(--surface-secondary)] font-mono text-[11px] text-[var(--ink-secondary)]"
                     >
                       {tech}
                     </span>

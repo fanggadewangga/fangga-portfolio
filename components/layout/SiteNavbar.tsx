@@ -15,34 +15,64 @@ export function SiteNavbar() {
   const [open, setOpen] = useState(false);
   const [visible, setVisible] = useState(true);
   const [scrolled, setScrolled] = useState(false);
-  const [progress, setProgress] = useState(0);
   const lastScrollY = useRef(0);
+  const progressRef = useRef<HTMLDivElement | null>(null);
+  const rafId = useRef<number | null>(null);
 
   useEffect(() => {
-    const handleScroll = () => {
-      const currentY = window.scrollY;
-      const delta = currentY - lastScrollY.current;
+    document.documentElement.style.setProperty(
+      "--sticky-rail-top",
+      visible ? "3rem" : "0rem"
+    );
+  }, [visible]);
+
+  useEffect(() => {
+    const updateProgressDom = () => {
+      rafId.current = null;
       const docHeight =
         document.documentElement.scrollHeight - window.innerHeight;
       const nextProgress =
-        docHeight > 0 ? Math.min(1, Math.max(0, currentY / docHeight)) : 0;
+        docHeight > 0
+          ? Math.min(1, Math.max(0, window.scrollY / docHeight))
+          : 0;
+      if (progressRef.current) {
+        progressRef.current.style.transform = `scaleX(${nextProgress})`;
+      }
+    };
 
-      setProgress(nextProgress);
-      setScrolled(currentY > 16);
+    const handleScroll = () => {
+      const currentY = window.scrollY;
+      const delta = currentY - lastScrollY.current;
+
+      if (rafId.current === null && typeof window.requestAnimationFrame === "function") {
+        rafId.current = window.requestAnimationFrame(updateProgressDom);
+      } else if (typeof window.requestAnimationFrame !== "function") {
+        updateProgressDom();
+      }
+
+      const nextScrolled = currentY > 16;
+      setScrolled((prev) => (prev === nextScrolled ? prev : nextScrolled));
 
       if (open || currentY <= 64) {
-        setVisible(true);
+        setVisible((prev) => (prev ? prev : true));
       } else if (delta > 8 && currentY > 96) {
-        setVisible(false);
+        setVisible((prev) => (prev ? false : prev));
       } else if (delta < -6) {
-        setVisible(true);
+        setVisible((prev) => (prev ? prev : true));
       }
 
       lastScrollY.current = currentY;
     };
 
+    updateProgressDom();
     window.addEventListener("scroll", handleScroll, { passive: true });
-    return () => window.removeEventListener("scroll", handleScroll);
+    return () => {
+      window.removeEventListener("scroll", handleScroll);
+      if (rafId.current !== null && typeof window.cancelAnimationFrame === "function") {
+        window.cancelAnimationFrame(rafId.current);
+        rafId.current = null;
+      }
+    };
   }, [open]);
 
   useEffect(() => {
@@ -64,7 +94,7 @@ export function SiteNavbar() {
       data-nav-visible={visible ? "true" : "false"}
       data-nav-scrolled={scrolled ? "true" : "false"}
       onFocus={() => setVisible(true)}
-      className={`sticky top-0 z-50 h-12 w-full bg-[var(--surface-secondary)] border-b transition-all duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] motion-reduce:transition-none ${
+      className={`sticky top-0 z-50 h-12 w-full bg-[var(--surface-secondary)] border-b transition-[transform,opacity,border-color] duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] motion-reduce:transition-none ${
         scrolled
           ? "border-[var(--border-secondary)]"
           : "border-[var(--border-hairline)]"
@@ -113,7 +143,7 @@ export function SiteNavbar() {
             <PixelChevron
               direction="right"
               size={10}
-              className="transition-transform duration-200 group-hover:translate-x-0.5"
+              className="transition-transform duration-200 group-hover:translate-x-0.5 motion-reduce:transition-none motion-reduce:transform-none"
             />
           </a>
         </div>
@@ -135,15 +165,16 @@ export function SiteNavbar() {
         </button>
       </div>
 
-      {/* Subtle Mistral warm orange scroll-progress hairline */}
+      {/* Subtle Mistral warm orange scroll-progress hairline (rAF ref-driven, zero React re-renders) */}
       <div
         aria-hidden="true"
         className="pointer-events-none absolute bottom-0 left-0 right-0 h-[2px] overflow-hidden"
       >
         <div
+          ref={progressRef}
           data-testid="navbar-scroll-progress"
           className="h-full w-full origin-left bg-[var(--accent-orange)] transition-transform duration-150 ease-out motion-reduce:transition-none"
-          style={{ transform: `scaleX(${progress})` }}
+          style={{ transform: "scaleX(0)" }}
         />
       </div>
 

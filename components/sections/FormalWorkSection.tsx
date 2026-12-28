@@ -7,7 +7,11 @@ import { FORMAL_EXPERIENCES } from "@/data/portfolio";
 import { PixelChevron } from "@/components/layout/PixelMotifs";
 import { AppVisualFrame } from "@/components/sections/AppVisualFrame";
 import { RoleContributionsGrid } from "@/components/sections/RoleContributionsGrid";
-import { PanelTransition, RevealBand } from "@/components/motion/MistralMotion";
+import {
+  MISTRAL_EASE,
+  PanelTransition,
+  RevealBand,
+} from "@/components/motion/MistralMotion";
 
 export function FormalWorkSection() {
   const [activeId, setActiveId] = useState<string>(FORMAL_EXPERIENCES[0].id);
@@ -48,11 +52,11 @@ export function FormalWorkSection() {
     >
       {/* Editorial Header Band */}
       <div className="border-b border-[var(--border-hairline)]">
-        <RevealBand className="mx-auto max-w-7xl px-6 sm:px-10 py-12 sm:py-14">
+        <RevealBand className="mx-auto max-w-7xl xl:border-x xl:border-[var(--border-hairline)] px-6 sm:px-10 py-14 sm:py-16">
           <p className="font-mono text-xs uppercase tracking-widest text-[var(--ink-muted)]">
             01 · FORMAL EMPLOYMENT
           </p>
-          <h2 className="mt-2.5 font-display font-medium tracking-[-0.01em] text-[28px] md:text-[42px] leading-[1.1] text-[var(--ink-primary)] max-w-3xl">
+          <h2 className="mt-3 font-display font-medium tracking-[-0.015em] text-[30px] md:text-[44px] leading-[1.08] text-[var(--ink-primary)] max-w-3xl">
             Full-time enterprise mobile engineering.
           </h2>
         </RevealBand>
@@ -61,14 +65,14 @@ export function FormalWorkSection() {
       {/* 2-Column Architectural Rail + Detail Panel */}
       <RevealBand
         delay={0.06}
-        className="mx-auto max-w-7xl grid grid-cols-1 lg:grid-cols-12"
+        className="mx-auto max-w-7xl xl:border-x xl:border-[var(--border-hairline)] grid grid-cols-1 lg:grid-cols-12"
       >
         {/* Left Full-Height Border Rail with Sticky Inner Tablist */}
         <aside className="lg:col-span-4 lg:border-r lg:border-[var(--border-hairline)] bg-[var(--surface-primary)]">
           <div
             role="tablist"
             aria-label="Formal employment roles"
-            className="flex lg:flex-col overflow-x-auto lg:overflow-visible lg:sticky lg:top-12 border-b border-[var(--border-hairline)] lg:-mb-px divide-x lg:divide-x-0 lg:divide-y divide-[var(--border-hairline)]"
+            className="flex lg:flex-col overflow-x-auto lg:overflow-visible lg:sticky lg:top-[var(--sticky-rail-top,3rem)] transition-[top] duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] motion-reduce:transition-none border-b border-[var(--border-hairline)] lg:-mb-px divide-x lg:divide-x-0 lg:divide-y divide-[var(--border-hairline)]"
           >
             {FORMAL_EXPERIENCES.map((exp, index) => {
               const isActive = exp.id === activeExp.id;
@@ -86,7 +90,7 @@ export function FormalWorkSection() {
                   aria-controls={`formal-panel-${exp.id}`}
                   onClick={() => setActiveId(exp.id)}
                   onKeyDown={(e) => handleTabKeyDown(e, index)}
-                  className={`group relative shrink-0 lg:shrink w-72 sm:w-80 lg:w-full text-left px-5 py-4 lg:px-6 lg:py-5 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-[var(--accent-orange)] ${
+                  className={`group relative shrink-0 lg:shrink w-72 sm:w-80 lg:w-full text-left px-6 sm:px-10 py-4 lg:py-5 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-[var(--accent-orange)] ${
                     isActive
                       ? "bg-[var(--surface-orange-tint)] text-[var(--ink-primary)]"
                       : "bg-[var(--surface-primary)] text-[var(--ink-secondary)] hover:bg-[var(--surface-secondary)] hover:text-[var(--ink-primary)]"
@@ -98,9 +102,8 @@ export function FormalWorkSection() {
                       aria-hidden="true"
                       className="absolute left-0 right-0 bottom-0 h-[2px] lg:top-0 lg:bottom-0 lg:right-auto lg:w-[2px] lg:h-auto bg-[var(--accent-orange)]"
                       transition={{
-                        type: "spring",
-                        stiffness: 420,
-                        damping: 32,
+                        duration: 0.24,
+                        ease: MISTRAL_EASE,
                       }}
                     />
                   ) : (
@@ -113,7 +116,7 @@ export function FormalWorkSection() {
                   <div className="flex items-start gap-3.5">
                     <div
                       data-testid="logo-plate"
-                      className="w-10 h-10 p-1.5 rounded-[4px] bg-[#fafaf4] border border-[var(--border-hairline)] flex items-center justify-center shrink-0"
+                      className="w-10 h-10 p-1.5 rounded-[4px] bg-[var(--surface-logo-plate)] border border-[var(--border-hairline)] flex items-center justify-center shrink-0"
                     >
                       <img
                         src={exp.companyLogo}
@@ -142,7 +145,7 @@ export function FormalWorkSection() {
                           {exp.role}
                         </span>
                         {exp.isCurrent && (
-                          <span className="inline-flex items-center px-1.5 py-0.5 rounded-[3px] bg-[var(--accent-yellow)] text-[#18181b] font-mono text-[9px] font-medium uppercase tracking-wider shrink-0">
+                          <span className="inline-flex items-center px-1.5 py-0.5 rounded-[3px] bg-[var(--accent-yellow)] text-[var(--ink-on-accent)] font-mono text-[11px] font-bold uppercase tracking-wider shrink-0">
                             CURRENT
                           </span>
                         )}
@@ -171,7 +174,7 @@ export function FormalWorkSection() {
               <div className="flex items-center gap-4 min-w-0">
                 <div
                   data-testid="logo-plate"
-                  className="w-12 h-12 p-2 rounded-[4px] bg-[#fafaf4] border border-[var(--border-hairline)] flex items-center justify-center shrink-0"
+                  className="w-12 h-12 p-2 rounded-[4px] bg-[var(--surface-logo-plate)] border border-[var(--border-hairline)] flex items-center justify-center shrink-0"
                 >
                   <img
                     src={activeExp.companyLogo}
@@ -186,7 +189,7 @@ export function FormalWorkSection() {
                       {activeExp.company}
                     </h3>
                     {activeExp.isCurrent && (
-                      <span className="inline-flex items-center px-2 py-0.5 rounded-[4px] bg-[var(--accent-yellow)] text-[#18181b] font-mono text-[10px] font-medium uppercase tracking-wider">
+                      <span className="inline-flex items-center px-2 py-0.5 rounded-[4px] bg-[var(--accent-yellow)] text-[var(--ink-on-accent)] font-mono text-[11px] font-bold uppercase tracking-wider">
                         CURRENT
                       </span>
                     )}
@@ -215,7 +218,7 @@ export function FormalWorkSection() {
                 >
                   <span>{activeExp.ctaLabel}</span>
                   <ArrowUpRight
-                    className="w-4 h-4 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
+                    className="w-4 h-4 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5 motion-reduce:transition-none motion-reduce:transform-none"
                     aria-hidden="true"
                   />
                 </a>
@@ -232,10 +235,10 @@ export function FormalWorkSection() {
                       alt={`${activeExp.shippedApp.name} app icon`}
                       width={56}
                       height={56}
-                      className="w-14 h-14 shrink-0 rounded-[12px] border border-[var(--border-hairline)] bg-[#fafaf4] object-cover"
+                      className="w-14 h-14 shrink-0 rounded-[12px] border border-[var(--border-hairline)] bg-[var(--surface-logo-plate)] object-cover"
                     />
                     <div className="min-w-0">
-                      <div className="flex items-center gap-2 font-mono text-[10px] uppercase tracking-widest text-[var(--ink-muted)]">
+                      <div className="flex items-center gap-2 font-mono text-[11px] uppercase tracking-widest text-[var(--ink-muted)]">
                         <span>SHIPPED PRODUCT</span>
                         <span aria-hidden="true">·</span>
                         <span>{activeExp.shippedApp.marketTag}</span>
@@ -257,7 +260,7 @@ export function FormalWorkSection() {
                   >
                     <span>{activeExp.shippedApp.storeListing.storeLabel}</span>
                     <ArrowUpRight
-                      className="w-4 h-4 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
+                      className="w-4 h-4 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5 motion-reduce:transition-none motion-reduce:transform-none"
                       aria-hidden="true"
                     />
                   </a>
@@ -271,8 +274,8 @@ export function FormalWorkSection() {
             <div className="space-y-4">
               <div className="flex flex-col sm:flex-row sm:items-end sm:justify-between gap-3">
                 <div className="space-y-1">
-                  <div className="flex flex-wrap items-center gap-2 font-mono text-[10px] uppercase tracking-widest">
-                    <span className="text-[var(--accent-orange)]">
+                  <div className="flex flex-wrap items-center gap-2 font-mono text-[11px] uppercase tracking-widest">
+                    <span className="text-[var(--ink-accent)]">
                       MY CONTRIBUTION
                     </span>
                     <span
@@ -285,7 +288,7 @@ export function FormalWorkSection() {
                       {activeExp.role}
                     </span>
                   </div>
-                  <p className="text-sm text-[var(--ink-secondary)]">
+                  <p className="text-sm sm:text-[15px] leading-[1.55] font-normal text-[var(--ink-secondary)]">
                     {activeExp.roleSummary}
                   </p>
                 </div>
@@ -294,7 +297,7 @@ export function FormalWorkSection() {
                   {activeExp.stack.map((tech) => (
                     <span
                       key={tech}
-                      className="px-2 py-0.5 rounded-[4px] border border-[var(--border-hairline)] bg-[var(--surface-secondary)] font-mono text-[10px] text-[var(--ink-secondary)]"
+                      className="px-2 py-0.5 rounded-[4px] border border-[var(--border-hairline)] bg-[var(--surface-secondary)] font-mono text-[11px] text-[var(--ink-secondary)]"
                     >
                       {tech}
                     </span>

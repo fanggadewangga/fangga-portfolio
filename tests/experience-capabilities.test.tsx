@@ -17,11 +17,12 @@ describe("Priority Sections 03, 04 & 05: PersonalWorksSection, CapabilitiesSecti
   });
 
   describe("PersonalWorksSection (#personal-works)", () => {
-    it("renders Part A MuslimPath indie showcase with real Play Store screenshots and 3 graphic contribution cards", () => {
+    it("renders Part A MuslimPath indie showcase with real Play Store screenshots, --ink-accent label, and 3 contribution cards", () => {
       const { container } = render(<PersonalWorksSection />);
 
       const section = container.querySelector("section#personal-works");
       expect(section).toBeInTheDocument();
+      expect(container.innerHTML).toContain("xl:border-x");
 
       expect(
         screen.getByText("03 · PERSONAL WORKS & OPEN SOURCE")
@@ -39,6 +40,9 @@ describe("Priority Sections 03, 04 & 05: PersonalWorksSection, CapabilitiesSecti
       expect(
         within(indieShowcase).getByAltText("MuslimPath app icon")
       ).toHaveAttribute("src", PERSONAL_INDIE_APP.storeListing.iconPath);
+      expect(
+        within(indieShowcase).getByText("INDIE OWNERSHIP").className
+      ).toContain("text-[var(--ink-accent)]");
 
       const storeLink = within(indieShowcase).getByRole("link", {
         name: /Google Play/i,
@@ -71,10 +75,12 @@ describe("Priority Sections 03, 04 & 05: PersonalWorksSection, CapabilitiesSecti
       ).toBeInTheDocument();
     });
 
-    it("renders Part B inverted #151524 dark navy 3-column band with Isle, Volta & Kameleoon code snippets and GitHub links", () => {
+    it("renders Part B inverted #151524 dark navy band with border-y framing, semantic tokens, DM Mono font-code snippets, and GitHub links", () => {
       const { container } = render(<PersonalWorksSection />);
 
       const ossBand = screen.getByTestId("open-source-band");
+      expect(ossBand.className).toContain("border-y");
+      expect(ossBand.className).toContain("border-[var(--border-invert)]");
       expect(ossBand.className).toContain("bg-[var(--surface-invert)]");
       expect(ossBand.className).toContain("text-[var(--ink-invert)]");
 
@@ -86,7 +92,8 @@ describe("Priority Sections 03, 04 & 05: PersonalWorksSection, CapabilitiesSecti
       expect(within(isleCol).getByText("Isle")).toBeInTheDocument();
       expect(
         within(isleCol).getByTestId("code-snippet-frame").className
-      ).toContain("rounded-none");
+      ).toContain("bg-[var(--surface-invert-code)]");
+      expect(isleCol.querySelector("pre")?.className).toContain("font-code");
       expect(isleCol.querySelector("pre code")?.textContent).toContain(
         "IsleNotchHub"
       );
@@ -119,6 +126,8 @@ describe("Priority Sections 03, 04 & 05: PersonalWorksSection, CapabilitiesSecti
       expect(
         within(kameleoonCol).getByRole("link", { name: /View on GitHub/i })
       ).toHaveAttribute("href", "https://github.com/techie-labs/kameleoon");
+
+      expect(container.innerHTML).not.toMatch(/text-\[(?:9|10)px\]/);
     });
 
     it("never uses invalid Tailwind v3 /opacity modifiers on CSS variables", () => {
@@ -128,7 +137,7 @@ describe("Priority Sections 03, 04 & 05: PersonalWorksSection, CapabilitiesSecti
   });
 
   describe("CapabilitiesSection (#capabilities)", () => {
-    it("renders section#capabilities with 3 equal columns matching CAPABILITY_GROUPS", () => {
+    it("renders section#capabilities with xl:border-x, 3 equal columns, and font-normal editorial items", () => {
       const { container } = render(<CapabilitiesSection />);
 
       const section = container.querySelector("section#capabilities");
@@ -141,6 +150,7 @@ describe("Priority Sections 03, 04 & 05: PersonalWorksSection, CapabilitiesSecti
       const grid = container.querySelector("[data-testid='capabilities-grid']");
       expect(grid).toBeInTheDocument();
       expect(grid?.className).toContain("md:grid-cols-3");
+      expect(grid?.className).toContain("xl:border-x");
 
       const columns = container.querySelectorAll(
         "[data-testid='capability-column']"
@@ -154,7 +164,9 @@ describe("Priority Sections 03, 04 & 05: PersonalWorksSection, CapabilitiesSecti
         expect(within(col).getByText(group.description)).toBeInTheDocument();
 
         for (const item of group.items) {
-          expect(within(col).getByText(item)).toBeInTheDocument();
+          const itemEl = within(col).getByText(item);
+          expect(itemEl).toBeInTheDocument();
+          expect(itemEl.className).toContain("font-normal");
         }
       });
     });
@@ -166,12 +178,13 @@ describe("Priority Sections 03, 04 & 05: PersonalWorksSection, CapabilitiesSecti
   });
 
   describe("EducationSection (#education)", () => {
-    it("renders section#education on sand surface with Universitas Brawijaya degree card, 3 achievement rows, and dual resume CTAs", () => {
+    it("renders section#education on sand surface with flush divide-y left compartments, Universitas Brawijaya degree, 3 achievement rows, and dual resume CTAs", () => {
       const { container } = render(<EducationSection />);
 
       const section = container.querySelector("section#education");
       expect(section).toBeInTheDocument();
       expect(section?.className).toContain("bg-[var(--surface-sand)]");
+      expect(container.innerHTML).toContain("xl:border-x");
 
       expect(
         screen.getByText("05 · EDUCATION & RECOGNITION")
@@ -181,6 +194,10 @@ describe("Priority Sections 03, 04 & 05: PersonalWorksSection, CapabilitiesSecti
           name: /Academic foundation, community & awards\./i,
         })
       ).toBeInTheDocument();
+
+      const leftCol = screen.getByTestId("education-left-column");
+      expect(leftCol.className).toContain("divide-y");
+      expect(leftCol.className).toContain("divide-[var(--border-hairline)]");
 
       const degreeCard = screen.getByTestId("education-degree-card");
       expect(degreeCard.className).toContain("bg-[var(--surface-primary)]");
@@ -200,6 +217,9 @@ describe("Priority Sections 03, 04 & 05: PersonalWorksSection, CapabilitiesSecti
       const informalStrip = screen.getByTestId("informal-education-strip");
       expect(informalStrip).toHaveTextContent("IDCamp 2023 (Indosat × Dicoding)");
       expect(informalStrip).toHaveTextContent("3,000+ applicants");
+      expect(
+        within(informalStrip).getByText(/INFORMAL EDUCATION/i).className
+      ).toContain("text-[var(--ink-accent)]");
 
       const achievementRows = screen.getAllByTestId(
         "education-achievement-row"
@@ -228,9 +248,11 @@ describe("Priority Sections 03, 04 & 05: PersonalWorksSection, CapabilitiesSecti
       expect(driveLink).toHaveAttribute("href", RESUME_DRIVE_URL);
       expect(driveLink).toHaveAttribute("target", "_blank");
       expect(driveLink).toHaveAttribute("rel", "noopener noreferrer");
+
+      expect(container.innerHTML).not.toMatch(/text-\[(?:9|10)px\]/);
     });
 
-    it("renders the 3 captioned editorial photos (hackfest.jpg, about1.jpeg, gscprep2.jpg) with #151524 badges", () => {
+    it("renders the 3 captioned editorial photos (hackfest.jpg, about1.jpeg, gscprep2.jpg) with semantic invert badges", () => {
       const { container } = render(<EducationSection />);
 
       const figures = container.querySelectorAll("figure");

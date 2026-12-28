@@ -35,11 +35,13 @@ describe("Archive, Sunset Footer & Priority Homepage Assembly", () => {
   });
 
   describe("ArchiveSection (#archive)", () => {
-    it("renders section#archive labeled EARLIER PERSONAL & RESEARCH PROJECTS with all 9 verified public repos including Bananalyze & Kapas", () => {
+    it("renders section#archive on secondary surface with xl:border-x, concise 3-item dot-separated mono stack, and all 9 verified public repos", () => {
       const { container } = render(<ArchiveSection />);
 
       const section = container.querySelector("section#archive");
       expect(section).toBeInTheDocument();
+      expect(section?.className).toContain("bg-[var(--surface-secondary)]");
+      expect(container.innerHTML).toContain("xl:border-x");
       expect(
         screen.getByText("EARLIER PERSONAL & RESEARCH PROJECTS")
       ).toBeInTheDocument();
@@ -53,6 +55,9 @@ describe("Archive, Sunset Footer & Priority Homepage Assembly", () => {
         expect(within(row).getByText(item.title)).toBeInTheDocument();
         expect(within(row).getByText(item.year)).toBeInTheDocument();
         expect(within(row).getByText(item.category)).toBeInTheDocument();
+
+        const stackLine = within(row).getByTestId("archive-stack-inline");
+        expect(stackLine.textContent).toBe(item.stack.slice(0, 3).join(" · "));
 
         const link = within(row).getByRole("link", { name: /GitHub/i });
         expect(link).toHaveAttribute("href", item.githubUrl);
@@ -74,7 +79,7 @@ describe("Archive, Sunset Footer & Priority Homepage Assembly", () => {
   });
 
   describe("SiteFooter (#contact)", () => {
-    it("renders footer#contact with updated priority section navigation, shipped apps routing, dynamic year, ThemeToggle, PixelFMark & SunsetBand", () => {
+    it("renders footer#contact with textured WCAG AA brand banner, xl:border-x, priority navigation, dynamic year, ThemeToggle, integer PixelFMark & SunsetBand", () => {
       const { container } = render(
         <ThemeProvider>
           <SiteFooter />
@@ -83,11 +88,15 @@ describe("Archive, Sunset Footer & Priority Homepage Assembly", () => {
 
       const footer = container.querySelector("footer#contact");
       expect(footer).toBeInTheDocument();
+      expect(container.innerHTML).toContain("xl:border-x");
 
       const brandCta = screen.getByTestId("footer-brand-cta");
       expect(brandCta.className).toContain("bg-[var(--surface-brand)]");
       expect(brandCta.className).toContain(
         "border-[var(--surface-brand-border)]"
+      );
+      expect(screen.getByTestId("footer-brand-grain")).toHaveClass(
+        "brand-grain-overlay"
       );
 
       expect(
@@ -153,7 +162,7 @@ describe("Archive, Sunset Footer & Priority Homepage Assembly", () => {
         )
       ).toBeInTheDocument();
 
-      // ThemeToggle, flush PixelFMark & 5-band SunsetBand
+      // ThemeToggle, integer flush PixelFMark & 5-band SunsetBand
       expect(
         screen.getByRole("group", { name: /Theme preference/i })
       ).toBeInTheDocument();
@@ -162,7 +171,7 @@ describe("Archive, Sunset Footer & Priority Homepage Assembly", () => {
       );
       expect(footerPixelF?.querySelector("svg")).toHaveAttribute(
         "viewBox",
-        "2 2 16 16"
+        "2 2 12 16"
       );
       expect(
         container.querySelector("[data-testid='sunset-footer-stripes']")
@@ -171,7 +180,7 @@ describe("Archive, Sunset Footer & Priority Homepage Assembly", () => {
   });
 
   describe("Complete Homepage Assembly (app/page.tsx)", () => {
-    it("renders all separated sections in exact priority DOM order with zero invalid Tailwind v3 CSS var opacity classes", () => {
+    it("renders all separated sections in exact priority DOM order with strict 11px floor and zero invalid Tailwind v3 CSS var opacity classes", () => {
       const { container } = render(
         <ThemeProvider>
           <Page />
@@ -211,6 +220,9 @@ describe("Archive, Sunset Footer & Priority Homepage Assembly", () => {
 
       // No legacy purple hero-bg class
       expect(container.querySelector(".hero-bg")).toBeNull();
+
+      // Strict 11px monospace floor across entire rendered homepage
+      expect(container.innerHTML).not.toMatch(/text-\[(?:9|10)px\]/);
 
       // No Tailwind v3 invalid bg-[var(--...)]/opacity or border-[var(--...)]/opacity modifiers anywhere
       expect(container.innerHTML).not.toMatch(

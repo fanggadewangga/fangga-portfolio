@@ -15,22 +15,22 @@ export function PersonalWorksSection() {
     >
       {/* Part A: Indie Published App on Primary Surface */}
       <div className="border-b border-[var(--border-hairline)]">
-        <RevealBand className="mx-auto max-w-7xl px-6 sm:px-10 py-12 sm:py-14">
+        <RevealBand className="mx-auto max-w-7xl xl:border-x xl:border-[var(--border-hairline)] px-6 sm:px-10 py-14 sm:py-16">
           <p className="font-mono text-xs uppercase tracking-widest text-[var(--ink-muted)]">
             03 · PERSONAL WORKS &amp; OPEN SOURCE
           </p>
-          <h2 className="mt-2.5 font-display font-medium tracking-[-0.01em] text-[28px] md:text-[42px] leading-[1.1] text-[var(--ink-primary)] max-w-3xl">
+          <h2 className="mt-3 font-display font-medium tracking-[-0.015em] text-[30px] md:text-[44px] leading-[1.08] text-[var(--ink-primary)] max-w-3xl">
             Independent apps &amp; developer libraries.
           </h2>
         </RevealBand>
       </div>
 
       {/* Flagship Indie App Card — MuslimPath */}
-      <div className="border-b border-[var(--border-hairline)]">
+      <div>
         <RevealBand
           delay={0.05}
           data-testid="indie-app-showcase"
-          className="mx-auto max-w-7xl px-6 sm:px-10 py-8 sm:py-10 space-y-6"
+          className="mx-auto max-w-7xl xl:border-x xl:border-[var(--border-hairline)] px-6 sm:px-10 py-8 sm:py-10 space-y-6"
         >
           {/* Identity Bar */}
           <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
@@ -40,11 +40,11 @@ export function PersonalWorksSection() {
                 alt={`${indieApp.name} app icon`}
                 width={56}
                 height={56}
-                className="w-14 h-14 shrink-0 rounded-[12px] border border-[var(--border-hairline)] bg-[#fafaf4] object-cover"
+                className="w-14 h-14 shrink-0 rounded-[12px] border border-[var(--border-hairline)] bg-[var(--surface-logo-plate)] object-cover"
               />
               <div className="min-w-0">
-                <div className="flex flex-wrap items-center gap-2 font-mono text-[10px] uppercase tracking-widest text-[var(--ink-muted)]">
-                  <span className="px-1.5 py-0.5 rounded-[3px] bg-[var(--accent-yellow)] text-[#18181b] font-medium">
+                <div className="flex flex-wrap items-center gap-2 font-mono text-[11px] uppercase tracking-widest text-[var(--ink-muted)]">
+                  <span className="px-1.5 py-0.5 rounded-[3px] bg-[var(--accent-yellow)] text-[var(--ink-on-accent)] font-bold">
                     INDIE APP
                   </span>
                   <span>{indieApp.role}</span>
@@ -68,7 +68,7 @@ export function PersonalWorksSection() {
             >
               <span>{indieApp.storeListing.storeLabel}</span>
               <ArrowUpRight
-                className="w-4 h-4 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
+                className="w-4 h-4 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5 motion-reduce:transition-none motion-reduce:transform-none"
                 aria-hidden="true"
               />
             </a>
@@ -81,8 +81,8 @@ export function PersonalWorksSection() {
           <div className="space-y-4">
             <div className="flex flex-col sm:flex-row sm:items-end sm:justify-between gap-3">
               <div className="space-y-1">
-                <div className="flex flex-wrap items-center gap-2 font-mono text-[10px] uppercase tracking-widest">
-                  <span className="text-[var(--accent-orange)]">
+                <div className="flex flex-wrap items-center gap-2 font-mono text-[11px] uppercase tracking-widest">
+                  <span className="text-[var(--ink-accent)]">
                     INDIE OWNERSHIP
                   </span>
                   <span
@@ -95,7 +95,7 @@ export function PersonalWorksSection() {
                     {indieApp.role}
                   </span>
                 </div>
-                <p className="text-sm text-[var(--ink-secondary)]">
+                <p className="text-sm sm:text-[15px] leading-[1.55] font-normal text-[var(--ink-secondary)]">
                   {indieApp.roleSummary}
                 </p>
               </div>
@@ -104,7 +104,7 @@ export function PersonalWorksSection() {
                 {indieApp.stack.map((tech) => (
                   <span
                     key={tech}
-                    className="px-2 py-0.5 rounded-[4px] border border-[var(--border-hairline)] bg-[var(--surface-secondary)] font-mono text-[10px] text-[var(--ink-secondary)]"
+                    className="px-2 py-0.5 rounded-[4px] border border-[var(--border-hairline)] bg-[var(--surface-secondary)] font-mono text-[11px] text-[var(--ink-secondary)]"
                   >
                     {tech}
                   </span>
@@ -120,10 +120,10 @@ export function PersonalWorksSection() {
       {/* Part B: Inverted #151524 Dark Navy Band — Open Source Desktop & KMP */}
       <div
         data-testid="open-source-band"
-        className="bg-[var(--surface-invert)] text-[var(--ink-invert)]"
+        className="border-y border-[var(--border-invert)] bg-[var(--surface-invert)] text-[var(--ink-invert)]"
       >
         <div className="border-b border-[var(--border-invert)]">
-          <RevealBand className="mx-auto max-w-7xl px-6 sm:px-10 py-6 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2">
+          <RevealBand className="mx-auto max-w-7xl xl:border-x xl:border-[var(--border-invert)] px-6 sm:px-10 py-6 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2">
             <div className="flex items-center gap-2.5">
               <span
                 aria-hidden="true"
@@ -139,7 +139,7 @@ export function PersonalWorksSection() {
           </RevealBand>
         </div>
 
-        <div className="mx-auto max-w-7xl grid grid-cols-1 lg:grid-cols-3 divide-y lg:divide-y-0 lg:divide-x divide-[var(--border-invert)]">
+        <div className="mx-auto max-w-7xl xl:border-x xl:border-[var(--border-invert)] grid grid-cols-1 lg:grid-cols-3 divide-y lg:divide-y-0 lg:divide-x divide-[var(--border-invert)]">
           {OPEN_SOURCE_LIBRARIES.map((item, idx) => {
             const indexLabel = String(idx + 1).padStart(2, "0");
 
@@ -147,7 +147,7 @@ export function PersonalWorksSection() {
               <RevealItem key={item.id} delay={idx * 0.08} className="flex">
                 <article
                   data-testid="oss-library-col"
-                  className="flex flex-col justify-between gap-6 p-6 sm:p-7 lg:p-8 rounded-none w-full hover:bg-[#1a1a2c] transition-colors"
+                  className="flex flex-col justify-between gap-6 px-6 sm:px-10 py-8 rounded-none w-full hover:bg-[var(--surface-invert-hover)] transition-colors"
                 >
                   <div className="space-y-4">
                     <div className="flex items-center gap-2.5">
@@ -164,12 +164,12 @@ export function PersonalWorksSection() {
                       <h3 className="font-display font-medium tracking-[-0.01em] text-2xl text-[var(--ink-invert)]">
                         {item.title}
                       </h3>
-                      <p className="mt-1.5 text-sm font-medium text-[#e4e4e7]">
+                      <p className="mt-1.5 text-sm font-medium text-[var(--ink-invert-secondary)]">
                         {item.subtitle}
                       </p>
                     </div>
 
-                    <p className="text-sm leading-relaxed text-[var(--ink-invert-muted)]">
+                    <p className="text-sm sm:text-[15px] leading-[1.55] font-normal text-[var(--ink-invert-muted)]">
                       {item.description}
                     </p>
 
@@ -178,11 +178,11 @@ export function PersonalWorksSection() {
                         {item.highlights.map((highlight) => (
                           <li
                             key={highlight}
-                            className="flex items-start gap-2 text-xs leading-relaxed text-[#d4d4d8]"
+                            className="flex items-start gap-2 text-xs sm:text-sm leading-[1.55] font-normal text-[var(--ink-invert-secondary)]"
                           >
                             <span
                               aria-hidden="true"
-                              className="mt-1.5 w-1.5 h-1.5 shrink-0 bg-[var(--accent-yellow)]"
+                              className="mt-2 w-1.5 h-1.5 shrink-0 bg-[var(--accent-yellow)]"
                             />
                             <span>{highlight}</span>
                           </li>
@@ -194,17 +194,17 @@ export function PersonalWorksSection() {
                       <div className="pt-1">
                         <div
                           data-testid="code-snippet-frame"
-                          className="bg-[#0d0d17] border border-[var(--border-invert)] rounded-none overflow-hidden"
+                          className="bg-[var(--surface-invert-code)] border border-[var(--border-invert)] rounded-none overflow-hidden"
                         >
                           <div className="px-3.5 py-2 border-b border-[var(--border-invert)] flex items-center justify-between gap-2">
-                            <span className="font-mono text-[11px] text-[#e4e4e7]">
+                            <span className="font-mono text-[11px] text-[var(--ink-invert-secondary)]">
                               {item.codeSnippet.filename}
                             </span>
-                            <span className="font-mono text-[10px] uppercase tracking-wider text-[var(--accent-yellow)]">
+                            <span className="font-mono text-[11px] uppercase tracking-wider text-[var(--accent-yellow)]">
                               {item.codeSnippet.language}
                             </span>
                           </div>
-                          <pre className="p-4 font-mono text-[11px] leading-relaxed text-[#e4e4e7] whitespace-pre-wrap break-words">
+                          <pre className="p-4 font-code text-[11px] leading-relaxed text-[var(--ink-invert-secondary)] whitespace-pre-wrap break-words">
                             <code className="whitespace-pre-wrap break-words">
                               {item.codeSnippet.code}
                             </code>
@@ -219,7 +219,7 @@ export function PersonalWorksSection() {
                       {item.stack.map((tech) => (
                         <span
                           key={tech}
-                          className="px-2 py-1 rounded-[4px] bg-[#1e1e30] border border-[var(--border-invert)] font-mono text-[11px] text-[#e4e4e7]"
+                          className="px-2 py-1 rounded-[4px] bg-[var(--surface-invert-chip)] border border-[var(--border-invert)] font-mono text-[11px] text-[var(--ink-invert-secondary)]"
                         >
                           {tech}
                         </span>
@@ -237,13 +237,13 @@ export function PersonalWorksSection() {
                           <span className="flex flex-col">
                             <span>View on GitHub</span>
                             {item.linkLabel && (
-                              <span className="font-mono text-[11px] font-normal text-[var(--ink-invert-muted)] group-hover:text-[#e4e4e7]">
+                              <span className="font-mono text-[11px] font-normal text-[var(--ink-invert-muted)] group-hover:text-[var(--ink-invert-secondary)]">
                                 {item.linkLabel}
                               </span>
                             )}
                           </span>
                           <ArrowUpRight
-                            className="w-4 h-4 shrink-0 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
+                            className="w-4 h-4 shrink-0 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5 motion-reduce:transition-none motion-reduce:transform-none"
                             aria-hidden="true"
                           />
                         </a>

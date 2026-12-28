@@ -22,19 +22,20 @@ describe("Priority Sections 01 & 02: FormalWorkSection, FreelanceSection & AppVi
   });
 
   describe("FormalWorkSection (#formal-work)", () => {
-    it("renders section#formal-work with BRI active by default, QLola Mobile Play Store showcase, and PT Otak Kanan", () => {
+    it("renders section#formal-work with xl:border-x rail, synced sticky offset, BRI active by default, QLola Mobile showcase, and stacked contribution cards", () => {
       const { container } = render(<FormalWorkSection />);
 
       const section = container.querySelector("section#formal-work");
       expect(section).toBeInTheDocument();
       expect(section?.className).toContain("bg-[var(--surface-primary)]");
+      expect(container.innerHTML).toContain("xl:border-x");
 
       expect(screen.getByText("01 · FORMAL EMPLOYMENT")).toBeInTheDocument();
-      expect(
-        screen.getByRole("heading", {
-          name: /Full-time enterprise mobile engineering\./i,
-        })
-      ).toBeInTheDocument();
+      const h2 = screen.getByRole("heading", {
+        name: /Full-time enterprise mobile engineering\./i,
+      });
+      expect(h2.className).toContain("text-[30px]");
+      expect(h2.className).toContain("md:text-[44px]");
 
       const aside = container.querySelector("aside");
       expect(aside?.className).not.toContain("lg:self-start");
@@ -42,7 +43,7 @@ describe("Priority Sections 01 & 02: FormalWorkSection, FreelanceSection & AppVi
         name: /formal employment roles/i,
       });
       expect(tablist.className).toContain("lg:sticky");
-      expect(tablist.className).toContain("lg:top-12");
+      expect(tablist.className).toContain("lg:top-[var(--sticky-rail-top,3rem)]");
 
       const tabs = within(tablist).getAllByRole("tab");
       expect(tabs).toHaveLength(2);
@@ -70,19 +71,32 @@ describe("Priority Sections 01 & 02: FormalWorkSection, FreelanceSection & AppVi
       expect(
         within(panel).getByTestId("store-gallery-frame")
       ).toBeInTheDocument();
+
+      // Accessible --ink-accent small label
       expect(
-        within(panel).getAllByTestId("role-contribution-card")
-      ).toHaveLength(3);
+        within(panel).getByText("MY CONTRIBUTION").className
+      ).toContain("text-[var(--ink-accent)]");
+
+      // Stacked vertical contribution cards (zero truncation at 1024px)
+      const cards = within(panel).getAllByTestId("role-contribution-card");
+      expect(cards).toHaveLength(3);
+      cards.forEach((card) => {
+        expect(card.className).toContain("flex-col");
+        expect(card.innerHTML).not.toContain("truncate");
+      });
       expect(within(panel).getByText("TOTP & Approval")).toBeInTheDocument();
       expect(within(panel).getByText("Multi-Platform")).toBeInTheDocument();
       expect(within(panel).getByText("Dual-Store Releases")).toBeInTheDocument();
 
-      // Logo plates use fixed #fafaf4 light background
+      // Logo plates use semantic --surface-logo-plate token
       const plates = container.querySelectorAll("[data-testid='logo-plate']");
       expect(plates.length).toBeGreaterThanOrEqual(3);
       plates.forEach((plate) => {
-        expect(plate.className).toContain("bg-[#fafaf4]");
+        expect(plate.className).toContain("bg-[var(--surface-logo-plate)]");
       });
+
+      // Strict 11px monospace floor (zero 9px/10px micro-text)
+      expect(container.innerHTML).not.toMatch(/text-\[(?:9|10)px\]/);
     });
 
     it("switches to PT Otak Kanan with explicit website CTA and 3 graphic contribution cards, supporting WAI-ARIA keyboard nav", () => {
@@ -128,12 +142,13 @@ describe("Priority Sections 01 & 02: FormalWorkSection, FreelanceSection & AppVi
   });
 
   describe("FreelanceSection (#freelance)", () => {
-    it("renders section#freelance on sand surface with 7 active-first client projects including Nifia (Ongoing) & MinDTain and switches cleanly", () => {
+    it("renders section#freelance on sand surface with xl:border-x, 7 active-first client projects, semantic logo plates & bordered dark chips", () => {
       const { container } = render(<FreelanceSection />);
 
       const section = container.querySelector("section#freelance");
       expect(section).toBeInTheDocument();
       expect(section?.className).toContain("bg-[var(--surface-sand)]");
+      expect(container.innerHTML).toContain("xl:border-x");
 
       expect(
         screen.getByText("02 · FREELANCE & CLIENT PROJECTS")
@@ -148,6 +163,7 @@ describe("Priority Sections 01 & 02: FormalWorkSection, FreelanceSection & AppVi
         name: /freelance and international client projects/i,
       });
       expect(tablist.className).toContain("lg:sticky");
+      expect(tablist.className).toContain("lg:top-[var(--sticky-rail-top,3rem)]");
       const tabs = within(tablist).getAllByRole("tab");
       expect(tabs).toHaveLength(7);
       expect(tabs[0]).toHaveTextContent("Nifia");
@@ -167,6 +183,9 @@ describe("Priority Sections 01 & 02: FormalWorkSection, FreelanceSection & AppVi
 
         const panel = screen.getByRole("tabpanel");
         expect(panel.className).toContain("bg-[var(--surface-primary)]");
+        expect(within(panel).getByText("MY ROLE").className).toContain(
+          "text-[var(--ink-accent)]"
+        );
 
         if (project.url && project.ctaLabel) {
           const cta = within(panel).getByRole("link", {
@@ -187,7 +206,11 @@ describe("Priority Sections 01 & 02: FormalWorkSection, FreelanceSection & AppVi
         } else if (project.visualPreview) {
           expect(
             within(panel).getByTestId("logo-plate").className
-          ).toContain("bg-[#fafaf4]");
+          ).toContain("bg-[var(--surface-logo-plate)]");
+          if (project.statusBadge) {
+            const chip = within(panel).getByText(project.statusBadge);
+            expect(chip.className).toContain("border-[var(--border-invert)]");
+          }
           const previewFrame = within(panel).getByTestId(
             "project-preview-frame"
           );
@@ -208,7 +231,7 @@ describe("Priority Sections 01 & 02: FormalWorkSection, FreelanceSection & AppVi
         } else {
           expect(
             within(panel).getByTestId("logo-plate").className
-          ).toContain("bg-[#fafaf4]");
+          ).toContain("bg-[var(--surface-logo-plate)]");
         }
 
         expect(within(panel).getByText(project.roleSummary)).toBeInTheDocument();
@@ -216,6 +239,9 @@ describe("Priority Sections 01 & 02: FormalWorkSection, FreelanceSection & AppVi
           within(panel).getAllByTestId("role-contribution-card")
         ).toHaveLength(3);
       });
+
+      // Strict 11px floor
+      expect(container.innerHTML).not.toMatch(/text-\[(?:9|10)px\]/);
 
       // Keyboard navigation: End -> Dopalearn (with Google Play Billing), Home -> Nifia
       fireEvent.keyDown(tabs[0], { key: "End" });

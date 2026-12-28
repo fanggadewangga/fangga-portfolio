@@ -69,7 +69,7 @@ export function RoleContributionsGrid({
           <div
             key={item.title}
             data-testid="role-contribution-card"
-            className="p-4 flex items-center gap-3.5 bg-[var(--surface-primary)]"
+            className="p-4 flex flex-col items-start gap-2.5 bg-[var(--surface-primary)]"
           >
             <span
               aria-hidden="true"
@@ -78,10 +78,10 @@ export function RoleContributionsGrid({
               <Icon className="w-4 h-4" />
             </span>
             <div className="min-w-0">
-              <p className="font-display text-sm font-medium text-[var(--ink-primary)] truncate">
+              <p className="font-display text-sm font-medium leading-snug text-[var(--ink-primary)]">
                 {item.title}
               </p>
-              <p className="mt-0.5 font-mono text-[10px] uppercase tracking-wider text-[var(--ink-muted)] truncate">
+              <p className="mt-0.5 font-mono text-[11px] uppercase tracking-wider leading-snug text-[var(--ink-muted)]">
                 {item.tag}
               </p>
             </div>

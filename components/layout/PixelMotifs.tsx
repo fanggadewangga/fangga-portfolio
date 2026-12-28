@@ -9,8 +9,8 @@ export interface PixelFMarkProps {
 
 /**
  * Original geometric pixel-"F" monogram for Fa'iq Arya Dewangga (Fangga).
- * Uses the 4 warm brand stops (#ffaf01 -> #ff8204 -> #fa500f -> #e51300)
- * or monochrome currentColor.
+ * Integer-snapped pixel grid (viewBox 0 0 16 20, flush 2 2 12 16) with crispEdges,
+ * using the 4 warm brand stops (#ffaf01 -> #ff8204 -> #fa500f -> #e51300) or monochrome ink.
  */
 export function PixelFMark({
   size = 20,
@@ -23,26 +23,31 @@ export function PixelFMark({
   const c3 = monochrome ? "currentColor" : "#fa500f";
   const c4 = monochrome ? "currentColor" : "#e51300";
 
+  const width = flush
+    ? Math.round((size * 12) / 16)
+    : Math.round((size * 16) / 20);
+
   return (
     <svg
-      width={size}
+      width={width}
       height={size}
-      viewBox={flush ? "2 2 16 16" : "0 0 20 20"}
+      viewBox={flush ? "2 2 12 16" : "0 0 16 20"}
       fill="none"
       xmlns="http://www.w3.org/2000/svg"
+      shapeRendering="crispEdges"
       aria-hidden="true"
       className={className}
     >
       {/* Top crossbar */}
-      <rect x="2" y="2" width="16" height="3.2" fill={c1} />
+      <rect x="2" y="2" width="12" height="3" fill={c1} />
       {/* Upper stem */}
-      <rect x="2" y="5.2" width="4" height="3.2" fill={c2} />
+      <rect x="2" y="5" width="3" height="3" fill={c2} />
       {/* Middle crossbar */}
-      <rect x="2" y="8.4" width="12" height="3.2" fill={c3} />
+      <rect x="2" y="8" width="9" height="3" fill={c3} />
       {/* Lower stem */}
-      <rect x="2" y="11.6" width="4" height="3.2" fill={c4} />
+      <rect x="2" y="11" width="3" height="4" fill={c4} />
       {/* Base block */}
-      <rect x="2" y="14.8" width="4" height="3.2" fill={c4} />
+      <rect x="2" y="15" width="3" height="3" fill={c4} />
     </svg>
   );
 }
@@ -68,6 +73,7 @@ export function PixelChevron({
       viewBox="0 0 10 10"
       fill="none"
       xmlns="http://www.w3.org/2000/svg"
+      shapeRendering="crispEdges"
       aria-hidden="true"
       className={className}
     >
@@ -205,6 +211,7 @@ export function PixelBadgeIcon({
       viewBox="0 0 12 12"
       fill="none"
       xmlns="http://www.w3.org/2000/svg"
+      shapeRendering="crispEdges"
       aria-hidden="true"
       className={className}
     >

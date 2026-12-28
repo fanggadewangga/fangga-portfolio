@@ -7,16 +7,16 @@ export function ArchiveSection() {
   return (
     <section
       id="archive"
-      className="bg-[var(--surface-cream)] border-b border-[var(--border-hairline)]"
+      className="bg-[var(--surface-secondary)] border-b border-[var(--border-hairline)]"
     >
       {/* Editorial Header Band */}
       <div className="border-b border-[var(--border-hairline)]">
-        <RevealBand className="mx-auto max-w-7xl px-6 sm:px-10 py-10 sm:py-12 flex flex-col sm:flex-row sm:items-end sm:justify-between gap-4">
+        <RevealBand className="mx-auto max-w-7xl xl:border-x xl:border-[var(--border-hairline)] px-6 sm:px-10 py-10 sm:py-12 flex flex-col sm:flex-row sm:items-end sm:justify-between gap-4">
           <div>
             <p className="font-mono text-xs uppercase tracking-widest text-[var(--ink-muted)]">
               EARLIER PERSONAL &amp; RESEARCH PROJECTS
             </p>
-            <h2 className="mt-2 font-display font-medium tracking-[-0.01em] text-[22px] md:text-[32px] leading-[1.15] text-[var(--ink-primary)]">
+            <h2 className="mt-3 font-display font-medium tracking-[-0.015em] text-[24px] md:text-[34px] leading-[1.1] text-[var(--ink-primary)]">
               Selected earlier builds, ML &amp; competition works.
             </h2>
           </div>
@@ -29,16 +29,17 @@ export function ArchiveSection() {
       {/* Compact 1px-Bordered Tabular List */}
       <RevealBand
         delay={0.05}
-        className="mx-auto max-w-7xl divide-y divide-[var(--border-hairline)]"
+        className="mx-auto max-w-7xl xl:border-x xl:border-[var(--border-hairline)] divide-y divide-[var(--border-hairline)]"
       >
         {ARCHIVE_ITEMS.map((item, idx) => {
           const indexLabel = String(idx + 1).padStart(2, "0");
+          const compactStack = item.stack.slice(0, 3).join(" · ");
 
           return (
             <div
               key={item.id}
               data-testid="archive-row"
-              className="px-6 sm:px-10 py-5 grid grid-cols-1 lg:grid-cols-12 gap-4 items-start lg:items-center hover:bg-[var(--surface-secondary)] transition-colors"
+              className="px-6 sm:px-10 py-5 grid grid-cols-1 lg:grid-cols-12 gap-4 items-start lg:items-center hover:bg-[var(--surface-primary)] transition-colors"
             >
               {/* Index, Year & Type Badge */}
               <div className="lg:col-span-3 flex flex-wrap items-center gap-2">
@@ -48,7 +49,7 @@ export function ArchiveSection() {
                 <span className="font-mono text-[11px] text-[var(--ink-secondary)]">
                   {item.year}
                 </span>
-                <span className="px-2 py-0.5 rounded-[4px] border border-[var(--border-hairline)] bg-[var(--surface-cream)] font-mono text-[10px] uppercase tracking-wider text-[var(--ink-secondary)]">
+                <span className="px-2 py-0.5 rounded-[4px] border border-[var(--border-hairline)] bg-[var(--surface-primary)] font-mono text-[11px] uppercase tracking-wider text-[var(--ink-secondary)]">
                   {item.category}
                 </span>
               </div>
@@ -58,21 +59,19 @@ export function ArchiveSection() {
                 <h3 className="font-display font-medium text-base text-[var(--ink-primary)]">
                   {item.title}
                 </h3>
-                <p className="mt-1 text-sm leading-relaxed text-[var(--ink-secondary)]">
+                <p className="mt-1 text-sm sm:text-[15px] leading-[1.55] font-normal text-[var(--ink-secondary)]">
                   {item.summary}
                 </p>
               </div>
 
-              {/* Stack Tags */}
-              <div className="lg:col-span-3 flex flex-wrap gap-1.5">
-                {item.stack.map((tech) => (
-                  <span
-                    key={tech}
-                    className="px-2 py-0.5 rounded-[4px] bg-[var(--surface-tertiary)] font-mono text-[11px] text-[var(--ink-secondary)]"
-                  >
-                    {tech}
-                  </span>
-                ))}
+              {/* Concise 3-item Dot-Separated Mono Stack */}
+              <div className="lg:col-span-3">
+                <p
+                  data-testid="archive-stack-inline"
+                  className="font-mono text-[11px] leading-relaxed text-[var(--ink-secondary)]"
+                >
+                  {compactStack}
+                </p>
               </div>
 
               {/* Action: GitHub Link or Private / Archive Badge */}
@@ -86,12 +85,12 @@ export function ArchiveSection() {
                   >
                     <span>GitHub</span>
                     <ArrowUpRight
-                      className="w-3.5 h-3.5 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
+                      className="w-3.5 h-3.5 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5 motion-reduce:transition-none motion-reduce:transform-none"
                       aria-hidden="true"
                     />
                   </a>
                 ) : (
-                  <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-[4px] border border-[var(--border-hairline)] bg-[var(--surface-cream)] font-mono text-[11px] text-[var(--ink-muted)]">
+                  <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-[4px] border border-[var(--border-hairline)] bg-[var(--surface-primary)] font-mono text-[11px] text-[var(--ink-muted)]">
                     <Lock className="w-3 h-3 shrink-0" aria-hidden="true" />
                     <span>Private / Archive</span>
                   </span>

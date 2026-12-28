@@ -85,7 +85,8 @@ export function PixelInlinePhoneSprite({
 
 /**
  * Animated 8-bit pixel launchpad & signal-tower + blinking terminal screen
- * perched flush atop the bottom-left stepped sunset monolith blocks.
+ * perched flush atop the bottom-left stepped sunset monolith terrace.
+ * Strictly integer-snapped SVG coordinates.
  */
 export function PixelLaunchpadScene({ className = "" }: { className?: string }) {
   return (
@@ -101,7 +102,14 @@ export function PixelLaunchpadScene({ className = "" }: { className?: string }) 
       {/* Left: Animated 8-bit Rocket / Signal Beacon */}
       <g className="pixel-bob-step">
         {/* Beacon tip & nose cone */}
-        <rect x="10" y="2" width="2" height="2" fill="#ffaf01" className="pixel-blink-step" />
+        <rect
+          x="10"
+          y="2"
+          width="2"
+          height="2"
+          fill="#ffaf01"
+          className="pixel-blink-step"
+        />
         <rect x="9" y="4" width="4" height="2" fill="#e51300" />
         <rect x="8" y="6" width="6" height="3" fill="#fa500f" />
         {/* Rocket fuselage */}
@@ -131,8 +139,22 @@ export function PixelLaunchpadScene({ className = "" }: { className?: string }) 
       <rect x="2" y="32" width="18" height="4" fill="var(--ink-primary)" />
       <rect x="4" y="29" width="2" height="3" fill="var(--ink-secondary)" />
       <rect x="16" y="29" width="2" height="3" fill="var(--ink-secondary)" />
-      <rect x="6" y="33" width="2" height="2" fill="#ffaf01" className="pixel-blink-step" />
-      <rect x="14" y="33" width="2" height="2" fill="#fa500f" className="pixel-blink-step-delay" />
+      <rect
+        x="6"
+        y="33"
+        width="2"
+        height="2"
+        fill="#ffaf01"
+        className="pixel-blink-step"
+      />
+      <rect
+        x="14"
+        y="33"
+        width="2"
+        height="2"
+        fill="#fa500f"
+        className="pixel-blink-step-delay"
+      />
 
       {/* Right: Mini 8-bit Pixel Terminal Monitor */}
       <rect x="25" y="16" width="19" height="14" fill="var(--ink-primary)" />
@@ -140,24 +162,24 @@ export function PixelLaunchpadScene({ className = "" }: { className?: string }) 
       {/* Terminal stand flush to bottom */}
       <rect x="32" y="30" width="5" height="2" fill="var(--ink-secondary)" />
       <rect x="28" y="32" width="13" height="4" fill="var(--ink-primary)" />
-      {/* Animated code bars inside terminal */}
-      <rect x="29" y="20" width="5" height="1.5" fill="#ffaf01" />
-      <rect x="35" y="20" width="3" height="1.5" fill="#fa500f" />
-      <rect x="29" y="23" width="8" height="1.5" fill="#ff8204" />
+      {/* Animated code bars inside terminal (strict integer coordinates) */}
+      <rect x="29" y="19" width="5" height="2" fill="#ffaf01" />
+      <rect x="35" y="19" width="4" height="2" fill="#fa500f" />
+      <rect x="29" y="22" width="8" height="2" fill="#ff8204" />
       <rect
         x="29"
-        y="25.5"
+        y="25"
         width="3"
-        height="1.5"
+        height="2"
         fill="#fafaf4"
         className="pixel-blink-step"
       />
       {/* Signal antenna on terminal */}
-      <rect x="40" y="12" width="1.5" height="4" fill="var(--ink-primary)" />
+      <rect x="40" y="12" width="2" height="4" fill="var(--ink-primary)" />
       <rect
-        x="39.5"
+        x="39"
         y="10"
-        width="2.5"
+        width="4"
         height="2"
         fill="#fa500f"
         className="pixel-pulse-step"
@@ -168,7 +190,8 @@ export function PixelLaunchpadScene({ className = "" }: { className?: string }) 
 
 /**
  * Animated 8-bit pixel compiler/code window + bobbing geometric compass/diamond
- * perched flush atop the bottom-right stepped sunset monolith blocks.
+ * perched flush atop the bottom-right stepped sunset monolith terrace.
+ * Strictly integer-snapped SVG coordinates.
  */
 export function PixelDeviceOrbitScene({
   className = "",
@@ -191,24 +214,24 @@ export function PixelDeviceOrbitScene({
         <rect x="4" y="12" width="24" height="18" fill="var(--ink-primary)" />
         {/* Warm titlebar */}
         <rect x="6" y="14" width="20" height="3" fill="#fa500f" />
-        <rect x="7" y="15" width="1.5" height="1.5" fill="#ffaf01" />
-        <rect x="10" y="15" width="1.5" height="1.5" fill="#fafaf4" />
-        <rect x="13" y="15" width="1.5" height="1.5" fill="#151524" />
+        <rect x="7" y="15" width="1" height="1" fill="#ffaf01" />
+        <rect x="10" y="15" width="1" height="1" fill="#fafaf4" />
+        <rect x="13" y="15" width="1" height="1" fill="#151524" />
         {/* Window canvas */}
         <rect x="6" y="17" width="20" height="11" fill="var(--surface-cream)" />
-        {/* Code tokens */}
-        <rect x="8" y="19" width="6" height="1.5" fill="#fa500f" />
-        <rect x="15" y="19" width="7" height="1.5" fill="var(--ink-secondary)" />
-        <rect x="10" y="22" width="8" height="1.5" fill="#ff8204" />
+        {/* Code tokens (strict integer coordinates) */}
+        <rect x="8" y="19" width="6" height="2" fill="#fa500f" />
+        <rect x="15" y="19" width="7" height="2" fill="var(--ink-secondary)" />
+        <rect x="10" y="22" width="8" height="2" fill="#ff8204" />
         <rect
           x="19"
           y="22"
           width="3"
-          height="1.5"
+          height="2"
           fill="#ffaf01"
           className="pixel-blink-step"
         />
-        <rect x="8" y="25" width="11" height="1.5" fill="var(--ink-muted)" />
+        <rect x="8" y="25" width="11" height="2" fill="var(--ink-muted)" />
       </g>
 
       {/* Base plinth flush to bottom (y=36) */}
@@ -283,10 +306,38 @@ export function PixelFooterCompassSprite({
         <rect x="14" y="5" width="1" height="6" fill="var(--border-secondary)" />
 
         {/* Cardinal 4-point compass spark */}
-        <rect x="7" y="2" width="2" height="4" fill="#ffaf01" className="pixel-pulse-step" />
-        <rect x="7" y="10" width="2" height="4" fill="#e51300" className="pixel-pulse-step-delay" />
-        <rect x="2" y="7" width="4" height="2" fill="#ff8204" className="pixel-pulse-step-delay" />
-        <rect x="10" y="7" width="4" height="2" fill="#fa500f" className="pixel-pulse-step" />
+        <rect
+          x="7"
+          y="2"
+          width="2"
+          height="4"
+          fill="#ffaf01"
+          className="pixel-pulse-step"
+        />
+        <rect
+          x="7"
+          y="10"
+          width="2"
+          height="4"
+          fill="#e51300"
+          className="pixel-pulse-step-delay"
+        />
+        <rect
+          x="2"
+          y="7"
+          width="4"
+          height="2"
+          fill="#ff8204"
+          className="pixel-pulse-step-delay"
+        />
+        <rect
+          x="10"
+          y="7"
+          width="4"
+          height="2"
+          fill="#fa500f"
+          className="pixel-pulse-step"
+        />
 
         {/* Diagonal corner pixels */}
         <rect x="5" y="5" width="2" height="2" fill="#fec63a" />
@@ -295,7 +346,14 @@ export function PixelFooterCompassSprite({
         <rect x="9" y="9" width="2" height="2" fill="#e51300" />
 
         {/* Blinking bright center */}
-        <rect x="7" y="7" width="2" height="2" fill="var(--ink-primary)" className="pixel-blink-step" />
+        <rect
+          x="7"
+          y="7"
+          width="2"
+          height="2"
+          fill="var(--ink-primary)"
+          className="pixel-blink-step"
+        />
       </g>
     </svg>
   );
@@ -304,8 +362,7 @@ export function PixelFooterCompassSprite({
 /**
  * Mistral-inspired animated 8-bit mechanical pixel crane claw ("capit")
  * mounted flush to the top ceiling rail of the Hero.
- * Lowers gently on a telescoping pixel cable with articulating pincer arms
- * gripping a warm sunset pixel block.
+ * Stepped vertical descent & discrete pincer grip on a ceiling-anchored cable.
  */
 export function PixelCraneClawScene({ className = "" }: { className?: string }) {
   return (
@@ -323,10 +380,24 @@ export function PixelCraneClawScene({ className = "" }: { className?: string }) 
       {/* Overhead ceiling gantry carriage mounted flush at y=0 */}
       <rect x="7" y="0" width="14" height="2" fill="var(--ink-primary)" />
       <rect x="9" y="2" width="10" height="2" fill="var(--border-secondary)" />
-      <rect x="10" y="0" width="2" height="1" fill="#ffaf01" className="pixel-blink-step" />
-      <rect x="16" y="0" width="2" height="1" fill="#fa500f" className="pixel-blink-step-delay" />
+      <rect
+        x="10"
+        y="0"
+        width="2"
+        height="1"
+        fill="#ffaf01"
+        className="pixel-blink-step"
+      />
+      <rect
+        x="16"
+        y="0"
+        width="2"
+        height="1"
+        fill="#fa500f"
+        className="pixel-blink-step-delay"
+      />
 
-      {/* Vertical cable extending from ceiling carriage */}
+      {/* Vertical cable anchored cleanly at top center via fill-box */}
       <rect
         x="13"
         y="4"
@@ -350,7 +421,14 @@ export function PixelCraneClawScene({ className = "" }: { className?: string }) 
         {/* Claw actuator head */}
         <rect x="10" y="10" width="8" height="2" fill="var(--ink-primary)" />
         <rect x="11" y="12" width="6" height="2" fill="#fa500f" />
-        <rect x="13" y="10" width="2" height="1" fill="#ffaf01" className="pixel-blink-step" />
+        <rect
+          x="13"
+          y="10"
+          width="2"
+          height="1"
+          fill="#ffaf01"
+          className="pixel-blink-step"
+        />
 
         {/* Left articulated pixel pincer ("capit kiri") */}
         <g className="hero-claw-left" style={{ transformOrigin: "10px 13px" }}>
@@ -414,12 +492,33 @@ export function PixelTopClusterScene({ className = "" }: { className?: string })
         <rect x="6" y="14" width="5" height="1" fill="var(--ink-primary)" />
         <rect x="6" y="10" width="1" height="5" fill="var(--ink-primary)" />
         <rect x="10" y="10" width="1" height="5" fill="var(--ink-primary)" />
-        <rect x="8" y="12" width="1" height="1" fill="#fa500f" className="pixel-blink-step" />
+        <rect
+          x="8"
+          y="12"
+          width="1"
+          height="1"
+          fill="#fa500f"
+          className="pixel-blink-step"
+        />
       </g>
 
       {/* Secondary floating micro-pixel */}
-      <rect x="16" y="5" width="2" height="2" fill="#ff8204" className="pixel-pulse-step" />
-      <rect x="20" y="3" width="2" height="2" fill="#ffaf01" className="pixel-pulse-step-delay" />
+      <rect
+        x="16"
+        y="5"
+        width="2"
+        height="2"
+        fill="#ff8204"
+        className="pixel-pulse-step"
+      />
+      <rect
+        x="20"
+        y="3"
+        width="2"
+        height="2"
+        fill="#ffaf01"
+        className="pixel-pulse-step-delay"
+      />
     </svg>
   );
 }

@@ -17,7 +17,7 @@ function TrustLogoCell({
       {/* Subtle Mistral orange top hairline bar revealed on hover */}
       <span
         aria-hidden="true"
-        className="pointer-events-none absolute top-0 left-0 right-0 h-[2px] bg-[var(--accent-orange)] scale-x-0 group-hover:scale-x-100 origin-left transition-transform duration-300"
+        className="pointer-events-none absolute top-0 left-0 right-0 h-[2px] bg-[var(--accent-orange)] scale-x-0 group-hover:scale-x-100 origin-left transition-transform duration-300 motion-reduce:transition-none motion-reduce:transform-none"
       />
       <div className="flex items-center justify-between gap-2">
         <span className="font-mono text-[11px] uppercase tracking-wider text-[var(--ink-secondary)]">
@@ -25,13 +25,13 @@ function TrustLogoCell({
         </span>
         {isExternal && (
           <ArrowUpRight
-            className="w-3.5 h-3.5 text-[var(--ink-secondary)] group-hover:text-[var(--ink-primary)] group-hover:-translate-y-0.5 group-hover:translate-x-0.5 transition-transform shrink-0"
+            className="w-3.5 h-3.5 text-[var(--ink-secondary)] group-hover:text-[var(--ink-primary)] group-hover:-translate-y-0.5 group-hover:translate-x-0.5 transition-transform motion-reduce:transition-none motion-reduce:transform-none shrink-0"
             aria-hidden="true"
           />
         )}
       </div>
       <div className="flex items-center gap-2.5">
-        <span className="flex items-center justify-center w-7 h-7 rounded-[4px] bg-[#fafaf4] border border-[var(--border-hairline)] p-1 shrink-0">
+        <span className="flex items-center justify-center w-7 h-7 rounded-[4px] bg-[var(--surface-logo-plate)] border border-[var(--border-hairline)] p-1 shrink-0">
           <img
             src={logo.logoPath}
             alt={isDuplicate ? "" : `${logo.name} logo`}
@@ -91,7 +91,7 @@ export function TrustLogoStrip() {
           ))}
         </div>
 
-        {/* Seamless visual duplicate track (hidden from screen readers & keyboard tab order) */}
+        {/* Seamless visual duplicate track (hidden from screen readers, keyboard & reduced motion) */}
         <div
           data-testid="trust-marquee-clone"
           aria-hidden="true"

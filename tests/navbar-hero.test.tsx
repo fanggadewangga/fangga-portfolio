@@ -29,6 +29,7 @@ import { HERO_DATA, TRUST_LOGOS } from "@/data/portfolio";
 describe("Task 3: Mistral Architectural Primitives, Navbar, Hero, Trust Marquee & Kinetic Band", () => {
   afterEach(() => {
     cleanup();
+    document.documentElement.style.removeProperty("--sticky-rail-top");
   });
 
   describe("SiteNavbar", () => {
@@ -39,13 +40,17 @@ describe("Task 3: Mistral Architectural Primitives, Navbar, Hero, Trust Marquee 
       { label: "Education", href: "#education" },
     ];
 
-    it("renders minimal 48px hairline navbar with brand, 4 core links, and Get in touch CTA", () => {
+    it("renders minimal 48px hairline navbar with scoped transitions, brand, 4 core links, and Get in touch CTA", () => {
       const { container } = render(<SiteNavbar />);
 
       const header = container.querySelector("header");
       expect(header).toBeInTheDocument();
       expect(header?.className).toContain("h-12");
       expect(header?.className).toContain("bg-[var(--surface-secondary)]");
+      expect(header?.className).toContain(
+        "transition-[transform,opacity,border-color]"
+      );
+      expect(header?.className).not.toContain("transition-all");
       expect(header?.className).not.toContain("bg-[var(--surface-secondary)]/95");
 
       // Brand wordmark with editorial tracking
@@ -115,23 +120,32 @@ describe("Task 3: Mistral Architectural Primitives, Navbar, Hero, Trust Marquee 
       expect(toggleBtn).toHaveAttribute("aria-expanded", "false");
     });
 
-    it("hides smoothly on scroll down and reveals on scroll up with progress hairline", () => {
+    it("hides smoothly on scroll down, reveals on scroll up, and syncs --sticky-rail-top CSS variable", () => {
       const { container } = render(<SiteNavbar />);
       const header = container.querySelector("header");
       expect(header).toHaveAttribute("data-nav-visible", "true");
+      expect(
+        document.documentElement.style.getPropertyValue("--sticky-rail-top")
+      ).toBe("3rem");
       expect(screen.getByTestId("navbar-scroll-progress")).toBeInTheDocument();
 
-      // Scroll down past threshold -> hides
+      // Scroll down past threshold -> hides and syncs sticky rail top to 0rem
       Object.defineProperty(window, "scrollY", { value: 240, writable: true, configurable: true });
       fireEvent.scroll(window);
       expect(header).toHaveAttribute("data-nav-visible", "false");
       expect(header?.className).toContain("-translate-y-full");
+      expect(
+        document.documentElement.style.getPropertyValue("--sticky-rail-top")
+      ).toBe("0rem");
 
-      // Scroll up -> reveals smoothly
+      // Scroll up -> reveals smoothly and restores sticky rail top to 3rem
       Object.defineProperty(window, "scrollY", { value: 180, writable: true, configurable: true });
       fireEvent.scroll(window);
       expect(header).toHaveAttribute("data-nav-visible", "true");
       expect(header?.className).toContain("translate-y-0");
+      expect(
+        document.documentElement.style.getPropertyValue("--sticky-rail-top")
+      ).toBe("3rem");
 
       // Reset scrollY
       Object.defineProperty(window, "scrollY", { value: 0, writable: true, configurable: true });
@@ -139,14 +153,14 @@ describe("Task 3: Mistral Architectural Primitives, Navbar, Hero, Trust Marquee 
   });
 
   describe("HeroSection", () => {
-    it("renders decluttered Mistral #home hero with Software Engineer headline, top crane claw, graphic art, and availability pill", () => {
+    it("renders restrained Mistral #home hero without competing HUD chrome or top DraftingArcs, with centered availability pill", () => {
       const { container } = render(<HeroSection />);
 
       const section = container.querySelector("section#home");
       expect(section).toBeInTheDocument();
       expect(section?.className).toContain("min-h-[560px]");
 
-      // Personal greeting & monumental H1 with inline animated pixel phone sprite (no noisy top metadata bar)
+      // Personal greeting & monumental H1 with inline animated pixel phone sprite
       expect(screen.queryByText(HERO_DATA.eyebrow)).not.toBeInTheDocument();
       expect(screen.getByText(/Hi, I'm/i)).toBeInTheDocument();
       expect(screen.getByText(HERO_DATA.name)).toBeInTheDocument();
@@ -154,17 +168,28 @@ describe("Task 3: Mistral Architectural Primitives, Navbar, Hero, Trust Marquee 
       expect(h1).toHaveTextContent(/Software\s*Engineer\s*building mobile & web products\./i);
       expect(within(h1).getByTestId("pixel-inline-phone-sprite")).toBeInTheDocument();
 
-      // Clean architectural graphic animations + top crane claw ("capit") + bottom stepped monoliths
-      expect(screen.getByTestId("hero-graphic-art")).toBeInTheDocument();
-      expect(screen.getByTestId("pixel-crane-claw-scene")).toBeInTheDocument();
+      // Restrained Hero graphic art: crane claw + top cluster + sunset monoliths, zero HUD clutter or overlapping arcs
+      const graphicArt = screen.getByTestId("hero-graphic-art");
+      expect(graphicArt).toBeInTheDocument();
+      const crane = screen.getByTestId("pixel-crane-claw-scene");
+      expect(crane).toBeInTheDocument();
+      expect(crane.getAttribute("class")).toContain("lg:w-[112px]");
+      expect(crane.getAttribute("class")).toContain("lg:h-[136px]");
       expect(screen.getByTestId("pixel-top-cluster-scene")).toBeInTheDocument();
       expect(screen.getByTestId("sunset-hero-blocks")).toBeInTheDocument();
       expect(screen.getByTestId("pixel-launchpad-scene")).toBeInTheDocument();
       expect(screen.getByTestId("pixel-device-orbit-scene")).toBeInTheDocument();
 
-      // Clean availability/collaboration pill (no single-app MuslimPath chip in hero)
+      expect(container.innerHTML).not.toContain("hero-bar-wave");
+      expect(container.innerHTML).not.toContain("hero-reticle-spin");
+      expect(container.innerHTML).not.toContain("hero-node-glide");
+      expect(container.innerHTML).not.toContain("arc-vertex-pulse");
+
+      // Centered availability pill
       const announcementCard = screen.getByTestId("hero-announcement-card");
       expect(announcementCard).toHaveAttribute("href", "#contact");
+      expect(announcementCard.parentElement?.className).toContain("justify-center");
+      expect(announcementCard.parentElement?.className).not.toContain("lg:justify-end");
       expect(announcementCard.className).toContain(
         "focus-visible:ring-offset-[var(--surface-primary)]"
       );
@@ -172,7 +197,8 @@ describe("Task 3: Mistral Architectural Primitives, Navbar, Hero, Trust Marquee 
       expect(within(announcementCard).queryByText(/MuslimPath/i)).not.toBeInTheDocument();
       const statusBadge = within(announcementCard).getByText("AVAILABLE");
       expect(statusBadge.parentElement?.className).toContain("bg-[var(--accent-yellow)]");
-      expect(statusBadge.parentElement?.className).toContain("text-[#18181b]");
+      expect(statusBadge.parentElement?.className).toContain("text-[var(--ink-on-accent)]");
+      expect(statusBadge.parentElement?.className).toContain("text-[11px]");
 
       // Zero Mistral trademark M/cat branding text
       const fullText = container.textContent ?? "";
@@ -198,7 +224,6 @@ describe("Task 3: Mistral Architectural Primitives, Navbar, Hero, Trust Marquee 
         expect(within(primaryTrack).getByText(logo.name)).toBeInTheDocument();
 
         if (logo.url) {
-          // Only primary track exposes accessible links to assistive tech
           const cardLink = screen.getByRole("link", {
             name: `${logo.name} — ${logo.market} (opens in new tab)`,
           });
@@ -210,21 +235,28 @@ describe("Task 3: Mistral Architectural Primitives, Navbar, Hero, Trust Marquee 
   });
 
   describe("KineticStatementBand", () => {
-    it("renders crossing diagonal hairline strings, editorial statement, and 4 floating DM Mono architectural tags", () => {
+    it("renders crossing diagonal hairline strings, non-distorting HTML square anchors, and 4 crisp Space Mono tags clear of H2", () => {
       const { container } = render(<KineticStatementBand />);
 
       const band = screen.getByTestId("kinetic-statement-band");
       expect(band).toBeInTheDocument();
       expect(band.className).toContain("bg-[var(--surface-warm-tint)]");
-      expect(
-        screen.getByRole("heading", {
-          level: 2,
-          name: "Built for production. Engineered to scale.",
-        })
-      ).toBeInTheDocument();
+      expect(band.className).toContain("lg:py-0");
+
+      const h2 = screen.getByRole("heading", {
+        level: 2,
+        name: "Built for production. Engineered to scale.",
+      });
+      expect(h2).toBeInTheDocument();
+      expect(h2.className).toContain("max-w-2xl");
 
       const lines = container.querySelectorAll("svg line");
       expect(lines.length).toBeGreaterThanOrEqual(4);
+      // Zero stretched <rect> elements inside preserveAspectRatio="none" SVG
+      expect(container.querySelectorAll("svg rect")).toHaveLength(0);
+      // 3 crisp non-distorting HTML square anchors
+      const anchors = screen.getAllByTestId("kinetic-anchor");
+      expect(anchors).toHaveLength(3);
 
       const expectedTags = [
         "Android · Kotlin",
@@ -235,7 +267,8 @@ describe("Task 3: Mistral Architectural Primitives, Navbar, Hero, Trust Marquee 
       const tagNodes = screen.getAllByTestId("kinetic-tag");
       expect(tagNodes).toHaveLength(4);
       for (const tagNode of tagNodes) {
-        expect(tagNode.className).toContain("bg-[var(--surface-orange-tint)]");
+        expect(tagNode.className).toContain("bg-[var(--surface-primary)]");
+        expect(tagNode.className).toContain("border-[var(--border-secondary)]");
       }
       for (const label of expectedTags) {
         expect(screen.getByText(label)).toBeInTheDocument();
@@ -244,7 +277,7 @@ describe("Task 3: Mistral Architectural Primitives, Navbar, Hero, Trust Marquee 
   });
 
   describe("PixelMotifs, PixelSprites, MistralMotion & SunsetBand", () => {
-    it("renders PixelFMark (default & flush viewBox), PixelChevron, DraftingArc, and PixelBadgeIcon", () => {
+    it("renders integer-snapped crispEdges PixelFMark (0 0 16 20 & flush 2 2 12 16), PixelChevron, DraftingArc, and PixelBadgeIcon", () => {
       const { container } = render(
         <div>
           <PixelFMark />
@@ -264,8 +297,12 @@ describe("Task 3: Mistral Architectural Primitives, Navbar, Hero, Trust Marquee 
       expect(html).toContain("arc-vertex-pulse");
       const svgs = container.querySelectorAll("svg");
       expect(svgs.length).toBeGreaterThanOrEqual(6);
-      expect(svgs[0]).toHaveAttribute("viewBox", "0 0 20 20");
-      expect(svgs[1]).toHaveAttribute("viewBox", "2 2 16 16");
+      expect(svgs[0]).toHaveAttribute("viewBox", "0 0 16 20");
+      expect(svgs[0]).toHaveAttribute("shape-rendering", "crispEdges");
+      expect(svgs[1]).toHaveAttribute("viewBox", "2 2 12 16");
+      expect(svgs[1]).toHaveAttribute("shape-rendering", "crispEdges");
+      expect(svgs[2]).toHaveAttribute("shape-rendering", "crispEdges");
+      expect(svgs[5]).toHaveAttribute("shape-rendering", "crispEdges");
     });
 
     it("renders all 4 original animated 8-bit PixelSprites with crispEdges and stepped animation classes", () => {
@@ -319,7 +356,7 @@ describe("Task 3: Mistral Architectural Primitives, Navbar, Hero, Trust Marquee 
       expect(screen.getByText("Panel Body")).toBeVisible();
     });
 
-    it("renders SunsetBand hero-blocks with rooftop scenes and 5-band footer-stripes", () => {
+    it("renders SunsetBand hero-blocks with terrace-clear rooftop scenes, rotated golden diamond, and 5-band footer-stripes", () => {
       const { container } = render(
         <div>
           <SunsetBand variant="hero-blocks" />
@@ -334,12 +371,22 @@ describe("Task 3: Mistral Architectural Primitives, Navbar, Hero, Trust Marquee 
         "[data-testid='sunset-footer-stripes']"
       );
       expect(heroBlocks).toBeInTheDocument();
-      expect(
-        within(heroBlocks as HTMLElement).getByTestId("pixel-launchpad-scene")
-      ).toBeInTheDocument();
-      expect(
-        within(heroBlocks as HTMLElement).getByTestId("pixel-device-orbit-scene")
-      ).toBeInTheDocument();
+
+      const launchpad = within(heroBlocks as HTMLElement).getByTestId(
+        "pixel-launchpad-scene"
+      );
+      const orbit = within(heroBlocks as HTMLElement).getByTestId(
+        "pixel-device-orbit-scene"
+      );
+      expect(launchpad.getAttribute("class")).toContain("lg:left-28");
+      expect(orbit.getAttribute("class")).toContain("lg:right-28");
+
+      const diamond = within(heroBlocks as HTMLElement).getByTestId(
+        "sunset-golden-diamond"
+      );
+      expect(diamond.className).toContain("rotate-45");
+      expect(diamond.className).toContain("kinetic-tag-float");
+
       expect(footerStripes).toBeInTheDocument();
 
       // Verify all 5 sunset stops (#ffaf01 -> #ff8204 -> #fa500f -> #e51300 -> #c4001d)

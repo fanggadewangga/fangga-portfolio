@@ -10,9 +10,26 @@ const config: Config = {
   theme: {
     extend: {
       fontFamily: {
-        display: ["var(--font-display)", "var(--font-sans)", "system-ui", "sans-serif"],
+        display: [
+          "var(--font-display)",
+          "var(--font-sans)",
+          "system-ui",
+          "sans-serif",
+        ],
         sans: ["var(--font-sans)", "system-ui", "-apple-system", "sans-serif"],
-        mono: ["var(--font-mono)", "ui-monospace", "SFMono-Regular", "monospace"],
+        mono: [
+          "var(--font-mono)",
+          "ui-monospace",
+          "SFMono-Regular",
+          "monospace",
+        ],
+        code: [
+          "var(--font-code)",
+          "var(--font-mono)",
+          "ui-monospace",
+          "SFMono-Regular",
+          "monospace",
+        ],
       },
       colors: {
         surface: {
@@ -20,18 +37,31 @@ const config: Config = {
           cream: "var(--surface-cream)",
           secondary: "var(--surface-secondary)",
           tertiary: "var(--surface-tertiary)",
+          brand: "var(--surface-brand)",
+          "warm-tint": "var(--surface-warm-tint)",
+          "orange-tint": "var(--surface-orange-tint)",
+          sand: "var(--surface-sand)",
+          showcase: "var(--surface-showcase)",
+          "logo-plate": "var(--surface-logo-plate)",
           invert: "var(--surface-invert)",
+          "invert-hover": "var(--surface-invert-hover)",
+          "invert-code": "var(--surface-invert-code)",
+          "invert-chip": "var(--surface-invert-chip)",
         },
         border: {
           hairline: "var(--border-hairline)",
           secondary: "var(--border-secondary)",
+          brand: "var(--surface-brand-border)",
           invert: "var(--border-invert)",
         },
         ink: {
           primary: "var(--ink-primary)",
           secondary: "var(--ink-secondary)",
           muted: "var(--ink-muted)",
+          accent: "var(--ink-accent)",
+          "on-accent": "var(--ink-on-accent)",
           invert: "var(--ink-invert)",
+          "invert-secondary": "var(--ink-invert-secondary)",
           "invert-muted": "var(--ink-invert-muted)",
         },
         cta: {
@@ -52,20 +82,6 @@ const config: Config = {
         control: "var(--radius-control)",
         "token-sm": "var(--radius-sm)",
         "token-lg": "var(--radius-lg)",
-      },
-      animation: {
-        marquee: "marquee 25s linear infinite",
-        marquee2: "marquee2 25s linear infinite",
-      },
-      keyframes: {
-        marquee: {
-          "0%": { transform: "translateX(0%)" },
-          "100%": { transform: "translateX(-100%)" },
-        },
-        marquee2: {
-          "0%": { transform: "translateX(100%)" },
-          "100%": { transform: "translateX(0%)" },
-        },
       },
     },
   },

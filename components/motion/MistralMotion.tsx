@@ -1,9 +1,9 @@
 "use client";
 
 import React from "react";
-import { AnimatePresence, MotionConfig, motion } from "framer-motion";
+import { AnimatePresence, motion } from "framer-motion";
 
-const MISTRAL_EASE = [0.22, 1, 0.36, 1] as const;
+export const MISTRAL_EASE = [0.22, 1, 0.36, 1] as const;
 
 /**
  * Safely detects jsdom / test environments where `window` exists
@@ -29,6 +29,7 @@ export interface RevealBandProps {
 
 /**
  * Crisp Mistral-style scroll-reveal container.
+ * Relies on the single top-level <MotionConfig reducedMotion="user"> hoisted in ThemeProvider.
  */
 export function RevealBand({
   children,
@@ -46,18 +47,16 @@ export function RevealBand({
   }
 
   return (
-    <MotionConfig reducedMotion="user">
-      <motion.div
-        data-testid={dataTestId}
-        className={className}
-        initial={{ opacity: 0, y }}
-        whileInView={{ opacity: 1, y: 0 }}
-        viewport={{ once: true, amount: 0.12 }}
-        transition={{ duration: 0.5, delay, ease: MISTRAL_EASE }}
-      >
-        {children}
-      </motion.div>
-    </MotionConfig>
+    <motion.div
+      data-testid={dataTestId}
+      className={className}
+      initial={{ opacity: 0, y }}
+      whileInView={{ opacity: 1, y: 0 }}
+      viewport={{ once: true, amount: 0.12 }}
+      transition={{ duration: 0.5, delay, ease: MISTRAL_EASE }}
+    >
+      {children}
+    </motion.div>
   );
 }
 
@@ -88,18 +87,16 @@ export function RevealItem({
   }
 
   return (
-    <MotionConfig reducedMotion="user">
-      <motion.div
-        data-testid={dataTestId}
-        className={className}
-        initial={{ opacity: 0, y }}
-        whileInView={{ opacity: 1, y: 0 }}
-        viewport={{ once: true, amount: 0.1 }}
-        transition={{ duration: 0.42, delay, ease: MISTRAL_EASE }}
-      >
-        {children}
-      </motion.div>
-    </MotionConfig>
+    <motion.div
+      data-testid={dataTestId}
+      className={className}
+      initial={{ opacity: 0, y }}
+      whileInView={{ opacity: 1, y: 0 }}
+      viewport={{ once: true, amount: 0.1 }}
+      transition={{ duration: 0.42, delay, ease: MISTRAL_EASE }}
+    >
+      {children}
+    </motion.div>
   );
 }
 
@@ -112,6 +109,7 @@ export interface PanelTransitionProps {
 
 /**
  * AnimatePresence mode="wait" wrapper for crisp tab-panel cross-slide transitions.
+ * Snappy 0.12s exit / 0.2s enter using MISTRAL_EASE.
  * Falls back to immediate render in jsdom tests so synchronous tab-click assertions pass cleanly.
  */
 export function PanelTransition({
@@ -131,20 +129,25 @@ export function PanelTransition({
   }
 
   return (
-    <MotionConfig reducedMotion="user">
-      <AnimatePresence mode="wait" initial={false}>
-        <motion.div
-          key={activeKey}
-          className={className}
-          initial={{ opacity: 0, y: 8 }}
-          animate={{ opacity: 1, y: 0 }}
-          exit={{ opacity: 0, y: -6 }}
-          transition={{ duration: 0.22, ease: MISTRAL_EASE }}
-        >
-          {children}
-        </motion.div>
-      </AnimatePresence>
-    </MotionConfig>
+    <AnimatePresence mode="wait" initial={false}>
+      <motion.div
+        key={activeKey}
+        className={className}
+        initial={{ opacity: 0, y: 8 }}
+        animate={{
+          opacity: 1,
+          y: 0,
+          transition: { duration: 0.2, ease: MISTRAL_EASE },
+        }}
+        exit={{
+          opacity: 0,
+          y: -6,
+          transition: { duration: 0.12, ease: MISTRAL_EASE },
+        }}
+      >
+        {children}
+      </motion.div>
+    </AnimatePresence>
   );
 }
 

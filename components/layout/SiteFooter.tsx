@@ -58,11 +58,18 @@ export function SiteFooter() {
       id="contact"
       className="relative overflow-x-clip bg-[var(--surface-primary)] text-[var(--ink-primary)]"
     >
-      {/* Top Contact CTA Band — Full-Bleed Mistral Brand Coral-Orange */}
+      {/* Top Contact CTA Band — Full-Bleed WCAG AA Mistral Brand Orange with Film-Grain Texture */}
       <div
         data-testid="footer-brand-cta"
-        className="relative bg-[var(--surface-brand)] text-white border-b border-[var(--surface-brand-border)]"
+        className="relative overflow-hidden bg-[var(--surface-brand)] text-white border-b border-[var(--surface-brand-border)]"
       >
+        {/* Subtle inline SVG film-grain noise overlay */}
+        <div
+          data-testid="footer-brand-grain"
+          aria-hidden="true"
+          className="brand-grain-overlay pointer-events-none select-none absolute inset-0 opacity-[0.14] mix-blend-overlay"
+        />
+
         <DraftingArc
           corner="top-right"
           size={180}
@@ -76,7 +83,7 @@ export function SiteFooter() {
           className="hidden lg:block pointer-events-none select-none absolute bottom-0 left-0"
         />
 
-        <RevealBand className="relative z-10 mx-auto max-w-7xl px-6 sm:px-10 py-16 sm:py-20">
+        <RevealBand className="relative z-10 mx-auto max-w-7xl xl:border-x xl:border-[var(--surface-brand-border)] px-6 sm:px-10 py-16 sm:py-20">
           <p className="inline-flex items-center px-2.5 py-1 rounded-[4px] bg-[#09090b] text-[#ffffff] font-mono text-xs uppercase tracking-widest">
             GET IN TOUCH
           </p>
@@ -90,7 +97,7 @@ export function SiteFooter() {
           <div className="mt-8 flex flex-wrap items-center gap-3">
             <a
               href={emailLink}
-              className="inline-flex items-center gap-2 px-5 py-2.5 rounded-[6px] bg-[#fafaf4] text-[#18181b] hover:bg-[#f2f1e8] text-sm font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:ring-offset-[var(--surface-brand)] focus-visible:ring-white"
+              className="inline-flex items-center gap-2 px-5 py-2.5 rounded-[6px] bg-[var(--surface-logo-plate)] text-[var(--ink-on-accent)] hover:bg-[#f2f1e8] text-sm font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:ring-offset-[var(--surface-brand)] focus-visible:ring-white"
             >
               <Mail className="w-4 h-4" aria-hidden="true" />
               <span>Email Fa&apos;iq</span>
@@ -114,7 +121,7 @@ export function SiteFooter() {
             >
               <span>GitHub</span>
               <ArrowUpRight
-                className="w-4 h-4 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
+                className="w-4 h-4 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5 motion-reduce:transition-none motion-reduce:transform-none"
                 aria-hidden="true"
               />
             </a>
@@ -127,7 +134,7 @@ export function SiteFooter() {
             >
               <span>LinkedIn</span>
               <ArrowUpRight
-                className="w-4 h-4 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
+                className="w-4 h-4 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5 motion-reduce:transition-none motion-reduce:transform-none"
                 aria-hidden="true"
               />
             </a>
@@ -143,9 +150,9 @@ export function SiteFooter() {
           className="hidden lg:block pointer-events-none select-none absolute bottom-0 left-0"
         />
 
-        <div className="relative z-10 mx-auto max-w-7xl grid grid-cols-1 md:grid-cols-3 divide-y md:divide-y-0 md:divide-x divide-[var(--border-hairline)]">
+        <div className="relative z-10 mx-auto max-w-7xl xl:border-x xl:border-[var(--border-hairline)] grid grid-cols-1 md:grid-cols-3 divide-y md:divide-y-0 md:divide-x divide-[var(--border-hairline)]">
           {/* Column 1: Navigation */}
-          <div className="p-6 sm:p-10">
+          <div className="px-6 sm:px-10 py-8 sm:py-10">
             <h3 className="font-mono text-xs uppercase tracking-widest text-[var(--ink-muted)]">
               Navigation
             </h3>
@@ -164,7 +171,7 @@ export function SiteFooter() {
           </div>
 
           {/* Column 2: Shipped Apps */}
-          <div className="p-6 sm:p-10">
+          <div className="px-6 sm:px-10 py-8 sm:py-10">
             <h3 className="font-mono text-xs uppercase tracking-widest text-[var(--ink-muted)]">
               Shipped Apps
             </h3>
@@ -183,7 +190,7 @@ export function SiteFooter() {
                     >
                       {app.name}
                     </a>
-                    <span className="font-mono text-[10px] uppercase tracking-wider text-[var(--ink-muted)]">
+                    <span className="font-mono text-[11px] uppercase tracking-wider text-[var(--ink-muted)]">
                       {app.marketTag}
                     </span>
                   </li>
@@ -193,7 +200,7 @@ export function SiteFooter() {
           </div>
 
           {/* Column 3: Connect */}
-          <div className="p-6 sm:p-10">
+          <div className="px-6 sm:px-10 py-8 sm:py-10">
             <h3 className="font-mono text-xs uppercase tracking-widest text-[var(--ink-muted)]">
               Connect
             </h3>
@@ -213,7 +220,7 @@ export function SiteFooter() {
                         <span>{social.handle}</span>
                         {isExternal && (
                           <ArrowUpRight
-                            className="w-3 h-3 shrink-0"
+                            className="w-3 h-3 shrink-0 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5 motion-reduce:transition-none motion-reduce:transform-none"
                             aria-hidden="true"
                           />
                         )}
@@ -228,7 +235,7 @@ export function SiteFooter() {
       </div>
 
       {/* Utility Bar: Dynamic Copyright, Location & Theme Toggle */}
-      <div className="mx-auto max-w-7xl px-6 sm:px-10 py-6 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
+      <div className="mx-auto max-w-7xl xl:border-x xl:border-[var(--border-hairline)] px-6 sm:px-10 py-6 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
         <div className="flex flex-col sm:flex-row sm:items-center gap-2 sm:gap-4 font-mono text-xs text-[var(--ink-secondary)]">
           <span>
             &copy; {currentYear} {HERO_DATA.name}

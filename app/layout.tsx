@@ -1,12 +1,12 @@
 import type { Metadata } from "next";
-import { DM_Mono, Instrument_Sans, Inter } from "next/font/google";
+import { DM_Mono, Instrument_Sans, Inter, Space_Mono } from "next/font/google";
 import { ThemeProvider } from "@/components/theme/ThemeProvider";
 import { getThemeInitScript } from "@/components/theme/theme-script";
 import "../styles/globals.css";
 
 const instrumentSans = Instrument_Sans({
   subsets: ["latin"],
-  weight: ["400", "500", "600"],
+  weight: ["400", "500"],
   variable: "--font-display",
   display: "swap",
 });
@@ -17,10 +17,17 @@ const inter = Inter({
   display: "swap",
 });
 
+const spaceMono = Space_Mono({
+  subsets: ["latin"],
+  weight: ["400", "700"],
+  variable: "--font-mono",
+  display: "swap",
+});
+
 const dmMono = DM_Mono({
   subsets: ["latin"],
   weight: ["400", "500"],
-  variable: "--font-mono",
+  variable: "--font-code",
   display: "swap",
 });
 
@@ -42,7 +49,7 @@ export default function RootLayout({
     <html
       lang="en"
       suppressHydrationWarning
-      className={`${instrumentSans.variable} ${inter.variable} ${dmMono.variable}`}
+      className={`${instrumentSans.variable} ${inter.variable} ${spaceMono.variable} ${dmMono.variable}`}
     >
       <head>
         <script
