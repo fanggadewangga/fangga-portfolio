@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useEffect, useState } from "react";
+import React, { useEffect, useRef, useState } from "react";
 import { Menu, X } from "lucide-react";
 import { PixelChevron, PixelFMark } from "@/components/layout/PixelMotifs";
 
@@ -12,9 +12,41 @@ const NAV_ITEMS = [
 
 export function SiteNavbar() {
   const [open, setOpen] = useState(false);
+  const [visible, setVisible] = useState(true);
+  const [scrolled, setScrolled] = useState(false);
+  const [progress, setProgress] = useState(0);
+  const lastScrollY = useRef(0);
+
+  useEffect(() => {
+    const handleScroll = () => {
+      const currentY = window.scrollY;
+      const delta = currentY - lastScrollY.current;
+      const docHeight =
+        document.documentElement.scrollHeight - window.innerHeight;
+      const nextProgress =
+        docHeight > 0 ? Math.min(1, Math.max(0, currentY / docHeight)) : 0;
+
+      setProgress(nextProgress);
+      setScrolled(currentY > 16);
+
+      if (open || currentY <= 64) {
+        setVisible(true);
+      } else if (delta > 8 && currentY > 96) {
+        setVisible(false);
+      } else if (delta < -6) {
+        setVisible(true);
+      }
+
+      lastScrollY.current = currentY;
+    };
+
+    window.addEventListener("scroll", handleScroll, { passive: true });
+    return () => window.removeEventListener("scroll", handleScroll);
+  }, [open]);
 
   useEffect(() => {
     if (!open) return;
+    setVisible(true);
     const handleKeyDown = (event: KeyboardEvent) => {
       if (event.key === "Escape") {
         setOpen(false);
@@ -27,7 +59,20 @@ export function SiteNavbar() {
   const closeMenu = () => setOpen(false);
 
   return (
-    <header className="sticky top-0 z-50 h-12 w-full bg-[var(--surface-secondary)] border-b border-[var(--border-hairline)]">
+    <header
+      data-nav-visible={visible ? "true" : "false"}
+      data-nav-scrolled={scrolled ? "true" : "false"}
+      onFocus={() => setVisible(true)}
+      className={`sticky top-0 z-50 h-12 w-full bg-[var(--surface-secondary)] border-b transition-all duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] motion-reduce:transition-none ${
+        scrolled
+          ? "border-[var(--border-secondary)]"
+          : "border-[var(--border-hairline)]"
+      } ${
+        visible
+          ? "translate-y-0 opacity-100 pointer-events-auto"
+          : "-translate-y-full opacity-0 pointer-events-none"
+      }`}
+    >
       <div className="h-full w-full flex items-stretch justify-between">
         {/* Brand cell */}
         <a
@@ -61,10 +106,14 @@ export function SiteNavbar() {
         <div className="hidden lg:flex items-stretch">
           <a
             href="#contact"
-            className="flex items-center gap-2 px-5 lg:px-6 whitespace-nowrap shrink-0 text-[13px] font-medium bg-[var(--cta-bg)] text-[var(--cta-ink)] hover:opacity-90 transition-opacity focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-[var(--accent-orange)]"
+            className="group flex items-center gap-2 px-5 lg:px-6 whitespace-nowrap shrink-0 text-[13px] font-medium bg-[var(--cta-bg)] text-[var(--cta-ink)] hover:opacity-90 transition-opacity focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-[var(--accent-orange)]"
           >
             <span>Get in touch</span>
-            <PixelChevron direction="right" size={10} />
+            <PixelChevron
+              direction="right"
+              size={10}
+              className="transition-transform duration-200 group-hover:translate-x-0.5"
+            />
           </a>
         </div>
 
@@ -85,12 +134,24 @@ export function SiteNavbar() {
         </button>
       </div>
 
-      {/* Mobile hairline drawer */}
+      {/* Subtle Mistral warm orange scroll-progress hairline */}
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute bottom-0 left-0 right-0 h-[2px] overflow-hidden"
+      >
+        <div
+          data-testid="navbar-scroll-progress"
+          className="h-full w-full origin-left bg-[var(--accent-orange)] transition-transform duration-150 ease-out motion-reduce:transition-none"
+          style={{ transform: `scaleX(${progress})` }}
+        />
+      </div>
+
+      {/* Mobile hairline drawer with smooth visibility transition */}
       {open && (
         <nav
           id="mobile-nav-drawer"
           aria-label="Mobile navigation"
-          className="lg:hidden absolute top-full left-0 right-0 w-full bg-[var(--surface-secondary)] border-b border-[var(--border-hairline)] divide-y divide-[var(--border-hairline)]"
+          className="nav-drawer-reveal lg:hidden absolute top-full left-0 right-0 w-full bg-[var(--surface-secondary)] border-b border-[var(--border-hairline)] divide-y divide-[var(--border-hairline)]"
         >
           {NAV_ITEMS.map((item) => (
             <a

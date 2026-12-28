@@ -257,6 +257,21 @@
   animation: hero-claw-right 4.8s ease-in-out infinite;
 }
 
+@keyframes nav-drawer-reveal {
+  0% {
+    opacity: 0;
+    transform: translateY(-6px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.nav-drawer-reveal {
+  animation: nav-drawer-reveal 0.2s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
 .pixel-bob-step {
   animation: pixel-bob 1.2s steps(2, end) infinite;
 }
@@ -327,6 +342,7 @@
   .hero-crane-cable,
   .hero-claw-left,
   .hero-claw-right,
+  .nav-drawer-reveal,
   .trust-marquee-track,
   .group:hover .download-arrow-bounce,
   .group:focus-visible .download-arrow-bounce {

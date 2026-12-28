@@ -113,6 +113,28 @@ describe("Task 3: Mistral Architectural Primitives, Navbar, Hero, Trust Marquee 
       fireEvent.click(toggleBtn);
       expect(toggleBtn).toHaveAttribute("aria-expanded", "false");
     });
+
+    it("hides smoothly on scroll down and reveals on scroll up with progress hairline", () => {
+      const { container } = render(<SiteNavbar />);
+      const header = container.querySelector("header");
+      expect(header).toHaveAttribute("data-nav-visible", "true");
+      expect(screen.getByTestId("navbar-scroll-progress")).toBeInTheDocument();
+
+      // Scroll down past threshold -> hides
+      Object.defineProperty(window, "scrollY", { value: 240, writable: true, configurable: true });
+      fireEvent.scroll(window);
+      expect(header).toHaveAttribute("data-nav-visible", "false");
+      expect(header?.className).toContain("-translate-y-full");
+
+      // Scroll up -> reveals smoothly
+      Object.defineProperty(window, "scrollY", { value: 180, writable: true, configurable: true });
+      fireEvent.scroll(window);
+      expect(header).toHaveAttribute("data-nav-visible", "true");
+      expect(header?.className).toContain("translate-y-0");
+
+      // Reset scrollY
+      Object.defineProperty(window, "scrollY", { value: 0, writable: true, configurable: true });
+    });
   });
 
   describe("HeroSection", () => {
