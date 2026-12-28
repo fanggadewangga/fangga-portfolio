@@ -137,7 +137,9 @@ function MuslimPathScreen() {
             {[40, 75, 55, 100, 65, 85, 45, 70, 90, 50].map((h, i) => (
               <span
                 key={i}
-                className="flex-1 bg-[#ff8204]"
+                className={`flex-1 bg-[#ff8204] ${
+                  i % 2 === 0 ? "pixel-pulse-step" : "pixel-pulse-step-delay"
+                }`}
                 style={{ height: `${h}%` }}
               />
             ))}
@@ -161,7 +163,11 @@ function KachimenScreen() {
       {/* AI Interview Video Frame */}
       <div className="relative p-3 rounded-[6px] bg-[#111827] border border-[#273449]">
         <div className="flex items-center justify-between font-mono text-[9px] uppercase tracking-wider">
-          <span className="inline-flex items-center gap-1 text-[#fafaf4]">
+          <span className="inline-flex items-center gap-1.5 text-[#fafaf4]">
+            <span
+              aria-hidden="true"
+              className="w-1.5 h-1.5 bg-[#fa500f] pixel-blink-step"
+            />
             <Video className="w-3 h-3 text-[#fa500f]" aria-hidden="true" />
             REC · 01:24
           </span>
@@ -203,11 +209,16 @@ function KachimenScreen() {
               <span>{bar.label}</span>
               <span className="text-[#fafaf4]">{bar.value}</span>
             </div>
-            <div className="mt-1 h-1.5 w-full bg-[#27272b]">
+            <div className="mt-1 h-1.5 w-full bg-[#27272b] overflow-hidden">
               <div
-                className="h-full"
+                className="h-full relative"
                 style={{ width: `${bar.pct}%`, backgroundColor: bar.color }}
-              />
+              >
+                <span
+                  aria-hidden="true"
+                  className="absolute right-0 top-0 bottom-0 w-1 bg-[#fafaf4] pixel-pulse-step"
+                />
+              </div>
             </div>
           </div>
         ))}
@@ -229,10 +240,16 @@ function KokoroSensorScreen() {
       <div className="p-3 rounded-[6px] bg-[#151524] border border-[#31313a]">
         <div className="flex items-center justify-between font-mono text-[9px] uppercase tracking-wider text-[#e4e4e7]">
           <span className="inline-flex items-center gap-1">
-            <Radio className="w-3 h-3 text-[#ff8204]" aria-hidden="true" />
+            <Radio className="w-3 h-3 text-[#ff8204] pixel-pulse-step" aria-hidden="true" />
             FACS 30 FPS
           </span>
-          <span className="text-[#ffaf01]">LIVE STREAM</span>
+          <span className="inline-flex items-center gap-1.5 text-[#ffaf01]">
+            <span
+              aria-hidden="true"
+              className="w-1.5 h-1.5 bg-[#ffaf01] pixel-blink-step"
+            />
+            <span>LIVE STREAM</span>
+          </span>
         </div>
 
         <div className="mt-2.5 flex items-center justify-center py-2 bg-[#101013] rounded-[4px] border border-[#27272b]">
@@ -243,6 +260,16 @@ function KokoroSensorScreen() {
             fill="none"
             aria-hidden="true"
           >
+            {/* Subtle pulsing FACS boundary ring */}
+            <circle
+              cx="54"
+              cy="34"
+              r="30"
+              stroke="#fa500f"
+              strokeWidth="0.75"
+              strokeDasharray="3 3"
+              className="arc-vertex-pulse"
+            />
             {/* Subtle mesh lines */}
             <path
               d="M54 8 L76 20 L80 42 L66 58 L42 58 L28 42 L32 20 Z"
@@ -277,6 +304,13 @@ function KokoroSensorScreen() {
                 width="3"
                 height="3"
                 fill={idx % 3 === 0 ? "#fa500f" : "#ffaf01"}
+                className={
+                  idx % 3 === 0
+                    ? "pixel-pulse-step"
+                    : idx % 3 === 1
+                    ? "pixel-pulse-step-delay"
+                    : undefined
+                }
               />
             ))}
           </svg>
@@ -314,7 +348,13 @@ function QlolaScreen() {
             <ShieldCheck className="w-3 h-3 text-[#ffaf01]" aria-hidden="true" />
             TOTP SOFT TOKEN
           </span>
-          <span className="text-[#fec63a]">24s</span>
+          <span className="inline-flex items-center gap-1 text-[#fec63a]">
+            <span
+              aria-hidden="true"
+              className="w-1.5 h-1.5 bg-[#fec63a] pixel-blink-step"
+            />
+            <span>24s</span>
+          </span>
         </div>
         <div className="mt-2 font-mono text-xl font-medium tracking-[0.22em] text-[#fafaf4]">
           482 917
@@ -393,8 +433,12 @@ function DeviceVisual({ app }: { app: ShippedApp }) {
 
             {/* Screen Header */}
             <div className="mb-3">
-              <span className="inline-block px-1.5 py-0.5 rounded-[4px] bg-[#27272b] font-mono text-[9px] uppercase tracking-wider text-[#fec63a]">
-                {spec.statusBadge}
+              <span className="inline-flex items-center gap-1.5 px-1.5 py-0.5 rounded-[4px] bg-[#27272b] font-mono text-[9px] uppercase tracking-wider text-[#fec63a]">
+                <span
+                  aria-hidden="true"
+                  className="w-1.5 h-1.5 shrink-0 bg-[#ffaf01] pixel-blink-step"
+                />
+                <span>{spec.statusBadge}</span>
               </span>
               <p className="mt-1.5 font-display text-sm font-medium text-[#fafaf4]">
                 {spec.screenTitle}
@@ -531,8 +575,14 @@ function SchematicVisual({ app }: { app: ShippedApp }) {
           <div className="flex flex-wrap items-center gap-2">
             {spec.dataFlow.map((step, idx) => (
               <React.Fragment key={step}>
-                <span className="px-2.5 py-1.5 border border-[var(--border-secondary)] bg-[var(--surface-secondary)] font-mono text-[11px] text-[var(--ink-primary)]">
-                  {step}
+                <span className="inline-flex items-center gap-1.5 px-2.5 py-1.5 border border-[var(--border-secondary)] bg-[var(--surface-secondary)] font-mono text-[11px] text-[var(--ink-primary)]">
+                  <span
+                    aria-hidden="true"
+                    className={`w-1.5 h-1.5 shrink-0 bg-[var(--accent-orange)] ${
+                      idx % 2 === 0 ? "pixel-pulse-step" : "pixel-pulse-step-delay"
+                    }`}
+                  />
+                  <span>{step}</span>
                 </span>
                 {idx < spec.dataFlow.length - 1 && (
                   <ArrowRight

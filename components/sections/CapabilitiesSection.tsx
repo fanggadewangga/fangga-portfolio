@@ -1,5 +1,6 @@
 import React from "react";
 import { CAPABILITY_GROUPS } from "@/data/portfolio";
+import { RevealBand, RevealItem } from "@/components/motion/MistralMotion";
 
 export function CapabilitiesSection() {
   return (
@@ -9,14 +10,14 @@ export function CapabilitiesSection() {
     >
       {/* Editorial Header Band */}
       <div className="border-b border-[var(--border-hairline)]">
-        <div className="mx-auto max-w-7xl px-6 sm:px-10 py-14 sm:py-16">
+        <RevealBand className="mx-auto max-w-7xl px-6 sm:px-10 py-14 sm:py-16">
           <p className="font-mono text-xs uppercase tracking-widest text-[var(--ink-muted)]">
             ENGINEERING CAPABILITIES
           </p>
           <h2 className="mt-3 font-display font-medium tracking-[-0.01em] text-[28px] md:text-[44px] leading-[1.1] text-[var(--ink-primary)] max-w-3xl">
             Full-lifecycle mobile engineering from architecture to release.
           </h2>
-        </div>
+        </RevealBand>
       </div>
 
       {/* 3-Column 1px Architectural Hairline Grid */}
@@ -24,9 +25,10 @@ export function CapabilitiesSection() {
         data-testid="capabilities-grid"
         className="mx-auto max-w-7xl grid grid-cols-1 md:grid-cols-3 divide-y md:divide-y-0 md:divide-x divide-[var(--border-hairline)]"
       >
-        {CAPABILITY_GROUPS.map((group) => (
-          <div
+        {CAPABILITY_GROUPS.map((group, groupIdx) => (
+          <RevealItem
             key={group.id}
+            delay={groupIdx * 0.08}
             data-testid="capability-column"
             className="flex flex-col bg-[var(--surface-primary)]"
           >
@@ -56,7 +58,7 @@ export function CapabilitiesSection() {
               {group.items.map((item, idx) => (
                 <li
                   key={item}
-                  className="px-6 sm:px-8 py-3.5 flex items-center justify-between gap-4 text-sm text-[var(--ink-primary)]"
+                  className="px-6 sm:px-8 py-3.5 flex items-center justify-between gap-4 text-sm text-[var(--ink-primary)] hover:bg-[var(--surface-secondary)] transition-colors"
                 >
                   <span className="font-medium">{item}</span>
                   <span className="font-mono text-[11px] text-[var(--ink-muted)] shrink-0">
@@ -65,7 +67,7 @@ export function CapabilitiesSection() {
                 </li>
               ))}
             </ul>
-          </div>
+          </RevealItem>
         ))}
       </div>
     </section>

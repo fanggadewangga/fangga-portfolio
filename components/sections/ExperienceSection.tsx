@@ -1,9 +1,11 @@
 "use client";
 
 import React, { useRef, useState } from "react";
+import { motion } from "framer-motion";
 import { ArrowUpRight } from "lucide-react";
 import { EXPERIENCES } from "@/data/portfolio";
 import { PixelChevron } from "@/components/layout/PixelMotifs";
+import { PanelTransition, RevealBand } from "@/components/motion/MistralMotion";
 import type { ExperienceItem } from "@/types";
 
 function getExternalLinkLabel(exp: ExperienceItem): string {
@@ -52,7 +54,7 @@ export function ExperienceSection() {
     >
       {/* Editorial Header Band */}
       <div className="border-b border-[var(--border-hairline)]">
-        <div className="mx-auto max-w-7xl px-6 sm:px-10 py-14 sm:py-16">
+        <RevealBand className="mx-auto max-w-7xl px-6 sm:px-10 py-14 sm:py-16">
           <p className="font-mono text-xs uppercase tracking-widest text-[var(--ink-muted)]">
             WORK EXPERIENCE
           </p>
@@ -60,11 +62,14 @@ export function ExperienceSection() {
             Production engineering across enterprise banking &amp; international
             teams.
           </h2>
-        </div>
+        </RevealBand>
       </div>
 
       {/* 2-Column Architectural 1px-Hairline Layout */}
-      <div className="mx-auto max-w-7xl grid grid-cols-1 lg:grid-cols-12">
+      <RevealBand
+        delay={0.06}
+        className="mx-auto max-w-7xl grid grid-cols-1 lg:grid-cols-12"
+      >
         {/* Left Vertical Tab Rail (Full-height border rail with sticky inner tablist) */}
         <aside className="lg:col-span-4 lg:border-r lg:border-[var(--border-hairline)] bg-[var(--surface-primary)]">
           <div
@@ -95,12 +100,23 @@ export function ExperienceSection() {
                   }`}
                 >
                   {/* Active warm orange indicator bar */}
-                  <span
-                    aria-hidden="true"
-                    className={`absolute left-0 right-0 bottom-0 h-[2px] lg:top-0 lg:bottom-0 lg:right-auto lg:w-[2px] lg:h-auto transition-colors ${
-                      isActive ? "bg-[var(--accent-orange)]" : "bg-transparent"
-                    }`}
-                  />
+                  {isActive ? (
+                    <motion.span
+                      layoutId="experience-rail-indicator"
+                      aria-hidden="true"
+                      className="absolute left-0 right-0 bottom-0 h-[2px] lg:top-0 lg:bottom-0 lg:right-auto lg:w-[2px] lg:h-auto bg-[var(--accent-orange)]"
+                      transition={{
+                        type: "spring",
+                        stiffness: 420,
+                        damping: 32,
+                      }}
+                    />
+                  ) : (
+                    <span
+                      aria-hidden="true"
+                      className="absolute left-0 right-0 bottom-0 h-[2px] lg:top-0 lg:bottom-0 lg:right-auto lg:w-[2px] lg:h-auto bg-transparent"
+                    />
+                  )}
 
                   <div className="flex items-start gap-3.5">
                     {/* High-contrast fixed light logo plate */}
@@ -149,9 +165,10 @@ export function ExperienceSection() {
           id={`exp-panel-${activeExp.id}`}
           role="tabpanel"
           aria-labelledby={`exp-tab-${activeExp.id}`}
-          className="lg:col-span-8 p-6 sm:p-10 space-y-8 bg-[var(--surface-primary)]"
+          className="lg:col-span-8 p-6 sm:p-10 bg-[var(--surface-primary)]"
         >
-          {/* Company Header */}
+          <PanelTransition transitionKey={activeExp.id} className="space-y-8">
+            {/* Company Header */}
           <div className="flex flex-col sm:flex-row sm:items-start justify-between gap-5 pb-6 border-b border-[var(--border-hairline)]">
             <div className="flex items-start gap-4">
               <div
@@ -196,10 +213,13 @@ export function ExperienceSection() {
                 href={activeExp.url}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center gap-2 px-4 py-2.5 rounded-[6px] bg-[var(--cta-bg)] text-[var(--cta-ink)] text-sm font-medium hover:opacity-90 transition-opacity shrink-0 self-start focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:ring-offset-[var(--surface-primary)] focus-visible:ring-[var(--accent-orange)]"
+                className="group inline-flex items-center gap-2 px-4 py-2.5 rounded-[6px] bg-[var(--cta-bg)] text-[var(--cta-ink)] text-sm font-medium hover:opacity-90 transition-opacity shrink-0 self-start focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:ring-offset-[var(--surface-primary)] focus-visible:ring-[var(--accent-orange)]"
               >
                 <span>{getExternalLinkLabel(activeExp)}</span>
-                <ArrowUpRight className="w-4 h-4" aria-hidden="true" />
+                <ArrowUpRight
+                  className="w-4 h-4 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
+                  aria-hidden="true"
+                />
               </a>
             )}
           </div>
@@ -269,8 +289,9 @@ export function ExperienceSection() {
               ))}
             </div>
           </div>
+          </PanelTransition>
         </div>
-      </div>
+      </RevealBand>
     </section>
   );
 }

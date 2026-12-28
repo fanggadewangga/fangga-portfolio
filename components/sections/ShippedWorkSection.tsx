@@ -1,10 +1,12 @@
 "use client";
 
 import React, { useRef, useState } from "react";
+import { motion } from "framer-motion";
 import { ArrowUpRight, Lock } from "lucide-react";
 import { SHIPPED_APPS } from "@/data/portfolio";
 import { PixelChevron } from "@/components/layout/PixelMotifs";
 import { AppVisualFrame } from "@/components/sections/AppVisualFrame";
+import { PanelTransition, RevealBand } from "@/components/motion/MistralMotion";
 
 export function ShippedWorkSection() {
   const [activeId, setActiveId] = useState<string>(SHIPPED_APPS[0].id);
@@ -44,18 +46,21 @@ export function ShippedWorkSection() {
     >
       {/* Top Editorial Header Band */}
       <div className="border-b border-[var(--border-hairline)]">
-        <div className="mx-auto max-w-7xl px-6 sm:px-10 py-14 sm:py-16">
+        <RevealBand className="mx-auto max-w-7xl px-6 sm:px-10 py-14 sm:py-16">
           <p className="font-mono text-xs uppercase tracking-widest text-[var(--ink-muted)]">
             SHIPPED PRODUCTION APPS
           </p>
           <h2 className="mt-3 font-display font-medium tracking-[-0.01em] text-[28px] md:text-[44px] leading-[1.1] text-[var(--ink-primary)] max-w-3xl">
             Production apps shipped across Indonesia &amp; Japan.
           </h2>
-        </div>
+        </RevealBand>
       </div>
 
       {/* 2-Column Architectural Grid */}
-      <div className="mx-auto max-w-7xl grid grid-cols-1 lg:grid-cols-12">
+      <RevealBand
+        delay={0.06}
+        className="mx-auto max-w-7xl grid grid-cols-1 lg:grid-cols-12"
+      >
         {/* Left Column: Full-Height Border Rail with Sticky Inner Tablist */}
         <aside className="lg:col-span-4 lg:border-r lg:border-[var(--border-hairline)] bg-[var(--surface-primary)]">
           <div
@@ -87,14 +92,25 @@ export function ShippedWorkSection() {
                 >
                   <div className="flex items-center justify-between gap-3">
                     <div className="flex items-center gap-2.5 min-w-0">
-                      <span
-                        aria-hidden="true"
-                        className={`w-2 h-2 shrink-0 ${
-                          isActive
-                            ? "bg-[var(--accent-orange)]"
-                            : "bg-[var(--border-secondary)] group-hover:bg-[var(--ink-muted)]"
-                        }`}
-                      />
+                      <span className="relative w-2 h-2 shrink-0 flex items-center justify-center">
+                        {isActive ? (
+                          <motion.span
+                            layoutId="work-rail-indicator"
+                            aria-hidden="true"
+                            className="w-2 h-2 bg-[var(--accent-orange)]"
+                            transition={{
+                              type: "spring",
+                              stiffness: 420,
+                              damping: 32,
+                            }}
+                          />
+                        ) : (
+                          <span
+                            aria-hidden="true"
+                            className="w-2 h-2 bg-[var(--border-secondary)] group-hover:bg-[var(--ink-muted)] transition-colors"
+                          />
+                        )}
+                      </span>
                       <span className="font-mono text-xs text-[var(--ink-secondary)]">
                         {app.index}
                       </span>
@@ -126,9 +142,10 @@ export function ShippedWorkSection() {
           id={`app-panel-${activeApp.id}`}
           role="tabpanel"
           aria-labelledby={`app-tab-${activeApp.id}`}
-          className="lg:col-span-8 p-6 sm:p-10 space-y-8 bg-[var(--surface-primary)]"
+          className="lg:col-span-8 p-6 sm:p-10 bg-[var(--surface-primary)]"
         >
-          {/* Top Metadata Strip */}
+          <PanelTransition transitionKey={activeApp.id} className="space-y-8">
+            {/* Top Metadata Strip */}
           <div className="space-y-4">
             <div className="flex flex-wrap items-center gap-2 font-mono text-[11px] uppercase tracking-wider">
               <span className="px-2 py-0.5 rounded-[4px] bg-[var(--surface-secondary)] border border-[var(--border-hairline)] text-[var(--ink-primary)]">
@@ -202,10 +219,13 @@ export function ShippedWorkSection() {
                     href={link.url}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="inline-flex items-center gap-2 px-4 py-2.5 rounded-[6px] bg-[var(--cta-bg)] text-[var(--cta-ink)] text-sm font-medium hover:opacity-90 transition-opacity focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:ring-offset-[var(--surface-primary)] focus-visible:ring-[var(--accent-orange)]"
+                    className="group inline-flex items-center gap-2 px-4 py-2.5 rounded-[6px] bg-[var(--cta-bg)] text-[var(--cta-ink)] text-sm font-medium hover:opacity-90 transition-opacity focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:ring-offset-[var(--surface-primary)] focus-visible:ring-[var(--accent-orange)]"
                   >
                     <span>{link.label}</span>
-                    <ArrowUpRight className="w-4 h-4" aria-hidden="true" />
+                    <ArrowUpRight
+                      className="w-4 h-4 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
+                      aria-hidden="true"
+                    />
                   </a>
                 ))}
               </div>
@@ -222,8 +242,9 @@ export function ShippedWorkSection() {
               </div>
             )}
           </div>
+          </PanelTransition>
         </div>
-      </div>
+      </RevealBand>
     </section>
   );
 }

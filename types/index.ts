@@ -146,6 +146,7 @@ export interface OpenSourceAwardItem {
     title: string;
     subtitle: string;
     description: string;
+    highlights?: string[];
     stack: string[];
     url?: string;
     linkLabel?: string;

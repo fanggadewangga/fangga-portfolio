@@ -1,5 +1,5 @@
 import React from "react";
-import { ArrowUpRight, Download, Mail } from "lucide-react";
+import { ArrowUpRight, Mail } from "lucide-react";
 import {
   HERO_DATA,
   RESUME_URL,
@@ -10,6 +10,10 @@ import { DraftingArc, PixelFMark } from "@/components/layout/PixelMotifs";
 import { PixelFooterCompassSprite } from "@/components/layout/PixelSprites";
 import { SunsetBand } from "@/components/layout/SunsetBand";
 import { ThemeToggle } from "@/components/theme/ThemeToggle";
+import {
+  AnimatedDownloadArrow,
+  RevealBand,
+} from "@/components/motion/MistralMotion";
 
 const FOOTER_NAV_LINKS = [
   { label: "Home", href: "#home" },
@@ -47,7 +51,7 @@ export function SiteFooter() {
           className="hidden md:block pointer-events-none select-none absolute top-0 right-0"
         />
 
-        <div className="relative z-10 mx-auto max-w-7xl px-6 sm:px-10 py-16 sm:py-20">
+        <RevealBand className="relative z-10 mx-auto max-w-7xl px-6 sm:px-10 py-16 sm:py-20">
           <p className="font-mono text-xs uppercase tracking-widest text-[var(--ink-muted)]">
             GET IN TOUCH
           </p>
@@ -55,8 +59,7 @@ export function SiteFooter() {
             Let&apos;s build something reliable together.
           </h2>
           <p className="mt-4 text-sm sm:text-base text-[var(--ink-secondary)] max-w-2xl">
-            {HERO_DATA.availability} — reach out directly by email or connect
-            via GitHub and LinkedIn.
+            {HERO_DATA.availability}.
           </p>
 
           <div className="mt-8 flex flex-wrap items-center gap-3">
@@ -72,9 +75,9 @@ export function SiteFooter() {
               href={RESUME_URL}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center gap-2 px-5 py-2.5 rounded-[6px] border border-[var(--border-secondary)] bg-[var(--surface-primary)] text-[var(--ink-primary)] hover:bg-[var(--surface-secondary)] text-sm font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:ring-offset-[var(--surface-primary)] focus-visible:ring-[var(--accent-orange)]"
+              className="group inline-flex items-center gap-2 px-5 py-2.5 rounded-[6px] border border-[var(--border-secondary)] bg-[var(--surface-primary)] text-[var(--ink-primary)] hover:bg-[var(--surface-secondary)] text-sm font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:ring-offset-[var(--surface-primary)] focus-visible:ring-[var(--accent-orange)]"
             >
-              <Download className="w-4 h-4" aria-hidden="true" />
+              <AnimatedDownloadArrow />
               <span>Download Resume PDF</span>
             </a>
 
@@ -82,23 +85,29 @@ export function SiteFooter() {
               href={githubLink}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-[6px] border border-[var(--border-hairline)] bg-[var(--surface-cream)] text-[var(--ink-primary)] hover:border-[var(--border-secondary)] hover:bg-[var(--surface-secondary)] text-sm font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:ring-offset-[var(--surface-primary)] focus-visible:ring-[var(--accent-orange)]"
+              className="group inline-flex items-center gap-1.5 px-4 py-2.5 rounded-[6px] border border-[var(--border-hairline)] bg-[var(--surface-cream)] text-[var(--ink-primary)] hover:border-[var(--border-secondary)] hover:bg-[var(--surface-secondary)] text-sm font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:ring-offset-[var(--surface-primary)] focus-visible:ring-[var(--accent-orange)]"
             >
               <span>GitHub</span>
-              <ArrowUpRight className="w-4 h-4" aria-hidden="true" />
+              <ArrowUpRight
+                className="w-4 h-4 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
+                aria-hidden="true"
+              />
             </a>
 
             <a
               href={linkedinLink}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-[6px] border border-[var(--border-hairline)] bg-[var(--surface-cream)] text-[var(--ink-primary)] hover:border-[var(--border-secondary)] hover:bg-[var(--surface-secondary)] text-sm font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:ring-offset-[var(--surface-primary)] focus-visible:ring-[var(--accent-orange)]"
+              className="group inline-flex items-center gap-1.5 px-4 py-2.5 rounded-[6px] border border-[var(--border-hairline)] bg-[var(--surface-cream)] text-[var(--ink-primary)] hover:border-[var(--border-secondary)] hover:bg-[var(--surface-secondary)] text-sm font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:ring-offset-[var(--surface-primary)] focus-visible:ring-[var(--accent-orange)]"
             >
               <span>LinkedIn</span>
-              <ArrowUpRight className="w-4 h-4" aria-hidden="true" />
+              <ArrowUpRight
+                className="w-4 h-4 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
+                aria-hidden="true"
+              />
             </a>
           </div>
-        </div>
+        </RevealBand>
       </div>
 
       {/* 3-Column 1px-Divided Link Directory */}

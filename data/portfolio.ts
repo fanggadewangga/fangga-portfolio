@@ -94,16 +94,16 @@ export const SHIPPED_APPS: ShippedApp[] = [
     id: "muslimpath",
     index: "01",
     name: "MuslimPath",
-    subtitle: "Daily Muslim companion with Quran audio, prayer schedule & Qibla",
+    subtitle: "Quran audio, prayer schedule & Qibla companion",
     marketTag: "ID · CONSUMER",
     role: "Indie / End-to-End Mobile Engineer",
     organization: "Independent Release",
     summary:
-      "End-to-end consumer Android application published on Google Play, engineered for fast offline Quran reading, synchronized audio playback, location-aware prayer schedules, Qibla compass calibration, and reliable daily notification reminders.",
+      "Consumer Android app on Google Play for offline Quran reading, synced audio, GPS prayer times, and Qibla compass.",
     highlights: [
-      "Built full Quran reading & audio streaming experience with offline caching and bookmark persistence.",
-      "Implemented GPS-based prayer time calculation, Qibla compass sensor fusion, and exact-alarm daily reminders.",
-      "Owned architecture, UI craft, Play Store release signing, and production crash monitoring end-to-end.",
+      "Built offline-first Quran reading, synced audio streaming, and persistent bookmarks.",
+      "Engineered GPS prayer calculation, Qibla sensor fusion, and exact-alarm reminders.",
+      "Owned end-to-end architecture, Compose UI, Play Store signing, and crash monitoring.",
     ],
     stack: ["Kotlin", "Jetpack Compose", "WorkManager", "Location & Sensors"],
     visualMode: "device",
@@ -120,7 +120,7 @@ export const SHIPPED_APPS: ShippedApp[] = [
       features: [
         "Quran Audio & Reading",
         "GPS Prayer Schedules",
-        "Sensor-Fused Qibla Compass",
+        "Qibla Compass Fusion",
         "Exact-Alarm Reminders",
       ],
     },
@@ -136,16 +136,16 @@ export const SHIPPED_APPS: ShippedApp[] = [
     id: "kachimen",
     index: "02",
     name: "Kachimen (KCM)",
-    subtitle: "AI interview coaching & selection video analysis for Japan",
+    subtitle: "AI interview practice & selection video analysis for Japan",
     marketTag: "JP · AI / HR-TECH",
     role: "Android Engineer",
     organization: "Fata Organa Solusi × CAC",
     summary:
-      "Production Android application live in the Japanese HR-Tech market, enabling job candidates to practice interviews and submit selection videos analyzed with AI facial expression and voice emotion telemetry.",
+      "Japanese HR-Tech Android app analyzing candidate interview videos with AI facial expression and voice emotion telemetry.",
     highlights: [
-      "Engineered stable video capture, upload resilience, and responsive interview playback flows in Kotlin.",
-      "Integrated facial expression and voice emotion analysis results into actionable candidate feedback screens.",
-      "Debugged device-specific camera/media edge cases across Japanese Android OEMs in dev and production.",
+      "Built resilient video capture, upload recovery, and interview playback flows in Kotlin.",
+      "Surfaced AI facial expression and voice emotion scores in candidate feedback screens.",
+      "Resolved camera and media edge cases across Japanese Android OEMs in production.",
     ],
     stack: ["Kotlin", "Android Camera & Media", "AI Video Analysis", "REST API"],
     visualMode: "device",
@@ -160,7 +160,7 @@ export const SHIPPED_APPS: ShippedApp[] = [
         { label: "Market", value: "jp.co.cac.kachimen" },
       ],
       features: [
-        "AI Facial Expression Feedback",
+        "AI Facial Feedback",
         "Voice Emotion Telemetry",
         "Selection Video Recording",
         "Japanese OEM Stability",
@@ -178,16 +178,16 @@ export const SHIPPED_APPS: ShippedApp[] = [
     id: "kokorosensor",
     index: "03",
     name: "KokoroSensor",
-    subtitle: "Real-time AI facial micro-expression & emotion sensing app",
+    subtitle: "Real-time AI facial micro-expression & emotion sensing",
     marketTag: "JP · AI / EMOTION-TECH",
     role: "Android Engineer",
     organization: "Fata Organa Solusi × CAC",
     summary:
-      "Emotion-sensing mobile application built for the Japanese market, running real-time camera and video frame pipelines to capture FACS facial micro-expressions and surface structured affective telemetry.",
+      "Japanese emotion-sensing Android app running real-time camera frame pipelines for FACS facial micro-expression telemetry.",
     highlights: [
-      "Implemented low-latency camera and video processing pipelines tuned for continuous frame analysis.",
-      "Built telemetry visualization flows for FACS-derived micro-expression and emotion signals.",
-      "Collaborated with Japanese product and QA teams to validate frame accuracy and release reliability.",
+      "Built low-latency camera and video pipelines for continuous frame analysis.",
+      "Visualized FACS micro-expression action units and live emotion state timelines.",
+      "Partnered with Japanese product and QA teams to verify frame accuracy.",
     ],
     stack: ["Kotlin", "CameraX / Media", "FACS Telemetry", "Clean Architecture"],
     visualMode: "device",
@@ -214,16 +214,16 @@ export const SHIPPED_APPS: ShippedApp[] = [
     id: "opelab",
     index: "04",
     name: "OpeLab (OPE職見Lab)",
-    subtitle: "Enterprise IT engineer mobile platform for Japanese operations",
+    subtitle: "Restricted enterprise Android platform for Japanese IT teams",
     marketTag: "JP · ENTERPRISE",
     role: "Android Engineer",
     organization: "Fata Organa Solusi × CAC",
     summary:
-      "Restricted-access enterprise Android application supporting business and IT engineering workflows in Japan. Built for strict authentication boundaries, deterministic state handling, and zero-downtime production releases.",
+      "Restricted-access Japanese enterprise Android app built for strict authentication boundaries, deterministic state, and zero-downtime releases.",
     highlights: [
-      "Delivered modular Kotlin feature layers aligned with enterprise security and restricted auth policies.",
-      "Maintained high release stability through structured QA cycles and production issue triage.",
-      "Engineered clean API integration boundaries with clear separation between auth, domain, and UI layers.",
+      "Delivered modular Kotlin features aligned with enterprise security and auth policies.",
+      "Separated auth, domain, and UI layers behind typed API integration contracts.",
+      "Maintained zero-downtime production stability across staged Japanese enterprise QA cycles.",
     ],
     stack: ["Kotlin", "Enterprise Auth", "Clean Architecture", "CI/CD Delivery"],
     visualMode: "schematic",
@@ -233,22 +233,22 @@ export const SHIPPED_APPS: ShippedApp[] = [
       modules: [
         {
           name: "Presentation & State",
-          role: "Deterministic UI states, form validation, and role-gated navigation",
+          role: "Deterministic UI states, validation, and role-gated navigation",
           layer: "client",
         },
         {
           name: "Restricted Auth Gate",
-          role: "Enterprise token lifecycle, session expiry guard, and encrypted local store",
+          role: "Token lifecycle, session expiry guard, and encrypted local store",
           layer: "security",
         },
         {
           name: "Domain & API Adapter",
-          role: "Typed service contracts, retry policies, and offline-safe error mapping",
+          role: "Typed service contracts, retries, and offline-safe error mapping",
           layer: "platform",
         },
         {
           name: "QA & Release Track",
-          role: "Staged dev/staging verification and stable Japanese enterprise rollouts",
+          role: "Staged dev/staging verification and enterprise rollouts",
           layer: "delivery",
         },
       ],
@@ -261,12 +261,12 @@ export const SHIPPED_APPS: ShippedApp[] = [
       constraints: [
         "Zero client UI screenshots published under enterprise NDA",
         "Strict session isolation & encrypted credential storage",
-        "Verified multi-environment staging before production promotion",
+        "Multi-environment staging verified before production promotion",
       ],
     },
     links: [],
     ndaNote:
-      "Visual preview rendered as an NDA-safe architectural schematic. No proprietary screens or internal client data are exposed.",
+      "NDA-safe architectural schematic. No proprietary client screens or internal data exposed.",
   },
   {
     id: "qlola",
@@ -277,11 +277,11 @@ export const SHIPPED_APPS: ShippedApp[] = [
     role: "Mobile Developer",
     organization: "Bank Rakyat Indonesia (BRI)",
     summary:
-      "Enterprise corporate banking companion for Bank Rakyat Indonesia, powering high-trust Mobile Approval workflows and Time-Based One-Time Password (TOTP) authentication across Android, Flutter, and iOS.",
+      "Corporate banking app for Bank Rakyat Indonesia powering Mobile Approval workflows and TOTP authentication across Android, Flutter, and iOS.",
     highlights: [
-      "Developed and maintained Mobile Approval features and TOTP cryptographic authentication flows.",
-      "Contributed across native Android (Kotlin), Flutter, and native iOS (Swift) codebases.",
-      "Managed dual-platform Android and iOS release pipelines alongside backend and QA teams.",
+      "Built corporate Mobile Approval workflows and TOTP cryptographic token authentication.",
+      "Shipped features across native Android (Kotlin), Flutter, and native iOS (Swift).",
+      "Managed dual-store Android and iOS release pipelines with backend and QA teams.",
     ],
     stack: ["Kotlin", "Flutter", "Swift (iOS)", "TOTP Auth", "Release Engineering"],
     visualMode: "device",
@@ -297,9 +297,9 @@ export const SHIPPED_APPS: ShippedApp[] = [
       ],
       features: [
         "Corporate Mobile Approval",
-        "TOTP Secure Authentication",
-        "Cross-Platform Native + Flutter",
-        "Dual-Store Release Pipeline",
+        "TOTP Secure Auth",
+        "Native + Flutter Core",
+        "Dual-Store Releases",
       ],
     },
     links: [
@@ -325,11 +325,11 @@ export const EXPERIENCES: ExperienceItem[] = [
     isCurrent: true,
     url: "https://play.google.com/store/apps/details?id=id.co.bri.biz.app.token",
     summary:
-      "Building and releasing QLola Mobile corporate banking approval and TOTP authentication across Android, Flutter, and iOS.",
+      "Engineering QLola Mobile corporate banking approvals and TOTP auth across Android, Flutter, and iOS.",
     highlights: [
-      "Developed and maintained QLola Mobile Approval workflows and Time-Based One-Time Password (TOTP) authentication.",
-      "Contributed across Android (Kotlin), Flutter, and iOS (Swift) platforms with backend and QA alignment.",
-      "Managed dual-platform production release processes and resolved critical dev/prod stability issues.",
+      "Built QLola Mobile Approval workflows and TOTP cryptographic authentication.",
+      "Contributed across Kotlin (Android), Flutter, and Swift (iOS) codebases.",
+      "Owned dual-platform Android and iOS releases and production stability fixes.",
     ],
     shippedProducts: ["QLola Mobile"],
     stack: ["Kotlin", "Flutter", "Swift", "TOTP Auth"],
@@ -346,11 +346,11 @@ export const EXPERIENCES: ExperienceItem[] = [
     isCurrent: true,
     url: "https://play.google.com/store/apps/details?id=jp.co.cac.kachimen",
     summary:
-      "Shipping production Android applications for the Japanese market in partnership with CAC, spanning AI interview coaching, emotion sensing, and enterprise operations.",
+      "Shipping production Android apps for Japan with CAC across AI HR-Tech, emotion sensing, and enterprise ops.",
     highlights: [
-      "Developed and maintained Kachimen (KCM), an AI interview practice and selection video analysis app live on Google Play Japan.",
-      "Engineered KokoroSensor real-time camera/video emotion-sensing features and FACS micro-expression telemetry flows.",
-      "Delivered OpeLab (OPE職見Lab), a restricted-access Japanese enterprise mobile application with strict release stability.",
+      "Built Kachimen (KCM) AI interview and video analysis app live on Google Play Japan.",
+      "Engineered KokoroSensor real-time camera pipelines and FACS micro-expression telemetry.",
+      "Delivered OpeLab (OPE職見Lab), a restricted Japanese enterprise app with strict release stability.",
     ],
     shippedProducts: ["Kachimen (KCM)", "KokoroSensor", "OpeLab (OPE職見Lab)"],
     stack: ["Kotlin", "Camera & Media", "Clean Architecture", "REST API"],
@@ -367,10 +367,10 @@ export const EXPERIENCES: ExperienceItem[] = [
     isCurrent: false,
     url: "https://www.linkedin.com/company/stealth-startup-community/",
     summary:
-      "Engineered core Android features and Firebase integrations for a Russian-market consumer dating app in an international team.",
+      "Built core Android features and Firebase flows for a Russian-market consumer dating app.",
     highlights: [
-      "Collaborated in English across engineers from India, Egypt, and Russia to ship core consumer features.",
-      "Translated high-fidelity product designs into clean Kotlin modules and reliable backend integrations.",
+      "Shipped Kotlin features with engineers across India, Egypt, and Russia.",
+      "Translated product specs into clean Kotlin modules and Firebase integrations.",
     ],
     stack: ["Kotlin", "Firebase", "REST API"],
   },
@@ -386,10 +386,10 @@ export const EXPERIENCES: ExperienceItem[] = [
     isCurrent: false,
     url: "https://otakkanan.co.id/",
     summary:
-      "Built internal and client mobile applications using Kotlin, Jetpack Compose, and Flutter with background work and deep linking.",
+      "Built internal and client mobile apps in Kotlin, Jetpack Compose, and Flutter.",
     highlights: [
-      "Implemented WorkManager background scheduling, push notifications, Firebase services, and app deep linking.",
-      "Delivered responsive UI across Jetpack Compose and Flutter codebases.",
+      "Implemented WorkManager scheduling, push notifications, Firebase, and deep linking.",
+      "Shipped responsive UI modules across Jetpack Compose and Flutter.",
     ],
     stack: ["Kotlin", "Jetpack Compose", "Flutter", "Dart", "Firebase"],
   },
@@ -405,10 +405,10 @@ export const EXPERIENCES: ExperienceItem[] = [
     isCurrent: false,
     url: "https://www.dopalearn.com/",
     summary:
-      "Developed the Dopalearn Android application in a global remote product team.",
+      "Developed the Dopalearn Android learning app with a global remote team.",
     highlights: [
-      "Translated wireframes and visual designs into responsive, maintainable Kotlin code.",
-      "Integrated Firebase services and optimized runtime performance for smooth learner engagement.",
+      "Built responsive, maintainable Kotlin screens from product wireframes.",
+      "Integrated Firebase services and tuned runtime performance for learner engagement.",
     ],
     shippedProducts: ["Dopalearn"],
     stack: ["Kotlin", "Firebase"],
@@ -421,7 +421,7 @@ export const CAPABILITY_GROUPS: CapabilityGroup[] = [
     index: "01",
     title: "Mobile & Cross-Platform",
     description:
-      "Native-grade mobile engineering across Android, iOS, and shared Kotlin Multiplatform cores.",
+      "Native Android & iOS engineering with shared Kotlin Multiplatform cores.",
     items: [
       "Kotlin",
       "Jetpack Compose",
@@ -436,7 +436,7 @@ export const CAPABILITY_GROUPS: CapabilityGroup[] = [
     index: "02",
     title: "Production & Architecture",
     description:
-      "Security-sensitive flows, real-time media pipelines, and repeatable multi-store release engineering.",
+      "Security-critical flows, real-time media pipelines, and dual-store release delivery.",
     items: [
       "Clean Architecture / MVI-MVVM",
       "TOTP & Auth Security",
@@ -451,7 +451,7 @@ export const CAPABILITY_GROUPS: CapabilityGroup[] = [
     index: "03",
     title: "Backend & Web Engineering",
     description:
-      "Full-stack Kotlin APIs, real-time cloud infrastructure, and typed TypeScript web interfaces.",
+      "Full-stack Kotlin APIs, cloud backends, and typed TypeScript web apps.",
     items: [
       "Ktor",
       "Firebase Ecosystem",
@@ -469,9 +469,13 @@ export const GO_DEEPER_ITEMS: OpenSourceAwardItem[] = [
     kind: "oss",
     badge: "KMP LIBRARY · OPEN SOURCE",
     title: "Volta",
-    subtitle: "Compose Multiplatform battery intelligence for 4 targets",
+    subtitle: "Compose Multiplatform battery telemetry for 4 targets",
     description:
-      "A lightweight Kotlin Multiplatform & Compose Multiplatform library exposing reactive battery level, charging state, and power-saving telemetry across Android, iOS, Desktop, and Web.",
+      "Reactive KMP library exposing battery level, charging state, and power-saving telemetry across Android, iOS, Desktop, and Web.",
+    highlights: [
+      "Unified Coroutines Flow API across 4 Compose targets.",
+      "Zero-boilerplate rememberVolta() hook for Compose UI.",
+    ],
     stack: ["Kotlin Multiplatform", "Compose Multiplatform", "Coroutines Flow"],
     url: "https://github.com/techie-labs/volta",
     linkLabel: "techie-labs/volta",
@@ -498,7 +502,11 @@ fun BatteryBanner(
     title: "Kameleoon",
     subtitle: "Production KMP & Compose Multiplatform library scaffold",
     description:
-      "Opinionated open-source template for publishing Kotlin Multiplatform libraries with Maven Central publishing, GitHub Actions CI/CD, Spotless formatting, and Detekt static analysis pre-wired.",
+      "Open-source KMP library template pre-wired with Maven Central publishing, GitHub Actions CI/CD, Spotless, and Detekt.",
+    highlights: [
+      "Automated Maven Central signing and CI verification pipeline.",
+      "Pre-configured Spotless formatting and Detekt static rules.",
+    ],
     stack: ["KMP", "Maven Publishing", "GitHub Actions", "Spotless & Detekt"],
     url: "https://github.com/techie-labs/kameleoon",
     linkLabel: "techie-labs/kameleoon",
@@ -517,9 +525,13 @@ fun BatteryBanner(
     kind: "award",
     badge: "3RD PLACE · GOOGLE HACKFEST",
     title: "Google HackFest",
-    subtitle: "Stuntion — Android stunting prevention & child nutrition app",
+    subtitle: "Stuntion — Android child nutrition & stunting prevention",
     description:
-      "Awarded 3rd Place at Google HackFest for Stuntion, an Android Jetpack Compose application backed by Ktor, PostgreSQL, and Firebase helping parents monitor child growth and prevent stunting.",
+      "3rd Place at Google HackFest for Stuntion, a Jetpack Compose app backed by Ktor, PostgreSQL, and Firebase.",
+    highlights: [
+      "Built full-stack Android + Ktor + PostgreSQL growth tracker.",
+      "Awarded 3rd Place among nationwide university teams.",
+    ],
     stack: ["Kotlin", "Jetpack Compose", "Ktor", "PostgreSQL", "Firebase"],
     url: "https://github.com/fanggadewangga/Stuntion",
     linkLabel: "View Stuntion Repo",
@@ -535,7 +547,7 @@ export const ARCHIVE_ITEMS: ArchiveItem[] = [
     title: "Stuntion: Stunting Prevention",
     category: "Mobile App",
     summary:
-      "Android stunting prevention and child nutrition companion supporting SDG 3 & 4 with Jetpack Compose, Firebase, Ktor, and PostgreSQL.",
+      "Android stunting prevention app with Jetpack Compose, Ktor, PostgreSQL, and Firebase.",
     stack: ["Kotlin", "Jetpack Compose", "Firebase", "Ktor", "PostgreSQL"],
     githubUrl: "https://github.com/fanggadewangga/Stuntion",
     repoStatus: "public",
@@ -546,7 +558,7 @@ export const ARCHIVE_ITEMS: ArchiveItem[] = [
     title: "Tangkis: Tangani Kekerasan Seksual",
     category: "Mobile App",
     summary:
-      "Safety and mental health Android app offering emergency contacts, reporting workflows, legal resources, and Google Maps support.",
+      "Safety and mental health Android app with emergency reporting and Google Maps.",
     stack: ["Kotlin", "Jetpack Compose", "Firebase", "Ktor", "Google Maps"],
     githubUrl: "https://github.com/fanggadewangga/Tangkis",
     repoStatus: "public",
@@ -557,7 +569,7 @@ export const ARCHIVE_ITEMS: ArchiveItem[] = [
     title: "Favorite Gadget",
     category: "Web App",
     summary:
-      "Pre-owned smartphone storefront built with Next.js SSR, TypeScript, Tailwind CSS, and MongoDB featuring filtered catalog search.",
+      "Pre-owned smartphone storefront with Next.js SSR, TypeScript, Tailwind, and MongoDB.",
     stack: ["Next.js", "TypeScript", "Tailwind CSS", "MongoDB"],
     githubUrl: "https://github.com/fanggadewangga/favorite-gadget",
     repoStatus: "public",
@@ -568,7 +580,7 @@ export const ARCHIVE_ITEMS: ArchiveItem[] = [
     title: "E-Wak",
     category: "Mobile App",
     summary:
-      "Fisheries education mobile platform built with Flutter, Firebase, and Google Maps for sustainable practices and safety protocols.",
+      "Fisheries education platform built with Flutter, Firebase, and Google Maps.",
     stack: ["Flutter", "Dart", "Firebase", "Google Maps"],
     githubUrl: "https://github.com/fanggadewangga/E-Wak",
     repoStatus: "public",
@@ -579,7 +591,7 @@ export const ARCHIVE_ITEMS: ArchiveItem[] = [
     title: "Bank Sampah Delima",
     category: "Mobile App",
     summary:
-      "Community waste-bank Android app for RW 5 Dinoyo, Malang enabling residents to track recycling deposits and rewards.",
+      "Community waste-bank Android app for RW 5 Dinoyo tracking recycling deposits.",
     stack: ["Kotlin", "Jetpack Compose", "Firebase"],
     githubUrl: "https://github.com/fahmigutawan/Jetpack-BankSampahRW5",
     repoStatus: "public",
@@ -590,7 +602,7 @@ export const ARCHIVE_ITEMS: ArchiveItem[] = [
     title: "Kapas: Kerja Lepas",
     category: "Mobile App",
     summary:
-      "Daily-work discovery Android app with location-based listings, application tracking, and employer reviews.",
+      "Location-based daily-work Android app with application tracking and employer reviews.",
     stack: ["Kotlin", "Jetpack Compose", "Firebase", "Ktor", "Google Maps"],
     githubUrl: undefined,
     repoStatus: "private",

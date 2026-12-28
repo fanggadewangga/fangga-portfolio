@@ -1,6 +1,7 @@
 import React from "react";
 import { ArrowUpRight, Lock } from "lucide-react";
 import { ARCHIVE_ITEMS } from "@/data/portfolio";
+import { RevealBand } from "@/components/motion/MistralMotion";
 
 export function ArchiveSection() {
   return (
@@ -10,7 +11,7 @@ export function ArchiveSection() {
     >
       {/* Editorial Header Band */}
       <div className="border-b border-[var(--border-hairline)]">
-        <div className="mx-auto max-w-7xl px-6 sm:px-10 py-12 sm:py-14 flex flex-col sm:flex-row sm:items-end sm:justify-between gap-4">
+        <RevealBand className="mx-auto max-w-7xl px-6 sm:px-10 py-12 sm:py-14 flex flex-col sm:flex-row sm:items-end sm:justify-between gap-4">
           <div>
             <p className="font-mono text-xs uppercase tracking-widest text-[var(--ink-muted)]">
               ARCHIVE · EARLIER WORK
@@ -22,11 +23,14 @@ export function ArchiveSection() {
           <p className="font-mono text-xs uppercase tracking-wider text-[var(--ink-muted)]">
             {String(ARCHIVE_ITEMS.length).padStart(2, "0")} ARCHIVED BUILDS
           </p>
-        </div>
+        </RevealBand>
       </div>
 
       {/* Compact 1px-Bordered Tabular List */}
-      <div className="mx-auto max-w-7xl divide-y divide-[var(--border-hairline)]">
+      <RevealBand
+        delay={0.05}
+        className="mx-auto max-w-7xl divide-y divide-[var(--border-hairline)]"
+      >
         {ARCHIVE_ITEMS.map((item, idx) => {
           const indexLabel = String(idx + 1).padStart(2, "0");
 
@@ -75,10 +79,13 @@ export function ArchiveSection() {
                     href={item.githubUrl}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-[6px] border border-[var(--border-secondary)] bg-[var(--surface-primary)] font-mono text-xs text-[var(--ink-primary)] hover:bg-[var(--cta-bg)] hover:text-[var(--cta-ink)] hover:border-[var(--cta-bg)] transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent-orange)]"
+                    className="group inline-flex items-center gap-1.5 px-3 py-1.5 rounded-[6px] border border-[var(--border-secondary)] bg-[var(--surface-primary)] font-mono text-xs text-[var(--ink-primary)] hover:bg-[var(--cta-bg)] hover:text-[var(--cta-ink)] hover:border-[var(--cta-bg)] transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent-orange)]"
                   >
                     <span>GitHub</span>
-                    <ArrowUpRight className="w-3.5 h-3.5" aria-hidden="true" />
+                    <ArrowUpRight
+                      className="w-3.5 h-3.5 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
+                      aria-hidden="true"
+                    />
                   </a>
                 ) : (
                   <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-[4px] border border-[var(--border-hairline)] bg-[var(--surface-cream)] font-mono text-[11px] text-[var(--ink-muted)]">
@@ -90,7 +97,7 @@ export function ArchiveSection() {
             </div>
           );
         })}
-      </div>
+      </RevealBand>
     </section>
   );
 }

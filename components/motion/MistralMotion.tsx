@@ -1,7 +1,7 @@
 "use client";
 
 import React from "react";
-import { AnimatePresence, motion } from "framer-motion";
+import { AnimatePresence, MotionConfig, motion } from "framer-motion";
 
 const MISTRAL_EASE = [0.22, 1, 0.36, 1] as const;
 
@@ -9,7 +9,8 @@ const MISTRAL_EASE = [0.22, 1, 0.36, 1] as const;
  * Safely detects jsdom / test environments where `window` exists
  * but `IntersectionObserver` is unavailable.
  * - On SSR (`window` undefined) and real browsers (IO available): returns false (consistent hydration).
- * - In jsdom tests (window defined, IO undefined): returns true so elements stay visible immediately.
+ * - In jsdom tests (window defined, IO undefined): returns true so elements stay visible immediately
+ *   and tab transitions swap synchronously without waiting for exit timers.
  */
 function isEnvironmentWithoutIO(): boolean {
   return (
@@ -45,16 +46,18 @@ export function RevealBand({
   }
 
   return (
-    <motion.div
-      data-testid={dataTestId}
-      className={className}
-      initial={{ opacity: 0, y }}
-      whileInView={{ opacity: 1, y: 0 }}
-      viewport={{ once: true, amount: 0.12 }}
-      transition={{ duration: 0.5, delay, ease: MISTRAL_EASE }}
-    >
-      {children}
-    </motion.div>
+    <MotionConfig reducedMotion="user">
+      <motion.div
+        data-testid={dataTestId}
+        className={className}
+        initial={{ opacity: 0, y }}
+        whileInView={{ opacity: 1, y: 0 }}
+        viewport={{ once: true, amount: 0.12 }}
+        transition={{ duration: 0.5, delay, ease: MISTRAL_EASE }}
+      >
+        {children}
+      </motion.div>
+    </MotionConfig>
   );
 }
 
@@ -85,46 +88,63 @@ export function RevealItem({
   }
 
   return (
-    <motion.div
-      data-testid={dataTestId}
-      className={className}
-      initial={{ opacity: 0, y }}
-      whileInView={{ opacity: 1, y: 0 }}
-      viewport={{ once: true, amount: 0.1 }}
-      transition={{ duration: 0.42, delay, ease: MISTRAL_EASE }}
-    >
-      {children}
-    </motion.div>
+    <MotionConfig reducedMotion="user">
+      <motion.div
+        data-testid={dataTestId}
+        className={className}
+        initial={{ opacity: 0, y }}
+        whileInView={{ opacity: 1, y: 0 }}
+        viewport={{ once: true, amount: 0.1 }}
+        transition={{ duration: 0.42, delay, ease: MISTRAL_EASE }}
+      >
+        {children}
+      </motion.div>
+    </MotionConfig>
   );
 }
 
 export interface PanelTransitionProps {
-  panelKey: string;
+  panelKey?: string;
+  transitionKey?: string;
   children: React.ReactNode;
   className?: string;
 }
 
 /**
  * AnimatePresence mode="wait" wrapper for crisp tab-panel cross-slide transitions.
+ * Falls back to immediate render in jsdom tests so synchronous tab-click assertions pass cleanly.
  */
 export function PanelTransition({
   panelKey,
+  transitionKey,
   children,
   className = "",
 }: PanelTransitionProps) {
-  return (
-    <AnimatePresence mode="wait" initial={false}>
-      <motion.div
-        key={panelKey}
-        className={className}
-        initial={{ opacity: 0, y: 8 }}
-        animate={{ opacity: 1, y: 0 }}
-        exit={{ opacity: 0, y: -6 }}
-        transition={{ duration: 0.22, ease: MISTRAL_EASE }}
-      >
+  const activeKey = transitionKey ?? panelKey ?? "panel";
+
+  if (isEnvironmentWithoutIO()) {
+    return (
+      <div key={activeKey} className={className}>
         {children}
-      </motion.div>
-    </AnimatePresence>
+      </div>
+    );
+  }
+
+  return (
+    <MotionConfig reducedMotion="user">
+      <AnimatePresence mode="wait" initial={false}>
+        <motion.div
+          key={activeKey}
+          className={className}
+          initial={{ opacity: 0, y: 8 }}
+          animate={{ opacity: 1, y: 0 }}
+          exit={{ opacity: 0, y: -6 }}
+          transition={{ duration: 0.22, ease: MISTRAL_EASE }}
+        >
+          {children}
+        </motion.div>
+      </AnimatePresence>
+    </MotionConfig>
   );
 }
 

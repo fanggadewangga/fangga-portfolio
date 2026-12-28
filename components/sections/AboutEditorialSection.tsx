@@ -1,6 +1,11 @@
 import React from "react";
-import { ArrowUpRight, Download } from "lucide-react";
+import { ArrowUpRight } from "lucide-react";
 import { HERO_DATA, RESUME_DRIVE_URL, RESUME_URL } from "@/data/portfolio";
+import {
+  AnimatedDownloadArrow,
+  RevealBand,
+  RevealItem,
+} from "@/components/motion/MistralMotion";
 
 export function AboutEditorialSection() {
   return (
@@ -11,7 +16,7 @@ export function AboutEditorialSection() {
       {/* 2-Column 1px-Bordered Editorial Band */}
       <div className="mx-auto max-w-7xl grid grid-cols-1 lg:grid-cols-12 divide-y lg:divide-y-0 lg:divide-x divide-[var(--border-hairline)]">
         {/* Left Column: Bio Narrative & Dual Resume CTAs */}
-        <div className="lg:col-span-6 p-6 sm:p-10 lg:p-12 flex flex-col justify-between gap-8">
+        <RevealBand className="lg:col-span-6 p-6 sm:p-10 lg:p-12 flex flex-col justify-between gap-8">
           <div className="space-y-6">
             <div>
               <p className="font-mono text-xs uppercase tracking-widest text-[var(--ink-muted)]">
@@ -28,27 +33,17 @@ export function AboutEditorialSection() {
                 <strong className="font-medium text-[var(--ink-primary)]">
                   Bank Rakyat Indonesia (BRI)
                 </strong>
-                , I engineer{" "}
+                , I build{" "}
                 <strong className="font-medium text-[var(--ink-primary)]">
                   QLola Mobile
                 </strong>{" "}
-                corporate banking approval workflows and TOTP cryptographic
-                authentication across Android, Flutter, and iOS — owning
-                dual-store release reliability for high-trust financial
-                operations.
-              </p>
-
-              <p>
-                Alongside enterprise banking, I ship production Android apps for
-                the Japanese market at{" "}
+                corporate approvals and TOTP security across Android, Flutter,
+                and iOS. Alongside banking, I ship Japan-market Android apps
+                with{" "}
                 <strong className="font-medium text-[var(--ink-primary)]">
-                  Fata Organa Solusi
+                  Fata Organa Solusi × CAC
                 </strong>{" "}
-                in partnership with{" "}
-                <strong className="font-medium text-[var(--ink-primary)]">
-                  CAC
-                </strong>{" "}
-                (Kachimen, KokoroSensor, and OpeLab), and independently maintain{" "}
+                (Kachimen, KokoroSensor, OpeLab) and maintain{" "}
                 <strong className="font-medium text-[var(--ink-primary)]">
                   MuslimPath
                 </strong>{" "}
@@ -56,11 +51,11 @@ export function AboutEditorialSection() {
               </p>
 
               <p>
-                Grounded in a Computer Science degree from{" "}
+                A Computer Science graduate from{" "}
                 <strong className="font-medium text-[var(--ink-primary)]">
                   Universitas Brawijaya
                 </strong>
-                , my technical focus centers on{" "}
+                , I focus on{" "}
                 <strong className="font-medium text-[var(--ink-primary)]">
                   Kotlin Multiplatform (KMP)
                 </strong>
@@ -68,9 +63,8 @@ export function AboutEditorialSection() {
                 <strong className="font-medium text-[var(--ink-primary)]">
                   Compose Multiplatform
                 </strong>
-                , clean architecture, and developer experience (DX) — turning
-                complex native and cross-platform requirements into maintainable
-                systems.
+                , clean architecture, and developer experience — turning complex
+                mobile specs into reliable production systems.
               </p>
             </div>
 
@@ -109,9 +103,9 @@ export function AboutEditorialSection() {
               href={RESUME_URL}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center gap-2 px-5 py-2.5 rounded-[6px] bg-[var(--cta-bg)] text-[var(--cta-ink)] text-sm font-medium hover:opacity-90 transition-opacity focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:ring-offset-[var(--surface-primary)] focus-visible:ring-[var(--accent-orange)]"
+              className="group inline-flex items-center gap-2 px-5 py-2.5 rounded-[6px] bg-[var(--cta-bg)] text-[var(--cta-ink)] text-sm font-medium hover:opacity-90 transition-opacity focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:ring-offset-[var(--surface-primary)] focus-visible:ring-[var(--accent-orange)]"
             >
-              <Download className="w-4 h-4" aria-hidden="true" />
+              <AnimatedDownloadArrow />
               <span>Download Resume PDF</span>
             </a>
 
@@ -119,13 +113,16 @@ export function AboutEditorialSection() {
               href={RESUME_DRIVE_URL}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center gap-2 px-5 py-2.5 rounded-[6px] border border-[var(--border-secondary)] bg-[var(--surface-primary)] text-[var(--ink-primary)] hover:bg-[var(--surface-secondary)] text-sm font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:ring-offset-[var(--surface-primary)] focus-visible:ring-[var(--accent-orange)]"
+              className="group inline-flex items-center gap-2 px-5 py-2.5 rounded-[6px] border border-[var(--border-secondary)] bg-[var(--surface-primary)] text-[var(--ink-primary)] hover:bg-[var(--surface-secondary)] text-sm font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:ring-offset-[var(--surface-primary)] focus-visible:ring-[var(--accent-orange)]"
             >
               <span>View on Google Drive</span>
-              <ArrowUpRight className="w-4 h-4" aria-hidden="true" />
+              <ArrowUpRight
+                className="w-4 h-4 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
+                aria-hidden="true"
+              />
             </a>
           </div>
-        </div>
+        </RevealBand>
 
         {/* Right Column: Structured 1px-Bordered Captioned Photo Grid */}
         <div className="lg:col-span-6 bg-[var(--surface-secondary)] flex flex-col">
@@ -133,8 +130,9 @@ export function AboutEditorialSection() {
             {HERO_DATA.aboutPhotos.map((photo, idx) => {
               const indexLabel = String(idx + 1).padStart(2, "0");
               return (
-                <figure
+                <RevealItem
                   key={photo.src}
+                  delay={idx * 0.08}
                   className={`flex flex-col bg-[var(--surface-primary)] rounded-none ${
                     photo.wide
                       ? "sm:col-span-2 border-t border-[var(--border-hairline)]"
@@ -143,32 +141,34 @@ export function AboutEditorialSection() {
                       : ""
                   }`}
                 >
-                  <div
-                    className={`relative w-full overflow-hidden bg-[var(--surface-tertiary)] ${
-                      photo.wide
-                        ? "aspect-[16/9] lg:aspect-auto lg:flex-1 lg:min-h-[220px]"
-                        : "aspect-[4/3] lg:aspect-auto lg:flex-1 lg:min-h-[190px]"
-                    }`}
-                  >
-                    <img
-                      src={photo.src}
-                      alt={photo.alt}
-                      className={`w-full h-full object-cover ${
-                        idx === 0 ? "object-top" : "object-[center_20%]"
+                  <figure className="group flex flex-col flex-1 rounded-none">
+                    <div
+                      className={`relative w-full overflow-hidden bg-[var(--surface-tertiary)] ${
+                        photo.wide
+                          ? "aspect-[16/9] lg:aspect-auto lg:flex-1 lg:min-h-[220px]"
+                          : "aspect-[4/3] lg:aspect-auto lg:flex-1 lg:min-h-[190px]"
                       }`}
-                    />
-                  </div>
-                  <figcaption className="px-4 py-2.5 border-t border-[var(--border-hairline)] bg-[var(--surface-cream)] font-mono text-[10px] sm:text-[11px] uppercase tracking-wider text-[var(--ink-secondary)] flex items-center gap-2">
-                    <span
-                      aria-hidden="true"
-                      className="w-1.5 h-1.5 shrink-0 bg-[var(--accent-orange)]"
-                    />
-                    <span className="text-[var(--ink-primary)] font-medium shrink-0">
-                      {indexLabel}
-                    </span>
-                    <span className="leading-snug">{photo.caption}</span>
-                  </figcaption>
-                </figure>
+                    >
+                      <img
+                        src={photo.src}
+                        alt={photo.alt}
+                        className={`w-full h-full object-cover transition-transform duration-500 group-hover:scale-[1.02] ${
+                          idx === 0 ? "object-top" : "object-[center_20%]"
+                        }`}
+                      />
+                    </div>
+                    <figcaption className="px-4 py-2.5 border-t border-[var(--border-hairline)] bg-[var(--surface-cream)] font-mono text-[10px] sm:text-[11px] uppercase tracking-wider text-[var(--ink-secondary)] flex items-center gap-2">
+                      <span
+                        aria-hidden="true"
+                        className="w-1.5 h-1.5 shrink-0 bg-[var(--accent-orange)]"
+                      />
+                      <span className="text-[var(--ink-primary)] font-medium shrink-0">
+                        {indexLabel}
+                      </span>
+                      <span className="leading-snug">{photo.caption}</span>
+                    </figcaption>
+                  </figure>
+                </RevealItem>
               );
             })}
           </div>
