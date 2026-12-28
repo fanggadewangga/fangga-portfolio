@@ -25,9 +25,9 @@ const dmMono = DM_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "Fa'iq Arya Dewangga (Fangga) — Mobile Engineer",
+  title: "Fa'iq Arya Dewangga (Fangga) — Software & Mobile Engineer",
   description:
-    "Mobile Engineer shipping production Android, Kotlin Multiplatform, Flutter, and iOS apps across Indonesia & Japan — including QLola Mobile (BRI), Kachimen, KokoroSensor, OpeLab, and MuslimPath.",
+    "Software & Mobile Engineer building production Android, Kotlin Multiplatform, Flutter, iOS, and web products across Indonesia & Japan.",
   icons: {
     icon: "/assets/icons/pixel-f-favicon.svg",
   },

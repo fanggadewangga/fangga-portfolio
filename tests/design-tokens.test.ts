@@ -92,7 +92,9 @@ describe("Mistral design tokens & contract", () => {
     const layoutTsx = readProjectFile("app/layout.tsx");
     const faviconSvg = readProjectFile("public/assets/icons/pixel-f-favicon.svg");
 
-    expect(layoutTsx).toContain("Fa'iq Arya Dewangga (Fangga) — Mobile Engineer");
+    expect(layoutTsx).toContain(
+      "Fa'iq Arya Dewangga (Fangga) — Software & Mobile Engineer"
+    );
     expect(layoutTsx).not.toContain("Dewangga Putra");
     expect(layoutTsx).toContain("/assets/icons/pixel-f-favicon.svg");
     expect(layoutTsx).not.toContain("logo-dark.svg");

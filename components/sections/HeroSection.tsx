@@ -10,7 +10,7 @@ export function HeroSection() {
   return (
     <section
       id="home"
-      className="relative overflow-x-clip bg-[var(--surface-primary)] border-b border-[var(--border-hairline)] min-h-[540px] sm:min-h-[600px] lg:min-h-[660px] flex flex-col"
+      className="relative overflow-x-clip bg-[var(--surface-primary)] border-b border-[var(--border-hairline)] min-h-[560px] sm:min-h-[620px] lg:min-h-[680px] flex flex-col"
     >
       {/* Architectural drafting arcs flanking top corners */}
       <DraftingArc
@@ -24,13 +24,13 @@ export function HeroSection() {
         className="hidden sm:block pointer-events-none select-none absolute top-0 right-0"
       />
 
-      {/* Clean animated Mistral-inspired architectural graphic accents */}
+      {/* Clean animated Mistral-inspired architectural graphics + top crane claw ("capit") */}
       <HeroGraphicArt />
 
       {/* Full-height architectural hairline framing container (xl+) */}
       <div className="relative flex-1 flex flex-col justify-center w-full max-w-7xl mx-auto xl:border-x xl:border-[var(--border-hairline)]">
-        {/* Clean, airy editorial stage with generous breathing room above stepped monoliths */}
-        <div className="relative z-10 flex-1 flex flex-col justify-center px-6 sm:px-10 pt-16 sm:pt-20 lg:pt-24 pb-36 sm:pb-48 lg:pb-56">
+        {/* Clean, airy editorial stage with breathing room for top crane & bottom stepped monoliths */}
+        <div className="relative z-10 flex-1 flex flex-col justify-center px-6 sm:px-10 pt-24 sm:pt-28 lg:pt-32 pb-36 sm:pb-48 lg:pb-56">
           <div className="max-w-4xl mx-auto w-full flex flex-col items-center text-center">
             {/* Personal greeting from original hero */}
             <RevealItem delay={0.01}>
@@ -42,41 +42,45 @@ export function HeroSection() {
               </p>
             </RevealItem>
 
-            {/* Monumental Display Headline blending original Mobile Developer identity + Mistral inline pixel sprite */}
+            {/* Monumental Display Headline: broader Software & Mobile Engineer identity + inline animated pixel sprite */}
             <RevealItem delay={0.05}>
-              <h1 className="font-display font-medium tracking-[-0.025em] text-[40px] sm:text-[60px] lg:text-[80px] leading-[1.02] text-[var(--ink-primary)] max-w-4xl">
+              <h1 className="font-display font-medium tracking-[-0.025em] text-[38px] sm:text-[58px] lg:text-[78px] leading-[1.03] text-[var(--ink-primary)] max-w-4xl">
                 <span className="inline-flex flex-wrap items-center justify-center gap-x-2.5 sm:gap-x-3.5">
-                  <span>Mobile</span>
+                  <span>Software</span>
                   <PixelInlinePhoneSprite
                     size={48}
                     className="align-middle -mt-1 sm:-mt-1.5 w-8 h-8 sm:w-11 sm:h-11 lg:w-12 lg:h-12"
                   />
-                  <span>Developer</span>
+                  <span>Engineer</span>
                 </span>
                 <span className="block mt-1 sm:mt-1.5">
-                  building scalable apps.
+                  building mobile &amp; web products.
                 </span>
               </h1>
             </RevealItem>
 
-            {/* Single clean Mistral-style floating pill card (zero informational clutter) */}
+            {/* Single clean availability & collaboration status pill (instead of a single app chip) */}
             <RevealItem
               delay={0.12}
               className="mt-10 sm:mt-12 w-full flex justify-center lg:justify-end lg:pr-10"
             >
               <a
-                href="#work"
+                href="#contact"
                 data-testid="hero-announcement-card"
                 className="group inline-flex items-center gap-3 px-4 py-2.5 rounded-[6px] bg-[var(--surface-primary)] border border-[var(--border-hairline)] shadow-none hover:border-[var(--border-secondary)] text-xs sm:text-[13px] text-[var(--ink-secondary)] hover:text-[var(--ink-primary)] transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:ring-offset-[var(--surface-primary)] focus-visible:ring-[var(--accent-orange)]"
               >
-                <span className="inline-flex items-center px-1.5 py-0.5 rounded-[4px] bg-[var(--accent-yellow)] text-[#18181b] font-mono text-[10px] font-medium uppercase tracking-wider shrink-0">
-                  LIVE
+                <span className="inline-flex items-center gap-1.5 px-1.5 py-0.5 rounded-[4px] bg-[var(--accent-yellow)] text-[#18181b] font-mono text-[10px] font-medium uppercase tracking-wider shrink-0">
+                  <span
+                    aria-hidden="true"
+                    className="w-1.5 h-1.5 bg-[#18181b] pixel-blink-step"
+                  />
+                  <span>AVAILABLE</span>
                 </span>
                 <span className="text-left">
                   <strong className="font-medium text-[var(--ink-primary)]">
-                    MuslimPath
+                    Open to collaborate
                   </strong>{" "}
-                  &middot; Explore work
+                  &middot; Mobile, KMP &amp; Web
                 </span>
                 <PixelChevron
                   direction="right"

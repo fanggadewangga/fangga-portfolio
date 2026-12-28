@@ -300,3 +300,126 @@ export function PixelFooterCompassSprite({
     </svg>
   );
 }
+
+/**
+ * Mistral-inspired animated 8-bit mechanical pixel crane claw ("capit")
+ * mounted flush to the top ceiling rail of the Hero.
+ * Lowers gently on a telescoping pixel cable with articulating pincer arms
+ * gripping a warm sunset pixel block.
+ */
+export function PixelCraneClawScene({ className = "" }: { className?: string }) {
+  return (
+    <svg
+      data-testid="pixel-crane-claw-scene"
+      width="112"
+      height="136"
+      viewBox="0 0 28 34"
+      fill="none"
+      xmlns="http://www.w3.org/2000/svg"
+      shapeRendering="crispEdges"
+      aria-hidden="true"
+      className={`select-none overflow-visible ${className}`}
+    >
+      {/* Overhead ceiling gantry carriage mounted flush at y=0 */}
+      <rect x="7" y="0" width="14" height="2" fill="var(--ink-primary)" />
+      <rect x="9" y="2" width="10" height="2" fill="var(--border-secondary)" />
+      <rect x="10" y="0" width="2" height="1" fill="#ffaf01" className="pixel-blink-step" />
+      <rect x="16" y="0" width="2" height="1" fill="#fa500f" className="pixel-blink-step-delay" />
+
+      {/* Vertical cable extending from ceiling carriage */}
+      <rect
+        x="13"
+        y="4"
+        width="2"
+        height="16"
+        fill="var(--border-secondary)"
+        className="hero-crane-cable"
+      />
+      <rect
+        x="14"
+        y="4"
+        width="1"
+        height="16"
+        fill="var(--ink-primary)"
+        opacity="0.45"
+        className="hero-crane-cable"
+      />
+
+      {/* Descending claw assembly + gripped sunset pixel block */}
+      <g className="hero-crane-assembly">
+        {/* Claw actuator head */}
+        <rect x="10" y="10" width="8" height="2" fill="var(--ink-primary)" />
+        <rect x="11" y="12" width="6" height="2" fill="#fa500f" />
+        <rect x="13" y="10" width="2" height="1" fill="#ffaf01" className="pixel-blink-step" />
+
+        {/* Left articulated pixel pincer ("capit kiri") */}
+        <g className="hero-claw-left" style={{ transformOrigin: "10px 13px" }}>
+          <rect x="8" y="13" width="3" height="2" fill="var(--ink-primary)" />
+          <rect x="6" y="15" width="2" height="3" fill="var(--ink-primary)" />
+          <rect x="6" y="18" width="2" height="3" fill="var(--ink-secondary)" />
+          <rect x="8" y="21" width="3" height="2" fill="var(--ink-primary)" />
+          <rect x="10" y="20" width="1" height="1" fill="#ff8204" />
+        </g>
+
+        {/* Right articulated pixel pincer ("capit kanan") */}
+        <g className="hero-claw-right" style={{ transformOrigin: "18px 13px" }}>
+          <rect x="17" y="13" width="3" height="2" fill="var(--ink-primary)" />
+          <rect x="20" y="15" width="2" height="3" fill="var(--ink-primary)" />
+          <rect x="20" y="18" width="2" height="3" fill="var(--ink-secondary)" />
+          <rect x="17" y="21" width="3" height="2" fill="var(--ink-primary)" />
+          <rect x="17" y="20" width="1" height="1" fill="#ff8204" />
+        </g>
+
+        {/* Gripped warm sunset pixel cube */}
+        <g className="pixel-pulse-step">
+          <rect x="11" y="16" width="6" height="2" fill="#ffaf01" />
+          <rect x="11" y="18" width="6" height="2" fill="#ff8204" />
+          <rect x="11" y="20" width="6" height="2" fill="#fa500f" />
+          <rect x="12" y="17" width="2" height="1" fill="#fff4d2" />
+        </g>
+      </g>
+    </svg>
+  );
+}
+
+/**
+ * Balanced upper-left stepped geometric pixel cluster + pulsing data node
+ * anchored flush to the Hero ceiling edge.
+ */
+export function PixelTopClusterScene({ className = "" }: { className?: string }) {
+  return (
+    <svg
+      data-testid="pixel-top-cluster-scene"
+      width="96"
+      height="72"
+      viewBox="0 0 24 18"
+      fill="none"
+      xmlns="http://www.w3.org/2000/svg"
+      shapeRendering="crispEdges"
+      aria-hidden="true"
+      className={`select-none ${className}`}
+    >
+      {/* Stepped ceiling blocks flush at y=0 */}
+      <rect x="0" y="0" width="6" height="4" fill="#fa500f" />
+      <rect x="6" y="0" width="5" height="3" fill="#ff8204" />
+      <rect x="11" y="0" width="4" height="2" fill="#ffaf01" />
+      <rect x="0" y="4" width="4" height="3" fill="#e51300" />
+      <rect x="4" y="4" width="3" height="2" fill="#ffaf01" />
+
+      {/* Hanging drafting guide line + bobbing pixel node */}
+      <rect x="8" y="3" width="1" height="7" fill="var(--border-secondary)" />
+      <g className="pixel-bob-step-slow">
+        <rect x="6" y="10" width="5" height="5" fill="var(--surface-primary)" />
+        <rect x="6" y="10" width="5" height="1" fill="var(--ink-primary)" />
+        <rect x="6" y="14" width="5" height="1" fill="var(--ink-primary)" />
+        <rect x="6" y="10" width="1" height="5" fill="var(--ink-primary)" />
+        <rect x="10" y="10" width="1" height="5" fill="var(--ink-primary)" />
+        <rect x="8" y="12" width="1" height="1" fill="#fa500f" className="pixel-blink-step" />
+      </g>
+
+      {/* Secondary floating micro-pixel */}
+      <rect x="16" y="5" width="2" height="2" fill="#ff8204" className="pixel-pulse-step" />
+      <rect x="20" y="3" width="2" height="2" fill="#ffaf01" className="pixel-pulse-step-delay" />
+    </svg>
+  );
+}

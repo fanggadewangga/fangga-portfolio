@@ -116,38 +116,40 @@ describe("Task 3: Mistral Architectural Primitives, Navbar, Hero, Trust Marquee 
   });
 
   describe("HeroSection", () => {
-    it("renders decluttered Mistral #home hero with personal greeting, inline pixel phone sprite, graphic art, rooftop scenes, and single announcement pill", () => {
+    it("renders decluttered Mistral #home hero with Software Engineer headline, top crane claw, graphic art, and availability pill", () => {
       const { container } = render(<HeroSection />);
 
       const section = container.querySelector("section#home");
       expect(section).toBeInTheDocument();
-      expect(section?.className).toContain("min-h-[540px]");
+      expect(section?.className).toContain("min-h-[560px]");
 
       // Personal greeting & monumental H1 with inline animated pixel phone sprite (no noisy top metadata bar)
       expect(screen.queryByText(HERO_DATA.eyebrow)).not.toBeInTheDocument();
       expect(screen.getByText(/Hi, I'm/i)).toBeInTheDocument();
       expect(screen.getByText(HERO_DATA.name)).toBeInTheDocument();
       const h1 = screen.getByRole("heading", { level: 1 });
-      expect(h1).toHaveTextContent(/Mobile\s*Developer\s*building scalable apps\./i);
+      expect(h1).toHaveTextContent(/Software\s*Engineer\s*building mobile & web products\./i);
       expect(within(h1).getByTestId("pixel-inline-phone-sprite")).toBeInTheDocument();
 
-      // Clean architectural graphic animations + stepped warm monoliths with animated rooftop scenes
+      // Clean architectural graphic animations + top crane claw ("capit") + bottom stepped monoliths
       expect(screen.getByTestId("hero-graphic-art")).toBeInTheDocument();
+      expect(screen.getByTestId("pixel-crane-claw-scene")).toBeInTheDocument();
+      expect(screen.getByTestId("pixel-top-cluster-scene")).toBeInTheDocument();
       expect(screen.getByTestId("sunset-hero-blocks")).toBeInTheDocument();
       expect(screen.getByTestId("pixel-launchpad-scene")).toBeInTheDocument();
       expect(screen.getByTestId("pixel-device-orbit-scene")).toBeInTheDocument();
 
-      // Single Mistral-style offset announcement card with WCAG AAA LIVE badge
+      // Clean availability/collaboration pill (no single-app MuslimPath chip in hero)
       const announcementCard = screen.getByTestId("hero-announcement-card");
-      expect(announcementCard).toHaveAttribute("href", "#work");
+      expect(announcementCard).toHaveAttribute("href", "#contact");
       expect(announcementCard.className).toContain(
         "focus-visible:ring-offset-[var(--surface-primary)]"
       );
-      expect(within(announcementCard).getByText(/MuslimPath/i)).toBeInTheDocument();
-      const liveBadge = within(announcementCard).getByText("LIVE");
-      expect(liveBadge.className).toContain("bg-[var(--accent-yellow)]");
-      expect(liveBadge.className).toContain("text-[#18181b]");
-      expect(liveBadge.className).not.toContain("bg-[var(--accent-orange)]");
+      expect(within(announcementCard).getByText(/Open to collaborate/i)).toBeInTheDocument();
+      expect(within(announcementCard).queryByText(/MuslimPath/i)).not.toBeInTheDocument();
+      const statusBadge = within(announcementCard).getByText("AVAILABLE");
+      expect(statusBadge.parentElement?.className).toContain("bg-[var(--accent-yellow)]");
+      expect(statusBadge.parentElement?.className).toContain("text-[#18181b]");
 
       // Zero Mistral trademark M/cat branding text
       const fullText = container.textContent ?? "";

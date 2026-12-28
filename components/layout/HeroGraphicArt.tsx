@@ -1,9 +1,14 @@
 import React from "react";
 import { PixelChevron } from "@/components/layout/PixelMotifs";
+import {
+  PixelCraneClawScene,
+  PixelTopClusterScene,
+} from "@/components/layout/PixelSprites";
 
 /**
  * Clean, lightweight Mistral-inspired architectural vector & graphic animations
  * framing the Hero without adding text clutter:
+ * - Upper-right animated 8-bit mechanical pixel crane claw ("capit") + upper-left stepped cluster
  * - Subtle orthogonal drafting rails with gliding 4px square anchor nodes
  * - Left-mid minimalist warm signal equalizer bars
  * - Right-mid architectural rotating reticle & orbiting warm square
@@ -16,6 +21,12 @@ export function HeroGraphicArt() {
       aria-hidden="true"
       className="pointer-events-none select-none absolute inset-0 overflow-hidden"
     >
+      {/* Upper-left stepped ceiling cluster + hanging pixel node */}
+      <PixelTopClusterScene className="absolute top-0 left-3 sm:left-10 lg:left-16 w-16 h-12 sm:w-24 sm:h-[72px] lg:w-28 lg:h-[84px]" />
+
+      {/* Upper-right Mistral-inspired animated pixel crane claw ("capit") */}
+      <PixelCraneClawScene className="absolute top-0 right-3 sm:right-10 lg:right-20 w-20 h-24 sm:w-28 sm:h-32 lg:w-32 lg:h-40" />
+
       {/* Subtle horizontal architectural drafting line with gliding square vertex */}
       <div className="hidden md:block absolute top-14 left-0 right-0 h-px bg-[var(--border-hairline)] opacity-70">
         <span className="hero-node-glide absolute -top-[2px] left-0 w-[5px] h-[5px] bg-[var(--accent-orange)]" />

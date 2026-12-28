@@ -18,9 +18,9 @@ export const RESUME_DRIVE_URL =
 export const HERO_DATA: HeroData = {
   name: "Fa'iq Arya Dewangga",
   shortName: "Fangga",
-  role: "Mobile Developer",
-  eyebrow: "MOBILE DEVELOPER · ANDROID · KMP · FLUTTER · iOS",
-  headline: "Mobile Developer building scalable apps.",
+  role: "Software & Mobile Engineer",
+  eyebrow: "SOFTWARE & MOBILE ENGINEER · ANDROID · KMP · FLUTTER · iOS · WEB",
+  headline: "Software Engineer building mobile & web products.",
   subheadline:
     "Crafting responsive, user-friendly mobile & web applications with a focus on performance and scalability.",
   location: "Lamongan, East Java, Indonesia",
