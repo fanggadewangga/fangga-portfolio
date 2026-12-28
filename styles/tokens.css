@@ -1,0 +1,59 @@
+/* ==========================================================================
+   Mistral Editorial Design System — Semantic CSS Tokens
+   ========================================================================== */
+
+:root {
+  /* Light Theme (Default) */
+  --surface-primary: #fbfbf8;
+  --surface-cream: #fafaf4;
+  --surface-secondary: #f5f4ef;
+  --surface-tertiary: #ebe9e0;
+
+  --border-hairline: #e4e3de;
+  --border-secondary: #c9c9c4;
+
+  --ink-primary: #18181b;
+  --ink-secondary: #3f3f46;
+  --ink-muted: #71717a;
+
+  --cta-bg: #09090b;
+  --cta-ink: #ffffff;
+
+  /* Inverted Band ("Go deeper.") */
+  --surface-invert: #151524;
+  --border-invert: #31313a;
+  --ink-invert: #fafaf4;
+  --ink-invert-muted: #a1a1aa;
+
+  /* Signature Mistral 6-Step Warm Accents */
+  --accent-yellow: #ffaf01;
+  --accent-gold: #fec63a;
+  --accent-amber: #ff8204;
+  --accent-orange: #fa500f;
+  --accent-crimson: #e51300;
+  --accent-raspberry: #c4001d;
+
+  /* Geometry */
+  --radius-structural: 0px;
+  --radius-control: 6px;
+  --radius-sm: 4px;
+  --radius-lg: 8px;
+}
+
+html.dark {
+  /* Dark Theme (Steel) */
+  --surface-primary: #101013;
+  --surface-cream: #141418;
+  --surface-secondary: #1a1a1e;
+  --surface-tertiary: #27272b;
+
+  --border-hairline: #27272b;
+  --border-secondary: #474754;
+
+  --ink-primary: #fafaf4;
+  --ink-secondary: #e4e4e7;
+  --ink-muted: #a1a1aa;
+
+  --cta-bg: #fafaf4;
+  --cta-ink: #101013;
+}

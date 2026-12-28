@@ -1,0 +1,117 @@
+import React from "react";
+import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
+import { cleanup, fireEvent, render, screen } from "@testing-library/react";
+import {
+  THEME_STORAGE_KEY,
+  ThemeProvider,
+  getThemeInitScript,
+} from "@/components/theme/ThemeProvider";
+import ThemeToggle from "@/components/theme/ThemeToggle";
+
+function mockMatchMedia(prefersDark: boolean) {
+  const listeners = new Set<(event: MediaQueryListEvent) => void>();
+
+  const mediaQueryList = {
+    matches: prefersDark,
+    media: "(prefers-color-scheme: dark)",
+    onchange: null,
+    addEventListener: vi.fn((_event: string, listener: EventListenerOrEventListenerObject) => {
+      if (typeof listener === "function") {
+        listeners.add(listener as (event: MediaQueryListEvent) => void);
+      }
+    }),
+    removeEventListener: vi.fn((_event: string, listener: EventListenerOrEventListenerObject) => {
+      if (typeof listener === "function") {
+        listeners.delete(listener as (event: MediaQueryListEvent) => void);
+      }
+    }),
+    addListener: vi.fn(),
+    removeListener: vi.fn(),
+    dispatchEvent: vi.fn(),
+  };
+
+  Object.defineProperty(window, "matchMedia", {
+    writable: true,
+    value: vi.fn().mockReturnValue(mediaQueryList),
+  });
+
+  return {
+    setMatches(next: boolean) {
+      mediaQueryList.matches = next;
+      listeners.forEach((listener) =>
+        listener({ matches: next, media: "(prefers-color-scheme: dark)" } as MediaQueryListEvent)
+      );
+    },
+  };
+}
+
+describe("ThemeProvider & ThemeToggle", () => {
+  beforeEach(() => {
+    localStorage.clear();
+    document.documentElement.classList.remove("dark");
+    mockMatchMedia(false);
+  });
+
+  afterEach(() => {
+    cleanup();
+  });
+
+  it("toggles between Dark, Light, and System modes and persists to localStorage", () => {
+    render(
+      <ThemeProvider>
+        <ThemeToggle />
+      </ThemeProvider>
+    );
+
+    const darkButton = screen.getByRole("button", { name: /dark/i });
+    const lightButton = screen.getByRole("button", { name: /light/i });
+    const systemButton = screen.getByRole("button", { name: /system/i });
+
+    // Click Dark
+    fireEvent.click(darkButton);
+    expect(document.documentElement.classList.contains("dark")).toBe(true);
+    expect(localStorage.getItem(THEME_STORAGE_KEY)).toBe("dark");
+    expect(darkButton).toHaveAttribute("aria-pressed", "true");
+
+    // Click Light
+    fireEvent.click(lightButton);
+    expect(document.documentElement.classList.contains("dark")).toBe(false);
+    expect(localStorage.getItem(THEME_STORAGE_KEY)).toBe("light");
+    expect(lightButton).toHaveAttribute("aria-pressed", "true");
+
+    // Click System (OS prefers light)
+    fireEvent.click(systemButton);
+    expect(document.documentElement.classList.contains("dark")).toBe(false);
+    expect(localStorage.getItem(THEME_STORAGE_KEY)).toBe("system");
+    expect(systemButton).toHaveAttribute("aria-pressed", "true");
+  });
+
+  it("respects OS dark preference when in System mode", () => {
+    mockMatchMedia(true);
+
+    render(
+      <ThemeProvider>
+        <ThemeToggle />
+      </ThemeProvider>
+    );
+
+    expect(document.documentElement.classList.contains("dark")).toBe(true);
+
+    const lightButton = screen.getByRole("button", { name: /light/i });
+    fireEvent.click(lightButton);
+    expect(document.documentElement.classList.contains("dark")).toBe(false);
+
+    const systemButton = screen.getByRole("button", { name: /system/i });
+    fireEvent.click(systemButton);
+    expect(document.documentElement.classList.contains("dark")).toBe(true);
+    expect(localStorage.getItem(THEME_STORAGE_KEY)).toBe("system");
+  });
+
+  it("provides a pre-hydration theme init script referencing fangga-theme", () => {
+    const script = getThemeInitScript();
+
+    expect(script).toContain("fangga-theme");
+    expect(script).toContain("prefers-color-scheme: dark");
+    expect(script).toContain("classList");
+  });
+});
