@@ -7,6 +7,7 @@ import {
   SOCIAL_LINKS,
 } from "@/data/portfolio";
 import { DraftingArc, PixelFMark } from "@/components/layout/PixelMotifs";
+import { PixelFooterCompassSprite } from "@/components/layout/PixelSprites";
 import { SunsetBand } from "@/components/layout/SunsetBand";
 import { ThemeToggle } from "@/components/theme/ThemeToggle";
 
@@ -212,9 +213,10 @@ export function SiteFooter() {
       <div className="border-t border-[var(--border-hairline)] bg-[var(--surface-cream)]">
         <div
           data-testid="footer-pixel-f"
-          className="pt-8 pb-0 flex justify-center leading-none"
+          className="pt-8 pb-0 flex items-end justify-center gap-3 leading-none"
         >
           <PixelFMark size={64} flush className="block" />
+          <PixelFooterCompassSprite size={32} className="block mb-1" />
         </div>
         <SunsetBand variant="footer-stripes" />
       </div>

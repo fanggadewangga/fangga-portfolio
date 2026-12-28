@@ -50,8 +50,152 @@
   border-color: var(--border-hairline);
 }
 
+/* ==========================================================================
+   Mistral-Style Stepped Pixel & Architectural Motion Keyframes
+   ========================================================================== */
+
+@keyframes pixel-bob {
+  0%,
+  100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-2px);
+  }
+}
+
+@keyframes pixel-blink {
+  0%,
+  100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.15;
+  }
+}
+
+@keyframes pixel-pulse-step {
+  0% {
+    opacity: 0.2;
+  }
+  33% {
+    opacity: 0.65;
+  }
+  66% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0.35;
+  }
+}
+
+@keyframes mistral-marquee {
+  0% {
+    transform: translate3d(0, 0, 0);
+  }
+  100% {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+
+@keyframes download-bounce {
+  0%,
+  100% {
+    transform: translateY(0px);
+  }
+  45% {
+    transform: translateY(3px);
+  }
+  70% {
+    transform: translateY(1px);
+  }
+}
+
+@keyframes arc-pulse {
+  0%,
+  100% {
+    opacity: 0.3;
+  }
+  50% {
+    opacity: 0.95;
+  }
+}
+
+@keyframes kinetic-float {
+  0%,
+  100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-4px);
+  }
+}
+
+.pixel-bob-step {
+  animation: pixel-bob 1.2s steps(2, end) infinite;
+}
+
+.pixel-bob-step-slow {
+  animation: pixel-bob 1.8s steps(2, end) infinite;
+}
+
+.pixel-blink-step {
+  animation: pixel-blink 1s steps(2, end) infinite;
+}
+
+.pixel-blink-step-delay {
+  animation: pixel-blink 1s steps(2, end) 0.5s infinite;
+}
+
+.pixel-pulse-step {
+  animation: pixel-pulse-step 1.4s steps(4, end) infinite;
+}
+
+.pixel-pulse-step-delay {
+  animation: pixel-pulse-step 1.4s steps(4, end) 0.35s infinite;
+}
+
+.arc-vertex-pulse {
+  animation: arc-pulse 3.2s ease-in-out infinite;
+}
+
+.kinetic-tag-float {
+  animation: kinetic-float 4.8s ease-in-out infinite;
+}
+
+.trust-marquee-track {
+  display: flex;
+  width: max-content;
+  will-change: transform;
+  animation: mistral-marquee 32s linear infinite;
+}
+
+.trust-marquee-wrapper:hover .trust-marquee-track,
+.trust-marquee-wrapper:focus-within .trust-marquee-track {
+  animation-play-state: paused;
+}
+
+.group:hover .download-arrow-bounce,
+.group:focus-visible .download-arrow-bounce {
+  animation: download-bounce 0.85s ease-in-out infinite;
+}
+
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
+  }
+
+  .pixel-bob-step,
+  .pixel-bob-step-slow,
+  .pixel-blink-step,
+  .pixel-blink-step-delay,
+  .pixel-pulse-step,
+  .pixel-pulse-step-delay,
+  .arc-vertex-pulse,
+  .kinetic-tag-float,
+  .trust-marquee-track,
+  .group:hover .download-arrow-bounce,
+  .group:focus-visible .download-arrow-bounce {
+    animation: none !important;
   }
 }

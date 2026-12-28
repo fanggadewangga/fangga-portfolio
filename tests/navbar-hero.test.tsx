@@ -4,16 +4,29 @@ import { cleanup, fireEvent, render, screen, within } from "@testing-library/rea
 import { SiteNavbar } from "@/components/layout/SiteNavbar";
 import { HeroSection } from "@/components/sections/HeroSection";
 import { TrustLogoStrip } from "@/components/sections/TrustLogoStrip";
+import { KineticStatementBand } from "@/components/sections/KineticStatementBand";
 import {
   DraftingArc,
   PixelBadgeIcon,
   PixelChevron,
   PixelFMark,
 } from "@/components/layout/PixelMotifs";
+import {
+  PixelDeviceOrbitScene,
+  PixelFooterCompassSprite,
+  PixelInlinePhoneSprite,
+  PixelLaunchpadScene,
+} from "@/components/layout/PixelSprites";
 import { SunsetBand } from "@/components/layout/SunsetBand";
+import {
+  AnimatedDownloadArrow,
+  PanelTransition,
+  RevealBand,
+  RevealItem,
+} from "@/components/motion/MistralMotion";
 import { HERO_DATA, RESUME_URL, TRUST_LOGOS } from "@/data/portfolio";
 
-describe("Task 3: Mistral Architectural Primitives, Navbar, Hero & Trust Strip", () => {
+describe("Task 3: Mistral Architectural Primitives, Navbar, Hero, Trust Marquee & Kinetic Band", () => {
   afterEach(() => {
     cleanup();
   });
@@ -112,26 +125,37 @@ describe("Task 3: Mistral Architectural Primitives, Navbar, Hero & Trust Strip",
   });
 
   describe("HeroSection", () => {
-    it("renders #home editorial hero with headline, announcement pill, CTAs, and zero Mistral trademarks", () => {
+    it("renders architectural #home hero with inline pixel phone sprite, stepped rooftop scenes, announcement card, CTAs, and zero Mistral trademarks", () => {
       const { container } = render(<HeroSection />);
 
       const section = container.querySelector("section#home");
       expect(section).toBeInTheDocument();
+      expect(section?.className).toContain("min-h-[540px]");
 
-      // Eyebrow & headline
+      // Eyebrow & monumental H1 with inline animated pixel phone sprite
       expect(screen.getByText(HERO_DATA.eyebrow)).toBeInTheDocument();
       const h1 = screen.getByRole("heading", { level: 1 });
       expect(h1).toHaveTextContent(HERO_DATA.headline);
+      expect(within(h1).getByTestId("pixel-inline-phone-sprite")).toBeInTheDocument();
+
+      // Single crisp supporting line
       expect(screen.getByText(HERO_DATA.subheadline)).toBeInTheDocument();
 
-      // Compact announcement pill highlighting MuslimPath with WCAG-compliant LIVE badge
-      expect(screen.getByText(/MuslimPath/i)).toBeInTheDocument();
-      const liveBadge = screen.getByText("LIVE");
+      // Stepped warm monoliths with animated rooftop scenes
+      expect(screen.getByTestId("sunset-hero-blocks")).toBeInTheDocument();
+      expect(screen.getByTestId("pixel-launchpad-scene")).toBeInTheDocument();
+      expect(screen.getByTestId("pixel-device-orbit-scene")).toBeInTheDocument();
+
+      // Mistral-style offset announcement card highlighting MuslimPath with WCAG AAA LIVE badge
+      const announcementCard = screen.getByTestId("hero-announcement-card");
+      expect(announcementCard).toHaveAttribute("href", "#work");
+      expect(within(announcementCard).getByText(/MuslimPath/i)).toBeInTheDocument();
+      const liveBadge = within(announcementCard).getByText("LIVE");
       expect(liveBadge.className).toContain("bg-[var(--accent-yellow)]");
       expect(liveBadge.className).toContain("text-[#18181b]");
       expect(liveBadge.className).not.toContain("bg-[var(--accent-orange)]");
 
-      // Primary CTAs with dark-mode-safe ring offset
+      // Primary CTAs with dark-mode-safe ring offset & animated download arrow
       const viewWorkLink = screen.getByRole("link", {
         name: /view shipped work/i,
       });
@@ -139,11 +163,12 @@ describe("Task 3: Mistral Architectural Primitives, Navbar, Hero & Trust Strip",
       expect(viewWorkLink.className).toContain(
         "focus-visible:ring-offset-[var(--surface-primary)]"
       );
-      const downloadCvLink = screen.getByRole("link", { name: /download cv/i });
-      expect(downloadCvLink).toHaveAttribute("href", RESUME_URL);
-      expect(downloadCvLink.className).toContain(
+      const resumePdfLink = screen.getByRole("link", { name: /resume pdf/i });
+      expect(resumePdfLink).toHaveAttribute("href", RESUME_URL);
+      expect(resumePdfLink.className).toContain(
         "focus-visible:ring-offset-[var(--surface-primary)]"
       );
+      expect(resumePdfLink.querySelector(".download-arrow-bounce")).toBeInTheDocument();
 
       // Zero Mistral trademark M/cat branding text
       const fullText = container.textContent ?? "";
@@ -153,26 +178,61 @@ describe("Task 3: Mistral Architectural Primitives, Navbar, Hero & Trust Strip",
   });
 
   describe("TrustLogoStrip", () => {
-    it("renders every TRUST_LOGOS entry with market eyebrow, name, descriptive aria-label, and external arrow affordance", () => {
+    it("renders Mistral-style animated marquee with accessible primary track and aria-hidden visual duplicate", () => {
       render(<TrustLogoStrip />);
 
+      const primaryTrack = screen.getByTestId("trust-marquee-primary");
+      const cloneTrack = screen.getByTestId("trust-marquee-clone");
+      expect(cloneTrack).toHaveAttribute("aria-hidden", "true");
+
       for (const logo of TRUST_LOGOS) {
-        expect(screen.getByText(logo.name)).toBeInTheDocument();
-        expect(screen.getByText(logo.market)).toBeInTheDocument();
+        expect(screen.getAllByText(logo.name).length).toBeGreaterThanOrEqual(2);
+        expect(screen.getAllByText(logo.market).length).toBeGreaterThanOrEqual(2);
+        expect(within(primaryTrack).getByText(logo.name)).toBeInTheDocument();
+
         if (logo.url) {
+          // Only primary track exposes accessible links to assistive tech
           const cardLink = screen.getByRole("link", {
             name: `${logo.name} — ${logo.market} (opens in new tab)`,
           });
           expect(cardLink).toHaveAttribute("href", logo.url);
           expect(cardLink.querySelector("svg")).toBeInTheDocument();
-          expect(cardLink.className).toContain("sm:last:col-span-2");
-          expect(cardLink.className).toContain("lg:last:col-span-1");
         }
       }
     });
   });
 
-  describe("PixelMotifs & SunsetBand", () => {
+  describe("KineticStatementBand", () => {
+    it("renders crossing diagonal hairline strings, editorial statement, and 4 floating DM Mono architectural tags", () => {
+      const { container } = render(<KineticStatementBand />);
+
+      const band = screen.getByTestId("kinetic-statement-band");
+      expect(band).toBeInTheDocument();
+      expect(
+        screen.getByRole("heading", {
+          level: 2,
+          name: "Built for production. Engineered to scale.",
+        })
+      ).toBeInTheDocument();
+
+      const lines = container.querySelectorAll("svg line");
+      expect(lines.length).toBeGreaterThanOrEqual(4);
+
+      const expectedTags = [
+        "Android · Kotlin",
+        "KMP · Compose",
+        "Flutter · iOS",
+        "ID & JP Markets",
+      ];
+      const tagNodes = screen.getAllByTestId("kinetic-tag");
+      expect(tagNodes).toHaveLength(4);
+      for (const label of expectedTags) {
+        expect(screen.getByText(label)).toBeInTheDocument();
+      }
+    });
+  });
+
+  describe("PixelMotifs, PixelSprites, MistralMotion & SunsetBand", () => {
     it("renders PixelFMark (default & flush viewBox), PixelChevron, DraftingArc, and PixelBadgeIcon", () => {
       const { container } = render(
         <div>
@@ -190,13 +250,65 @@ describe("Task 3: Mistral Architectural Primitives, Navbar, Hero & Trust Strip",
       expect(html).toContain("#ff8204");
       expect(html).toContain("#fa500f");
       expect(html).toContain("#e51300");
+      expect(html).toContain("arc-vertex-pulse");
       const svgs = container.querySelectorAll("svg");
       expect(svgs.length).toBeGreaterThanOrEqual(6);
       expect(svgs[0]).toHaveAttribute("viewBox", "0 0 20 20");
       expect(svgs[1]).toHaveAttribute("viewBox", "2 2 16 16");
     });
 
-    it("renders SunsetBand hero-blocks and 5-band footer-stripes", () => {
+    it("renders all 4 original animated 8-bit PixelSprites with crispEdges and stepped animation classes", () => {
+      const { container } = render(
+        <div>
+          <PixelInlinePhoneSprite />
+          <PixelLaunchpadScene />
+          <PixelDeviceOrbitScene />
+          <PixelFooterCompassSprite />
+        </div>
+      );
+
+      expect(screen.getByTestId("pixel-inline-phone-sprite")).toHaveAttribute(
+        "shape-rendering",
+        "crispEdges"
+      );
+      expect(screen.getByTestId("pixel-launchpad-scene")).toHaveAttribute(
+        "shape-rendering",
+        "crispEdges"
+      );
+      expect(screen.getByTestId("pixel-device-orbit-scene")).toHaveAttribute(
+        "shape-rendering",
+        "crispEdges"
+      );
+      expect(screen.getByTestId("pixel-footer-compass-sprite")).toHaveAttribute(
+        "shape-rendering",
+        "crispEdges"
+      );
+
+      const html = container.innerHTML;
+      expect(html).toContain("pixel-bob-step");
+      expect(html).toContain("pixel-blink-step");
+      expect(html).toContain("pixel-pulse-step");
+    });
+
+    it("renders MistralMotion primitives safely without hiding content in jsdom", () => {
+      render(
+        <div>
+          <RevealBand data-testid="reveal-band">
+            <RevealItem data-testid="reveal-item">Visible Content</RevealItem>
+          </RevealBand>
+          <PanelTransition panelKey="tab-1">
+            <span>Panel Body</span>
+          </PanelTransition>
+          <AnimatedDownloadArrow />
+        </div>
+      );
+
+      expect(screen.getByTestId("reveal-band")).toBeVisible();
+      expect(screen.getByText("Visible Content")).toBeVisible();
+      expect(screen.getByText("Panel Body")).toBeVisible();
+    });
+
+    it("renders SunsetBand hero-blocks with rooftop scenes and 5-band footer-stripes", () => {
       const { container } = render(
         <div>
           <SunsetBand variant="hero-blocks" />
@@ -211,6 +323,12 @@ describe("Task 3: Mistral Architectural Primitives, Navbar, Hero & Trust Strip",
         "[data-testid='sunset-footer-stripes']"
       );
       expect(heroBlocks).toBeInTheDocument();
+      expect(
+        within(heroBlocks as HTMLElement).getByTestId("pixel-launchpad-scene")
+      ).toBeInTheDocument();
+      expect(
+        within(heroBlocks as HTMLElement).getByTestId("pixel-device-orbit-scene")
+      ).toBeInTheDocument();
       expect(footerStripes).toBeInTheDocument();
 
       // Verify all 5 sunset stops (#ffaf01 -> #ff8204 -> #fa500f -> #e51300 -> #c4001d)

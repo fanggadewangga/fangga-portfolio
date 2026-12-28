@@ -20,9 +20,9 @@ export const HERO_DATA: HeroData = {
   shortName: "Fangga",
   role: "Mobile Engineer",
   eyebrow: "MOBILE ENGINEER · ANDROID · KMP · FLUTTER · iOS",
-  headline: "Shipping production mobile apps across Indonesia & Japan.",
+  headline: "Fa'iq ships mobile apps across ID & JP.",
   subheadline:
-    "Mobile Developer at Bank Rakyat Indonesia (BRI) and Android Engineer at Fata Organa Solusi delivering enterprise banking authentication, AI emotion-sensing pipelines, and Kotlin Multiplatform open-source libraries.",
+    "Mobile Engineer · Android, KMP, Flutter & iOS — BRI & Japan market",
   location: "Lamongan, East Java, Indonesia",
   education: "B.Sc. Computer Science — Universitas Brawijaya",
   availability: "Open to select engineering collaborations & KMP consulting",

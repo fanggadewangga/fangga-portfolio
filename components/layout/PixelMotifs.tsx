@@ -138,6 +138,7 @@ export function DraftingArc({
           width="4"
           height="4"
           fill="var(--border-secondary)"
+          className="arc-vertex-pulse"
         />
         <rect
           x="162"
@@ -145,14 +146,18 @@ export function DraftingArc({
           width="4"
           height="4"
           fill="var(--border-secondary)"
+          className="arc-vertex-pulse"
+          style={{ animationDelay: "1.1s" }}
         />
         <rect
           x="14"
           y="14"
           width="4"
           height="4"
-          fill="var(--ink-primary)"
-          fillOpacity="0.25"
+          fill="var(--accent-orange)"
+          fillOpacity="0.65"
+          className="arc-vertex-pulse"
+          style={{ animationDelay: "0.55s" }}
         />
       </g>
     </svg>

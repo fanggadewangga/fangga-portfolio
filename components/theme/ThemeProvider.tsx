@@ -8,6 +8,7 @@ import React, {
   useMemo,
   useState,
 } from "react";
+import { MotionConfig } from "framer-motion";
 
 import {
   THEME_STORAGE_KEY,
@@ -111,7 +112,11 @@ export function ThemeProvider({ children }: { children: React.ReactNode }) {
     [mode, resolvedTheme, setMode]
   );
 
-  return <ThemeContext.Provider value={value}>{children}</ThemeContext.Provider>;
+  return (
+    <ThemeContext.Provider value={value}>
+      <MotionConfig reducedMotion="user">{children}</MotionConfig>
+    </ThemeContext.Provider>
+  );
 }
 
 export function useTheme(): ThemeContextValue {
