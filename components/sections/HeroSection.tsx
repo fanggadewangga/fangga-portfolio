@@ -1,5 +1,6 @@
 import React from "react";
-import { HERO_DATA } from "@/data/portfolio";
+import { ArrowUpRight } from "lucide-react";
+import { HERO_DATA, RESUME_URL } from "@/data/portfolio";
 import { PixelChevron } from "@/components/layout/PixelMotifs";
 import { PixelInlinePhoneSprite } from "@/components/layout/PixelSprites";
 import { HeroGraphicArt } from "@/components/layout/HeroGraphicArt";
@@ -42,12 +43,12 @@ export function HeroSection() {
               </span>
             </h1>
 
-            {/* Centered availability & collaboration status pill */}
-            <div className="mt-10 sm:mt-12 w-full flex justify-center">
+            {/* Centered action row: availability pill + above-the-fold Resume PDF CTA */}
+            <div className="mt-10 sm:mt-12 w-full flex flex-wrap items-center justify-center gap-3">
               <a
                 href="#contact"
                 data-testid="hero-announcement-card"
-                className="group inline-flex items-center gap-3 px-4 py-2.5 rounded-[6px] bg-[var(--surface-primary)] border border-[var(--border-hairline)] shadow-none hover:border-[var(--border-secondary)] text-xs sm:text-[13px] text-[var(--ink-secondary)] hover:text-[var(--ink-primary)] transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:ring-offset-[var(--surface-primary)] focus-visible:ring-[var(--accent-orange)]"
+                className="group inline-flex items-center gap-3 min-h-[44px] px-4 py-2 rounded-[6px] bg-[var(--surface-primary)] border border-[var(--border-hairline)] shadow-none hover:border-[var(--border-secondary)] text-xs sm:text-[13px] text-[var(--ink-secondary)] hover:text-[var(--ink-primary)] transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:ring-offset-[var(--surface-primary)] focus-visible:ring-[var(--accent-orange)]"
               >
                 <span className="inline-flex items-center gap-1.5 px-2 py-0.5 rounded-[4px] bg-[var(--accent-yellow)] text-[var(--ink-on-accent)] font-mono text-[11px] font-bold uppercase tracking-wider shrink-0">
                   <span
@@ -66,6 +67,20 @@ export function HeroSection() {
                   direction="right"
                   size={9}
                   className="text-[var(--accent-orange)] shrink-0 transition-transform duration-200 group-hover:translate-x-0.5 motion-reduce:transition-none motion-reduce:transform-none"
+                />
+              </a>
+
+              <a
+                href={RESUME_URL}
+                target="_blank"
+                rel="noopener noreferrer"
+                data-testid="hero-resume-cta"
+                className="group inline-flex items-center gap-1.5 min-h-[44px] px-4 py-2 rounded-[6px] border border-[var(--border-secondary)] bg-[var(--surface-primary)] hover:bg-[var(--surface-secondary)] text-xs sm:text-[13px] font-medium text-[var(--ink-primary)] transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:ring-offset-[var(--surface-primary)] focus-visible:ring-[var(--accent-orange)]"
+              >
+                <span>Resume PDF</span>
+                <ArrowUpRight
+                  className="w-4 h-4 text-[var(--ink-secondary)] transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5 motion-reduce:transition-none motion-reduce:transform-none"
+                  aria-hidden="true"
                 />
               </a>
             </div>

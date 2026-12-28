@@ -599,11 +599,7 @@ export const GO_DEEPER_ITEMS: OpenSourceAwardItem[] = [
       code: `struct IsleNotchHub: View {
   @State var shelf = RustShelf()
   var body: some View {
-    NotchShell {
-      NowPlayingHUD()
-      FileShelfStrip(shelf)
-      ClipboardCleanerBar()
-    }
+    NotchShell { FileShelf(shelf) }
   }
 }`,
     },
@@ -626,16 +622,10 @@ export const GO_DEEPER_ITEMS: OpenSourceAwardItem[] = [
     codeSnippet: {
       language: "kotlin",
       filename: "BatteryStatusBanner.kt",
-      code: `@Composable
-fun BatteryBanner(
-    volta: Volta = rememberVolta()
-) {
-    val state by volta.batteryState
-        .collectAsState()
-    Text(
-        "Power: \${state.level}% " +
-        "· \${state.chargingState}"
-    )
+      code: `@Composable fun BatteryBanner() {
+  val v = rememberVolta()
+  val s by v.state.collectAsState()
+  Text("Power: \${s.level}%")
 }`,
     },
   },
@@ -698,18 +688,6 @@ export const ARCHIVE_ITEMS: ArchiveItem[] = [
     repoStatus: "public",
   },
   {
-    id: "favorite-gadget",
-    title: "Favorite Gadget",
-    year: "2024",
-    category: "Web",
-    summary:
-      "Pre-owned smartphone catalog built with Next.js, TypeScript, and PostgreSQL.",
-    stack: ["Next.js", "TypeScript", "PostgreSQL", "Tailwind CSS"],
-    githubUrl: "https://github.com/fanggadewangga/favorite-gadget",
-    repoStatus: "public",
-    thumbnailUrl: "/assets/images/favorite-gadget.png",
-  },
-  {
     id: "stuntion",
     title: "Stuntion: Stunting Prevention",
     year: "2023",
@@ -732,6 +710,18 @@ export const ARCHIVE_ITEMS: ArchiveItem[] = [
     githubUrl: "https://github.com/fanggadewangga/Kapas",
     repoStatus: "public",
     thumbnailUrl: "/assets/images/kapas.png",
+  },
+  {
+    id: "favorite-gadget",
+    title: "Favorite Gadget",
+    year: "2024",
+    category: "Web",
+    summary:
+      "Pre-owned smartphone catalog built with Next.js, TypeScript, and PostgreSQL.",
+    stack: ["Next.js", "TypeScript", "PostgreSQL", "Tailwind CSS"],
+    githubUrl: "https://github.com/fanggadewangga/favorite-gadget",
+    repoStatus: "public",
+    thumbnailUrl: "/assets/images/favorite-gadget.png",
   },
   {
     id: "tangkis",
@@ -887,53 +877,65 @@ export const FORMAL_EXPERIENCES: FormalExperienceItem[] = [
 
 export const FREELANCE_PROJECTS: FreelanceProjectItem[] = [
   {
-    id: "nifia",
+    id: "kachimen",
     index: "01",
-    name: "Nifia",
-    clientLabel: "Independent / Client Build",
-    marketTag: "ONGOING · PRODUCT BUILD",
-    periodLabel: "Ongoing",
-    startDate: "2026-01",
-    statusBadge: "ONGOING",
-    statusTone: "ongoing",
-    role: "Software & Mobile Engineer",
-    roleSummary:
-      "Active ongoing product build — mobile & software architecture in progress.",
-    roleContributions: [
-      {
-        icon: "layers",
-        title: "Architecture",
-        tag: "In Progress",
-      },
-      {
-        icon: "smartphone",
-        title: "Mobile & Web",
-        tag: "Cross-Platform",
-      },
-      {
-        icon: "code",
-        title: "Product Build",
-        tag: "Active Dev",
-      },
-    ],
-    stack: ["Mobile & Web", "Cross-Platform", "System Architecture"],
-    ongoingSpec: {
-      statusLabel: "IN ACTIVE DEVELOPMENT",
-      headline: "Private build currently under active mobile & software engineering.",
-      pillars: [
-        { label: "Stage", value: "Active Build" },
-        { label: "Architecture", value: "In Progress" },
-        { label: "Targets", value: "Mobile & Web" },
-      ],
-      metadataLeft: "NIFIA · PRIVATE BUILD",
-      metadataRight: "STATUS: ONGOING",
-    },
+    name: APP_BY_ID.kachimen.name,
+    clientLabel: "Fata Organa Solusi × CAC · Japan",
+    railMeta: "Japan · 2025–Now",
+    clientLogo: "/assets/images/fos.png",
+    marketTag: APP_BY_ID.kachimen.marketTag,
+    periodLabel: "Jun 2025 – Present",
+    startDate: "2025-06",
+    role: APP_BY_ID.kachimen.role,
+    roleSummary: APP_BY_ID.kachimen.roleSummary,
+    roleContributions: APP_BY_ID.kachimen.roleContributions,
+    stack: APP_BY_ID.kachimen.stack,
+    url: APP_BY_ID.kachimen.storeListing.storeUrl,
+    ctaLabel: APP_BY_ID.kachimen.storeListing.storeLabel,
+    shippedApp: APP_BY_ID.kachimen,
+  },
+  {
+    id: "kokorosensor",
+    index: "02",
+    name: APP_BY_ID.kokorosensor.name,
+    clientLabel: "Fata Organa Solusi × CAC · Japan",
+    railMeta: "Japan · 2025–Now",
+    clientLogo: "/assets/images/fos.png",
+    marketTag: APP_BY_ID.kokorosensor.marketTag,
+    periodLabel: "Jun 2025 – Present",
+    startDate: "2025-06",
+    role: APP_BY_ID.kokorosensor.role,
+    roleSummary: APP_BY_ID.kokorosensor.roleSummary,
+    roleContributions: APP_BY_ID.kokorosensor.roleContributions,
+    stack: APP_BY_ID.kokorosensor.stack,
+    url: APP_BY_ID.kokorosensor.storeListing.storeUrl,
+    ctaLabel: APP_BY_ID.kokorosensor.storeListing.storeLabel,
+    shippedApp: APP_BY_ID.kokorosensor,
+  },
+  {
+    id: "opelab",
+    index: "03",
+    name: APP_BY_ID.opelab.name,
+    clientLabel: "Fata Organa Solusi × CAC · Japan",
+    railMeta: "Japan · 2025–Now",
+    clientLogo: "/assets/images/fos.png",
+    marketTag: APP_BY_ID.opelab.marketTag,
+    periodLabel: "Jun 2025 – Present",
+    startDate: "2025-06",
+    role: APP_BY_ID.opelab.role,
+    roleSummary: APP_BY_ID.opelab.roleSummary,
+    roleContributions: APP_BY_ID.opelab.roleContributions,
+    stack: APP_BY_ID.opelab.stack,
+    url: APP_BY_ID.opelab.storeListing.storeUrl,
+    ctaLabel: APP_BY_ID.opelab.storeListing.storeLabel,
+    shippedApp: APP_BY_ID.opelab,
   },
   {
     id: "mindtain",
-    index: "02",
+    index: "04",
     name: "MinDTain",
     clientLabel: "Techie Labs × FKG Universitas Brawijaya & UNAIR",
+    railMeta: "Health-Tech · 2025",
     clientLogo: "/assets/store/mindtain/logo.svg",
     marketTag: "ID · HEALTH-TECH RESEARCH",
     periodLabel: "Jan 2025 – Present",
@@ -972,61 +974,11 @@ export const FREELANCE_PROJECTS: FreelanceProjectItem[] = [
     },
   },
   {
-    id: "kachimen",
-    index: "03",
-    name: APP_BY_ID.kachimen.name,
-    clientLabel: "Fata Organa Solusi × CAC · Japan",
-    clientLogo: "/assets/images/fos.png",
-    marketTag: APP_BY_ID.kachimen.marketTag,
-    periodLabel: "Jun 2025 – Present",
-    startDate: "2025-06",
-    role: APP_BY_ID.kachimen.role,
-    roleSummary: APP_BY_ID.kachimen.roleSummary,
-    roleContributions: APP_BY_ID.kachimen.roleContributions,
-    stack: APP_BY_ID.kachimen.stack,
-    url: APP_BY_ID.kachimen.storeListing.storeUrl,
-    ctaLabel: APP_BY_ID.kachimen.storeListing.storeLabel,
-    shippedApp: APP_BY_ID.kachimen,
-  },
-  {
-    id: "kokorosensor",
-    index: "04",
-    name: APP_BY_ID.kokorosensor.name,
-    clientLabel: "Fata Organa Solusi × CAC · Japan",
-    clientLogo: "/assets/images/fos.png",
-    marketTag: APP_BY_ID.kokorosensor.marketTag,
-    periodLabel: "Jun 2025 – Present",
-    startDate: "2025-06",
-    role: APP_BY_ID.kokorosensor.role,
-    roleSummary: APP_BY_ID.kokorosensor.roleSummary,
-    roleContributions: APP_BY_ID.kokorosensor.roleContributions,
-    stack: APP_BY_ID.kokorosensor.stack,
-    url: APP_BY_ID.kokorosensor.storeListing.storeUrl,
-    ctaLabel: APP_BY_ID.kokorosensor.storeListing.storeLabel,
-    shippedApp: APP_BY_ID.kokorosensor,
-  },
-  {
-    id: "opelab",
-    index: "05",
-    name: APP_BY_ID.opelab.name,
-    clientLabel: "Fata Organa Solusi × CAC · Japan",
-    clientLogo: "/assets/images/fos.png",
-    marketTag: APP_BY_ID.opelab.marketTag,
-    periodLabel: "Jun 2025 – Present",
-    startDate: "2025-06",
-    role: APP_BY_ID.opelab.role,
-    roleSummary: APP_BY_ID.opelab.roleSummary,
-    roleContributions: APP_BY_ID.opelab.roleContributions,
-    stack: APP_BY_ID.opelab.stack,
-    url: APP_BY_ID.opelab.storeListing.storeUrl,
-    ctaLabel: APP_BY_ID.opelab.storeListing.storeLabel,
-    shippedApp: APP_BY_ID.opelab,
-  },
-  {
     id: "stealth",
-    index: "06",
+    index: "05",
     name: "Stealth Dating App",
     clientLabel: "Multinational Team · RU / IN / EG",
+    railMeta: "Russia · 2025",
     clientLogo: "/assets/images/stealth.png",
     marketTag: "RU · CONSUMER",
     periodLabel: "Mar 2025 – May 2025",
@@ -1057,9 +1009,10 @@ export const FREELANCE_PROJECTS: FreelanceProjectItem[] = [
   },
   {
     id: "dopalearn",
-    index: "07",
+    index: "06",
     name: "Dopalearn",
     clientLabel: "Little Brain Boosters · Amsterdam",
+    railMeta: "Amsterdam · 2023–24",
     clientLogo: "/assets/images/lbb.png",
     marketTag: "NL · EDTECH",
     periodLabel: "Aug 2023 – Dec 2024",
@@ -1088,6 +1041,50 @@ export const FREELANCE_PROJECTS: FreelanceProjectItem[] = [
     url: "https://www.dopalearn.com/",
     ctaLabel: "Visit Dopalearn",
   },
+  {
+    id: "nifia",
+    index: "07",
+    name: "Nifia",
+    clientLabel: "Independent / Client Build",
+    railMeta: "In Progress",
+    marketTag: "ONGOING · PRODUCT BUILD",
+    periodLabel: "Ongoing",
+    startDate: "2026-01",
+    statusBadge: "ONGOING",
+    statusTone: "ongoing",
+    role: "Software & Mobile Engineer",
+    roleSummary:
+      "Active ongoing product build — mobile & software architecture in progress.",
+    roleContributions: [
+      {
+        icon: "layers",
+        title: "Architecture",
+        tag: "In Progress",
+      },
+      {
+        icon: "smartphone",
+        title: "Mobile & Web",
+        tag: "Cross-Platform",
+      },
+      {
+        icon: "code",
+        title: "Product Build",
+        tag: "Active Dev",
+      },
+    ],
+    stack: ["Mobile & Web", "Cross-Platform", "System Architecture"],
+    ongoingSpec: {
+      statusLabel: "IN ACTIVE DEVELOPMENT",
+      headline: "Private build currently under active mobile & software engineering.",
+      pillars: [
+        { label: "Stage", value: "Active Build" },
+        { label: "Architecture", value: "In Progress" },
+        { label: "Targets", value: "Mobile & Web" },
+      ],
+      metadataLeft: "NIFIA · PRIVATE BUILD",
+      metadataRight: "STATUS: ONGOING",
+    },
+  },
 ];
 
 export const OPEN_SOURCE_LIBRARIES: OpenSourceAwardItem[] =
@@ -1103,7 +1100,7 @@ export const EDUCATION_DATA: EducationData = {
     "Lab TA (Algorithms & Data Structures, 40 students) · Focused on software & mobile engineering.",
   informalEducation: {
     badge: "INFORMAL EDUCATION",
-    program: "IDCamp 2023 (Indosat × Dicoding)",
+    program: "IDCamp 2023",
     organizer: "Indosat × Dicoding",
     summary:
       "Selected from 3,000+ applicants · 6 Android / Kotlin / Compose / Dart Certifications.",
@@ -1132,7 +1129,7 @@ export const EDUCATION_DATA: EducationData = {
     {
       src: "/assets/images/hackfest.jpg",
       alt: "Google HackFest 2023 — 3rd Place Winner on stage with Team Killjoy",
-      caption: "Google HackFest 2023 — 3rd Place Winner on stage",
+      caption: "Google HackFest 2023 — 3rd Place",
     },
     {
       src: "/assets/images/about1.jpeg",
@@ -1142,7 +1139,7 @@ export const EDUCATION_DATA: EducationData = {
     {
       src: "/assets/images/gscprep2.jpg",
       alt: "GSC Preparation Camp — 2nd Best Team at Universitas Brawijaya",
-      caption: "GSC Preparation Camp — 2nd Best Team · Universitas Brawijaya",
+      caption: "GSC Prep Camp — 2nd Best Team",
       wide: true,
     },
   ],

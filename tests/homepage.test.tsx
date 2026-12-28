@@ -1,6 +1,12 @@
 import React from "react";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
-import { cleanup, render, screen, within } from "@testing-library/react";
+import {
+  cleanup,
+  fireEvent,
+  render,
+  screen,
+  within,
+} from "@testing-library/react";
 import { ThemeProvider } from "@/components/theme/ThemeProvider";
 import { ArchiveSection } from "@/components/sections/ArchiveSection";
 import { SiteFooter } from "@/components/layout/SiteFooter";
@@ -35,7 +41,7 @@ describe("Archive, Sunset Footer & Priority Homepage Assembly", () => {
   });
 
   describe("ArchiveSection (#archive)", () => {
-    it("renders section#archive on secondary surface with xl:border-x, concise 3-item dot-separated mono stack, and all 9 verified public repos", () => {
+    it("shows top 4 standout builds by default and expands/collapses the remaining 5 with >= 44px touch targets", () => {
       const { container } = render(<ArchiveSection />);
 
       const section = container.querySelector("section#archive");
@@ -46,7 +52,26 @@ describe("Archive, Sunset Footer & Priority Homepage Assembly", () => {
         screen.getByText("EARLIER PERSONAL & RESEARCH PROJECTS")
       ).toBeInTheDocument();
 
-      const rows = container.querySelectorAll("[data-testid='archive-row']");
+      // Default collapsed state shows top 4 standout builds
+      let rows = container.querySelectorAll("[data-testid='archive-row']");
+      expect(rows).toHaveLength(4);
+      expect(within(rows[0] as HTMLElement).getByText("Bananalyze (Banana Identifier)")).toBeInTheDocument();
+      expect(within(rows[1] as HTMLElement).getByText("Stuntion: Stunting Prevention")).toBeInTheDocument();
+      expect(within(rows[2] as HTMLElement).getByText("Kapas: Kerja Lepas")).toBeInTheDocument();
+      expect(within(rows[3] as HTMLElement).getByText("Favorite Gadget")).toBeInTheDocument();
+      expect(screen.queryByText("Tangkis")).not.toBeInTheDocument();
+
+      const toggleBtn = screen.getByTestId("archive-toggle-btn");
+      expect(toggleBtn).toHaveTextContent("Show 5 more archived builds");
+      expect(toggleBtn).toHaveAttribute("aria-expanded", "false");
+      expect(toggleBtn.className).toContain("min-h-[44px]");
+
+      // Expand to all 9 builds
+      fireEvent.click(toggleBtn);
+      expect(toggleBtn).toHaveTextContent("Show fewer");
+      expect(toggleBtn).toHaveAttribute("aria-expanded", "true");
+
+      rows = container.querySelectorAll("[data-testid='archive-row']");
       expect(rows).toHaveLength(ARCHIVE_ITEMS.length);
       expect(rows).toHaveLength(9);
 
@@ -63,23 +88,19 @@ describe("Archive, Sunset Footer & Priority Homepage Assembly", () => {
         expect(link).toHaveAttribute("href", item.githubUrl);
         expect(link).toHaveAttribute("target", "_blank");
         expect(link).toHaveAttribute("rel", "noopener noreferrer");
+        expect(link.className).toContain("min-h-[44px]");
       });
 
+      // Collapse back to 4
+      fireEvent.click(toggleBtn);
       expect(
-        screen.getByText("Bananalyze (Banana Identifier)")
-      ).toBeInTheDocument();
-      const kapasLink = within(rows[3] as HTMLElement).getByRole("link", {
-        name: /GitHub/i,
-      });
-      expect(kapasLink).toHaveAttribute(
-        "href",
-        "https://github.com/fanggadewangga/Kapas"
-      );
+        container.querySelectorAll("[data-testid='archive-row']")
+      ).toHaveLength(4);
     });
   });
 
   describe("SiteFooter (#contact)", () => {
-    it("renders footer#contact with textured WCAG AA brand banner, xl:border-x, priority navigation, dynamic year, ThemeToggle, integer PixelFMark & SunsetBand", () => {
+    it("renders 2 focused CTAs on orange brand band, clean 2-col directory with >= 44px links, dynamic year, ThemeToggle & SunsetBand", () => {
       const { container } = render(
         <ThemeProvider>
           <SiteFooter />
@@ -99,59 +120,45 @@ describe("Archive, Sunset Footer & Priority Homepage Assembly", () => {
         "brand-grain-overlay"
       );
 
-      expect(
-        screen.getByRole("heading", {
-          name: /Let's build something reliable together\./i,
-        })
-      ).toBeInTheDocument();
-
-      const emailBtn = screen.getByRole("link", { name: /Email Fa'iq/i });
+      // Only 2 focused CTAs inside brand banner (no duplicate GitHub/LinkedIn)
+      const ctaLinks = within(brandCta).getAllByRole("link");
+      expect(ctaLinks).toHaveLength(2);
+      const emailBtn = within(brandCta).getByRole("link", {
+        name: /Email Fa'iq/i,
+      });
       expect(emailBtn).toHaveAttribute("href", "mailto:faiqarya.dev@gmail.com");
-      const resumeBtn = screen.getByRole("link", {
+      expect(emailBtn.className).toContain("min-h-[44px]");
+
+      const resumeBtn = within(brandCta).getByRole("link", {
         name: /Download Resume PDF/i,
       });
       expect(resumeBtn).toHaveAttribute("href", RESUME_URL);
+      expect(resumeBtn.className).toContain("min-h-[44px]");
 
-      // Updated Footer Navigation directory links
-      expect(screen.getByRole("link", { name: "Work" })).toHaveAttribute(
-        "href",
-        "#formal-work"
-      );
+      // Clean 2-column directory matching top nav (no self-link Contact, no Shipped Apps column)
+      expect(screen.queryByText("Shipped Apps")).not.toBeInTheDocument();
+      expect(screen.queryByRole("link", { name: "Contact" })).not.toBeInTheDocument();
+
+      const workLink = screen.getByRole("link", { name: "Work" });
+      expect(workLink).toHaveAttribute("href", "#formal-work");
+      expect(workLink.className).toContain("min-h-[44px]");
+
       expect(screen.getByRole("link", { name: "Freelance" })).toHaveAttribute(
         "href",
         "#freelance"
       );
-      expect(
-        screen.getByRole("link", { name: "Personal Works" })
-      ).toHaveAttribute("href", "#personal-works");
+      expect(screen.getByRole("link", { name: "Personal" })).toHaveAttribute(
+        "href",
+        "#personal-works"
+      );
       expect(screen.getByRole("link", { name: "Education" })).toHaveAttribute(
         "href",
         "#education"
       );
-      expect(screen.getByRole("link", { name: "Contact" })).toHaveAttribute(
-        "href",
-        "#contact"
-      );
 
-      // Updated Footer Shipped Apps deep-links
-      expect(screen.getByRole("link", { name: "QLola Mobile" })).toHaveAttribute(
-        "href",
-        "#formal-work"
-      );
-      expect(
-        screen.getByRole("link", { name: "Kachimen (KCM)" })
-      ).toHaveAttribute("href", "#freelance");
-      expect(screen.getByRole("link", { name: "KokoroSensor" })).toHaveAttribute(
-        "href",
-        "#freelance"
-      );
-      expect(
-        screen.getByRole("link", { name: "OpeLab (OPE職見Lab)" })
-      ).toHaveAttribute("href", "#freelance");
-      expect(screen.getByRole("link", { name: "MuslimPath" })).toHaveAttribute(
-        "href",
-        "#personal-works"
-      );
+      // Connect links are all >= 44px touch targets
+      const githubConnect = screen.getByRole("link", { name: /GitHub/i });
+      expect(githubConnect.className).toContain("min-h-[44px]");
 
       // Dynamic copyright year (>= 2026)
       const currentYear = new Date().getFullYear();
@@ -176,16 +183,23 @@ describe("Archive, Sunset Footer & Priority Homepage Assembly", () => {
       expect(
         container.querySelector("[data-testid='sunset-footer-stripes']")
       ).toBeInTheDocument();
+
+      expect(container.innerHTML).not.toMatch(/rounded-\[(?:2|3)px\]/);
     });
   });
 
   describe("Complete Homepage Assembly (app/page.tsx)", () => {
-    it("renders all separated sections in exact priority DOM order with strict 11px floor and zero invalid Tailwind v3 CSS var opacity classes", () => {
+    it("renders streamlined sections without KineticStatementBand, with strict 11px floor, zero 2px/3px badges, and zero invalid Tailwind v3 CSS var opacity classes", () => {
       const { container } = render(
         <ThemeProvider>
           <Page />
         </ThemeProvider>
       );
+
+      // KineticStatementBand removed from homepage
+      expect(
+        screen.queryByTestId("kinetic-statement-band")
+      ).not.toBeInTheDocument();
 
       const requiredIds = [
         "#home",
@@ -221,8 +235,9 @@ describe("Archive, Sunset Footer & Priority Homepage Assembly", () => {
       // No legacy purple hero-bg class
       expect(container.querySelector(".hero-bg")).toBeNull();
 
-      // Strict 11px monospace floor across entire rendered homepage
+      // Strict 11px monospace floor & standardized badge radius across entire homepage
       expect(container.innerHTML).not.toMatch(/text-\[(?:9|10)px\]/);
+      expect(container.innerHTML).not.toMatch(/rounded-\[(?:2|3)px\]/);
 
       // No Tailwind v3 invalid bg-[var(--...)]/opacity or border-[var(--...)]/opacity modifiers anywhere
       expect(container.innerHTML).not.toMatch(

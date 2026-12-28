@@ -43,7 +43,7 @@ export function ThemeToggle({
             aria-pressed={isActive}
             aria-label={`${label} theme`}
             title={`${label} theme`}
-            className={`inline-flex items-center justify-center gap-1.5 rounded-[var(--radius-sm)] px-2.5 py-1 text-xs font-mono transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent-orange)] ${
+            className={`inline-flex items-center justify-center gap-1.5 min-h-[44px] sm:min-h-[36px] rounded-[var(--radius-sm)] px-3 py-1.5 text-xs font-mono transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent-orange)] ${
               isActive
                 ? "bg-[var(--surface-primary)] text-[var(--ink-primary)] border border-[var(--border-secondary)]"
                 : "text-[var(--ink-secondary)] hover:text-[var(--ink-primary)] border border-transparent"

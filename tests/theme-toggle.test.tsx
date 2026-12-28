@@ -67,6 +67,10 @@ describe("ThemeProvider & ThemeToggle", () => {
     const lightButton = screen.getByRole("button", { name: /light/i });
     const systemButton = screen.getByRole("button", { name: /system/i });
 
+    expect(darkButton.className).toContain("min-h-[44px]");
+    expect(darkButton.className).toContain("sm:min-h-[36px]");
+    expect(darkButton.className).toContain("px-3");
+
     // Click Dark
     fireEvent.click(darkButton);
     expect(document.documentElement.classList.contains("dark")).toBe(true);

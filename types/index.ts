@@ -159,6 +159,7 @@ export interface FreelanceProjectItem {
     index: string;
     name: string;
     clientLabel: string;
+    railMeta: string;
     clientLogo?: string;
     marketTag: string;
     periodLabel: string;

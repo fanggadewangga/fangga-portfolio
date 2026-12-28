@@ -24,7 +24,7 @@ import {
   RevealBand,
   RevealItem,
 } from "@/components/motion/MistralMotion";
-import { HERO_DATA, TRUST_LOGOS } from "@/data/portfolio";
+import { HERO_DATA, RESUME_URL, TRUST_LOGOS } from "@/data/portfolio";
 
 describe("Task 3: Mistral Architectural Primitives, Navbar, Hero, Trust Marquee & Kinetic Band", () => {
   afterEach(() => {
@@ -58,9 +58,13 @@ describe("Task 3: Mistral Architectural Primitives, Navbar, Hero, Trust Marquee 
       expect(brandWordmark).toBeInTheDocument();
       expect(brandWordmark.className).toContain("tracking-[0.04em]");
 
-      // Desktop nav links collapse cleanly below lg (avoiding 768px tablet wrap)
+      // Continuous xl vertical rail alignment on inner navbar container
+      expect(container.innerHTML).toContain("max-w-7xl");
+      expect(container.innerHTML).toContain("xl:border-x");
+
+      // Desktop nav links activate cleanly at md (768px+)
       const desktopNav = screen.getByRole("navigation", { name: /primary navigation/i });
-      expect(desktopNav.className).toContain("hidden lg:flex");
+      expect(desktopNav.className).toContain("hidden md:flex");
       for (const item of EXPECTED_LINKS) {
         const link = within(desktopNav).getByRole("link", { name: item.label });
         expect(link).toHaveAttribute("href", item.href);
@@ -80,7 +84,7 @@ describe("Task 3: Mistral Architectural Primitives, Navbar, Hero, Trust Marquee 
         name: "Toggle navigation menu",
       });
       expect(toggleBtn).toHaveAttribute("aria-expanded", "false");
-      expect(toggleBtn.className).toContain("lg:hidden");
+      expect(toggleBtn.className).toContain("md:hidden");
       expect(toggleBtn.className).toContain("text-[var(--ink-primary)]");
       expect(toggleBtn.className).not.toContain("text-black");
 
@@ -94,16 +98,18 @@ describe("Task 3: Mistral Architectural Primitives, Navbar, Hero, Trust Marquee 
       expect(toggleBtn).toHaveAttribute("aria-expanded", "true");
 
       const mobileNav = screen.getByRole("navigation", { name: /mobile navigation/i });
-      expect(mobileNav.className).toContain("lg:hidden");
+      expect(mobileNav.className).toContain("md:hidden");
       expect(mobileNav.className).toContain("absolute");
       expect(mobileNav.className).toContain("top-full");
       for (const item of EXPECTED_LINKS) {
         const link = within(mobileNav).getByRole("link", { name: item.label });
         expect(link).toHaveAttribute("href", item.href);
+        expect(link.className).toContain("min-h-[44px]");
         expect(link.className).toContain("focus-visible:ring-2");
       }
       const mobileCta = within(mobileNav).getByRole("link", { name: /get in touch/i });
       expect(mobileCta).toHaveAttribute("href", "#contact");
+      expect(mobileCta.className).toContain("min-h-[44px]");
       expect(mobileCta.className).toContain("focus-visible:ring-2");
 
       // Clicking a mobile nav link closes the drawer
@@ -185,9 +191,10 @@ describe("Task 3: Mistral Architectural Primitives, Navbar, Hero, Trust Marquee 
       expect(container.innerHTML).not.toContain("hero-node-glide");
       expect(container.innerHTML).not.toContain("arc-vertex-pulse");
 
-      // Centered availability pill
+      // Centered availability pill + above-the-fold Resume PDF CTA (both >= 44px touch targets)
       const announcementCard = screen.getByTestId("hero-announcement-card");
       expect(announcementCard).toHaveAttribute("href", "#contact");
+      expect(announcementCard.className).toContain("min-h-[44px]");
       expect(announcementCard.parentElement?.className).toContain("justify-center");
       expect(announcementCard.parentElement?.className).not.toContain("lg:justify-end");
       expect(announcementCard.className).toContain(
@@ -199,6 +206,13 @@ describe("Task 3: Mistral Architectural Primitives, Navbar, Hero, Trust Marquee 
       expect(statusBadge.parentElement?.className).toContain("bg-[var(--accent-yellow)]");
       expect(statusBadge.parentElement?.className).toContain("text-[var(--ink-on-accent)]");
       expect(statusBadge.parentElement?.className).toContain("text-[11px]");
+
+      const resumeCta = screen.getByTestId("hero-resume-cta");
+      expect(resumeCta).toHaveAttribute("href", RESUME_URL);
+      expect(resumeCta).toHaveAttribute("target", "_blank");
+      expect(resumeCta).toHaveAttribute("rel", "noopener noreferrer");
+      expect(resumeCta.className).toContain("min-h-[44px]");
+      expect(resumeCta).toHaveTextContent(/Resume PDF/i);
 
       // Zero Mistral trademark M/cat branding text
       const fullText = container.textContent ?? "";

@@ -281,27 +281,42 @@ describe("portfolio domain data", () => {
       expect(FORMAL_EXPERIENCES[1].roleContributions).toHaveLength(3);
     });
 
-    it("separates FREELANCE_PROJECTS active-first across Nifia, MinDTain (on-disk assets), JP CAC apps, Stealth, and Dopalearn", () => {
+    it("separates FREELANCE_PROJECTS shipped-work-first across JP CAC apps, MinDTain, Stealth, Dopalearn, and Nifia (ongoing) last", () => {
       expect(FREELANCE_PROJECTS.map((p) => p.id)).toEqual([
-        "nifia",
-        "mindtain",
         "kachimen",
         "kokorosensor",
         "opelab",
+        "mindtain",
         "stealth",
         "dopalearn",
+        "nifia",
+      ]);
+
+      expect(FREELANCE_PROJECTS.map((p) => p.index)).toEqual([
+        "01",
+        "02",
+        "03",
+        "04",
+        "05",
+        "06",
+        "07",
       ]);
 
       const publicDir = path.resolve(process.cwd(), "public");
 
-      // Nifia (Ongoing)
-      const nifia = FREELANCE_PROJECTS[0];
-      expect(nifia.statusBadge).toBe("ONGOING");
-      expect(nifia.periodLabel).toBe("Ongoing");
-      expect(nifia.ongoingSpec?.statusLabel).toBe("IN ACTIVE DEVELOPMENT");
+      // 3 JP CAC Play Store apps first
+      expect(FREELANCE_PROJECTS[0].shippedApp?.storeListing.packageId).toBe(
+        "jp.co.cac.kachimen"
+      );
+      expect(FREELANCE_PROJECTS[1].shippedApp?.storeListing.packageId).toBe(
+        "jp.rstaffing.kokorosensor"
+      );
+      expect(FREELANCE_PROJECTS[2].shippedApp?.storeListing.packageId).toBe(
+        "jp.co.cac.ope_shokken_lab"
+      );
 
       // MinDTain with verified on-disk logo.svg & preview.svg
-      const mindtain = FREELANCE_PROJECTS[1];
+      const mindtain = FREELANCE_PROJECTS[3];
       expect(mindtain.url).toBe("https://mindtain.id");
       expect(mindtain.clientLogo).toBe("/assets/store/mindtain/logo.svg");
       expect(mindtain.visualPreview?.imagePath).toBe(
@@ -318,27 +333,24 @@ describe("portfolio domain data", () => {
         "Missing public/assets/store/mindtain/preview.svg"
       ).toBe(true);
 
-      // 3 JP CAC Play Store apps
-      expect(FREELANCE_PROJECTS[2].shippedApp?.storeListing.packageId).toBe(
-        "jp.co.cac.kachimen"
-      );
-      expect(FREELANCE_PROJECTS[3].shippedApp?.storeListing.packageId).toBe(
-        "jp.rstaffing.kokorosensor"
-      );
-      expect(FREELANCE_PROJECTS[4].shippedApp?.storeListing.packageId).toBe(
-        "jp.co.cac.ope_shokken_lab"
-      );
-
       // Stealth & Dopalearn (with Google Play Billing)
-      expect(FREELANCE_PROJECTS[5].url).toBe(
+      expect(FREELANCE_PROJECTS[4].url).toBe(
         "https://www.linkedin.com/company/stealth-startup-community/"
       );
-      expect(FREELANCE_PROJECTS[6].url).toBe("https://www.dopalearn.com/");
+      expect(FREELANCE_PROJECTS[5].url).toBe("https://www.dopalearn.com/");
       expect(
-        FREELANCE_PROJECTS[6].roleContributions.map((c) => c.title)
+        FREELANCE_PROJECTS[5].roleContributions.map((c) => c.title)
       ).toContain("Google Play Billing");
 
+      // Nifia (Ongoing) at last slot
+      const nifia = FREELANCE_PROJECTS[6];
+      expect(nifia.statusBadge).toBe("ONGOING");
+      expect(nifia.periodLabel).toBe("Ongoing");
+      expect(nifia.railMeta).toBe("In Progress");
+      expect(nifia.ongoingSpec?.statusLabel).toBe("IN ACTIVE DEVELOPMENT");
+
       for (const item of FREELANCE_PROJECTS) {
+        expect(item.railMeta.length).toBeGreaterThan(0);
         expect(item.roleContributions).toHaveLength(3);
       }
     });
@@ -364,7 +376,8 @@ describe("portfolio domain data", () => {
       expect(EDUCATION_DATA.institution).toBe("Universitas Brawijaya");
       expect(EDUCATION_DATA.period).toBe("Aug 2021 – Jan 2025");
       expect(EDUCATION_DATA.gpaBadge).toBe("GPA 3.99 / 4.00");
-      expect(EDUCATION_DATA.informalEducation.program).toContain("IDCamp 2023");
+      expect(EDUCATION_DATA.informalEducation.program).toBe("IDCamp 2023");
+      expect(EDUCATION_DATA.informalEducation.organizer).toBe("Indosat × Dicoding");
       expect(EDUCATION_DATA.achievements).toHaveLength(3);
       expect(EDUCATION_DATA.photos.map((p) => p.src)).toEqual([
         "/assets/images/hackfest.jpg",

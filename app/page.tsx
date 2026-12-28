@@ -2,7 +2,6 @@ import React from "react";
 import { SiteNavbar } from "@/components/layout/SiteNavbar";
 import { HeroSection } from "@/components/sections/HeroSection";
 import { TrustLogoStrip } from "@/components/sections/TrustLogoStrip";
-import { KineticStatementBand } from "@/components/sections/KineticStatementBand";
 import { FormalWorkSection } from "@/components/sections/FormalWorkSection";
 import { FreelanceSection } from "@/components/sections/FreelanceSection";
 import { PersonalWorksSection } from "@/components/sections/PersonalWorksSection";
@@ -24,7 +23,6 @@ export default function Page() {
       <main id="main-content">
         <HeroSection />
         <TrustLogoStrip />
-        <KineticStatementBand />
         <FormalWorkSection />
         <FreelanceSection />
         <PersonalWorksSection />

@@ -22,7 +22,7 @@ describe("Priority Sections 01 & 02: FormalWorkSection, FreelanceSection & AppVi
   });
 
   describe("FormalWorkSection (#formal-work)", () => {
-    it("renders section#formal-work with xl:border-x rail, synced sticky offset, BRI active by default, QLola Mobile showcase, and stacked contribution cards", () => {
+    it("renders full-width 2-col horizontal switcher with zero duplicate company headers, valid w-14 QLola icon, and no RoleContributionsGrid echo", () => {
       const { container } = render(<FormalWorkSection />);
 
       const section = container.querySelector("section#formal-work");
@@ -30,36 +30,51 @@ describe("Priority Sections 01 & 02: FormalWorkSection, FreelanceSection & AppVi
       expect(section?.className).toContain("bg-[var(--surface-primary)]");
       expect(container.innerHTML).toContain("xl:border-x");
 
-      expect(screen.getByText("01 · FORMAL EMPLOYMENT")).toBeInTheDocument();
+      const eyebrow = screen.getByText("01 · FORMAL EMPLOYMENT");
+      expect(eyebrow.className).toContain("text-[var(--ink-muted)]");
+
       const h2 = screen.getByRole("heading", {
-        name: /Full-time enterprise mobile engineering\./i,
+        name: /Formal employment\./i,
       });
       expect(h2.className).toContain("text-[30px]");
       expect(h2.className).toContain("md:text-[44px]");
 
-      const aside = container.querySelector("aside");
-      expect(aside?.className).not.toContain("lg:self-start");
+      // Full-width 2-column horizontal switcher (no left sidebar)
+      expect(container.querySelector("aside")).toBeNull();
       const tablist = screen.getByRole("tablist", {
         name: /formal employment roles/i,
       });
-      expect(tablist.className).toContain("lg:sticky");
-      expect(tablist.className).toContain("lg:top-[var(--sticky-rail-top,3rem)]");
+      expect(tablist.className).toContain("grid-cols-1");
+      expect(tablist.className).toContain("sm:grid-cols-2");
+      expect(tablist).toHaveAttribute("aria-orientation", "horizontal");
 
       const tabs = within(tablist).getAllByRole("tab");
       expect(tabs).toHaveLength(2);
       expect(tabs[0]).toHaveTextContent("Bank Rakyat Indonesia (BRI)");
+      expect(tabs[0]).toHaveTextContent("CURRENT");
       expect(tabs[1]).toHaveTextContent("PT Otak Kanan");
 
-      // BRI is active by default with orange tint & CURRENT badge
+      // BRI is active by default with orange tint
       expect(tabs[0]).toHaveAttribute("aria-selected", "true");
       expect(tabs[0].className).toContain("bg-[var(--surface-orange-tint)]");
 
+      // Company name appears ONCE (in switcher tab, NOT duplicated inside detail panel)
       const panel = screen.getByRole("tabpanel");
-      expect(within(panel).getByText("CURRENT")).toBeInTheDocument();
-      expect(within(panel).getByText("QLola Mobile")).toBeInTheDocument();
       expect(
-        within(panel).getByAltText("QLola Mobile app icon")
-      ).toHaveAttribute("src", "/assets/store/qlola/icon.png");
+        within(panel).queryByText("Bank Rakyat Indonesia (BRI)")
+      ).not.toBeInTheDocument();
+      expect(within(panel).queryByText("CURRENT")).not.toBeInTheDocument();
+
+      // Unified QLola Mobile header with valid w-14 h-14 icon & >= 44px CTA
+      const appHeading = within(panel).getByRole("heading", {
+        level: 3,
+        name: "QLola Mobile",
+      });
+      expect(appHeading).toBeInTheDocument();
+      const appIcon = within(panel).getByAltText("QLola Mobile app icon");
+      expect(appIcon).toHaveAttribute("src", "/assets/store/qlola/icon.png");
+      expect(appIcon.className).toContain("w-14 h-14");
+      expect(appIcon.className).not.toContain("w-13");
 
       const storeLink = within(panel).getByRole("link", {
         name: /Google Play/i,
@@ -68,33 +83,31 @@ describe("Priority Sections 01 & 02: FormalWorkSection, FreelanceSection & AppVi
         "href",
         "https://play.google.com/store/apps/details?id=id.co.bri.biz.app.token"
       );
+      expect(storeLink.className).toContain("min-h-[44px]");
       expect(
         within(panel).getByTestId("store-gallery-frame")
       ).toBeInTheDocument();
 
-      // Stacked vertical contribution cards (zero truncation at 1024px)
-      const cards = within(panel).getAllByTestId("role-contribution-card");
-      expect(cards).toHaveLength(3);
-      cards.forEach((card) => {
-        expect(card.className).toContain("flex-col");
-        expect(card.innerHTML).not.toContain("truncate");
-      });
-      expect(within(panel).getByText("TOTP & Approval")).toBeInTheDocument();
-      expect(within(panel).getByText("Multi-Platform")).toBeInTheDocument();
-      expect(within(panel).getByText("Dual-Store Releases")).toBeInTheDocument();
+      // Concise roleSummary + stack pills, zero RoleContributionsGrid duplication
+      expect(
+        within(panel).getByText(FORMAL_EXPERIENCES[0].roleSummary)
+      ).toBeInTheDocument();
+      expect(
+        within(panel).queryByTestId("role-contribution-card")
+      ).not.toBeInTheDocument();
 
-      // Logo plates use semantic --surface-logo-plate token
+      // Logo plates use semantic --surface-logo-plate token & standardized rounded-[4px]
       const plates = container.querySelectorAll("[data-testid='logo-plate']");
-      expect(plates.length).toBeGreaterThanOrEqual(3);
+      expect(plates).toHaveLength(2);
       plates.forEach((plate) => {
         expect(plate.className).toContain("bg-[var(--surface-logo-plate)]");
       });
 
-      // Strict 11px monospace floor (zero 9px/10px micro-text)
       expect(container.innerHTML).not.toMatch(/text-\[(?:9|10)px\]/);
+      expect(container.innerHTML).not.toMatch(/rounded-\[(?:2|3)px\]/);
     });
 
-    it("switches to PT Otak Kanan with explicit website CTA and 3 graphic contribution cards, supporting WAI-ARIA keyboard nav", () => {
+    it("switches to PT Otak Kanan cleanly via ArrowRight/Home without duplicate company header", () => {
       render(<FormalWorkSection />);
 
       const tablist = screen.getByRole("tablist", {
@@ -102,27 +115,29 @@ describe("Priority Sections 01 & 02: FormalWorkSection, FreelanceSection & AppVi
       });
       const tabs = within(tablist).getAllByRole("tab");
 
-      fireEvent.keyDown(tabs[0], { key: "ArrowDown" });
+      fireEvent.keyDown(tabs[0], { key: "ArrowRight" });
       expect(tabs[1]).toHaveAttribute("aria-selected", "true");
       expect(document.activeElement).toBe(tabs[1]);
 
       const panel = screen.getByRole("tabpanel");
-      expect(within(panel).getByText("PT Otak Kanan")).toBeInTheDocument();
+      expect(
+        within(panel).queryByText("PT Otak Kanan")
+      ).not.toBeInTheDocument();
+      expect(
+        within(panel).getByText(FORMAL_EXPERIENCES[1].roleSummary)
+      ).toBeInTheDocument();
+
       const websiteLink = within(panel).getByRole("link", {
         name: /Visit Website/i,
       });
       expect(websiteLink).toHaveAttribute("href", "https://otakkanan.co.id/");
       expect(websiteLink).toHaveAttribute("target", "_blank");
       expect(websiteLink).toHaveAttribute("rel", "noopener noreferrer");
+      expect(websiteLink.className).toContain("min-h-[44px]");
 
       expect(
-        within(panel).getAllByTestId("role-contribution-card")
-      ).toHaveLength(3);
-      expect(within(panel).getByText("Flutter & Kotlin Apps")).toBeInTheDocument();
-      expect(within(panel).getByText("WorkManager & Push")).toBeInTheDocument();
-      expect(
-        within(panel).getByText("Deep Linking & Firebase")
-      ).toBeInTheDocument();
+        within(panel).queryByTestId("role-contribution-card")
+      ).not.toBeInTheDocument();
 
       // Home returns to BRI
       fireEvent.keyDown(tabs[1], { key: "Home" });
@@ -137,7 +152,7 @@ describe("Priority Sections 01 & 02: FormalWorkSection, FreelanceSection & AppVi
   });
 
   describe("FreelanceSection (#freelance)", () => {
-    it("renders section#freelance on sand surface with xl:border-x, 7 active-first client projects, semantic logo plates & bordered dark chips", () => {
+    it("renders shipped-work-first (Kachimen default, Nifia last), simplified rail, mobile counter, sticky right panel, and zero RoleContributionsGrid echo", () => {
       const { container } = render(<FreelanceSection />);
 
       const section = container.querySelector("section#freelance");
@@ -145,39 +160,58 @@ describe("Priority Sections 01 & 02: FormalWorkSection, FreelanceSection & AppVi
       expect(section?.className).toContain("bg-[var(--surface-sand)]");
       expect(container.innerHTML).toContain("xl:border-x");
 
-      expect(
-        screen.getByText("02 · FREELANCE & CLIENT PROJECTS")
-      ).toBeInTheDocument();
-      expect(
-        screen.getByRole("heading", {
-          name: /Production delivery for international teams\./i,
-        })
-      ).toBeInTheDocument();
+      const eyebrow = screen.getByText("02 · FREELANCE & CLIENT PROJECTS");
+      expect(eyebrow.className).toContain("text-[var(--ink-muted)]");
+
+      // Mobile counter strip (< lg)
+      const mobileCounter = screen.getByTestId("freelance-mobile-counter");
+      expect(mobileCounter.className).toContain("lg:hidden");
+      expect(mobileCounter).toHaveTextContent("01 / 07");
 
       const tablist = screen.getByRole("tablist", {
         name: /freelance and international client projects/i,
       });
       expect(tablist.className).toContain("lg:sticky");
       expect(tablist.className).toContain("lg:top-[var(--sticky-rail-top,3rem)]");
+
       const tabs = within(tablist).getAllByRole("tab");
       expect(tabs).toHaveLength(7);
-      expect(tabs[0]).toHaveTextContent("Nifia");
-      expect(tabs[0]).toHaveTextContent("ONGOING");
-      expect(tabs[1]).toHaveTextContent("MinDTain");
-      expect(tabs[2]).toHaveTextContent("Kachimen (KCM)");
-      expect(tabs[3]).toHaveTextContent("KokoroSensor");
-      expect(tabs[4]).toHaveTextContent("OpeLab (OPE職見Lab)");
-      expect(tabs[5]).toHaveTextContent("Stealth Dating App");
-      expect(tabs[6]).toHaveTextContent("Dopalearn");
+      expect(tabs[0]).toHaveTextContent("Kachimen (KCM)");
+      expect(tabs[0]).toHaveTextContent("Japan · 2025–Now");
+      expect(tabs[0]).toHaveAttribute("aria-selected", "true");
+      expect(tabs[1]).toHaveTextContent("KokoroSensor");
+      expect(tabs[2]).toHaveTextContent("OpeLab (OPE職見Lab)");
+      expect(tabs[3]).toHaveTextContent("MinDTain");
+      expect(tabs[3]).toHaveTextContent("Health-Tech · 2025");
+      expect(tabs[4]).toHaveTextContent("Stealth Dating App");
+      expect(tabs[4]).toHaveTextContent("Russia · 2025");
+      expect(tabs[5]).toHaveTextContent("Dopalearn");
+      expect(tabs[5]).toHaveTextContent("Amsterdam · 2023–24");
+      expect(tabs[6]).toHaveTextContent("Nifia");
+      expect(tabs[6]).toHaveTextContent("In Progress");
 
-      // Iterate all 7 freelance tabs and verify Nifia, MinDTain, Play Store apps & client engagements
+      // Rail must NOT repeat verbose client labels or truncate ellipses
+      expect(tablist.textContent).not.toContain("Fata Organa Solusi");
+
+      // Sticky right detail panel
+      const initialPanel = screen.getByRole("tabpanel");
+      expect(initialPanel.className).toContain("lg:sticky");
+      expect(initialPanel.className).toContain(
+        "lg:top-[var(--sticky-rail-top,3rem)]"
+      );
+      expect(initialPanel.className).toContain("lg:self-start");
+
+      // Iterate all 7 freelance tabs
       FREELANCE_PROJECTS.forEach((project, idx) => {
         const tab = tabs[idx];
         fireEvent.click(tab);
         expect(tab).toHaveAttribute("aria-selected", "true");
+        expect(mobileCounter).toHaveTextContent(`${project.index} / 07`);
 
         const panel = screen.getByRole("tabpanel");
-        expect(panel.className).toContain("bg-[var(--surface-primary)]");
+        expect(
+          within(panel).getByRole("heading", { level: 3, name: project.name })
+        ).toBeInTheDocument();
 
         if (project.url && project.ctaLabel) {
           const cta = within(panel).getByRole("link", {
@@ -186,6 +220,7 @@ describe("Priority Sections 01 & 02: FormalWorkSection, FreelanceSection & AppVi
           expect(cta).toHaveAttribute("href", project.url);
           expect(cta).toHaveAttribute("target", "_blank");
           expect(cta).toHaveAttribute("rel", "noopener noreferrer");
+          expect(cta.className).toContain("min-h-[44px]");
         }
 
         if (project.shippedApp) {
@@ -199,27 +234,25 @@ describe("Priority Sections 01 & 02: FormalWorkSection, FreelanceSection & AppVi
           expect(
             within(panel).getByTestId("logo-plate").className
           ).toContain("bg-[var(--surface-logo-plate)]");
-          if (project.statusBadge) {
-            const chip = within(panel).getByText(project.statusBadge);
-            expect(chip.className).toContain("border-[var(--border-invert)]");
-          }
           const previewFrame = within(panel).getByTestId(
             "project-preview-frame"
           );
-          expect(previewFrame.querySelector("img")).toHaveAttribute(
+          expect(previewFrame.className).toContain("rounded-none");
+          const previewImg = previewFrame.querySelector("img");
+          expect(previewImg).toHaveAttribute(
             "src",
             project.visualPreview.imagePath
           );
-          expect(
-            within(panel).queryByTestId("project-preview-metadata")
-          ).not.toBeInTheDocument();
+          expect(previewImg?.className).toContain("rounded-[4px]");
         } else if (project.ongoingSpec) {
           expect(
             within(panel).getByTestId("detail-ongoing-badge")
           ).toHaveTextContent("ONGOING");
-          expect(
-            within(panel).getByTestId("ongoing-status-frame")
-          ).toHaveTextContent("IN ACTIVE DEVELOPMENT");
+          const ongoingFrame = within(panel).getByTestId("ongoing-status-frame");
+          expect(ongoingFrame).toHaveTextContent("IN ACTIVE DEVELOPMENT");
+          // No duplicate ONGOING text or redundant 3 pillars inside card
+          expect(ongoingFrame.textContent).not.toContain("STATUS: ONGOING");
+          expect(ongoingFrame.textContent).not.toContain("Active Build");
         } else {
           expect(
             within(panel).getByTestId("logo-plate").className
@@ -228,24 +261,17 @@ describe("Priority Sections 01 & 02: FormalWorkSection, FreelanceSection & AppVi
 
         expect(within(panel).getByText(project.roleSummary)).toBeInTheDocument();
         expect(
-          within(panel).getAllByTestId("role-contribution-card")
-        ).toHaveLength(3);
+          within(panel).queryByTestId("role-contribution-card")
+        ).not.toBeInTheDocument();
       });
 
-      // Strict 11px floor
       expect(container.innerHTML).not.toMatch(/text-\[(?:9|10)px\]/);
+      expect(container.innerHTML).not.toMatch(/rounded-\[(?:2|3)px\]/);
 
-      // Keyboard navigation: End -> Dopalearn (with Google Play Billing), Home -> Nifia
+      // Keyboard navigation: End -> Nifia, Home -> Kachimen
       fireEvent.keyDown(tabs[0], { key: "End" });
       expect(tabs[6]).toHaveAttribute("aria-selected", "true");
       expect(document.activeElement).toBe(tabs[6]);
-      const contributionsGrid = within(screen.getByRole("tabpanel")).getByTestId(
-        "role-contributions-grid"
-      );
-      expect(
-        within(contributionsGrid).getByText("Google Play Billing")
-      ).toBeInTheDocument();
-      expect(within(contributionsGrid).getByText("IAP & Subs")).toBeInTheDocument();
 
       fireEvent.keyDown(tabs[6], { key: "Home" });
       expect(tabs[0]).toHaveAttribute("aria-selected", "true");
@@ -259,12 +285,12 @@ describe("Priority Sections 01 & 02: FormalWorkSection, FreelanceSection & AppVi
   });
 
   describe("AppVisualFrame", () => {
-    it("renders clean rounded Play Store screenshot mockups without packageId clutter for all 5 apps", () => {
+    it("renders sharp 0px outer showcase well with sleek rounded-[22px] phone mockups and zero packageId clutter for all 5 apps", () => {
       for (const app of SHIPPED_APPS) {
         render(<AppVisualFrame app={app} />);
         const frame = screen.getByTestId("store-gallery-frame");
         expect(frame).toBeInTheDocument();
-        expect(frame.className).toContain("rounded-[12px]");
+        expect(frame.className).toContain("rounded-none");
         expect(frame.className).toContain("bg-[var(--surface-showcase)]");
 
         const mockups = within(frame).getAllByTestId("store-phone-mockup");
@@ -279,7 +305,6 @@ describe("Priority Sections 01 & 02: FormalWorkSection, FreelanceSection & AppVi
           expect(imgs[i]).toHaveAttribute("src", src);
         });
 
-        // Raw packageId & noisy store metadata strip must not clutter the mockup
         expect(
           within(frame).queryByTestId("store-metadata-strip")
         ).not.toBeInTheDocument();

@@ -10,7 +10,7 @@ export function CapabilitiesSection() {
     >
       {/* Editorial Header Band */}
       <div className="border-b border-[var(--border-hairline)]">
-        <RevealBand className="mx-auto max-w-7xl xl:border-x xl:border-[var(--border-hairline)] px-6 sm:px-10 py-14 sm:py-16">
+        <RevealBand className="mx-auto max-w-7xl xl:border-x xl:border-[var(--border-hairline)] px-6 sm:px-10 py-12 sm:py-14">
           <p className="font-mono text-xs uppercase tracking-widest text-[var(--ink-muted)]">
             04 · ENGINEERING CAPABILITIES
           </p>
@@ -23,7 +23,7 @@ export function CapabilitiesSection() {
       {/* 3-Column 1px Architectural Hairline Grid */}
       <div
         data-testid="capabilities-grid"
-        className="mx-auto max-w-7xl xl:border-x xl:border-[var(--border-hairline)] grid grid-cols-1 md:grid-cols-3 divide-y md:divide-y-0 md:divide-x divide-[var(--border-hairline)]"
+        className="mx-auto max-w-7xl xl:border-x xl:border-[var(--border-hairline)] grid grid-cols-1 md:grid-cols-3 items-start divide-y md:divide-y-0 md:divide-x divide-[var(--border-hairline)]"
       >
         {CAPABILITY_GROUPS.map((group, groupIdx) => (
           <RevealItem
@@ -32,8 +32,8 @@ export function CapabilitiesSection() {
             data-testid="capability-column"
             className="flex flex-col bg-[var(--surface-primary)]"
           >
-            {/* Column Header */}
-            <div className="px-6 sm:px-10 py-8 flex-1">
+            {/* Compact Column Header */}
+            <div className="px-6 sm:px-10 py-6">
               <div className="flex items-center gap-2.5">
                 <span
                   aria-hidden="true"
@@ -44,26 +44,19 @@ export function CapabilitiesSection() {
                 </span>
               </div>
 
-              <h3 className="mt-4 font-display font-medium tracking-[-0.01em] text-xl sm:text-2xl text-[var(--ink-primary)]">
+              <h3 className="mt-3 font-display font-medium tracking-[-0.01em] text-xl sm:text-2xl text-[var(--ink-primary)]">
                 {group.title}
               </h3>
-
-              <p className="mt-2.5 text-sm sm:text-[15px] leading-[1.55] font-normal text-[var(--ink-secondary)]">
-                {group.description}
-              </p>
             </div>
 
-            {/* 1px-Separated Capability Item Rows */}
-            <ul className="border-t border-[var(--border-hairline)] divide-y divide-[var(--border-hairline)] bg-[var(--surface-cream)]">
-              {group.items.map((item, idx) => (
+            {/* 1px-Separated Static Capability Item Rows */}
+            <ul className="border-t border-[var(--border-hairline)] divide-y divide-[var(--border-hairline)] bg-[var(--surface-secondary)]">
+              {group.items.map((item) => (
                 <li
                   key={item}
-                  className="px-6 sm:px-10 py-3.5 flex items-center justify-between gap-4 text-sm text-[var(--ink-primary)] hover:bg-[var(--surface-secondary)] transition-colors"
+                  className="px-6 sm:px-10 py-3 text-sm text-[var(--ink-primary)]"
                 >
                   <span className="font-normal">{item}</span>
-                  <span className="font-mono text-[11px] text-[var(--ink-muted)] shrink-0">
-                    {group.index}.{idx + 1}
-                  </span>
                 </li>
               ))}
             </ul>

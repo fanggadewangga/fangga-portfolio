@@ -8,7 +8,7 @@ export interface AppVisualFrameProps {
 /**
  * Subtle warm Mistral sunset hairline accent crowning the showcase frame.
  */
-function WarmSunsetHairline() {
+export function WarmSunsetHairline() {
   const stops = ["#ffaf01", "#ff8204", "#fa500f", "#e51300"];
 
   return (
@@ -31,7 +31,7 @@ export function AppVisualFrame({ app }: AppVisualFrameProps) {
   return (
     <div
       data-testid="store-gallery-frame"
-      className="relative overflow-hidden rounded-[12px] border border-[var(--border-hairline)] bg-[var(--surface-showcase)]"
+      className="relative overflow-hidden rounded-none border border-[var(--border-hairline)] bg-[var(--surface-showcase)]"
     >
       <WarmSunsetHairline />
 

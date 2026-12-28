@@ -1,9 +1,20 @@
-import React from "react";
-import { ArrowUpRight, Lock } from "lucide-react";
+"use client";
+
+import React, { useState } from "react";
+import { ArrowUpRight, ChevronDown, ChevronUp, Lock } from "lucide-react";
 import { ARCHIVE_ITEMS } from "@/data/portfolio";
 import { RevealBand } from "@/components/motion/MistralMotion";
 
+const DEFAULT_VISIBLE_COUNT = 4;
+
 export function ArchiveSection() {
+  const [expanded, setExpanded] = useState(false);
+
+  const visibleItems = expanded
+    ? ARCHIVE_ITEMS
+    : ARCHIVE_ITEMS.slice(0, DEFAULT_VISIBLE_COUNT);
+  const hiddenCount = Math.max(0, ARCHIVE_ITEMS.length - DEFAULT_VISIBLE_COUNT);
+
   return (
     <section
       id="archive"
@@ -31,7 +42,7 @@ export function ArchiveSection() {
         delay={0.05}
         className="mx-auto max-w-7xl xl:border-x xl:border-[var(--border-hairline)] divide-y divide-[var(--border-hairline)]"
       >
-        {ARCHIVE_ITEMS.map((item, idx) => {
+        {visibleItems.map((item, idx) => {
           const indexLabel = String(idx + 1).padStart(2, "0");
           const compactStack = item.stack.slice(0, 3).join(" · ");
 
@@ -39,7 +50,7 @@ export function ArchiveSection() {
             <div
               key={item.id}
               data-testid="archive-row"
-              className="px-6 sm:px-10 py-5 grid grid-cols-1 lg:grid-cols-12 gap-4 items-start lg:items-center hover:bg-[var(--surface-primary)] transition-colors"
+              className="px-6 sm:px-10 py-3.5 grid grid-cols-1 lg:grid-cols-12 gap-3 lg:gap-4 items-start lg:items-center hover:bg-[var(--surface-primary)] transition-colors"
             >
               {/* Index, Year & Type Badge */}
               <div className="lg:col-span-3 flex flex-wrap items-center gap-2">
@@ -59,7 +70,7 @@ export function ArchiveSection() {
                 <h3 className="font-display font-medium text-base text-[var(--ink-primary)]">
                   {item.title}
                 </h3>
-                <p className="mt-1 text-sm sm:text-[15px] leading-[1.55] font-normal text-[var(--ink-secondary)]">
+                <p className="mt-0.5 text-sm leading-[1.5] font-normal text-[var(--ink-secondary)]">
                   {item.summary}
                 </p>
               </div>
@@ -74,14 +85,14 @@ export function ArchiveSection() {
                 </p>
               </div>
 
-              {/* Action: GitHub Link or Private / Archive Badge */}
+              {/* Action: Lightweight Touch-Safe GitHub Mono Link */}
               <div className="lg:col-span-2 flex lg:justify-end">
                 {item.githubUrl ? (
                   <a
                     href={item.githubUrl}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="group inline-flex items-center gap-1.5 px-3 py-1.5 rounded-[6px] border border-[var(--border-secondary)] bg-[var(--surface-primary)] font-mono text-xs text-[var(--ink-primary)] hover:bg-[var(--cta-bg)] hover:text-[var(--cta-ink)] hover:border-[var(--cta-bg)] transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent-orange)]"
+                    className="group inline-flex items-center gap-1.5 min-h-[44px] px-2 -mx-2 lg:mx-0 rounded-[4px] font-mono text-xs text-[var(--ink-primary)] hover:text-[var(--ink-accent)] transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent-orange)]"
                   >
                     <span>GitHub</span>
                     <ArrowUpRight
@@ -90,7 +101,7 @@ export function ArchiveSection() {
                     />
                   </a>
                 ) : (
-                  <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-[4px] border border-[var(--border-hairline)] bg-[var(--surface-primary)] font-mono text-[11px] text-[var(--ink-muted)]">
+                  <span className="inline-flex items-center gap-1.5 min-h-[44px] font-mono text-[11px] text-[var(--ink-muted)]">
                     <Lock className="w-3 h-3 shrink-0" aria-hidden="true" />
                     <span>Private / Archive</span>
                   </span>
@@ -99,6 +110,29 @@ export function ArchiveSection() {
             </div>
           );
         })}
+
+        {hiddenCount > 0 && (
+          <div className="px-6 sm:px-10 py-3 bg-[var(--surface-primary)] flex justify-center">
+            <button
+              type="button"
+              data-testid="archive-toggle-btn"
+              aria-expanded={expanded}
+              onClick={() => setExpanded((prev) => !prev)}
+              className="inline-flex items-center gap-2 min-h-[44px] px-4 py-2 rounded-[6px] border border-[var(--border-secondary)] bg-[var(--surface-secondary)] hover:bg-[var(--surface-tertiary)] font-mono text-xs text-[var(--ink-primary)] transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent-orange)]"
+            >
+              <span>
+                {expanded
+                  ? "Show fewer"
+                  : `Show ${hiddenCount} more archived builds`}
+              </span>
+              {expanded ? (
+                <ChevronUp className="w-4 h-4" aria-hidden="true" />
+              ) : (
+                <ChevronDown className="w-4 h-4" aria-hidden="true" />
+              )}
+            </button>
+          </div>
+        )}
       </RevealBand>
     </section>
   );

@@ -5,35 +5,26 @@ import { motion } from "framer-motion";
 import { ArrowUpRight, Layers } from "lucide-react";
 import { FREELANCE_PROJECTS } from "@/data/portfolio";
 import { PixelChevron } from "@/components/layout/PixelMotifs";
-import { AppVisualFrame } from "@/components/sections/AppVisualFrame";
-import { RoleContributionsGrid } from "@/components/sections/RoleContributionsGrid";
+import {
+  AppVisualFrame,
+  WarmSunsetHairline,
+} from "@/components/sections/AppVisualFrame";
 import {
   MISTRAL_EASE,
   PanelTransition,
   RevealBand,
 } from "@/components/motion/MistralMotion";
 
-function SunsetStrip({ reversed = false }: { reversed?: boolean }) {
-  const stops = reversed
-    ? ["#e51300", "#ff5229", "#ff8204", "#ffaf01"]
-    : ["#ffaf01", "#ff8204", "#ff5229", "#e51300"];
-
-  return (
-    <div aria-hidden="true" className="grid grid-cols-4 w-full h-1.5">
-      {stops.map((color, idx) => (
-        <span key={`${color}-${idx}`} style={{ backgroundColor: color }} />
-      ))}
-    </div>
-  );
-}
-
 export function FreelanceSection() {
   const [activeId, setActiveId] = useState<string>(FREELANCE_PROJECTS[0].id);
   const tabRefs = useRef<Array<HTMLButtonElement | null>>([]);
 
-  const activeProject =
-    FREELANCE_PROJECTS.find((item) => item.id === activeId) ??
-    FREELANCE_PROJECTS[0];
+  const activeIndex = Math.max(
+    0,
+    FREELANCE_PROJECTS.findIndex((item) => item.id === activeId)
+  );
+  const activeProject = FREELANCE_PROJECTS[activeIndex] ?? FREELANCE_PROJECTS[0];
+  const totalCountLabel = String(FREELANCE_PROJECTS.length).padStart(2, "0");
 
   const handleTabKeyDown = (
     event: React.KeyboardEvent<HTMLButtonElement>,
@@ -59,6 +50,12 @@ export function FreelanceSection() {
     }
   };
 
+  const hasVisualBody = Boolean(
+    activeProject.shippedApp ||
+      activeProject.visualPreview ||
+      activeProject.ongoingSpec
+  );
+
   return (
     <section
       id="freelance"
@@ -66,8 +63,8 @@ export function FreelanceSection() {
     >
       {/* Editorial Header Band */}
       <div className="border-b border-[var(--border-hairline)]">
-        <RevealBand className="mx-auto max-w-7xl xl:border-x xl:border-[var(--border-hairline)] px-6 sm:px-10 py-14 sm:py-16">
-          <p className="font-mono text-xs uppercase tracking-widest text-[var(--ink-secondary)]">
+        <RevealBand className="mx-auto max-w-7xl xl:border-x xl:border-[var(--border-hairline)] px-6 sm:px-10 py-12 sm:py-14">
+          <p className="font-mono text-xs uppercase tracking-widest text-[var(--ink-muted)]">
             02 · FREELANCE &amp; CLIENT PROJECTS
           </p>
           <h2 className="mt-3 font-display font-medium tracking-[-0.015em] text-[30px] md:text-[44px] leading-[1.08] text-[var(--ink-primary)] max-w-3xl">
@@ -76,13 +73,23 @@ export function FreelanceSection() {
         </RevealBand>
       </div>
 
-      {/* 2-Column Architectural Rail + Elevated Detail Panel */}
+      {/* 2-Column Architectural Rail + Sticky Detail Panel */}
       <RevealBand
-        delay={0.06}
+        delay={0.05}
         className="mx-auto max-w-7xl xl:border-x xl:border-[var(--border-hairline)] grid grid-cols-1 lg:grid-cols-12"
       >
-        {/* Left Full-Height Border Rail with Sticky Inner Tablist */}
+        {/* Left Full-Height Border Rail */}
         <aside className="lg:col-span-4 lg:border-r lg:border-[var(--border-hairline)] bg-[var(--surface-sand)]">
+          {/* Mobile Tab Counter Strip (< lg only) */}
+          <div
+            data-testid="freelance-mobile-counter"
+            className="lg:hidden px-6 py-2.5 border-b border-[var(--border-hairline)] bg-[var(--surface-secondary)] flex items-center justify-between font-mono text-[11px] uppercase tracking-wider text-[var(--ink-secondary)]"
+          >
+            <span>
+              {activeProject.index} / {totalCountLabel} &middot; Swipe tabs &rarr;
+            </span>
+          </div>
+
           <div
             role="tablist"
             aria-label="Freelance and international client projects"
@@ -104,7 +111,7 @@ export function FreelanceSection() {
                   aria-controls={`freelance-panel-${project.id}`}
                   onClick={() => setActiveId(project.id)}
                   onKeyDown={(e) => handleTabKeyDown(e, index)}
-                  className={`group relative shrink-0 lg:shrink w-64 sm:w-72 lg:w-full text-left px-6 sm:px-10 py-4 lg:py-5 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-[var(--accent-orange)] ${
+                  className={`group relative shrink-0 lg:shrink min-w-[200px] sm:min-w-[220px] lg:min-w-0 lg:w-full text-left px-5 sm:px-6 lg:px-8 py-4 min-h-[44px] transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-[var(--accent-orange)] ${
                     isActive
                       ? "bg-[var(--surface-orange-tint)] text-[var(--ink-primary)]"
                       : "bg-[var(--surface-sand)] text-[var(--ink-secondary)] hover:bg-[var(--surface-primary)] hover:text-[var(--ink-primary)]"
@@ -129,10 +136,10 @@ export function FreelanceSection() {
 
                   <div className="flex items-center justify-between gap-2">
                     <div className="flex items-center gap-2 min-w-0">
-                      <span className="font-mono text-xs text-[var(--ink-secondary)] shrink-0">
+                      <span className="font-mono text-xs text-[var(--ink-muted)] shrink-0">
                         {project.index}
                       </span>
-                      <span className="font-display text-sm sm:text-base font-medium text-[var(--ink-primary)] truncate">
+                      <span className="font-display text-sm sm:text-base font-medium text-[var(--ink-primary)] whitespace-nowrap">
                         {project.name}
                       </span>
                     </div>
@@ -146,41 +153,35 @@ export function FreelanceSection() {
                       }`}
                     />
                   </div>
-                  <p className="mt-1 pl-6 text-xs text-[var(--ink-secondary)] truncate">
-                    {project.clientLabel}
+                  <p className="mt-1 pl-6 font-mono text-[11px] text-[var(--ink-secondary)] whitespace-nowrap">
+                    {project.railMeta}
                   </p>
-                  <div className="mt-1.5 pl-6 flex items-center gap-2">
-                    <span className="font-mono text-[11px] uppercase tracking-wider text-[var(--ink-secondary)] whitespace-nowrap">
-                      {project.periodLabel}
-                    </span>
-                    {project.statusBadge && project.statusTone === "ongoing" && (
-                      <span className="inline-flex items-center px-1.5 py-0.5 rounded-[3px] bg-[var(--accent-yellow)] text-[var(--ink-on-accent)] font-mono text-[11px] font-bold uppercase tracking-wider shrink-0">
-                        {project.statusBadge}
-                      </span>
-                    )}
-                  </div>
                 </button>
               );
             })}
           </div>
         </aside>
 
-        {/* Right Detail Panel — Elevated on Primary Surface */}
-        <div
-          id={`freelance-panel-${activeProject.id}`}
-          role="tabpanel"
-          aria-labelledby={`freelance-tab-${activeProject.id}`}
-          className="lg:col-span-8 p-6 sm:p-10 bg-[var(--surface-primary)]"
-        >
-          <PanelTransition
-            transitionKey={activeProject.id}
-            className="space-y-6"
+        {/* Right Detail Column — Full-Height Primary Surface with Sticky Inner Panel */}
+        <div className="lg:col-span-8 bg-[var(--surface-primary)]">
+          <div
+            id={`freelance-panel-${activeProject.id}`}
+            role="tabpanel"
+            aria-labelledby={`freelance-tab-${activeProject.id}`}
+            className="lg:sticky lg:top-[var(--sticky-rail-top,3rem)] lg:self-start transition-[top] duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] motion-reduce:transition-none p-6 sm:p-10"
           >
-            {activeProject.shippedApp ? (
-              <>
-                {/* Clean Play Store Project Header (minimal text, zero boxed metadata bar) */}
-                <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
-                  <div className="flex items-center gap-3.5 min-w-0">
+            <PanelTransition
+              transitionKey={activeProject.id}
+              className="space-y-6"
+            >
+              {/* Unified Right-Panel Header Anatomy */}
+              <div
+                className={`flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 ${
+                  hasVisualBody ? "" : "pb-5 border-b border-[var(--border-hairline)]"
+                }`}
+              >
+                <div className="flex items-center gap-3.5 min-w-0">
+                  {activeProject.shippedApp ? (
                     <img
                       src={activeProject.shippedApp.storeListing.iconPath}
                       alt={`${activeProject.name} app icon`}
@@ -188,160 +189,94 @@ export function FreelanceSection() {
                       height={56}
                       className="w-14 h-14 shrink-0 rounded-[14px] border border-[var(--border-hairline)] bg-[var(--surface-logo-plate)] object-cover"
                     />
-                    <div className="min-w-0">
-                      <h3 className="font-display font-medium tracking-[-0.01em] text-xl sm:text-2xl text-[var(--ink-primary)] truncate">
-                        {activeProject.name}
-                      </h3>
-                      <p className="mt-0.5 text-xs sm:text-sm text-[var(--ink-secondary)] truncate">
-                        {activeProject.clientLabel} &middot; {activeProject.periodLabel}
-                      </p>
-                    </div>
-                  </div>
-
-                  {activeProject.url && activeProject.ctaLabel && (
-                    <a
-                      href={activeProject.url}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="group shrink-0 self-start sm:self-center inline-flex items-center gap-1.5 px-4 py-2.5 rounded-[6px] bg-[var(--cta-bg)] text-[var(--cta-ink)] text-xs sm:text-sm font-medium hover:opacity-90 transition-opacity focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:ring-offset-[var(--surface-primary)] focus-visible:ring-[var(--accent-orange)]"
+                  ) : activeProject.clientLogo ? (
+                    <div
+                      data-testid="logo-plate"
+                      className="w-14 h-14 p-2 rounded-[4px] bg-[var(--surface-logo-plate)] border border-[var(--border-hairline)] flex items-center justify-center shrink-0"
                     >
-                      <span>{activeProject.ctaLabel}</span>
-                      <ArrowUpRight
-                        className="w-4 h-4 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5 motion-reduce:transition-none motion-reduce:transform-none"
-                        aria-hidden="true"
-                      />
-                    </a>
-                  )}
-                </div>
-
-                {/* Real Google Play Store Screenshots Gallery */}
-                <AppVisualFrame app={activeProject.shippedApp} />
-              </>
-            ) : activeProject.visualPreview ? (
-              /* Official Web & Mobile Visual Showcase (e.g. MinDTain) */
-              <>
-                <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-                  <div className="flex items-center gap-4 min-w-0">
-                    {activeProject.clientLogo && (
-                      <div
-                        data-testid="logo-plate"
-                        className="w-14 h-14 p-2 rounded-[4px] bg-[var(--surface-logo-plate)] border border-[var(--border-hairline)] flex items-center justify-center shrink-0"
-                      >
-                        <img
-                          src={activeProject.clientLogo}
-                          alt={`${activeProject.name} logo`}
-                          className="w-full h-full object-contain"
-                        />
-                      </div>
-                    )}
-                    <div className="min-w-0">
-                      <div className="flex flex-wrap items-center gap-2 font-mono text-[11px] uppercase tracking-widest text-[var(--ink-muted)]">
-                        <span>{activeProject.index}</span>
-                        <span aria-hidden="true">·</span>
-                        <span>{activeProject.marketTag}</span>
-                        {activeProject.statusBadge && (
-                          <span className="px-1.5 py-0.5 rounded-[3px] bg-[var(--surface-invert)] text-[var(--ink-invert)] border border-[var(--border-invert)] font-medium">
-                            {activeProject.statusBadge}
-                          </span>
-                        )}
-                      </div>
-                      <h3 className="mt-0.5 font-display font-medium tracking-[-0.01em] text-xl sm:text-2xl text-[var(--ink-primary)] truncate">
-                        {activeProject.name}
-                      </h3>
-                      <div className="mt-1 flex flex-wrap items-center gap-2 font-mono text-[11px] text-[var(--ink-secondary)]">
-                        <span>{activeProject.clientLabel}</span>
-                        <span
-                          aria-hidden="true"
-                          className="text-[var(--border-secondary)]"
-                        >
-                          ·
-                        </span>
-                        <span>{activeProject.periodLabel}</span>
-                      </div>
-                    </div>
-                  </div>
-
-                  {activeProject.url && activeProject.ctaLabel && (
-                    <a
-                      href={activeProject.url}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="group shrink-0 self-start sm:self-center inline-flex items-center gap-1.5 px-4 py-2.5 rounded-[6px] bg-[var(--cta-bg)] text-[var(--cta-ink)] text-xs sm:text-sm font-medium hover:opacity-90 transition-opacity focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:ring-offset-[var(--surface-primary)] focus-visible:ring-[var(--accent-orange)]"
-                    >
-                      <span>{activeProject.ctaLabel}</span>
-                      <ArrowUpRight
-                        className="w-4 h-4 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5 motion-reduce:transition-none motion-reduce:transform-none"
-                        aria-hidden="true"
-                      />
-                    </a>
-                  )}
-                </div>
-
-                <div
-                  data-testid="project-preview-frame"
-                  className="relative overflow-hidden rounded-[12px] border border-[var(--border-hairline)] bg-[var(--surface-showcase)]"
-                >
-                  <SunsetStrip />
-                  <div className="p-5 sm:p-7 bg-[var(--surface-showcase)]">
-                    <div className="rounded-[16px] overflow-hidden border border-[var(--border-secondary)] bg-[var(--surface-logo-plate)] p-3">
                       <img
-                        src={activeProject.visualPreview.imagePath}
-                        alt={activeProject.visualPreview.alt}
-                        loading="lazy"
-                        decoding="async"
-                        className="w-full h-auto max-h-[340px] object-contain mx-auto rounded-[10px]"
+                        src={activeProject.clientLogo}
+                        alt={`${activeProject.name} logo`}
+                        className="w-full h-full object-contain"
                       />
                     </div>
-                  </div>
-                </div>
-              </>
-            ) : activeProject.ongoingSpec ? (
-              /* Active Ongoing Product Build Header + Schematic Status Frame (e.g. Nifia) */
-              <>
-                <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-                  <div className="flex items-center gap-4 min-w-0">
+                  ) : (
                     <div
                       aria-hidden="true"
                       className="w-14 h-14 rounded-[4px] bg-[var(--surface-invert)] border border-[var(--border-invert)] text-[var(--accent-yellow)] flex items-center justify-center shrink-0"
                     >
                       <Layers className="w-6 h-6" />
                     </div>
-                    <div className="min-w-0">
-                      <div className="flex flex-wrap items-center gap-2 font-mono text-[11px] uppercase tracking-widest text-[var(--ink-muted)]">
-                        <span>{activeProject.index}</span>
-                        <span aria-hidden="true">·</span>
-                        <span>{activeProject.marketTag}</span>
-                        {activeProject.statusBadge && (
+                  )}
+
+                  <div className="min-w-0">
+                    <div className="flex flex-wrap items-center gap-2">
+                      <h3 className="font-display font-medium tracking-[-0.01em] text-xl sm:text-2xl text-[var(--ink-primary)]">
+                        {activeProject.name}
+                      </h3>
+                      {activeProject.statusBadge &&
+                        (activeProject.statusTone === "ongoing" ? (
                           <span
                             data-testid="detail-ongoing-badge"
-                            className="px-1.5 py-0.5 rounded-[3px] bg-[var(--accent-yellow)] text-[var(--ink-on-accent)] font-bold"
+                            className="inline-flex items-center px-2 py-0.5 rounded-[4px] bg-[var(--accent-yellow)] text-[var(--ink-on-accent)] font-mono text-[11px] font-bold uppercase tracking-wider"
                           >
                             {activeProject.statusBadge}
                           </span>
-                        )}
-                      </div>
-                      <h3 className="mt-0.5 font-display font-medium tracking-[-0.01em] text-xl sm:text-2xl text-[var(--ink-primary)] truncate">
-                        {activeProject.name}
-                      </h3>
-                      <div className="mt-1 flex flex-wrap items-center gap-2 font-mono text-[11px] text-[var(--ink-secondary)]">
-                        <span>{activeProject.clientLabel}</span>
-                        <span
-                          aria-hidden="true"
-                          className="text-[var(--border-secondary)]"
-                        >
-                          ·
-                        </span>
-                        <span>{activeProject.periodLabel}</span>
-                      </div>
+                        ) : (
+                          <span className="inline-flex items-center px-2 py-0.5 rounded-[4px] bg-[var(--surface-invert)] text-[var(--ink-invert)] border border-[var(--border-invert)] font-mono text-[11px] font-medium uppercase tracking-wider">
+                            {activeProject.statusBadge}
+                          </span>
+                        ))}
                     </div>
+                    <p className="mt-1 text-xs sm:text-sm text-[var(--ink-secondary)]">
+                      {activeProject.clientLabel} &middot; {activeProject.periodLabel}
+                    </p>
                   </div>
                 </div>
 
+                {activeProject.url && activeProject.ctaLabel && (
+                  <a
+                    href={activeProject.url}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="group shrink-0 self-start sm:self-center inline-flex items-center gap-1.5 min-h-[44px] px-4 py-2 rounded-[6px] bg-[var(--cta-bg)] text-[var(--cta-ink)] text-xs sm:text-sm font-medium hover:opacity-90 transition-opacity focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:ring-offset-[var(--surface-primary)] focus-visible:ring-[var(--accent-orange)]"
+                  >
+                    <span>{activeProject.ctaLabel}</span>
+                    <ArrowUpRight
+                      className="w-4 h-4 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5 motion-reduce:transition-none motion-reduce:transform-none"
+                      aria-hidden="true"
+                    />
+                  </a>
+                )}
+              </div>
+
+              {/* Project Showcase Body */}
+              {activeProject.shippedApp ? (
+                <AppVisualFrame app={activeProject.shippedApp} />
+              ) : activeProject.visualPreview ? (
+                <div
+                  data-testid="project-preview-frame"
+                  className="relative overflow-hidden rounded-none border border-[var(--border-hairline)] bg-[var(--surface-showcase)]"
+                >
+                  <WarmSunsetHairline />
+                  <div className="p-5 sm:p-7 bg-[var(--surface-showcase)]">
+                    <div className="rounded-[8px] overflow-hidden border border-[var(--border-secondary)] bg-[var(--surface-logo-plate)] p-3">
+                      <img
+                        src={activeProject.visualPreview.imagePath}
+                        alt={activeProject.visualPreview.alt}
+                        loading="lazy"
+                        decoding="async"
+                        className="w-full h-auto max-h-[340px] object-contain mx-auto rounded-[4px]"
+                      />
+                    </div>
+                  </div>
+                </div>
+              ) : activeProject.ongoingSpec ? (
                 <div
                   data-testid="ongoing-status-frame"
                   className="relative overflow-hidden rounded-none border border-[var(--border-hairline)] bg-[var(--surface-showcase)]"
                 >
-                  <SunsetStrip />
+                  <WarmSunsetHairline />
                   <div
                     className="p-5 sm:p-7 bg-[var(--surface-showcase)]"
                     style={{
@@ -350,9 +285,9 @@ export function FreelanceSection() {
                       backgroundSize: "24px 24px",
                     }}
                   >
-                    <div className="border border-[var(--border-secondary)] bg-[var(--surface-primary)] p-5 sm:p-6 space-y-5">
+                    <div className="border border-[var(--border-secondary)] bg-[var(--surface-primary)] p-5 sm:p-6 space-y-3">
                       <div className="flex flex-wrap items-center justify-between gap-2">
-                        <span className="inline-flex items-center gap-2 px-2.5 py-1 rounded-[3px] bg-[var(--accent-yellow)] text-[var(--ink-on-accent)] font-mono text-[11px] font-bold uppercase tracking-widest">
+                        <span className="inline-flex items-center gap-2 px-2.5 py-1 rounded-[4px] bg-[var(--accent-yellow)] text-[var(--ink-on-accent)] font-mono text-[11px] font-bold uppercase tracking-widest">
                           <span
                             aria-hidden="true"
                             className="w-1.5 h-1.5 bg-[var(--ink-on-accent)]"
@@ -367,101 +302,18 @@ export function FreelanceSection() {
                       <p className="font-display text-base sm:text-lg font-medium text-[var(--ink-primary)]">
                         {activeProject.ongoingSpec.headline}
                       </p>
-
-                      <div className="grid grid-cols-1 sm:grid-cols-3 divide-y sm:divide-y-0 sm:divide-x divide-[var(--border-hairline)] border border-[var(--border-hairline)] bg-[var(--surface-secondary)]">
-                        {activeProject.ongoingSpec.pillars.map((pillar) => (
-                          <div key={pillar.label} className="px-4 py-3">
-                            <p className="font-mono text-[11px] uppercase tracking-wider text-[var(--ink-muted)]">
-                              {pillar.label}
-                            </p>
-                            <p className="mt-1 font-display text-sm font-medium text-[var(--ink-primary)]">
-                              {pillar.value}
-                            </p>
-                          </div>
-                        ))}
-                      </div>
-                    </div>
-                  </div>
-                  <SunsetStrip reversed />
-                  <div className="border-t border-[var(--border-hairline)] bg-[var(--surface-primary)] px-4 py-2.5 flex flex-wrap items-center justify-between gap-x-4 gap-y-1 font-mono text-[11px]">
-                    <div className="flex items-center gap-2">
-                      <span
-                        aria-hidden="true"
-                        className="w-2 h-2 shrink-0 bg-[var(--accent-yellow)]"
-                      />
-                      <span className="text-[var(--ink-primary)]">
-                        {activeProject.ongoingSpec.metadataLeft}
-                      </span>
-                    </div>
-                    <span className="text-[var(--ink-muted)]">
-                      {activeProject.ongoingSpec.metadataRight}
-                    </span>
-                  </div>
-                </div>
-              </>
-            ) : (
-              /* Client Engagement Header for Stealth & Dopalearn */
-              <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-5 border-b border-[var(--border-hairline)]">
-                <div className="flex items-center gap-4 min-w-0">
-                  {activeProject.clientLogo && (
-                    <div
-                      data-testid="logo-plate"
-                      className="w-14 h-14 p-2 rounded-[4px] bg-[var(--surface-logo-plate)] border border-[var(--border-hairline)] flex items-center justify-center shrink-0"
-                    >
-                      <img
-                        src={activeProject.clientLogo}
-                        alt={`${activeProject.name} client logo`}
-                        className="w-full h-full object-contain"
-                      />
-                    </div>
-                  )}
-                  <div className="min-w-0">
-                    <div className="flex items-center gap-2 font-mono text-[11px] uppercase tracking-widest text-[var(--ink-muted)]">
-                      <span>{activeProject.index}</span>
-                      <span aria-hidden="true">·</span>
-                      <span>{activeProject.marketTag}</span>
-                    </div>
-                    <h3 className="mt-0.5 font-display font-medium tracking-[-0.01em] text-xl sm:text-2xl text-[var(--ink-primary)] truncate">
-                      {activeProject.name}
-                    </h3>
-                    <div className="mt-1 flex flex-wrap items-center gap-2 font-mono text-[11px] text-[var(--ink-secondary)]">
-                      <span>{activeProject.clientLabel}</span>
-                      <span
-                        aria-hidden="true"
-                        className="text-[var(--border-secondary)]"
-                      >
-                        ·
-                      </span>
-                      <span>{activeProject.periodLabel}</span>
                     </div>
                   </div>
                 </div>
+              ) : null}
 
-                {activeProject.url && activeProject.ctaLabel && (
-                  <a
-                    href={activeProject.url}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="group shrink-0 self-start sm:self-center inline-flex items-center gap-1.5 px-4 py-2.5 rounded-[6px] bg-[var(--cta-bg)] text-[var(--cta-ink)] text-xs sm:text-sm font-medium hover:opacity-90 transition-opacity focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:ring-offset-[var(--surface-primary)] focus-visible:ring-[var(--accent-orange)]"
-                  >
-                    <span>{activeProject.ctaLabel}</span>
-                    <ArrowUpRight
-                      className="w-4 h-4 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5 motion-reduce:transition-none motion-reduce:transform-none"
-                      aria-hidden="true"
-                    />
-                  </a>
-                )}
-              </div>
-            )}
-
-            {/* Concise Role Summary + Compact Stack + 3 Graphic Contribution Cards */}
-            <div className="space-y-4">
-              <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
-                <p className="text-sm sm:text-[15px] leading-[1.55] font-normal text-[var(--ink-secondary)]">
+              {/* Concise Role Summary Stacked Above Compact Stack Pills */}
+              <div className="flex flex-col gap-3">
+                <p className="text-sm sm:text-[15px] leading-[1.55] font-normal text-[var(--ink-secondary)] max-w-2xl">
                   {activeProject.roleSummary}
                 </p>
 
-                <div className="flex flex-wrap gap-1.5 shrink-0">
+                <div className="flex flex-wrap gap-1.5">
                   {activeProject.stack.slice(0, 4).map((tech) => (
                     <span
                       key={tech}
@@ -472,12 +324,8 @@ export function FreelanceSection() {
                   ))}
                 </div>
               </div>
-
-              <RoleContributionsGrid
-                contributions={activeProject.roleContributions}
-              />
-            </div>
-          </PanelTransition>
+            </PanelTransition>
+          </div>
         </div>
       </RevealBand>
     </section>
