@@ -45,21 +45,36 @@ export function HeroSection() {
         {/* Sculptural editorial stage with generous breathing room above stepped monoliths */}
         <div className="relative z-10 flex-1 flex flex-col justify-center px-6 sm:px-10 pt-12 sm:pt-16 lg:pt-20 pb-36 sm:pb-48 lg:pb-52">
           <div className="max-w-5xl mx-auto w-full flex flex-col items-center text-center">
-            {/* Monumental Display Headline with inline animated 8-bit pixel phone sprite */}
-            <RevealItem delay={0.02}>
-              <h1 className="font-display font-medium tracking-[-0.025em] text-[38px] sm:text-[56px] lg:text-[76px] leading-[1.02] text-[var(--ink-primary)] max-w-4xl">
-                <span>Fa&apos;iq ships</span>{" "}
-                <PixelInlinePhoneSprite
-                  size={44}
-                  className="align-middle -mt-1.5 sm:-mt-2 mx-1 sm:mx-1.5 w-8 h-8 sm:w-10 sm:h-10 lg:w-11 lg:h-11"
-                />{" "}
-                <span>mobile apps across ID &amp; JP.</span>
+            {/* Personal greeting from original hero, refined in Mistral editorial cadence */}
+            <RevealItem delay={0.01}>
+              <p className="mb-4 sm:mb-5 text-sm sm:text-base text-[var(--ink-secondary)]">
+                Hi, I&apos;m{" "}
+                <span className="font-display font-medium text-[var(--ink-primary)]">
+                  {HERO_DATA.name}
+                </span>
+              </p>
+            </RevealItem>
+
+            {/* Monumental Display Headline blending original Mobile Developer identity + Mistral inline pixel sprite */}
+            <RevealItem delay={0.04}>
+              <h1 className="font-display font-medium tracking-[-0.025em] text-[38px] sm:text-[56px] lg:text-[76px] leading-[1.03] text-[var(--ink-primary)] max-w-4xl">
+                <span className="inline-flex flex-wrap items-center justify-center gap-x-2 sm:gap-x-3">
+                  <span>Mobile</span>
+                  <PixelInlinePhoneSprite
+                    size={44}
+                    className="align-middle -mt-1 sm:-mt-1.5 w-8 h-8 sm:w-10 sm:h-10 lg:w-12 lg:h-12"
+                  />
+                  <span>Developer</span>
+                </span>
+                <span className="block mt-1 sm:mt-1.5">
+                  building scalable apps.
+                </span>
               </h1>
             </RevealItem>
 
-            {/* Single ultra-clean supporting line */}
-            <RevealItem delay={0.08}>
-              <p className="mt-5 sm:mt-6 font-mono text-xs sm:text-sm tracking-tight text-[var(--ink-secondary)] max-w-2xl">
+            {/* Clean personal positioning line inspired by original hero */}
+            <RevealItem delay={0.09}>
+              <p className="mt-5 sm:mt-6 text-sm sm:text-base leading-relaxed text-[var(--ink-secondary)] max-w-xl">
                 {HERO_DATA.subheadline}
               </p>
             </RevealItem>

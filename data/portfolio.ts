@@ -18,11 +18,11 @@ export const RESUME_DRIVE_URL =
 export const HERO_DATA: HeroData = {
   name: "Fa'iq Arya Dewangga",
   shortName: "Fangga",
-  role: "Mobile Engineer",
-  eyebrow: "MOBILE ENGINEER · ANDROID · KMP · FLUTTER · iOS",
-  headline: "Fa'iq ships mobile apps across ID & JP.",
+  role: "Mobile Developer",
+  eyebrow: "MOBILE DEVELOPER · ANDROID · KMP · FLUTTER · iOS",
+  headline: "Mobile Developer building scalable apps.",
   subheadline:
-    "Mobile Engineer · Android, KMP, Flutter & iOS — BRI & Japan market",
+    "Crafting responsive, user-friendly mobile & web applications with a focus on performance and scalability.",
   location: "Lamongan, East Java, Indonesia",
   education: "B.Sc. Computer Science — Universitas Brawijaya",
   availability: "Open to select engineering collaborations & KMP consulting",

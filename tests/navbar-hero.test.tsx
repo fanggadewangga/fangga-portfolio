@@ -132,10 +132,12 @@ describe("Task 3: Mistral Architectural Primitives, Navbar, Hero, Trust Marquee 
       expect(section).toBeInTheDocument();
       expect(section?.className).toContain("min-h-[540px]");
 
-      // Eyebrow & monumental H1 with inline animated pixel phone sprite
+      // Personal greeting, eyebrow & monumental H1 with inline animated pixel phone sprite
       expect(screen.getByText(HERO_DATA.eyebrow)).toBeInTheDocument();
+      expect(screen.getByText(/Hi, I'm/i)).toBeInTheDocument();
+      expect(screen.getByText(HERO_DATA.name)).toBeInTheDocument();
       const h1 = screen.getByRole("heading", { level: 1 });
-      expect(h1).toHaveTextContent(HERO_DATA.headline);
+      expect(h1).toHaveTextContent(/Mobile\s*Developer\s*building scalable apps\./i);
       expect(within(h1).getByTestId("pixel-inline-phone-sprite")).toBeInTheDocument();
 
       // Single crisp supporting line
