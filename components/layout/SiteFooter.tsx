@@ -1,0 +1,225 @@
+import React from "react";
+import { ArrowUpRight, Download, Mail } from "lucide-react";
+import {
+  HERO_DATA,
+  RESUME_URL,
+  SHIPPED_APPS,
+  SOCIAL_LINKS,
+} from "@/data/portfolio";
+import { DraftingArc, PixelFMark } from "@/components/layout/PixelMotifs";
+import { SunsetBand } from "@/components/layout/SunsetBand";
+import { ThemeToggle } from "@/components/theme/ThemeToggle";
+
+const FOOTER_NAV_LINKS = [
+  { label: "Home", href: "#home" },
+  { label: "Shipped Work", href: "#work" },
+  { label: "Experience", href: "#experience" },
+  { label: "Capabilities", href: "#capabilities" },
+  { label: "Open Source", href: "#open-source" },
+  { label: "About", href: "#about" },
+  { label: "Archive", href: "#archive" },
+] as const;
+
+export function SiteFooter() {
+  const currentYear = new Date().getFullYear();
+
+  const emailLink =
+    SOCIAL_LINKS.find((link) => link.kind === "email")?.url ??
+    "mailto:faiqarya.dev@gmail.com";
+  const githubLink =
+    SOCIAL_LINKS.find((link) => link.kind === "github")?.url ??
+    "https://github.com/fanggadewangga";
+  const linkedinLink =
+    SOCIAL_LINKS.find((link) => link.kind === "linkedin")?.url ??
+    "https://www.linkedin.com/in/faiqaryadewangga";
+
+  return (
+    <footer
+      id="contact"
+      className="relative overflow-x-clip bg-[var(--surface-primary)] text-[var(--ink-primary)]"
+    >
+      {/* Top Contact CTA Band */}
+      <div className="relative border-b border-[var(--border-hairline)]">
+        <DraftingArc
+          corner="top-right"
+          size={180}
+          className="hidden md:block pointer-events-none select-none absolute top-0 right-0"
+        />
+
+        <div className="relative z-10 mx-auto max-w-7xl px-6 sm:px-10 py-16 sm:py-20">
+          <p className="font-mono text-xs uppercase tracking-widest text-[var(--ink-muted)]">
+            GET IN TOUCH
+          </p>
+          <h2 className="mt-3 font-display font-medium tracking-[-0.015em] text-[30px] sm:text-[42px] lg:text-[48px] leading-[1.08] text-[var(--ink-primary)] max-w-3xl">
+            Let&apos;s build something reliable together.
+          </h2>
+          <p className="mt-4 text-sm sm:text-base text-[var(--ink-secondary)] max-w-2xl">
+            {HERO_DATA.availability} — reach out directly by email or connect
+            via GitHub and LinkedIn.
+          </p>
+
+          <div className="mt-8 flex flex-wrap items-center gap-3">
+            <a
+              href={emailLink}
+              className="inline-flex items-center gap-2 px-5 py-2.5 rounded-[6px] bg-[var(--cta-bg)] text-[var(--cta-ink)] text-sm font-medium hover:opacity-90 transition-opacity focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:ring-[var(--accent-orange)]"
+            >
+              <Mail className="w-4 h-4" aria-hidden="true" />
+              <span>Email Fa&apos;iq</span>
+            </a>
+
+            <a
+              href={RESUME_URL}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center gap-2 px-5 py-2.5 rounded-[6px] border border-[var(--border-secondary)] bg-[var(--surface-primary)] text-[var(--ink-primary)] hover:bg-[var(--surface-secondary)] text-sm font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:ring-[var(--accent-orange)]"
+            >
+              <Download className="w-4 h-4" aria-hidden="true" />
+              <span>Download Resume PDF</span>
+            </a>
+
+            <a
+              href={githubLink}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-[6px] border border-[var(--border-hairline)] bg-[var(--surface-cream)] text-[var(--ink-primary)] hover:border-[var(--border-secondary)] hover:bg-[var(--surface-secondary)] text-sm font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:ring-[var(--accent-orange)]"
+            >
+              <span>GitHub</span>
+              <ArrowUpRight className="w-4 h-4" aria-hidden="true" />
+            </a>
+
+            <a
+              href={linkedinLink}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-[6px] border border-[var(--border-hairline)] bg-[var(--surface-cream)] text-[var(--ink-primary)] hover:border-[var(--border-secondary)] hover:bg-[var(--surface-secondary)] text-sm font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:ring-[var(--accent-orange)]"
+            >
+              <span>LinkedIn</span>
+              <ArrowUpRight className="w-4 h-4" aria-hidden="true" />
+            </a>
+          </div>
+        </div>
+      </div>
+
+      {/* 3-Column 1px-Divided Link Directory */}
+      <div className="relative border-b border-[var(--border-hairline)]">
+        <DraftingArc
+          corner="bottom-left"
+          size={160}
+          className="hidden lg:block pointer-events-none select-none absolute bottom-0 left-0"
+        />
+
+        <div className="relative z-10 mx-auto max-w-7xl grid grid-cols-1 md:grid-cols-3 divide-y md:divide-y-0 md:divide-x divide-[var(--border-hairline)]">
+          {/* Column 1: Navigation */}
+          <div className="p-6 sm:p-10">
+            <h3 className="font-mono text-xs uppercase tracking-widest text-[var(--ink-muted)]">
+              Navigation
+            </h3>
+            <ul className="mt-5 space-y-2.5">
+              {FOOTER_NAV_LINKS.map((item) => (
+                <li key={item.href}>
+                  <a
+                    href={item.href}
+                    className="text-sm text-[var(--ink-secondary)] hover:text-[var(--ink-primary)] transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent-orange)] rounded-[2px]"
+                  >
+                    {item.label}
+                  </a>
+                </li>
+              ))}
+            </ul>
+          </div>
+
+          {/* Column 2: Shipped Apps */}
+          <div className="p-6 sm:p-10">
+            <h3 className="font-mono text-xs uppercase tracking-widest text-[var(--ink-muted)]">
+              Shipped Apps
+            </h3>
+            <ul className="mt-5 space-y-2.5">
+              {SHIPPED_APPS.map((app) => (
+                <li
+                  key={app.id}
+                  className="flex items-center justify-between gap-3"
+                >
+                  <a
+                    href="#work"
+                    className="text-sm text-[var(--ink-secondary)] hover:text-[var(--ink-primary)] transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent-orange)] rounded-[2px]"
+                  >
+                    {app.name}
+                  </a>
+                  <span className="font-mono text-[10px] uppercase tracking-wider text-[var(--ink-muted)] shrink-0">
+                    {app.marketTag}
+                  </span>
+                </li>
+              ))}
+            </ul>
+          </div>
+
+          {/* Column 3: Connect */}
+          <div className="p-6 sm:p-10">
+            <h3 className="font-mono text-xs uppercase tracking-widest text-[var(--ink-muted)]">
+              Connect
+            </h3>
+            <ul className="mt-5 space-y-2.5">
+              {SOCIAL_LINKS.map((social) => {
+                const isExternal = social.url.startsWith("http");
+                return (
+                  <li key={social.id}>
+                    <a
+                      href={social.url}
+                      target={isExternal ? "_blank" : undefined}
+                      rel={isExternal ? "noopener noreferrer" : undefined}
+                      className="group flex items-center justify-between gap-3 text-sm text-[var(--ink-secondary)] hover:text-[var(--ink-primary)] transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent-orange)] rounded-[2px]"
+                    >
+                      <span>{social.label}</span>
+                      <span className="font-mono text-xs text-[var(--ink-muted)] group-hover:text-[var(--ink-primary)] inline-flex items-center gap-1">
+                        <span>{social.handle}</span>
+                        {isExternal && (
+                          <ArrowUpRight
+                            className="w-3 h-3 shrink-0"
+                            aria-hidden="true"
+                          />
+                        )}
+                      </span>
+                    </a>
+                  </li>
+                );
+              })}
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      {/* Utility Bar: Dynamic Copyright, Location & Theme Toggle */}
+      <div className="mx-auto max-w-7xl px-6 sm:px-10 py-6 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
+        <div className="flex flex-col sm:flex-row sm:items-center gap-2 sm:gap-4 font-mono text-xs text-[var(--ink-secondary)]">
+          <span>
+            &copy; {currentYear} {HERO_DATA.name}
+          </span>
+          <span
+            aria-hidden="true"
+            className="hidden sm:inline text-[var(--border-secondary)]"
+          >
+            /
+          </span>
+          <span className="text-[var(--ink-muted)]">
+            Indonesia &middot; Available Worldwide
+          </span>
+        </div>
+
+        <ThemeToggle />
+      </div>
+
+      {/* Signature Bottom Anchor: Oversized Pixel-F sitting flush on 5-band Sunset Stripes */}
+      <div className="border-t border-[var(--border-hairline)] bg-[var(--surface-cream)]">
+        <div
+          data-testid="footer-pixel-f"
+          className="pt-8 pb-0 flex justify-center leading-none"
+        >
+          <PixelFMark size={64} className="block" />
+        </div>
+        <SunsetBand variant="footer-stripes" />
+      </div>
+    </footer>
+  );
+}
+
+export default SiteFooter;

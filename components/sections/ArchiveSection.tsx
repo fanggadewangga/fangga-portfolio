@@ -1,0 +1,98 @@
+import React from "react";
+import { ArrowUpRight, Lock } from "lucide-react";
+import { ARCHIVE_ITEMS } from "@/data/portfolio";
+
+export function ArchiveSection() {
+  return (
+    <section
+      id="archive"
+      className="bg-[var(--surface-primary)] border-b border-[var(--border-hairline)]"
+    >
+      {/* Editorial Header Band */}
+      <div className="border-b border-[var(--border-hairline)]">
+        <div className="mx-auto max-w-7xl px-6 sm:px-10 py-12 sm:py-14 flex flex-col sm:flex-row sm:items-end sm:justify-between gap-4">
+          <div>
+            <p className="font-mono text-xs uppercase tracking-widest text-[var(--ink-muted)]">
+              ARCHIVE · EARLIER WORK
+            </p>
+            <h2 className="mt-2.5 font-display font-medium tracking-[-0.01em] text-[24px] md:text-[36px] leading-[1.12] text-[var(--ink-primary)]">
+              Selected earlier projects &amp; builds.
+            </h2>
+          </div>
+          <p className="font-mono text-xs uppercase tracking-wider text-[var(--ink-muted)]">
+            {String(ARCHIVE_ITEMS.length).padStart(2, "0")} ARCHIVED BUILDS
+          </p>
+        </div>
+      </div>
+
+      {/* Compact 1px-Bordered Tabular List */}
+      <div className="mx-auto max-w-7xl divide-y divide-[var(--border-hairline)]">
+        {ARCHIVE_ITEMS.map((item, idx) => {
+          const indexLabel = String(idx + 1).padStart(2, "0");
+
+          return (
+            <div
+              key={item.id}
+              data-testid="archive-row"
+              className="px-6 sm:px-10 py-5 grid grid-cols-1 lg:grid-cols-12 gap-4 items-start lg:items-center hover:bg-[var(--surface-secondary)] transition-colors"
+            >
+              {/* Index & Type Badge */}
+              <div className="lg:col-span-2 flex items-center gap-3">
+                <span className="font-mono text-xs text-[var(--ink-muted)]">
+                  {indexLabel}
+                </span>
+                <span className="px-2 py-0.5 rounded-[4px] border border-[var(--border-hairline)] bg-[var(--surface-cream)] font-mono text-[10px] uppercase tracking-wider text-[var(--ink-secondary)]">
+                  {item.category}
+                </span>
+              </div>
+
+              {/* Title & Concise Summary */}
+              <div className="lg:col-span-5">
+                <h3 className="font-display font-medium text-base text-[var(--ink-primary)]">
+                  {item.title}
+                </h3>
+                <p className="mt-1 text-sm leading-relaxed text-[var(--ink-secondary)]">
+                  {item.summary}
+                </p>
+              </div>
+
+              {/* Stack Tags */}
+              <div className="lg:col-span-3 flex flex-wrap gap-1.5">
+                {item.stack.map((tech) => (
+                  <span
+                    key={tech}
+                    className="px-2 py-0.5 rounded-[4px] bg-[var(--surface-tertiary)] font-mono text-[11px] text-[var(--ink-secondary)]"
+                  >
+                    {tech}
+                  </span>
+                ))}
+              </div>
+
+              {/* Action: GitHub Link or Private / Archive Badge */}
+              <div className="lg:col-span-2 flex lg:justify-end">
+                {item.githubUrl ? (
+                  <a
+                    href={item.githubUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-[6px] border border-[var(--border-secondary)] bg-[var(--surface-primary)] font-mono text-xs text-[var(--ink-primary)] hover:bg-[var(--cta-bg)] hover:text-[var(--cta-ink)] hover:border-[var(--cta-bg)] transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent-orange)]"
+                  >
+                    <span>GitHub</span>
+                    <ArrowUpRight className="w-3.5 h-3.5" aria-hidden="true" />
+                  </a>
+                ) : (
+                  <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-[4px] border border-[var(--border-hairline)] bg-[var(--surface-cream)] font-mono text-[11px] text-[var(--ink-muted)]">
+                    <Lock className="w-3 h-3 shrink-0" aria-hidden="true" />
+                    <span>Private / Archive</span>
+                  </span>
+                )}
+              </div>
+            </div>
+          );
+        })}
+      </div>
+    </section>
+  );
+}
+
+export default ArchiveSection;
