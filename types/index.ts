@@ -184,6 +184,8 @@ export interface HeroData {
     aboutPhotos: {
         src: string;
         alt: string;
+        caption: string;
+        wide?: boolean;
     }[];
 }
 

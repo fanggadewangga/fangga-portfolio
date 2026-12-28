@@ -1,7 +1,7 @@
 "use client";
 
 import React, { useEffect, useState } from "react";
-import { Menu, X } from "lucide-react";
+import { ArrowUpRight, Menu, X } from "lucide-react";
 import { RESUME_URL } from "@/data/portfolio";
 import { PixelChevron, PixelFMark } from "@/components/layout/PixelMotifs";
 
@@ -36,10 +36,10 @@ export function SiteNavbar() {
         <a
           href="#home"
           onClick={closeMenu}
-          className="flex items-center gap-2.5 px-4 sm:px-6 border-r border-[var(--border-hairline)] hover:bg-[var(--surface-secondary)] transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-[var(--accent-orange)]"
+          className="flex items-center gap-2.5 px-4 sm:px-6 whitespace-nowrap shrink-0 border-r border-[var(--border-hairline)] hover:bg-[var(--surface-secondary)] transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-[var(--accent-orange)]"
         >
           <PixelFMark size={18} />
-          <span className="font-display font-medium tracking-tight text-sm text-[var(--ink-primary)]">
+          <span className="font-display font-medium tracking-[0.04em] text-sm text-[var(--ink-primary)]">
             FANGGA
           </span>
         </a>
@@ -47,13 +47,13 @@ export function SiteNavbar() {
         {/* Desktop nav cells */}
         <nav
           aria-label="Primary navigation"
-          className="hidden md:flex items-stretch mr-auto"
+          className="hidden lg:flex items-stretch mr-auto"
         >
           {NAV_ITEMS.map((item) => (
             <a
               key={item.href}
               href={item.href}
-              className="flex items-center px-4 lg:px-5 text-[13px] font-medium text-[var(--ink-secondary)] hover:text-[var(--ink-primary)] hover:bg-[var(--surface-secondary)] border-r border-[var(--border-hairline)] transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-[var(--accent-orange)]"
+              className="flex items-center px-4 lg:px-5 whitespace-nowrap shrink-0 text-[13px] font-medium text-[var(--ink-secondary)] hover:text-[var(--ink-primary)] hover:bg-[var(--surface-secondary)] border-r border-[var(--border-hairline)] transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-[var(--accent-orange)]"
             >
               {item.label}
             </a>
@@ -61,18 +61,19 @@ export function SiteNavbar() {
         </nav>
 
         {/* Desktop right action cells */}
-        <div className="hidden md:flex items-stretch">
+        <div className="hidden lg:flex items-stretch">
           <a
             href={RESUME_URL}
             target="_blank"
             rel="noopener noreferrer"
-            className="flex items-center px-4 lg:px-5 font-mono text-xs uppercase tracking-wider text-[var(--ink-secondary)] hover:text-[var(--ink-primary)] hover:bg-[var(--surface-secondary)] border-l border-[var(--border-hairline)] transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-[var(--accent-orange)]"
+            className="flex items-center gap-1.5 px-4 lg:px-5 whitespace-nowrap shrink-0 font-mono text-xs uppercase tracking-wider text-[var(--ink-secondary)] hover:text-[var(--ink-primary)] hover:bg-[var(--surface-secondary)] border-l border-[var(--border-hairline)] transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-[var(--accent-orange)]"
           >
-            Resume
+            <span>Resume</span>
+            <ArrowUpRight className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
           </a>
           <a
             href="#contact"
-            className="flex items-center gap-2 px-5 lg:px-6 text-[13px] font-medium bg-[var(--cta-bg)] text-[var(--cta-ink)] hover:opacity-90 transition-opacity focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-[var(--accent-orange)]"
+            className="flex items-center gap-2 px-5 lg:px-6 whitespace-nowrap shrink-0 text-[13px] font-medium bg-[var(--cta-bg)] text-[var(--cta-ink)] hover:opacity-90 transition-opacity focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-[var(--accent-orange)]"
           >
             <span>Get in touch</span>
             <PixelChevron direction="right" size={10} />
@@ -86,7 +87,7 @@ export function SiteNavbar() {
           aria-expanded={open}
           aria-controls="mobile-nav-drawer"
           onClick={() => setOpen((prev) => !prev)}
-          className="md:hidden flex items-center justify-center w-12 h-full border-l border-[var(--border-hairline)] text-[var(--ink-primary)] hover:bg-[var(--surface-secondary)] transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-[var(--accent-orange)]"
+          className="lg:hidden flex items-center justify-center w-12 h-full border-l border-[var(--border-hairline)] text-[var(--ink-primary)] hover:bg-[var(--surface-secondary)] transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-[var(--accent-orange)]"
         >
           {open ? (
             <X className="w-5 h-5" aria-hidden="true" />
@@ -101,14 +102,14 @@ export function SiteNavbar() {
         <nav
           id="mobile-nav-drawer"
           aria-label="Mobile navigation"
-          className="md:hidden absolute top-full left-0 right-0 w-full bg-[var(--surface-primary)] border-b border-[var(--border-hairline)] divide-y divide-[var(--border-hairline)]"
+          className="lg:hidden absolute top-full left-0 right-0 w-full bg-[var(--surface-primary)] border-b border-[var(--border-hairline)] divide-y divide-[var(--border-hairline)]"
         >
           {NAV_ITEMS.map((item) => (
             <a
               key={item.href}
               href={item.href}
               onClick={closeMenu}
-              className="flex items-center justify-between px-5 py-3.5 text-sm font-medium text-[var(--ink-primary)] hover:bg-[var(--surface-secondary)] transition-colors"
+              className="flex items-center justify-between px-5 py-3.5 text-sm font-medium text-[var(--ink-primary)] hover:bg-[var(--surface-secondary)] transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-[var(--accent-orange)]"
             >
               <span>{item.label}</span>
               <PixelChevron
@@ -123,7 +124,7 @@ export function SiteNavbar() {
             target="_blank"
             rel="noopener noreferrer"
             onClick={closeMenu}
-            className="flex items-center justify-between px-5 py-3.5 font-mono text-xs uppercase tracking-wider text-[var(--ink-secondary)] hover:text-[var(--ink-primary)] hover:bg-[var(--surface-secondary)] transition-colors"
+            className="flex items-center justify-between px-5 py-3.5 font-mono text-xs uppercase tracking-wider text-[var(--ink-secondary)] hover:text-[var(--ink-primary)] hover:bg-[var(--surface-secondary)] transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-[var(--accent-orange)]"
           >
             <span>Resume</span>
             <PixelChevron
@@ -135,7 +136,7 @@ export function SiteNavbar() {
           <a
             href="#contact"
             onClick={closeMenu}
-            className="flex items-center justify-between px-5 py-3.5 text-sm font-medium bg-[var(--cta-bg)] text-[var(--cta-ink)] hover:opacity-90 transition-opacity"
+            className="flex items-center justify-between px-5 py-3.5 text-sm font-medium bg-[var(--cta-bg)] text-[var(--cta-ink)] hover:opacity-90 transition-opacity focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-[var(--accent-orange)]"
           >
             <span>Get in touch</span>
             <PixelChevron direction="right" size={10} />

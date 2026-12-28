@@ -61,13 +61,35 @@ describe("Mistral design tokens & contract", () => {
     expect(tokensCss).toContain("--radius-lg: 8px;");
   });
 
-  it("imports tokens.css in styles/globals.css and removes legacy purple/indigo gradients", () => {
+  it("imports tokens.css in styles/globals.css, configures scroll-padding-top & WCAG selection, and removes legacy CSS", () => {
     const globalsCss = readProjectFile("styles/globals.css");
 
     expect(globalsCss).toMatch(/@import\s+["']\.\/tokens\.css["'];/);
+    expect(globalsCss).toContain("scroll-padding-top: 3rem;");
+    expect(globalsCss).toContain("background-color: var(--accent-yellow);");
+    expect(globalsCss).toContain("color: #18181b;");
     expect(globalsCss.toLowerCase()).not.toContain("#072038");
     expect(globalsCss.toLowerCase()).not.toContain("#434b88");
     expect(globalsCss.toLowerCase()).not.toContain("#575ba7");
+    expect(globalsCss).not.toContain(".hero-bg");
+    expect(globalsCss).not.toContain(".marquee");
+    expect(globalsCss).not.toContain(".mistral-spectrum-bar");
+  });
+
+  it("configures accurate Fa'iq Arya Dewangga metadata, pixel-F favicon, and proper landmark hierarchy in app/layout.tsx", () => {
+    const layoutTsx = readProjectFile("app/layout.tsx");
+    const faviconSvg = readProjectFile("public/assets/icons/pixel-f-favicon.svg");
+
+    expect(layoutTsx).toContain("Fa'iq Arya Dewangga (Fangga) — Mobile Engineer");
+    expect(layoutTsx).not.toContain("Dewangga Putra");
+    expect(layoutTsx).toContain("/assets/icons/pixel-f-favicon.svg");
+    expect(layoutTsx).not.toContain("logo-dark.svg");
+    expect(layoutTsx).not.toContain("<main");
+
+    expect(faviconSvg).toContain("#ffaf01");
+    expect(faviconSvg).toContain("#ff8204");
+    expect(faviconSvg).toContain("#fa500f");
+    expect(faviconSvg).toContain("#e51300");
   });
 
   it("maps darkMode class, font variables, and semantic tokens in tailwind.config.ts", () => {

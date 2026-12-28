@@ -13,15 +13,23 @@ import { SiteFooter } from "@/components/layout/SiteFooter";
 export default function Page() {
   return (
     <div className="flex flex-col min-h-screen bg-[var(--surface-primary)] text-[var(--ink-primary)]">
+      <a
+        href="#main-content"
+        className="sr-only focus:not-sr-only focus:fixed focus:top-2 focus:left-2 focus:z-[100] focus:px-3 focus:py-2 focus:rounded-[6px] focus:bg-[var(--cta-bg)] focus:text-[var(--cta-ink)] focus:font-mono focus:text-xs"
+      >
+        Skip to content
+      </a>
       <SiteNavbar />
-      <HeroSection />
-      <TrustLogoStrip />
-      <ShippedWorkSection />
-      <ExperienceSection />
-      <CapabilitiesSection />
-      <GoDeeperSection />
-      <AboutEditorialSection />
-      <ArchiveSection />
+      <main id="main-content">
+        <HeroSection />
+        <TrustLogoStrip />
+        <ShippedWorkSection />
+        <ExperienceSection />
+        <CapabilitiesSection />
+        <GoDeeperSection />
+        <AboutEditorialSection />
+        <ArchiveSection />
+      </main>
       <SiteFooter />
     </div>
   );

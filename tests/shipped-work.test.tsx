@@ -132,6 +132,43 @@ describe("Task 4: Sticky-Rail Shipped Apps Showcase & AppVisualFrame", () => {
       expect(within(qlolaPanel).getByTestId("device-frame")).toBeInTheDocument();
     });
 
+    it("supports WAI-ARIA roving tabindex and Arrow/Home/End keyboard navigation with full-height aside border", () => {
+      const { container } = render(<ShippedWorkSection />);
+
+      const aside = container.querySelector("aside");
+      expect(aside?.className).not.toContain("lg:self-start");
+      const tablist = screen.getByRole("tablist", {
+        name: /shipped production apps/i,
+      });
+      expect(tablist.className).toContain("lg:sticky");
+      expect(tablist.className).toContain("lg:top-12");
+
+      const tabs = within(tablist).getAllByRole("tab");
+      expect(tabs[0]).toHaveAttribute("tabindex", "0");
+      expect(tabs[1]).toHaveAttribute("tabindex", "-1");
+
+      // ArrowDown moves to 02 Kachimen
+      fireEvent.keyDown(tabs[0], { key: "ArrowDown" });
+      expect(tabs[1]).toHaveAttribute("aria-selected", "true");
+      expect(tabs[1]).toHaveAttribute("tabindex", "0");
+      expect(document.activeElement).toBe(tabs[1]);
+
+      // End jumps to 05 QLola Mobile
+      fireEvent.keyDown(tabs[1], { key: "End" });
+      expect(tabs[4]).toHaveAttribute("aria-selected", "true");
+      expect(document.activeElement).toBe(tabs[4]);
+
+      // Home jumps back to 01 MuslimPath
+      fireEvent.keyDown(tabs[4], { key: "Home" });
+      expect(tabs[0]).toHaveAttribute("aria-selected", "true");
+      expect(document.activeElement).toBe(tabs[0]);
+
+      // ArrowUp wraps to last tab (05 QLola Mobile)
+      fireEvent.keyDown(tabs[0], { key: "ArrowUp" });
+      expect(tabs[4]).toHaveAttribute("aria-selected", "true");
+      expect(document.activeElement).toBe(tabs[4]);
+    });
+
     it("never uses Tailwind v3 invalid /opacity modifiers on CSS variable backgrounds", () => {
       const { container } = render(<ShippedWorkSection />);
       expect(container.innerHTML).not.toMatch(/bg-\[var\([^\]]+\)\]\//);
@@ -139,7 +176,7 @@ describe("Task 4: Sticky-Rail Shipped Apps Showcase & AppVisualFrame", () => {
   });
 
   describe("AppVisualFrame", () => {
-    it("renders tailored vector/UI device previews with zero <img> tags for all device-mode apps", () => {
+    it("renders tailored vector/UI device previews with zero <img> tags and zero legacy violet hexes", () => {
       const deviceApps = SHIPPED_APPS.filter((a) => a.visualMode === "device");
       expect(deviceApps).toHaveLength(4);
 
@@ -148,6 +185,10 @@ describe("Task 4: Sticky-Rail Shipped Apps Showcase & AppVisualFrame", () => {
         const frame = screen.getByTestId("device-frame");
         expect(frame).toBeInTheDocument();
         expect(container.querySelectorAll("img")).toHaveLength(0);
+        expect(container.innerHTML).not.toContain("#181324");
+        expect(container.innerHTML).not.toContain("#2f2645");
+        expect(container.innerHTML).not.toContain("#100d18");
+        expect(container.innerHTML).not.toContain("#272038");
         expect(
           within(frame).getByText(app.deviceSpec!.screenTitle)
         ).toBeInTheDocument();

@@ -58,10 +58,13 @@ describe("Task 6: Go Deeper Band, Compact Archive, Sunset Footer & Complete Page
       const columns = container.querySelectorAll("[data-testid='go-deeper-col']");
       expect(columns).toHaveLength(3);
 
-      // Column 1: Volta
+      // Column 1: Volta (0px structural code frame + pre-wrap)
       const voltaCol = columns[0] as HTMLElement;
       expect(within(voltaCol).getByText("Volta")).toBeInTheDocument();
       expect(within(voltaCol).getByText("BatteryStatusBanner.kt")).toBeInTheDocument();
+      const voltaCodeFrame = within(voltaCol).getByTestId("code-snippet-frame");
+      expect(voltaCodeFrame.className).toContain("rounded-none");
+      expect(voltaCol.querySelector("pre")?.className).toContain("whitespace-pre-wrap");
       expect(voltaCol.querySelector("pre code")?.textContent).toContain(
         "rememberVolta"
       );
@@ -75,12 +78,15 @@ describe("Task 6: Go Deeper Band, Compact Archive, Sunset Footer & Complete Page
       expect(voltaLink).toHaveAttribute("target", "_blank");
       expect(voltaLink).toHaveAttribute("rel", "noopener noreferrer");
 
-      // Column 2: Kameleoon
+      // Column 2: Kameleoon (0px structural code frame + pre-wrap)
       const kameleoonCol = columns[1] as HTMLElement;
       expect(within(kameleoonCol).getByText("Kameleoon")).toBeInTheDocument();
       expect(
         within(kameleoonCol).getByText("publish-check.sh")
       ).toBeInTheDocument();
+      const kameleoonCodeFrame = within(kameleoonCol).getByTestId("code-snippet-frame");
+      expect(kameleoonCodeFrame.className).toContain("rounded-none");
+      expect(kameleoonCol.querySelector("pre")?.className).toContain("whitespace-pre-wrap");
       expect(kameleoonCol.querySelector("pre code")?.textContent).toContain(
         "spotlessCheck"
       );
@@ -94,12 +100,13 @@ describe("Task 6: Go Deeper Band, Compact Archive, Sunset Footer & Complete Page
       expect(kameleoonLink).toHaveAttribute("target", "_blank");
       expect(kameleoonLink).toHaveAttribute("rel", "noopener noreferrer");
 
-      // Column 3: Google HackFest Award (Stuntion)
+      // Column 3: Google HackFest Award (real hackfest.jpg photo)
       const awardItem = GO_DEEPER_ITEMS.find((i) => i.id === "google-hackfest")!;
       const awardCol = columns[2] as HTMLElement;
       expect(within(awardCol).getByText("Google HackFest")).toBeInTheDocument();
       const img = awardCol.querySelector("img");
-      expect(img).toHaveAttribute("src", "/assets/images/gscprep2.jpg");
+      expect(img).toHaveAttribute("src", "/assets/images/hackfest.jpg");
+      expect(img?.className).toContain("object-[center_20%]");
       const figcaption = awardCol.querySelector("figcaption");
       expect(figcaption?.textContent).toContain(awardItem.imageCaption!);
       const awardLink = within(awardCol).getByRole("link");
@@ -188,10 +195,13 @@ describe("Task 6: Go Deeper Band, Compact Archive, Sunset Footer & Complete Page
         screen.getByRole("group", { name: /Theme preference/i })
       ).toBeInTheDocument();
 
-      // PixelFMark anchor & SunsetBand footer-stripes
-      expect(
-        container.querySelector("[data-testid='footer-pixel-f']")
-      ).toBeInTheDocument();
+      // PixelFMark flush anchor & SunsetBand footer-stripes
+      const footerPixelF = container.querySelector("[data-testid='footer-pixel-f']");
+      expect(footerPixelF).toBeInTheDocument();
+      expect(footerPixelF?.querySelector("svg")).toHaveAttribute(
+        "viewBox",
+        "2 2 16 16"
+      );
       expect(
         container.querySelector("[data-testid='sunset-footer-stripes']")
       ).toBeInTheDocument();
@@ -222,6 +232,14 @@ describe("Task 6: Go Deeper Band, Compact Archive, Sunset Footer & Complete Page
         expect(el, `Missing section ${selector}`).toBeInTheDocument();
         return el!;
       });
+
+      // Accessible Skip Link & top-level landmark hierarchy (<header>, <main#main-content>, <footer>)
+      const skipLink = screen.getByRole("link", { name: /Skip to content/i });
+      expect(skipLink).toHaveAttribute("href", "#main-content");
+      const mainLandmark = container.querySelector("main#main-content");
+      expect(mainLandmark).toBeInTheDocument();
+      expect(mainLandmark?.querySelector("header")).toBeNull();
+      expect(mainLandmark?.querySelector("footer")).toBeNull();
 
       // Verify exact DOM order
       for (let i = 0; i < elements.length - 1; i++) {

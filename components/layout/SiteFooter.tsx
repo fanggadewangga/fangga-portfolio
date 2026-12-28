@@ -50,7 +50,7 @@ export function SiteFooter() {
           <p className="font-mono text-xs uppercase tracking-widest text-[var(--ink-muted)]">
             GET IN TOUCH
           </p>
-          <h2 className="mt-3 font-display font-medium tracking-[-0.015em] text-[30px] sm:text-[42px] lg:text-[48px] leading-[1.08] text-[var(--ink-primary)] max-w-3xl">
+          <h2 className="mt-3 font-display font-medium tracking-[-0.01em] text-[30px] sm:text-[42px] lg:text-[48px] leading-[1.08] text-[var(--ink-primary)] max-w-3xl">
             Let&apos;s build something reliable together.
           </h2>
           <p className="mt-4 text-sm sm:text-base text-[var(--ink-secondary)] max-w-2xl">
@@ -61,7 +61,7 @@ export function SiteFooter() {
           <div className="mt-8 flex flex-wrap items-center gap-3">
             <a
               href={emailLink}
-              className="inline-flex items-center gap-2 px-5 py-2.5 rounded-[6px] bg-[var(--cta-bg)] text-[var(--cta-ink)] text-sm font-medium hover:opacity-90 transition-opacity focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:ring-[var(--accent-orange)]"
+              className="inline-flex items-center gap-2 px-5 py-2.5 rounded-[6px] bg-[var(--cta-bg)] text-[var(--cta-ink)] text-sm font-medium hover:opacity-90 transition-opacity focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:ring-offset-[var(--surface-primary)] focus-visible:ring-[var(--accent-orange)]"
             >
               <Mail className="w-4 h-4" aria-hidden="true" />
               <span>Email Fa&apos;iq</span>
@@ -71,7 +71,7 @@ export function SiteFooter() {
               href={RESUME_URL}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center gap-2 px-5 py-2.5 rounded-[6px] border border-[var(--border-secondary)] bg-[var(--surface-primary)] text-[var(--ink-primary)] hover:bg-[var(--surface-secondary)] text-sm font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:ring-[var(--accent-orange)]"
+              className="inline-flex items-center gap-2 px-5 py-2.5 rounded-[6px] border border-[var(--border-secondary)] bg-[var(--surface-primary)] text-[var(--ink-primary)] hover:bg-[var(--surface-secondary)] text-sm font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:ring-offset-[var(--surface-primary)] focus-visible:ring-[var(--accent-orange)]"
             >
               <Download className="w-4 h-4" aria-hidden="true" />
               <span>Download Resume PDF</span>
@@ -81,7 +81,7 @@ export function SiteFooter() {
               href={githubLink}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-[6px] border border-[var(--border-hairline)] bg-[var(--surface-cream)] text-[var(--ink-primary)] hover:border-[var(--border-secondary)] hover:bg-[var(--surface-secondary)] text-sm font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:ring-[var(--accent-orange)]"
+              className="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-[6px] border border-[var(--border-hairline)] bg-[var(--surface-cream)] text-[var(--ink-primary)] hover:border-[var(--border-secondary)] hover:bg-[var(--surface-secondary)] text-sm font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:ring-offset-[var(--surface-primary)] focus-visible:ring-[var(--accent-orange)]"
             >
               <span>GitHub</span>
               <ArrowUpRight className="w-4 h-4" aria-hidden="true" />
@@ -91,7 +91,7 @@ export function SiteFooter() {
               href={linkedinLink}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-[6px] border border-[var(--border-hairline)] bg-[var(--surface-cream)] text-[var(--ink-primary)] hover:border-[var(--border-secondary)] hover:bg-[var(--surface-secondary)] text-sm font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:ring-[var(--accent-orange)]"
+              className="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-[6px] border border-[var(--border-hairline)] bg-[var(--surface-cream)] text-[var(--ink-primary)] hover:border-[var(--border-secondary)] hover:bg-[var(--surface-secondary)] text-sm font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:ring-offset-[var(--surface-primary)] focus-visible:ring-[var(--accent-orange)]"
             >
               <span>LinkedIn</span>
               <ArrowUpRight className="w-4 h-4" aria-hidden="true" />
@@ -133,11 +133,11 @@ export function SiteFooter() {
             <h3 className="font-mono text-xs uppercase tracking-widest text-[var(--ink-muted)]">
               Shipped Apps
             </h3>
-            <ul className="mt-5 space-y-2.5">
+            <ul className="mt-5 space-y-3">
               {SHIPPED_APPS.map((app) => (
                 <li
                   key={app.id}
-                  className="flex items-center justify-between gap-3"
+                  className="flex flex-col items-start gap-0.5 min-w-0"
                 >
                   <a
                     href="#work"
@@ -145,7 +145,7 @@ export function SiteFooter() {
                   >
                     {app.name}
                   </a>
-                  <span className="font-mono text-[10px] uppercase tracking-wider text-[var(--ink-muted)] shrink-0">
+                  <span className="font-mono text-[10px] uppercase tracking-wider text-[var(--ink-muted)]">
                     {app.marketTag}
                   </span>
                 </li>
@@ -214,7 +214,7 @@ export function SiteFooter() {
           data-testid="footer-pixel-f"
           className="pt-8 pb-0 flex justify-center leading-none"
         >
-          <PixelFMark size={64} className="block" />
+          <PixelFMark size={64} flush className="block" />
         </div>
         <SunsetBand variant="footer-stripes" />
       </div>

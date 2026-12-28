@@ -3,6 +3,7 @@ import React from "react";
 export interface PixelFMarkProps {
   size?: number;
   monochrome?: boolean;
+  flush?: boolean;
   className?: string;
 }
 
@@ -14,6 +15,7 @@ export interface PixelFMarkProps {
 export function PixelFMark({
   size = 20,
   monochrome = false,
+  flush = false,
   className = "",
 }: PixelFMarkProps) {
   const c1 = monochrome ? "currentColor" : "#ffaf01";
@@ -25,7 +27,7 @@ export function PixelFMark({
     <svg
       width={size}
       height={size}
-      viewBox="0 0 20 20"
+      viewBox={flush ? "2 2 16 16" : "0 0 20 20"}
       fill="none"
       xmlns="http://www.w3.org/2000/svg"
       aria-hidden="true"

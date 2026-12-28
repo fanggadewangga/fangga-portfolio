@@ -24,7 +24,7 @@ export const HERO_DATA: HeroData = {
   subheadline:
     "Mobile Developer at Bank Rakyat Indonesia (BRI) and Android Engineer at Fata Organa Solusi delivering enterprise banking authentication, AI emotion-sensing pipelines, and Kotlin Multiplatform open-source libraries.",
   location: "Lamongan, East Java, Indonesia",
-  education: "B.Sc. Computer Science — University of Brawijaya",
+  education: "B.Sc. Computer Science — Universitas Brawijaya",
   availability: "Open to select engineering collaborations & KMP consulting",
   metrics: [
     { value: "5", label: "Production Apps Shipped" },
@@ -34,11 +34,19 @@ export const HERO_DATA: HeroData = {
   aboutPhotos: [
     {
       src: "/assets/images/about1.jpeg",
-      alt: "Fa'iq Arya Dewangga — Mobile Engineer portrait",
+      alt: "Fa'iq Arya Dewangga speaking at GDSC UB Workshop on Android & Mobile Engineering",
+      caption: "GDSC UB Workshop Speaker · Android & Mobile Engineering",
     },
     {
       src: "/assets/images/about2.jpg",
-      alt: "Fa'iq Arya Dewangga — Engineering session",
+      alt: "Fa'iq Arya Dewangga at Google HackFest 2023 — 3rd Place Winner at Google",
+      caption: "Google HackFest 2023 — 3rd Place Winner at Google",
+    },
+    {
+      src: "/assets/images/gscprep2.jpg",
+      alt: "GSC Preparation Camp — 2nd Best Team at Universitas Brawijaya",
+      caption: "GSC Preparation Camp — 2nd Best Team · Universitas Brawijaya",
+      wide: true,
     },
   ],
 };
@@ -49,14 +57,14 @@ export const TRUST_LOGOS: TrustLogo[] = [
     name: "Bank Rakyat Indonesia",
     market: "ID · Banking",
     logoPath: "/assets/images/bri.svg",
-    url: "https://play.google.com/store/apps/details?id=id.co.bri.biz.app.token&hl=id",
+    url: "https://play.google.com/store/apps/details?id=id.co.bri.biz.app.token",
   },
   {
     id: "fos",
     name: "Fata Organa Solusi",
     market: "JP · AI & Enterprise",
     logoPath: "/assets/images/fos.png",
-    url: "https://play.google.com/store/apps/details?id=jp.co.cac.kachimen&hl=id",
+    url: "https://play.google.com/store/apps/details?id=jp.co.cac.kachimen",
   },
   {
     id: "stealth",
@@ -101,7 +109,7 @@ export const SHIPPED_APPS: ShippedApp[] = [
     visualMode: "device",
     deviceSpec: {
       themeColor: "#0F2A24",
-      accentColor: "#D97706",
+      accentColor: "#ffaf01",
       screenTitle: "MuslimPath · Daily Prayer",
       statusBadge: "LIVE ON GOOGLE PLAY",
       metrics: [
@@ -143,7 +151,7 @@ export const SHIPPED_APPS: ShippedApp[] = [
     visualMode: "device",
     deviceSpec: {
       themeColor: "#141B2D",
-      accentColor: "#FF6B2C",
+      accentColor: "#fa500f",
       screenTitle: "Kachimen · AI Interview",
       statusBadge: "LIVE IN JAPAN · PLAY STORE",
       metrics: [
@@ -161,7 +169,7 @@ export const SHIPPED_APPS: ShippedApp[] = [
     links: [
       {
         label: "Google Play Store",
-        url: "https://play.google.com/store/apps/details?id=jp.co.cac.kachimen&hl=id",
+        url: "https://play.google.com/store/apps/details?id=jp.co.cac.kachimen",
         kind: "playstore",
       },
     ],
@@ -184,8 +192,8 @@ export const SHIPPED_APPS: ShippedApp[] = [
     stack: ["Kotlin", "CameraX / Media", "FACS Telemetry", "Clean Architecture"],
     visualMode: "device",
     deviceSpec: {
-      themeColor: "#1B1629",
-      accentColor: "#E85D04",
+      themeColor: "#151524",
+      accentColor: "#ff8204",
       screenTitle: "KokoroSensor · FACS Stream",
       statusBadge: "JP EMOTION-TECH",
       metrics: [
@@ -279,7 +287,7 @@ export const SHIPPED_APPS: ShippedApp[] = [
     visualMode: "device",
     deviceSpec: {
       themeColor: "#0B2545",
-      accentColor: "#F97316",
+      accentColor: "#fa500f",
       screenTitle: "QLola · Mobile Approval",
       statusBadge: "ENTERPRISE BANKING · ID",
       metrics: [
@@ -297,7 +305,7 @@ export const SHIPPED_APPS: ShippedApp[] = [
     links: [
       {
         label: "Google Play Store",
-        url: "https://play.google.com/store/apps/details?id=id.co.bri.biz.app.token&hl=id",
+        url: "https://play.google.com/store/apps/details?id=id.co.bri.biz.app.token",
         kind: "playstore",
       },
     ],
@@ -315,7 +323,7 @@ export const EXPERIENCES: ExperienceItem[] = [
     endDate: null,
     periodLabel: "Aug 2025 — Present",
     isCurrent: true,
-    url: "https://play.google.com/store/apps/details?id=id.co.bri.biz.app.token&hl=id",
+    url: "https://play.google.com/store/apps/details?id=id.co.bri.biz.app.token",
     summary:
       "Building and releasing QLola Mobile corporate banking approval and TOTP authentication across Android, Flutter, and iOS.",
     highlights: [
@@ -336,7 +344,7 @@ export const EXPERIENCES: ExperienceItem[] = [
     endDate: null,
     periodLabel: "Jun 2025 — Present",
     isCurrent: true,
-    url: "https://play.google.com/store/apps/details?id=jp.co.cac.kachimen&hl=id",
+    url: "https://play.google.com/store/apps/details?id=jp.co.cac.kachimen",
     summary:
       "Shipping production Android applications for the Japanese market in partnership with CAC, spanning AI interview coaching, emotion sensing, and enterprise operations.",
     highlights: [
@@ -471,9 +479,15 @@ export const GO_DEEPER_ITEMS: OpenSourceAwardItem[] = [
       language: "kotlin",
       filename: "BatteryStatusBanner.kt",
       code: `@Composable
-fun BatteryStatusBanner(volta: Volta = rememberVolta()) {
-    val state by volta.batteryState.collectAsState()
-    Text("Power: \${state.level}% · \${state.chargingState}")
+fun BatteryBanner(
+    volta: Volta = rememberVolta()
+) {
+    val state by volta.batteryState
+        .collectAsState()
+    Text(
+        "Power: \${state.level}% " +
+        "· \${state.chargingState}"
+    )
 }`,
     },
   },
@@ -491,8 +505,11 @@ fun BatteryStatusBanner(volta: Volta = rememberVolta()) {
     codeSnippet: {
       language: "bash",
       filename: "publish-check.sh",
-      code: `./gradlew spotlessCheck detekt allTests
-./gradlew publishAllPublicationsToMavenCentralRepository`,
+      code: `./gradlew spotlessCheck detekt \\
+  allTests
+
+./gradlew publishToMavenCentral \\
+  --no-configuration-cache`,
     },
   },
   {
@@ -506,9 +523,9 @@ fun BatteryStatusBanner(volta: Volta = rememberVolta()) {
     stack: ["Kotlin", "Jetpack Compose", "Ktor", "PostgreSQL", "Firebase"],
     url: "https://github.com/fanggadewangga/Stuntion",
     linkLabel: "View Stuntion Repo",
-    imageUrl: "/assets/images/gscprep2.jpg",
+    imageUrl: "/assets/images/hackfest.jpg",
     imageCaption:
-      "Google HackFest 3rd Place award moment with the Stuntion team — University of Brawijaya.",
+      "Google HackFest 2023 — 3rd Place Winner (Rp2,500,000) with Team Killjoy (Stuntion)",
   },
 ];
 

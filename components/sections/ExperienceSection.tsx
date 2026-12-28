@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useState } from "react";
+import React, { useRef, useState } from "react";
 import { ArrowUpRight } from "lucide-react";
 import { EXPERIENCES } from "@/data/portfolio";
 import { PixelChevron } from "@/components/layout/PixelMotifs";
@@ -16,9 +16,34 @@ function getExternalLinkLabel(exp: ExperienceItem): string {
 
 export function ExperienceSection() {
   const [activeId, setActiveId] = useState<string>(EXPERIENCES[0].id);
+  const tabRefs = useRef<Array<HTMLButtonElement | null>>([]);
 
   const activeExp =
     EXPERIENCES.find((exp) => exp.id === activeId) ?? EXPERIENCES[0];
+
+  const handleTabKeyDown = (
+    event: React.KeyboardEvent<HTMLButtonElement>,
+    currentIndex: number
+  ) => {
+    const count = EXPERIENCES.length;
+    let nextIndex: number | null = null;
+
+    if (event.key === "ArrowDown" || event.key === "ArrowRight") {
+      nextIndex = (currentIndex + 1) % count;
+    } else if (event.key === "ArrowUp" || event.key === "ArrowLeft") {
+      nextIndex = (currentIndex - 1 + count) % count;
+    } else if (event.key === "Home") {
+      nextIndex = 0;
+    } else if (event.key === "End") {
+      nextIndex = count - 1;
+    }
+
+    if (nextIndex !== null) {
+      event.preventDefault();
+      setActiveId(EXPERIENCES[nextIndex].id);
+      tabRefs.current[nextIndex]?.focus();
+    }
+  };
 
   return (
     <section
@@ -40,24 +65,29 @@ export function ExperienceSection() {
 
       {/* 2-Column Architectural 1px-Hairline Layout */}
       <div className="mx-auto max-w-7xl grid grid-cols-1 lg:grid-cols-12">
-        {/* Left Vertical Tab Rail (Horizontal scrollable on < lg) */}
+        {/* Left Vertical Tab Rail (Full-height border rail with sticky inner tablist) */}
         <aside className="lg:col-span-4 lg:border-r lg:border-[var(--border-hairline)] bg-[var(--surface-primary)]">
           <div
             role="tablist"
             aria-label="Work experience"
-            className="flex lg:flex-col overflow-x-auto lg:overflow-visible border-b border-[var(--border-hairline)] lg:border-b-0 divide-x lg:divide-x-0 lg:divide-y divide-[var(--border-hairline)]"
+            className="flex lg:flex-col overflow-x-auto lg:overflow-visible lg:sticky lg:top-12 border-b border-[var(--border-hairline)] lg:border-b lg:border-[var(--border-hairline)] lg:-mb-px divide-x lg:divide-x-0 lg:divide-y divide-[var(--border-hairline)]"
           >
-            {EXPERIENCES.map((exp) => {
+            {EXPERIENCES.map((exp, index) => {
               const isActive = exp.id === activeExp.id;
               return (
                 <button
                   key={exp.id}
+                  ref={(el) => {
+                    tabRefs.current[index] = el;
+                  }}
                   id={`exp-tab-${exp.id}`}
                   type="button"
                   role="tab"
+                  tabIndex={isActive ? 0 : -1}
                   aria-selected={isActive}
                   aria-controls={`exp-panel-${exp.id}`}
                   onClick={() => setActiveId(exp.id)}
+                  onKeyDown={(e) => handleTabKeyDown(e, index)}
                   className={`group relative shrink-0 lg:shrink w-64 sm:w-72 lg:w-full text-left px-5 py-4 lg:px-6 lg:py-5 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-[var(--accent-orange)] ${
                     isActive
                       ? "bg-[var(--surface-secondary)] text-[var(--ink-primary)]"
@@ -103,7 +133,7 @@ export function ExperienceSection() {
                       <p className="text-xs text-[var(--ink-secondary)] truncate mt-0.5">
                         {exp.role}
                       </p>
-                      <p className="mt-1.5 font-mono text-[11px] text-[var(--ink-muted)] whitespace-nowrap">
+                      <p className="mt-1.5 font-mono text-[11px] text-[var(--ink-secondary)] whitespace-nowrap">
                         {exp.periodLabel}
                       </p>
                     </div>
@@ -166,7 +196,7 @@ export function ExperienceSection() {
                 href={activeExp.url}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center gap-2 px-4 py-2.5 rounded-[6px] bg-[var(--cta-bg)] text-[var(--cta-ink)] text-sm font-medium hover:opacity-90 transition-opacity shrink-0 self-start focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:ring-[var(--accent-orange)]"
+                className="inline-flex items-center gap-2 px-4 py-2.5 rounded-[6px] bg-[var(--cta-bg)] text-[var(--cta-ink)] text-sm font-medium hover:opacity-90 transition-opacity shrink-0 self-start focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:ring-offset-[var(--surface-primary)] focus-visible:ring-[var(--accent-orange)]"
               >
                 <span>{getExternalLinkLabel(activeExp)}</span>
                 <ArrowUpRight className="w-4 h-4" aria-hidden="true" />

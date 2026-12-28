@@ -46,7 +46,7 @@ export function ThemeToggle({
             className={`inline-flex items-center justify-center gap-1.5 rounded-[var(--radius-sm)] px-2.5 py-1 text-xs font-mono transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent-orange)] ${
               isActive
                 ? "bg-[var(--surface-primary)] text-[var(--ink-primary)] border border-[var(--border-secondary)]"
-                : "text-[var(--ink-muted)] hover:text-[var(--ink-primary)] border border-transparent"
+                : "text-[var(--ink-secondary)] hover:text-[var(--ink-primary)] border border-transparent"
             }`}
           >
             <Icon className="h-3.5 w-3.5 shrink-0" aria-hidden={true} />

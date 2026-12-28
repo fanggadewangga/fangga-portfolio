@@ -63,7 +63,10 @@ export function GoDeeperSection() {
                 {/* Code Snippet (Volta / Kameleoon) */}
                 {item.codeSnippet && (
                   <div className="pt-1">
-                    <div className="bg-[#0d0d17] border border-[var(--border-invert)] rounded-[6px] overflow-hidden">
+                    <div
+                      data-testid="code-snippet-frame"
+                      className="bg-[#0d0d17] border border-[var(--border-invert)] rounded-none overflow-hidden"
+                    >
                       <div className="px-3.5 py-2 border-b border-[var(--border-invert)] flex items-center justify-between gap-2">
                         <span className="font-mono text-[11px] text-[#e4e4e7]">
                           {item.codeSnippet.filename}
@@ -72,8 +75,10 @@ export function GoDeeperSection() {
                           {item.codeSnippet.language}
                         </span>
                       </div>
-                      <pre className="p-4 font-mono text-xs leading-relaxed text-[#e4e4e7] overflow-x-auto">
-                        <code>{item.codeSnippet.code}</code>
+                      <pre className="p-4 font-mono text-[11px] leading-relaxed text-[#e4e4e7] whitespace-pre-wrap break-words">
+                        <code className="whitespace-pre-wrap break-words">
+                          {item.codeSnippet.code}
+                        </code>
                       </pre>
                     </div>
                   </div>
@@ -87,7 +92,7 @@ export function GoDeeperSection() {
                         <img
                           src={item.imageUrl}
                           alt={item.imageCaption ?? item.title}
-                          className="w-full h-full object-cover"
+                          className="w-full h-full object-cover object-[center_20%]"
                           loading="lazy"
                         />
                       </div>

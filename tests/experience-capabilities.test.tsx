@@ -109,6 +109,31 @@ describe("Task 5: Tabbed Work Experience, Capabilities Matrix & About Editorial 
       }
     });
 
+    it("supports WAI-ARIA roving tabindex and Arrow/Home/End keyboard navigation", () => {
+      render(<ExperienceSection />);
+
+      const tablist = screen.getByRole("tablist", { name: /work experience/i });
+      expect(tablist.className).toContain("lg:sticky");
+      expect(tablist.className).toContain("lg:top-12");
+
+      const tabs = within(tablist).getAllByRole("tab");
+      expect(tabs[0]).toHaveAttribute("tabindex", "0");
+      expect(tabs[1]).toHaveAttribute("tabindex", "-1");
+
+      fireEvent.keyDown(tabs[0], { key: "ArrowDown" });
+      expect(tabs[1]).toHaveAttribute("aria-selected", "true");
+      expect(tabs[1]).toHaveAttribute("tabindex", "0");
+      expect(document.activeElement).toBe(tabs[1]);
+
+      fireEvent.keyDown(tabs[1], { key: "End" });
+      expect(tabs[4]).toHaveAttribute("aria-selected", "true");
+      expect(document.activeElement).toBe(tabs[4]);
+
+      fireEvent.keyDown(tabs[4], { key: "Home" });
+      expect(tabs[0]).toHaveAttribute("aria-selected", "true");
+      expect(document.activeElement).toBe(tabs[0]);
+    });
+
     it("never uses Tailwind v3 invalid /opacity modifiers on CSS variable backgrounds", () => {
       const { container } = render(<ExperienceSection />);
       expect(container.innerHTML).not.toMatch(/bg-\[var\([^\]]+\)\]\//);
@@ -181,8 +206,11 @@ describe("Task 5: Tabbed Work Experience, Capabilities Matrix & About Editorial 
       expect(driveLink).toHaveAttribute("rel", "noopener noreferrer");
     });
 
-    it("renders captioned photo grid with about1.jpeg, about2.jpg, and gscprep2.jpg with Google HackFest caption", () => {
+    it("renders captioned photo grid from HERO_DATA.aboutPhotos with real captions and Universitas Brawijaya consistency", () => {
       const { container } = render(<AboutEditorialSection />);
+
+      expect(container.textContent).toContain("Universitas Brawijaya");
+      expect(container.textContent).not.toContain("University of Brawijaya");
 
       const figures = container.querySelectorAll("figure");
       expect(figures).toHaveLength(3);
@@ -196,17 +224,25 @@ describe("Task 5: Tabbed Work Experience, Capabilities Matrix & About Editorial 
         "/assets/images/gscprep2.jpg",
       ]);
 
-      // Every photo must have a non-empty visible figcaption
+      // Every photo must have a non-empty visible figcaption matching real images
       figures.forEach((fig) => {
         const caption = fig.querySelector("figcaption");
         expect(caption).toBeInTheDocument();
         expect(caption?.textContent?.trim().length).toBeGreaterThan(10);
       });
 
-      // gscprep2.jpg must be explicitly captioned with Google HackFest / Stuntion context
-      const hackfestCaption = figures[2].querySelector("figcaption");
-      expect(hackfestCaption?.textContent).toMatch(/Google HackFest/i);
-      expect(hackfestCaption?.textContent).toMatch(/Stuntion/i);
+      expect(figures[0].querySelector("figcaption")?.textContent).toMatch(
+        /GDSC UB Workshop Speaker/i
+      );
+      expect(figures[1].querySelector("figcaption")?.textContent).toMatch(
+        /Google HackFest 2023/i
+      );
+      expect(figures[2].querySelector("figcaption")?.textContent).toMatch(
+        /GSC Preparation Camp/i
+      );
+      expect(figures[2].querySelector("figcaption")?.textContent).toMatch(
+        /Universitas Brawijaya/i
+      );
     });
 
     it("never uses Tailwind v3 invalid /opacity modifiers on CSS variable backgrounds", () => {

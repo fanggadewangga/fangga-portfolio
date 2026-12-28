@@ -7,6 +7,7 @@
 @layer base {
   html {
     @apply scroll-smooth m-0 p-0;
+    scroll-padding-top: 3rem;
     background-color: var(--surface-primary);
     color: var(--ink-primary);
     color-scheme: light;
@@ -39,8 +40,8 @@
   }
 
   ::selection {
-    background-color: var(--accent-orange);
-    color: #ffffff;
+    background-color: var(--accent-yellow);
+    color: #18181b;
   }
 }
 
@@ -49,59 +50,8 @@
   border-color: var(--border-hairline);
 }
 
-.mistral-spectrum-bar {
-  background: linear-gradient(
-    90deg,
-    var(--accent-yellow) 0%,
-    var(--accent-gold) 20%,
-    var(--accent-amber) 40%,
-    var(--accent-orange) 60%,
-    var(--accent-crimson) 80%,
-    var(--accent-raspberry) 100%
-  );
-}
-
-/* Transitional compatibility helpers for legacy sections during incremental migration */
-.app {
-  @apply flex flex-col min-h-screen;
-}
-
-.hero-bg {
-  background-color: var(--surface-primary);
-}
-
-.component-section {
-  @apply min-h-screen;
-}
-
-.modal-open {
-  @apply overflow-hidden;
-}
-
-@keyframes marquee {
-  0% {
-    transform: translateX(0%);
-  }
-  100% {
-    transform: translateX(-100%);
-  }
-}
-
-.marquee-container {
-  @apply flex overflow-hidden whitespace-nowrap;
-}
-
-.marquee {
-  @apply inline-block mr-24;
-  animation: marquee 18s linear infinite;
-}
-
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
-  }
-
-  .marquee {
-    animation: none;
   }
 }

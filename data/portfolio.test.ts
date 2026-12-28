@@ -18,7 +18,18 @@ describe("portfolio domain data", () => {
       expect(HERO_DATA.name).toContain("Fa'iq Arya Dewangga");
       expect(HERO_DATA.shortName).toBe("Fangga");
       expect(HERO_DATA.location).toContain("Indonesia");
+      expect(HERO_DATA.education).toContain("Universitas Brawijaya");
+      expect(HERO_DATA.education).not.toContain("University of Brawijaya");
       expect(HERO_DATA.metrics.length).toBeGreaterThanOrEqual(3);
+      expect(HERO_DATA.aboutPhotos).toHaveLength(3);
+      expect(HERO_DATA.aboutPhotos.map((p) => p.src)).toEqual([
+        "/assets/images/about1.jpeg",
+        "/assets/images/about2.jpg",
+        "/assets/images/gscprep2.jpg",
+      ]);
+      for (const photo of HERO_DATA.aboutPhotos) {
+        expect(photo.caption.length).toBeGreaterThan(10);
+      }
 
       expect(RESUME_URL).toBe(
         "/assets/documents/Resume - Fa'iq Arya Dewangga.pdf"
@@ -89,20 +100,38 @@ describe("portfolio domain data", () => {
       expect(opelab?.ndaNote).toBeDefined();
     });
 
-    it("uses verified Play Store URLs for QLola, Kachimen, and MuslimPath", () => {
+    it("uses verified localized Play Store URLs (without &hl=id) and Mistral accent stops", () => {
       const qlola = SHIPPED_APPS.find((app) => app.id === "qlola");
       const kachimen = SHIPPED_APPS.find((app) => app.id === "kachimen");
       const muslimpath = SHIPPED_APPS.find((app) => app.id === "muslimpath");
 
       expect(qlola?.links.map((l) => l.url)).toContain(
-        "https://play.google.com/store/apps/details?id=id.co.bri.biz.app.token&hl=id"
+        "https://play.google.com/store/apps/details?id=id.co.bri.biz.app.token"
       );
       expect(kachimen?.links.map((l) => l.url)).toContain(
-        "https://play.google.com/store/apps/details?id=jp.co.cac.kachimen&hl=id"
+        "https://play.google.com/store/apps/details?id=jp.co.cac.kachimen"
       );
       expect(muslimpath?.links.map((l) => l.url)).toContain(
         "https://play.google.com/store/search?q=MuslimPath%20Sahabat%20Muslim&c=apps"
       );
+
+      // Zero hardcoded &hl=id locale locks across apps, trust logos, and experiences
+      const allUrls = [
+        ...SHIPPED_APPS.flatMap((a) => a.links.map((l) => l.url)),
+        ...TRUST_LOGOS.map((t) => t.url ?? ""),
+        ...EXPERIENCES.map((e) => e.url ?? ""),
+      ];
+      for (const url of allUrls) {
+        expect(url).not.toContain("&hl=id");
+      }
+
+      // Device accent colors aligned strictly to Mistral warm stops
+      const mistralStops = ["#ffaf01", "#ff8204", "#fa500f"];
+      for (const app of SHIPPED_APPS) {
+        if (app.deviceSpec) {
+          expect(mistralStops).toContain(app.deviceSpec.accentColor);
+        }
+      }
     });
   });
 
@@ -178,12 +207,19 @@ describe("portfolio domain data", () => {
 
       expect(volta?.url).toBe("https://github.com/techie-labs/volta");
       expect(volta?.codeSnippet?.code.length).toBeGreaterThan(20);
+      for (const line of volta!.codeSnippet!.code.split("\n")) {
+        expect(line.length).toBeLessThanOrEqual(38);
+      }
 
       expect(kameleoon?.url).toBe("https://github.com/techie-labs/kameleoon");
       expect(kameleoon?.codeSnippet?.code.length).toBeGreaterThan(20);
+      for (const line of kameleoon!.codeSnippet!.code.split("\n")) {
+        expect(line.length).toBeLessThanOrEqual(38);
+      }
 
-      expect(hackfest?.imageUrl).toBe("/assets/images/gscprep2.jpg");
-      expect(hackfest?.imageCaption?.length).toBeGreaterThan(10);
+      expect(hackfest?.imageUrl).toBe("/assets/images/hackfest.jpg");
+      expect(hackfest?.imageCaption).toContain("Google HackFest 2023");
+      expect(hackfest?.imageCaption).toContain("Team Killjoy");
     });
   });
 

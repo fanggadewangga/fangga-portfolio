@@ -36,22 +36,28 @@ describe("Task 3: Mistral Architectural Primitives, Navbar, Hero & Trust Strip",
       expect(header?.className).toContain("bg-[var(--surface-primary)]");
       expect(header?.className).not.toContain("bg-[var(--surface-primary)]/95");
 
-      // Brand wordmark
-      expect(screen.getByText(/FANGGA/i)).toBeInTheDocument();
+      // Brand wordmark with editorial tracking
+      const brandWordmark = screen.getByText(/FANGGA/i);
+      expect(brandWordmark).toBeInTheDocument();
+      expect(brandWordmark.className).toContain("tracking-[0.04em]");
 
-      // Desktop nav links
+      // Desktop nav links collapse cleanly below lg (avoiding 768px tablet wrap)
       const desktopNav = screen.getByRole("navigation", { name: /primary navigation/i });
+      expect(desktopNav.className).toContain("hidden lg:flex");
       for (const item of EXPECTED_LINKS) {
         const link = within(desktopNav).getByRole("link", { name: item.label });
         expect(link).toHaveAttribute("href", item.href);
+        expect(link.className).toContain("whitespace-nowrap");
       }
 
       // Resume & CTA
       const resumeLink = screen.getByRole("link", { name: /resume/i });
       expect(resumeLink).toHaveAttribute("href", RESUME_URL);
+      expect(resumeLink.className).toContain("whitespace-nowrap");
 
       const ctaLink = screen.getByRole("link", { name: /get in touch/i });
       expect(ctaLink).toHaveAttribute("href", "#contact");
+      expect(ctaLink.className).toContain("whitespace-nowrap");
     });
 
     it("renders accessible high-contrast mobile hamburger and toggles drawer cleanly", () => {
@@ -61,6 +67,7 @@ describe("Task 3: Mistral Architectural Primitives, Navbar, Hero & Trust Strip",
         name: "Toggle navigation menu",
       });
       expect(toggleBtn).toHaveAttribute("aria-expanded", "false");
+      expect(toggleBtn.className).toContain("lg:hidden");
       expect(toggleBtn.className).toContain("text-[var(--ink-primary)]");
       expect(toggleBtn.className).not.toContain("text-black");
 
@@ -74,20 +81,20 @@ describe("Task 3: Mistral Architectural Primitives, Navbar, Hero & Trust Strip",
       expect(toggleBtn).toHaveAttribute("aria-expanded", "true");
 
       const mobileNav = screen.getByRole("navigation", { name: /mobile navigation/i });
+      expect(mobileNav.className).toContain("lg:hidden");
       expect(mobileNav.className).toContain("absolute");
       expect(mobileNav.className).toContain("top-full");
       for (const item of EXPECTED_LINKS) {
         const link = within(mobileNav).getByRole("link", { name: item.label });
         expect(link).toHaveAttribute("href", item.href);
+        expect(link.className).toContain("focus-visible:ring-2");
       }
-      expect(within(mobileNav).getByRole("link", { name: /resume/i })).toHaveAttribute(
-        "href",
-        RESUME_URL
-      );
-      expect(within(mobileNav).getByRole("link", { name: /get in touch/i })).toHaveAttribute(
-        "href",
-        "#contact"
-      );
+      const mobileResume = within(mobileNav).getByRole("link", { name: /resume/i });
+      expect(mobileResume).toHaveAttribute("href", RESUME_URL);
+      expect(mobileResume.className).toContain("focus-visible:ring-2");
+      const mobileCta = within(mobileNav).getByRole("link", { name: /get in touch/i });
+      expect(mobileCta).toHaveAttribute("href", "#contact");
+      expect(mobileCta.className).toContain("focus-visible:ring-2");
 
       // Clicking a mobile nav link closes the drawer
       fireEvent.click(within(mobileNav).getByRole("link", { name: "Work" }));
@@ -124,13 +131,18 @@ describe("Task 3: Mistral Architectural Primitives, Navbar, Hero & Trust Strip",
       expect(liveBadge.className).toContain("text-[#18181b]");
       expect(liveBadge.className).not.toContain("bg-[var(--accent-orange)]");
 
-      // Primary CTAs
-      expect(
-        screen.getByRole("link", { name: /view shipped work/i })
-      ).toHaveAttribute("href", "#work");
-      expect(screen.getByRole("link", { name: /download cv/i })).toHaveAttribute(
-        "href",
-        RESUME_URL
+      // Primary CTAs with dark-mode-safe ring offset
+      const viewWorkLink = screen.getByRole("link", {
+        name: /view shipped work/i,
+      });
+      expect(viewWorkLink).toHaveAttribute("href", "#work");
+      expect(viewWorkLink.className).toContain(
+        "focus-visible:ring-offset-[var(--surface-primary)]"
+      );
+      const downloadCvLink = screen.getByRole("link", { name: /download cv/i });
+      expect(downloadCvLink).toHaveAttribute("href", RESUME_URL);
+      expect(downloadCvLink.className).toContain(
+        "focus-visible:ring-offset-[var(--surface-primary)]"
       );
 
       // Zero Mistral trademark M/cat branding text
@@ -141,21 +153,31 @@ describe("Task 3: Mistral Architectural Primitives, Navbar, Hero & Trust Strip",
   });
 
   describe("TrustLogoStrip", () => {
-    it("renders every TRUST_LOGOS entry with market eyebrow and name", () => {
+    it("renders every TRUST_LOGOS entry with market eyebrow, name, descriptive aria-label, and external arrow affordance", () => {
       render(<TrustLogoStrip />);
 
       for (const logo of TRUST_LOGOS) {
         expect(screen.getByText(logo.name)).toBeInTheDocument();
         expect(screen.getByText(logo.market)).toBeInTheDocument();
+        if (logo.url) {
+          const cardLink = screen.getByRole("link", {
+            name: `${logo.name} — ${logo.market} (opens in new tab)`,
+          });
+          expect(cardLink).toHaveAttribute("href", logo.url);
+          expect(cardLink.querySelector("svg")).toBeInTheDocument();
+          expect(cardLink.className).toContain("sm:last:col-span-2");
+          expect(cardLink.className).toContain("lg:last:col-span-1");
+        }
       }
     });
   });
 
   describe("PixelMotifs & SunsetBand", () => {
-    it("renders PixelFMark with warm 4-stop brand palette, PixelChevron, DraftingArc, and PixelBadgeIcon", () => {
+    it("renders PixelFMark (default & flush viewBox), PixelChevron, DraftingArc, and PixelBadgeIcon", () => {
       const { container } = render(
         <div>
           <PixelFMark />
+          <PixelFMark flush />
           <PixelChevron direction="right" />
           <PixelChevron direction="down" />
           <DraftingArc corner="top-left" />
@@ -168,7 +190,10 @@ describe("Task 3: Mistral Architectural Primitives, Navbar, Hero & Trust Strip",
       expect(html).toContain("#ff8204");
       expect(html).toContain("#fa500f");
       expect(html).toContain("#e51300");
-      expect(container.querySelectorAll("svg").length).toBeGreaterThanOrEqual(5);
+      const svgs = container.querySelectorAll("svg");
+      expect(svgs.length).toBeGreaterThanOrEqual(6);
+      expect(svgs[0]).toHaveAttribute("viewBox", "0 0 20 20");
+      expect(svgs[1]).toHaveAttribute("viewBox", "2 2 16 16");
     });
 
     it("renders SunsetBand hero-blocks and 5-band footer-stripes", () => {

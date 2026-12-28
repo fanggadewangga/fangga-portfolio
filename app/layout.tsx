@@ -25,11 +25,11 @@ const dmMono = DM_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "Dewangga Putra — Mobile & Software Engineer",
+  title: "Fa'iq Arya Dewangga (Fangga) — Mobile Engineer",
   description:
-    "Portfolio of Dewangga Putra (fangga): Mobile & Software Engineer crafting reliable Android, Flutter, and full-stack digital products.",
+    "Mobile Engineer shipping production Android, Kotlin Multiplatform, Flutter, and iOS apps across Indonesia & Japan — including QLola Mobile (BRI), Kachimen, KokoroSensor, OpeLab, and MuslimPath.",
   icons: {
-    icon: "/assets/icons/logo-dark.svg",
+    icon: "/assets/icons/pixel-f-favicon.svg",
   },
 };
 
@@ -51,9 +51,9 @@ export default function RootLayout({
       </head>
       <body className="font-sans antialiased bg-[var(--surface-primary)] text-[var(--ink-primary)]">
         <ThemeProvider>
-          <main className="min-h-screen bg-[var(--surface-primary)] text-[var(--ink-primary)] overflow-x-clip">
+          <div className="min-h-screen bg-[var(--surface-primary)] text-[var(--ink-primary)] overflow-x-clip">
             {children}
-          </main>
+          </div>
         </ThemeProvider>
       </body>
     </html>

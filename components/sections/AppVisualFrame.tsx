@@ -226,7 +226,7 @@ function KokoroSensorScreen() {
   return (
     <div className="space-y-3 text-left">
       {/* FACS Facial Landmark Telemetry Grid */}
-      <div className="p-3 rounded-[6px] bg-[#181324] border border-[#2f2645]">
+      <div className="p-3 rounded-[6px] bg-[#151524] border border-[#31313a]">
         <div className="flex items-center justify-between font-mono text-[9px] uppercase tracking-wider text-[#e4e4e7]">
           <span className="inline-flex items-center gap-1">
             <Radio className="w-3 h-3 text-[#ff8204]" aria-hidden="true" />
@@ -235,7 +235,7 @@ function KokoroSensorScreen() {
           <span className="text-[#ffaf01]">LIVE STREAM</span>
         </div>
 
-        <div className="mt-2.5 flex items-center justify-center py-2 bg-[#100d18] rounded-[4px] border border-[#272038]">
+        <div className="mt-2.5 flex items-center justify-center py-2 bg-[#101013] rounded-[4px] border border-[#27272b]">
           <svg
             width="108"
             height="68"
@@ -503,13 +503,15 @@ function SchematicVisual({ app }: { app: ShippedApp }) {
               className="border border-[var(--border-hairline)] bg-[var(--surface-primary)] p-3.5"
             >
               <div className="flex items-center justify-between gap-2 mb-1.5">
-                <span className="font-mono text-[10px] uppercase tracking-widest text-[var(--accent-orange)]">
-                  0{idx + 1} · {LAYER_LABEL_MAP[mod.layer]}
+                <span className="inline-flex items-center gap-1.5 font-mono text-[10px] uppercase tracking-widest text-[var(--ink-secondary)]">
+                  <span
+                    aria-hidden="true"
+                    className="w-1.5 h-1.5 shrink-0 bg-[var(--accent-orange)]"
+                  />
+                  <span>
+                    0{idx + 1} · {LAYER_LABEL_MAP[mod.layer]}
+                  </span>
                 </span>
-                <span
-                  aria-hidden="true"
-                  className="w-1.5 h-1.5 bg-[var(--accent-orange)]"
-                />
               </div>
               <p className="font-mono text-xs font-medium text-[var(--ink-primary)]">
                 {mod.name}
