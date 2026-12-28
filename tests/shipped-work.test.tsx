@@ -1,27 +1,33 @@
 import React from "react";
 import { afterEach, describe, expect, it } from "vitest";
-import { cleanup, fireEvent, render, screen, within } from "@testing-library/react";
+import {
+  cleanup,
+  fireEvent,
+  render,
+  screen,
+  within,
+} from "@testing-library/react";
 import { ShippedWorkSection } from "@/components/sections/ShippedWorkSection";
 import { AppVisualFrame } from "@/components/sections/AppVisualFrame";
 import { SHIPPED_APPS } from "@/data/portfolio";
 
-describe("Task 4: Sticky-Rail Shipped Apps Showcase & AppVisualFrame", () => {
+describe("Shipped Apps Store Listing Showcase & AppVisualFrame", () => {
   afterEach(() => {
     cleanup();
   });
 
   describe("ShippedWorkSection", () => {
-    it("renders section#work with editorial header and all 5 apps in the selector rail with 01..05", () => {
+    it("renders section#work with concise header and all 5 apps in the selector rail with 01..05", () => {
       const { container } = render(<ShippedWorkSection />);
 
       const section = container.querySelector("section#work");
       expect(section).toBeInTheDocument();
 
-      // Editorial header
-      expect(screen.getByText("SHIPPED PRODUCTION APPS")).toBeInTheDocument();
+      // Concise editorial header
+      expect(screen.getByText("SHIPPED APPS")).toBeInTheDocument();
       expect(
         screen.getByRole("heading", {
-          name: /Production apps shipped across Indonesia & Japan\./i,
+          name: /Live on Google Play across ID & JP\./i,
         })
       ).toBeInTheDocument();
 
@@ -41,95 +47,76 @@ describe("Task 4: Sticky-Rail Shipped Apps Showcase & AppVisualFrame", () => {
       expect(tabs[0]).toHaveAttribute("aria-selected", "true");
       expect(tabs[1]).toHaveAttribute("aria-selected", "false");
 
-      // Active detail panel shows MuslimPath details and device frame
+      // Active detail panel shows icon, store gallery, MY ROLE, concise roleSummary, and 3 graphic contribution cards
       const panel = screen.getByRole("tabpanel");
-      expect(within(panel).getByText(SHIPPED_APPS[0].summary)).toBeInTheDocument();
-      expect(within(panel).getByTestId("device-frame")).toBeInTheDocument();
+      const muslimpath = SHIPPED_APPS[0];
       expect(
-        within(panel).queryByTestId("schematic-frame")
-      ).not.toBeInTheDocument();
-    });
-
-    it("switches to OpeLab (OPE職見Lab) and renders NDA-safe schematic-frame with zero <img> tags", () => {
-      render(<ShippedWorkSection />);
-
-      const opeLabApp = SHIPPED_APPS.find((a) => a.id === "opelab")!;
-      const opeLabTab = screen.getByRole("tab", {
-        name: /OpeLab \(OPE職見Lab\)/i,
-      });
-
-      fireEvent.click(opeLabTab);
-
-      expect(opeLabTab).toHaveAttribute("aria-selected", "true");
-
-      const panel = screen.getByRole("tabpanel");
-      expect(within(panel).getByText(opeLabApp.summary)).toBeInTheDocument();
-
-      const schematic = within(panel).getByTestId("schematic-frame");
-      expect(schematic).toBeInTheDocument();
-      expect(within(panel).queryByTestId("device-frame")).not.toBeInTheDocument();
-
-      // Zero <img> elements inside schematic frame (NDA-safe & zero broken images)
-      expect(schematic.querySelectorAll("img")).toHaveLength(0);
-
-      // Verifies schematic modules, dataFlow, constraints, and NDA badge
+        within(panel).getByAltText(`${muslimpath.name} app icon`)
+      ).toHaveAttribute("src", muslimpath.storeListing.iconPath);
       expect(
-        within(schematic).getByText(
-          /RESTRICTED ENTERPRISE APP · ARCHITECTURE OVERVIEW/i
-        )
+        within(panel).getByTestId("store-gallery-frame")
       ).toBeInTheDocument();
-      for (const mod of opeLabApp.schematicSpec!.modules) {
-        expect(within(schematic).getByText(mod.name)).toBeInTheDocument();
-      }
-      for (const step of opeLabApp.schematicSpec!.dataFlow) {
-        expect(within(schematic).getByText(step)).toBeInTheDocument();
-      }
-      for (const constraint of opeLabApp.schematicSpec!.constraints) {
-        expect(within(schematic).getByText(constraint)).toBeInTheDocument();
-      }
-      if (opeLabApp.ndaNote) {
-        expect(within(panel).getByText(opeLabApp.ndaNote)).toBeInTheDocument();
-      }
+      expect(within(panel).getByText("MY ROLE")).toBeInTheDocument();
+      expect(within(panel).getByText(muslimpath.roleSummary)).toBeInTheDocument();
+      expect(
+        within(panel).getAllByTestId("role-contribution-card")
+      ).toHaveLength(3);
+
+      // Zero dense informational highlight list or summary wall-of-text
+      expect(
+        within(panel).queryByText("TECHNICAL HIGHLIGHTS")
+      ).not.toBeInTheDocument();
+      expect(within(panel).queryByText(muslimpath.summary)).not.toBeInTheDocument();
     });
 
-    it("renders external links with visible labels, target=_blank, and rel=noopener noreferrer", () => {
+    it("switches across all 5 apps displaying verified Play Store CTA, icon, screenshots, and 3 graphic role contributions", () => {
       render(<ShippedWorkSection />);
 
-      const appsWithLinks = SHIPPED_APPS.filter((a) => a.links.length > 0);
-      expect(appsWithLinks.length).toBeGreaterThanOrEqual(3);
-
-      for (const app of appsWithLinks) {
+      for (const app of SHIPPED_APPS) {
         const tab = screen.getByRole("tab", {
           name: new RegExp(app.index, "i"),
         });
         fireEvent.click(tab);
+        expect(tab).toHaveAttribute("aria-selected", "true");
 
         const panel = screen.getByRole("tabpanel");
-        for (const extLink of app.links) {
-          const anchor = within(panel).getByRole("link", {
-            name: new RegExp(extLink.label, "i"),
-          });
-          expect(anchor).toHaveAttribute("href", extLink.url);
-          expect(anchor).toHaveAttribute("target", "_blank");
-          expect(anchor).toHaveAttribute("rel", "noopener noreferrer");
-        }
+
+        // Official icon
+        expect(
+          within(panel).getByAltText(`${app.name} app icon`)
+        ).toHaveAttribute("src", app.storeListing.iconPath);
+
+        // Verified Google Play CTA link
+        const storeLink = within(panel).getByRole("link", {
+          name: /Google Play/i,
+        });
+        expect(storeLink).toHaveAttribute("href", app.storeListing.storeUrl);
+        expect(storeLink).toHaveAttribute("target", "_blank");
+        expect(storeLink).toHaveAttribute("rel", "noopener noreferrer");
+
+        // Store gallery screenshots & package metadata
+        const gallery = within(panel).getByTestId("store-gallery-frame");
+        const imgs = gallery.querySelectorAll("img");
+        expect(imgs).toHaveLength(app.storeListing.screenshots.length);
+        app.storeListing.screenshots.forEach((src, i) => {
+          expect(imgs[i]).toHaveAttribute("src", src);
+        });
+        expect(
+          within(gallery).getByText(app.storeListing.packageId)
+        ).toBeInTheDocument();
+        expect(
+          within(gallery).getByText(app.storeListing.publisher)
+        ).toBeInTheDocument();
+
+        // Concise role summary + 3 graphic contribution cards
+        expect(within(panel).getByText(app.roleSummary)).toBeInTheDocument();
+        const cards = within(panel).getAllByTestId("role-contribution-card");
+        expect(cards).toHaveLength(3);
+        app.roleContributions.forEach((contrib, i) => {
+          expect(within(cards[i]).getByText(contrib.title)).toBeInTheDocument();
+          expect(within(cards[i]).getByText(contrib.tag)).toBeInTheDocument();
+        });
       }
-    });
-
-    it("supports switching across all 5 apps including KokoroSensor and QLola Mobile", () => {
-      render(<ShippedWorkSection />);
-
-      const kokoro = SHIPPED_APPS.find((a) => a.id === "kokorosensor")!;
-      fireEvent.click(screen.getByRole("tab", { name: /KokoroSensor/i }));
-      const kokoroPanel = screen.getByRole("tabpanel");
-      expect(within(kokoroPanel).getByText(kokoro.summary)).toBeInTheDocument();
-      expect(within(kokoroPanel).getByTestId("device-frame")).toBeInTheDocument();
-
-      const qlola = SHIPPED_APPS.find((a) => a.id === "qlola")!;
-      fireEvent.click(screen.getByRole("tab", { name: /QLola Mobile/i }));
-      const qlolaPanel = screen.getByRole("tabpanel");
-      expect(within(qlolaPanel).getByText(qlola.summary)).toBeInTheDocument();
-      expect(within(qlolaPanel).getByTestId("device-frame")).toBeInTheDocument();
     });
 
     it("supports WAI-ARIA roving tabindex and Arrow/Home/End keyboard navigation with full-height aside border", () => {
@@ -176,40 +163,24 @@ describe("Task 4: Sticky-Rail Shipped Apps Showcase & AppVisualFrame", () => {
   });
 
   describe("AppVisualFrame", () => {
-    it("renders tailored vector/UI device previews with zero <img> tags and zero legacy violet hexes", () => {
-      const deviceApps = SHIPPED_APPS.filter((a) => a.visualMode === "device");
-      expect(deviceApps).toHaveLength(4);
-
-      for (const app of deviceApps) {
-        const { container } = render(<AppVisualFrame app={app} />);
-        const frame = screen.getByTestId("device-frame");
+    it("renders real Play Store screenshots and metadata strip inside sharp 0px Mistral frame for all 5 apps", () => {
+      for (const app of SHIPPED_APPS) {
+        render(<AppVisualFrame app={app} />);
+        const frame = screen.getByTestId("store-gallery-frame");
         expect(frame).toBeInTheDocument();
-        expect(container.querySelectorAll("img")).toHaveLength(0);
-        expect(container.innerHTML).not.toContain("#181324");
-        expect(container.innerHTML).not.toContain("#2f2645");
-        expect(container.innerHTML).not.toContain("#100d18");
-        expect(container.innerHTML).not.toContain("#272038");
-        expect(
-          within(frame).getByText(app.deviceSpec!.screenTitle)
-        ).toBeInTheDocument();
-        expect(
-          within(frame).getByText(app.deviceSpec!.statusBadge)
-        ).toBeInTheDocument();
+        expect(frame.className).toContain("rounded-none");
+
+        const imgs = frame.querySelectorAll("img");
+        expect(imgs).toHaveLength(app.storeListing.screenshots.length);
+        app.storeListing.screenshots.forEach((src, i) => {
+          expect(imgs[i]).toHaveAttribute("src", src);
+        });
+
+        const strip = within(frame).getByTestId("store-metadata-strip");
+        expect(within(strip).getByText(app.storeListing.packageId)).toBeInTheDocument();
+        expect(within(strip).getByText(app.storeListing.publisher)).toBeInTheDocument();
         cleanup();
       }
-    });
-
-    it("renders NDA-safe architectural schematic for schematic-mode apps", () => {
-      const schematicApp = SHIPPED_APPS.find(
-        (a) => a.visualMode === "schematic"
-      )!;
-      const { container } = render(<AppVisualFrame app={schematicApp} />);
-      const frame = screen.getByTestId("schematic-frame");
-      expect(frame).toBeInTheDocument();
-      expect(container.querySelectorAll("img")).toHaveLength(0);
-      expect(
-        within(frame).getByText(schematicApp.schematicSpec!.architectureTitle)
-      ).toBeInTheDocument();
     });
   });
 });

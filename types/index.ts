@@ -88,6 +88,38 @@ export interface SchematicSpec {
     constraints: string[];
 }
 
+export type RoleContributionIcon =
+    | "book"
+    | "compass"
+    | "rocket"
+    | "video"
+    | "smile"
+    | "shield"
+    | "scan"
+    | "activity"
+    | "layers"
+    | "lock"
+    | "cpu"
+    | "check"
+    | "key"
+    | "smartphone"
+    | "cloud";
+
+export interface RoleContribution {
+    icon: RoleContributionIcon;
+    title: string;
+    tag: string;
+}
+
+export interface StoreListingData {
+    iconPath: string;
+    packageId: string;
+    storeUrl: string;
+    storeLabel: string;
+    publisher: string;
+    screenshots: string[];
+}
+
 export interface ShippedApp {
     id: string;
     index: string;
@@ -95,10 +127,13 @@ export interface ShippedApp {
     subtitle: string;
     marketTag: string;
     role: string;
+    roleSummary: string;
+    roleContributions: RoleContribution[];
     organization: string;
     summary: string;
     highlights: string[];
     stack: string[];
+    storeListing: StoreListingData;
     visualMode: ShippedAppVisualMode;
     deviceSpec?: DeviceSpec;
     schematicSpec?: SchematicSpec;

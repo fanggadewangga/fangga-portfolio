@@ -2,11 +2,48 @@
 
 import React, { useRef, useState } from "react";
 import { motion } from "framer-motion";
-import { ArrowUpRight, Lock } from "lucide-react";
+import {
+  Activity,
+  ArrowUpRight,
+  BookOpen,
+  CheckCircle2,
+  CloudUpload,
+  Compass,
+  Cpu,
+  KeyRound,
+  Layers,
+  Lock,
+  Rocket,
+  ScanFace,
+  ShieldCheck,
+  Smartphone,
+  Smile,
+  Video,
+  type LucideIcon,
+} from "lucide-react";
 import { SHIPPED_APPS } from "@/data/portfolio";
+import type { RoleContributionIcon } from "@/types";
 import { PixelChevron } from "@/components/layout/PixelMotifs";
 import { AppVisualFrame } from "@/components/sections/AppVisualFrame";
 import { PanelTransition, RevealBand } from "@/components/motion/MistralMotion";
+
+const CONTRIBUTION_ICON_MAP: Record<RoleContributionIcon, LucideIcon> = {
+  book: BookOpen,
+  compass: Compass,
+  rocket: Rocket,
+  video: Video,
+  smile: Smile,
+  shield: ShieldCheck,
+  scan: ScanFace,
+  activity: Activity,
+  layers: Layers,
+  lock: Lock,
+  cpu: Cpu,
+  check: CheckCircle2,
+  key: KeyRound,
+  smartphone: Smartphone,
+  cloud: CloudUpload,
+};
 
 export function ShippedWorkSection() {
   const [activeId, setActiveId] = useState<string>(SHIPPED_APPS[0].id);
@@ -46,12 +83,12 @@ export function ShippedWorkSection() {
     >
       {/* Top Editorial Header Band */}
       <div className="border-b border-[var(--border-hairline)]">
-        <RevealBand className="mx-auto max-w-7xl px-6 sm:px-10 py-14 sm:py-16">
+        <RevealBand className="mx-auto max-w-7xl px-6 sm:px-10 py-12 sm:py-14">
           <p className="font-mono text-xs uppercase tracking-widest text-[var(--ink-muted)]">
-            SHIPPED PRODUCTION APPS
+            SHIPPED APPS
           </p>
-          <h2 className="mt-3 font-display font-medium tracking-[-0.01em] text-[28px] md:text-[44px] leading-[1.1] text-[var(--ink-primary)] max-w-3xl">
-            Production apps shipped across Indonesia &amp; Japan.
+          <h2 className="mt-2.5 font-display font-medium tracking-[-0.01em] text-[28px] md:text-[42px] leading-[1.1] text-[var(--ink-primary)] max-w-3xl">
+            Live on Google Play across ID &amp; JP.
           </h2>
         </RevealBand>
       </div>
@@ -66,7 +103,7 @@ export function ShippedWorkSection() {
           <div
             role="tablist"
             aria-label="Shipped production apps"
-            className="flex lg:flex-col overflow-x-auto lg:overflow-visible lg:sticky lg:top-12 border-b border-[var(--border-hairline)] lg:border-b lg:border-[var(--border-hairline)] lg:-mb-px divide-x lg:divide-x-0 lg:divide-y divide-[var(--border-hairline)]"
+            className="flex lg:flex-col overflow-x-auto lg:overflow-visible lg:sticky lg:top-12 border-b border-[var(--border-hairline)] lg:-mb-px divide-x lg:divide-x-0 lg:divide-y divide-[var(--border-hairline)]"
           >
             {SHIPPED_APPS.map((app, index) => {
               const isActive = app.id === activeApp.id;
@@ -144,104 +181,115 @@ export function ShippedWorkSection() {
           aria-labelledby={`app-tab-${activeApp.id}`}
           className="lg:col-span-8 p-6 sm:p-10 bg-[var(--surface-primary)]"
         >
-          <PanelTransition transitionKey={activeApp.id} className="space-y-8">
-            {/* Top Metadata Strip */}
-          <div className="space-y-4">
-            <div className="flex flex-wrap items-center gap-2 font-mono text-[11px] uppercase tracking-wider">
-              <span className="px-2 py-0.5 rounded-[4px] bg-[var(--surface-secondary)] border border-[var(--border-hairline)] text-[var(--ink-primary)]">
-                {activeApp.index} · {activeApp.marketTag}
-              </span>
-              <span className="px-2 py-0.5 rounded-[4px] bg-[var(--surface-primary)] border border-[var(--border-hairline)] text-[var(--ink-secondary)]">
-                {activeApp.role}
-              </span>
-              <span className="text-[var(--ink-muted)]">
-                {activeApp.organization}
-              </span>
-            </div>
-
-            <div>
-              <h3 className="font-display font-medium tracking-[-0.01em] text-2xl sm:text-3xl text-[var(--ink-primary)]">
-                {activeApp.name}
-              </h3>
-              <p className="mt-1 text-sm sm:text-base text-[var(--ink-muted)]">
-                {activeApp.subtitle}
-              </p>
-            </div>
-
-            <p className="text-sm sm:text-base leading-relaxed text-[var(--ink-secondary)] max-w-3xl">
-              {activeApp.summary}
-            </p>
-
-            {/* Platform / Tech Stack Chips */}
-            <div className="flex flex-wrap gap-2 pt-1">
-              {activeApp.stack.map((tech) => (
-                <span
-                  key={tech}
-                  className="px-2.5 py-1 rounded-[4px] border border-[var(--border-hairline)] bg-[var(--surface-secondary)] font-mono text-[11px] text-[var(--ink-secondary)]"
-                >
-                  {tech}
-                </span>
-              ))}
-            </div>
-          </div>
-
-          {/* Visual Showcase Frame (Mobile Device Preview or NDA-Safe Schematic) */}
-          <AppVisualFrame app={activeApp} />
-
-          {/* Technical Highlights */}
-          <div className="border-t border-[var(--border-hairline)] pt-6">
-            <h4 className="font-mono text-xs uppercase tracking-widest text-[var(--ink-muted)] mb-4">
-              TECHNICAL HIGHLIGHTS
-            </h4>
-            <ul className="divide-y divide-[var(--border-hairline)] border-y border-[var(--border-hairline)]">
-              {activeApp.highlights.map((item) => (
-                <li
-                  key={item}
-                  className="py-3 flex items-start gap-3 text-sm leading-relaxed text-[var(--ink-secondary)]"
-                >
-                  <span
-                    aria-hidden="true"
-                    className="mt-2 w-1.5 h-1.5 shrink-0 bg-[var(--accent-orange)]"
-                  />
-                  <span>{item}</span>
-                </li>
-              ))}
-            </ul>
-          </div>
-
-          {/* External Links or NDA Notice */}
-          <div className="flex flex-wrap items-center justify-between gap-4 pt-1">
-            {activeApp.links.length > 0 ? (
-              <div className="flex flex-wrap items-center gap-3">
-                {activeApp.links.map((link) => (
-                  <a
-                    key={link.url}
-                    href={link.url}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="group inline-flex items-center gap-2 px-4 py-2.5 rounded-[6px] bg-[var(--cta-bg)] text-[var(--cta-ink)] text-sm font-medium hover:opacity-90 transition-opacity focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:ring-offset-[var(--surface-primary)] focus-visible:ring-[var(--accent-orange)]"
-                  >
-                    <span>{link.label}</span>
-                    <ArrowUpRight
-                      className="w-4 h-4 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
-                      aria-hidden="true"
-                    />
-                  </a>
-                ))}
+          <PanelTransition transitionKey={activeApp.id} className="space-y-6">
+            {/* 1. Store Listing Identity Bar */}
+            <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
+              <div className="flex items-center gap-4 min-w-0">
+                <img
+                  src={activeApp.storeListing.iconPath}
+                  alt={`${activeApp.name} app icon`}
+                  width={56}
+                  height={56}
+                  className="w-14 h-14 shrink-0 rounded-[12px] border border-[var(--border-hairline)] bg-[#fafaf4] object-cover"
+                />
+                <div className="min-w-0">
+                  <div className="flex items-center gap-2 font-mono text-[10px] uppercase tracking-widest text-[var(--ink-muted)]">
+                    <span>{activeApp.index}</span>
+                    <span aria-hidden="true">·</span>
+                    <span>{activeApp.marketTag}</span>
+                  </div>
+                  <h3 className="mt-0.5 font-display font-medium tracking-[-0.01em] text-xl sm:text-2xl text-[var(--ink-primary)] truncate">
+                    {activeApp.name}
+                  </h3>
+                  <p className="text-xs sm:text-sm text-[var(--ink-secondary)] truncate">
+                    {activeApp.subtitle}
+                  </p>
+                </div>
               </div>
-            ) : (
-              <div className="inline-flex items-center gap-2 px-3.5 py-2 rounded-[6px] border border-[var(--border-hairline)] bg-[var(--surface-secondary)] font-mono text-xs text-[var(--ink-secondary)]">
-                <Lock
-                  className="w-3.5 h-3.5 text-[var(--accent-orange)] shrink-0"
+
+              <a
+                href={activeApp.storeListing.storeUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="group shrink-0 self-start sm:self-center inline-flex items-center gap-1.5 px-4 py-2.5 rounded-[6px] bg-[var(--cta-bg)] text-[var(--cta-ink)] text-xs sm:text-sm font-medium hover:opacity-90 transition-opacity focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:ring-offset-[var(--surface-primary)] focus-visible:ring-[var(--accent-orange)]"
+              >
+                <span>{activeApp.storeListing.storeLabel}</span>
+                <ArrowUpRight
+                  className="w-4 h-4 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
                   aria-hidden="true"
                 />
-                <span>
-                  {activeApp.ndaNote ??
-                    "Enterprise / Private Distribution — Live in Japanese production"}
-                </span>
+              </a>
+            </div>
+
+            {/* 2. Real Store Listing Screenshots Gallery */}
+            <AppVisualFrame app={activeApp} />
+
+            {/* 3. My Role — Graphic Contribution Strip */}
+            <div className="space-y-4 pt-1">
+              <div className="flex flex-col sm:flex-row sm:items-end sm:justify-between gap-3">
+                <div className="space-y-1">
+                  <div className="flex flex-wrap items-center gap-2 font-mono text-[10px] uppercase tracking-widest">
+                    <span className="text-[var(--accent-orange)]">MY ROLE</span>
+                    <span
+                      aria-hidden="true"
+                      className="text-[var(--border-secondary)]"
+                    >
+                      /
+                    </span>
+                    <span className="text-[var(--ink-primary)]">
+                      {activeApp.role}
+                    </span>
+                  </div>
+                  <p className="text-sm text-[var(--ink-secondary)]">
+                    {activeApp.roleSummary}
+                  </p>
+                </div>
+
+                {/* Compact Stack Pills (max 4) */}
+                <div className="flex flex-wrap gap-1.5 shrink-0">
+                  {activeApp.stack.slice(0, 4).map((tech) => (
+                    <span
+                      key={tech}
+                      className="px-2 py-0.5 rounded-[4px] border border-[var(--border-hairline)] bg-[var(--surface-secondary)] font-mono text-[10px] text-[var(--ink-secondary)]"
+                    >
+                      {tech}
+                    </span>
+                  ))}
+                </div>
               </div>
-            )}
-          </div>
+
+              {/* 3-Column 1px-Bordered Graphic Contribution Grid */}
+              <div
+                data-testid="role-contributions-grid"
+                className="grid grid-cols-1 sm:grid-cols-3 divide-y sm:divide-y-0 sm:divide-x divide-[var(--border-hairline)] border border-[var(--border-hairline)] bg-[var(--surface-primary)]"
+              >
+                {activeApp.roleContributions.map((item) => {
+                  const Icon = CONTRIBUTION_ICON_MAP[item.icon];
+                  return (
+                    <div
+                      key={item.title}
+                      data-testid="role-contribution-card"
+                      className="p-4 flex items-center gap-3.5 bg-[var(--surface-primary)]"
+                    >
+                      <span
+                        aria-hidden="true"
+                        className="w-9 h-9 shrink-0 border border-[var(--border-hairline)] bg-[var(--surface-secondary)] flex items-center justify-center text-[var(--accent-orange)]"
+                      >
+                        <Icon className="w-4 h-4" />
+                      </span>
+                      <div className="min-w-0">
+                        <p className="font-display text-sm font-medium text-[var(--ink-primary)] truncate">
+                          {item.title}
+                        </p>
+                        <p className="mt-0.5 font-mono text-[10px] uppercase tracking-wider text-[var(--ink-muted)] truncate">
+                          {item.tag}
+                        </p>
+                      </div>
+                    </div>
+                  );
+                })}
+              </div>
+            </div>
           </PanelTransition>
         </div>
       </RevealBand>

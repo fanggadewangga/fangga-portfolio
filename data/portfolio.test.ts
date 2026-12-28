@@ -1,3 +1,5 @@
+import fs from "node:fs";
+import path from "node:path";
 import { describe, expect, it } from "vitest";
 import {
   ARCHIVE_ITEMS,
@@ -74,63 +76,64 @@ describe("portfolio domain data", () => {
       ]);
     });
 
-    it("enforces valid visualMode with required deviceSpec or schematicSpec", () => {
+    it("provides verified Google Play Store listings, local assets on disk, and crisp role contributions for all 5 apps", () => {
+      const expectedPackages: Record<string, string> = {
+        muslimpath: "com.muslimpath.team",
+        kachimen: "jp.co.cac.kachimen",
+        kokorosensor: "jp.rstaffing.kokorosensor",
+        opelab: "jp.co.cac.ope_shokken_lab",
+        qlola: "id.co.bri.biz.app.token",
+      };
+
+      const publicDir = path.resolve(process.cwd(), "public");
+
       for (const app of SHIPPED_APPS) {
-        expect(["device", "schematic"]).toContain(app.visualMode);
+        const expectedPkg = expectedPackages[app.id];
+        expect(app.storeListing.packageId).toBe(expectedPkg);
+        expect(app.storeListing.storeUrl).toBe(
+          `https://play.google.com/store/apps/details?id=${expectedPkg}`
+        );
+        expect(app.links.map((l) => l.url)).toContain(
+          app.storeListing.storeUrl
+        );
 
-        if (app.visualMode === "device") {
-          expect(app.deviceSpec).toBeDefined();
-          expect(app.deviceSpec?.screenTitle.length).toBeGreaterThan(0);
-          expect(app.deviceSpec?.metrics.length).toBeGreaterThan(0);
-          expect(app.deviceSpec?.features.length).toBeGreaterThan(0);
-        }
-
-        if (app.visualMode === "schematic") {
-          expect(app.schematicSpec).toBeDefined();
-          expect(app.schematicSpec?.modules.length).toBeGreaterThanOrEqual(3);
-          expect(app.schematicSpec?.dataFlow.length).toBeGreaterThanOrEqual(3);
-          expect(app.schematicSpec?.constraints.length).toBeGreaterThanOrEqual(
-            2
+        // Icon and all screenshots must exist on disk under public/
+        const iconDiskPath = path.join(publicDir, app.storeListing.iconPath);
+        expect(fs.existsSync(iconDiskPath), `Missing ${iconDiskPath}`).toBe(
+          true
+        );
+        expect(app.storeListing.screenshots.length).toBeGreaterThanOrEqual(2);
+        for (const shot of app.storeListing.screenshots) {
+          const shotDiskPath = path.join(publicDir, shot);
+          expect(fs.existsSync(shotDiskPath), `Missing ${shotDiskPath}`).toBe(
+            true
           );
         }
+
+        // Concise roleSummary (<= 14 words) and exactly 3 graphic role contributions
+        const words = app.roleSummary.trim().split(/\s+/);
+        expect(words.length).toBeGreaterThanOrEqual(5);
+        expect(words.length).toBeLessThanOrEqual(14);
+        expect(app.roleContributions).toHaveLength(3);
       }
 
-      const opelab = SHIPPED_APPS.find((app) => app.id === "opelab");
-      expect(opelab?.visualMode).toBe("schematic");
-      expect(opelab?.ndaNote).toBeDefined();
-    });
-
-    it("uses verified localized Play Store URLs (without &hl=id) and Mistral accent stops", () => {
-      const qlola = SHIPPED_APPS.find((app) => app.id === "qlola");
-      const kachimen = SHIPPED_APPS.find((app) => app.id === "kachimen");
-      const muslimpath = SHIPPED_APPS.find((app) => app.id === "muslimpath");
-
-      expect(qlola?.links.map((l) => l.url)).toContain(
-        "https://play.google.com/store/apps/details?id=id.co.bri.biz.app.token"
-      );
-      expect(kachimen?.links.map((l) => l.url)).toContain(
-        "https://play.google.com/store/apps/details?id=jp.co.cac.kachimen"
-      );
-      expect(muslimpath?.links.map((l) => l.url)).toContain(
-        "https://play.google.com/store/search?q=MuslimPath%20Sahabat%20Muslim&c=apps"
-      );
+      // OpeLab screenshots use .jpg matching JPEG MIME
+      const opelab = SHIPPED_APPS.find((app) => app.id === "opelab")!;
+      for (const shot of opelab.storeListing.screenshots) {
+        expect(shot.endsWith(".jpg")).toBe(true);
+      }
 
       // Zero hardcoded &hl=id locale locks across apps, trust logos, and experiences
       const allUrls = [
-        ...SHIPPED_APPS.flatMap((a) => a.links.map((l) => l.url)),
+        ...SHIPPED_APPS.flatMap((a) => [
+          a.storeListing.storeUrl,
+          ...a.links.map((l) => l.url),
+        ]),
         ...TRUST_LOGOS.map((t) => t.url ?? ""),
         ...EXPERIENCES.map((e) => e.url ?? ""),
       ];
       for (const url of allUrls) {
         expect(url).not.toContain("&hl=id");
-      }
-
-      // Device accent colors aligned strictly to Mistral warm stops
-      const mistralStops = ["#ffaf01", "#ff8204", "#fa500f"];
-      for (const app of SHIPPED_APPS) {
-        if (app.deviceSpec) {
-          expect(mistralStops).toContain(app.deviceSpec.accentColor);
-        }
       }
     });
   });

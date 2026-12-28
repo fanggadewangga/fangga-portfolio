@@ -96,7 +96,14 @@ export const SHIPPED_APPS: ShippedApp[] = [
     name: "MuslimPath",
     subtitle: "Quran audio, prayer schedule & Qibla companion",
     marketTag: "ID · CONSUMER",
-    role: "Indie / End-to-End Mobile Engineer",
+    role: "Sole Indie Engineer",
+    roleSummary:
+      "Owned architecture, UI craft, and Google Play release end-to-end.",
+    roleContributions: [
+      { icon: "book", title: "Quran & Audio", tag: "Offline Cache" },
+      { icon: "compass", title: "Prayer & Qibla", tag: "GPS & Compass" },
+      { icon: "rocket", title: "Play Release", tag: "End-to-End" },
+    ],
     organization: "Independent Release",
     summary:
       "Consumer Android app on Google Play for offline Quran reading, synced audio, GPS prayer times, and Qibla compass.",
@@ -106,6 +113,19 @@ export const SHIPPED_APPS: ShippedApp[] = [
       "Owned end-to-end architecture, Compose UI, Play Store signing, and crash monitoring.",
     ],
     stack: ["Kotlin", "Jetpack Compose", "WorkManager", "Location & Sensors"],
+    storeListing: {
+      iconPath: "/assets/store/muslimpath/icon.png",
+      packageId: "com.muslimpath.team",
+      storeUrl:
+        "https://play.google.com/store/apps/details?id=com.muslimpath.team",
+      storeLabel: "Google Play",
+      publisher: "Fa'iq Arya Dewangga",
+      screenshots: [
+        "/assets/store/muslimpath/screen-1.png",
+        "/assets/store/muslimpath/screen-2.png",
+        "/assets/store/muslimpath/screen-3.png",
+      ],
+    },
     visualMode: "device",
     deviceSpec: {
       themeColor: "#0F2A24",
@@ -126,8 +146,8 @@ export const SHIPPED_APPS: ShippedApp[] = [
     },
     links: [
       {
-        label: "Google Play Search",
-        url: "https://play.google.com/store/search?q=MuslimPath%20Sahabat%20Muslim&c=apps",
+        label: "Google Play",
+        url: "https://play.google.com/store/apps/details?id=com.muslimpath.team",
         kind: "playstore",
       },
     ],
@@ -138,7 +158,14 @@ export const SHIPPED_APPS: ShippedApp[] = [
     name: "Kachimen (KCM)",
     subtitle: "AI interview practice & selection video analysis for Japan",
     marketTag: "JP · AI / HR-TECH",
-    role: "Android Engineer",
+    role: "Android Engineer · FOS × CAC",
+    roleSummary:
+      "Built core Kotlin features and kept Japan production releases stable.",
+    roleContributions: [
+      { icon: "video", title: "AI Interview UI", tag: "Video Flow" },
+      { icon: "smile", title: "Emotion Analysis", tag: "SDK Integration" },
+      { icon: "shield", title: "JP Production", tag: "Release QA" },
+    ],
     organization: "Fata Organa Solusi × CAC",
     summary:
       "Japanese HR-Tech Android app analyzing candidate interview videos with AI facial expression and voice emotion telemetry.",
@@ -147,7 +174,20 @@ export const SHIPPED_APPS: ShippedApp[] = [
       "Surfaced AI facial expression and voice emotion scores in candidate feedback screens.",
       "Resolved camera and media edge cases across Japanese Android OEMs in production.",
     ],
-    stack: ["Kotlin", "Android Camera & Media", "AI Video Analysis", "REST API"],
+    stack: ["Kotlin", "Camera & Media", "AI Video SDK", "REST API"],
+    storeListing: {
+      iconPath: "/assets/store/kachimen/icon.png",
+      packageId: "jp.co.cac.kachimen",
+      storeUrl:
+        "https://play.google.com/store/apps/details?id=jp.co.cac.kachimen",
+      storeLabel: "Google Play",
+      publisher: "CAC CORPORATION",
+      screenshots: [
+        "/assets/store/kachimen/screen-1.png",
+        "/assets/store/kachimen/screen-2.png",
+        "/assets/store/kachimen/screen-3.png",
+      ],
+    },
     visualMode: "device",
     deviceSpec: {
       themeColor: "#141B2D",
@@ -168,7 +208,7 @@ export const SHIPPED_APPS: ShippedApp[] = [
     },
     links: [
       {
-        label: "Google Play Store",
+        label: "Google Play",
         url: "https://play.google.com/store/apps/details?id=jp.co.cac.kachimen",
         kind: "playstore",
       },
@@ -180,7 +220,14 @@ export const SHIPPED_APPS: ShippedApp[] = [
     name: "KokoroSensor",
     subtitle: "Real-time AI facial micro-expression & emotion sensing",
     marketTag: "JP · AI / EMOTION-TECH",
-    role: "Android Engineer",
+    role: "Android Engineer · FOS × CAC",
+    roleSummary:
+      "Engineered real-time facial expression sensing flows in Kotlin.",
+    roleContributions: [
+      { icon: "scan", title: "Facial Sensing", tag: "Camera Pipeline" },
+      { icon: "activity", title: "Live Telemetry", tag: "FACS Signals" },
+      { icon: "layers", title: "Kotlin Core", tag: "Clean State" },
+    ],
     organization: "Fata Organa Solusi × CAC",
     summary:
       "Japanese emotion-sensing Android app running real-time camera frame pipelines for FACS facial micro-expression telemetry.",
@@ -190,6 +237,18 @@ export const SHIPPED_APPS: ShippedApp[] = [
       "Partnered with Japanese product and QA teams to verify frame accuracy.",
     ],
     stack: ["Kotlin", "CameraX / Media", "FACS Telemetry", "Clean Architecture"],
+    storeListing: {
+      iconPath: "/assets/store/kokorosensor/icon.png",
+      packageId: "jp.rstaffing.kokorosensor",
+      storeUrl:
+        "https://play.google.com/store/apps/details?id=jp.rstaffing.kokorosensor",
+      storeLabel: "Google Play",
+      publisher: "CAC CORPORATION",
+      screenshots: [
+        "/assets/store/kokorosensor/screen-1.png",
+        "/assets/store/kokorosensor/screen-2.png",
+      ],
+    },
     visualMode: "device",
     deviceSpec: {
       themeColor: "#151524",
@@ -208,15 +267,28 @@ export const SHIPPED_APPS: ShippedApp[] = [
         "Production Stability Tuning",
       ],
     },
-    links: [],
+    links: [
+      {
+        label: "Google Play",
+        url: "https://play.google.com/store/apps/details?id=jp.rstaffing.kokorosensor",
+        kind: "playstore",
+      },
+    ],
   },
   {
     id: "opelab",
     index: "04",
     name: "OpeLab (OPE職見Lab)",
-    subtitle: "Restricted enterprise Android platform for Japanese IT teams",
+    subtitle: "Enterprise Android platform for Japanese IT operations",
     marketTag: "JP · ENTERPRISE",
-    role: "Android Engineer",
+    role: "Android Engineer · FOS × CAC",
+    roleSummary:
+      "Maintained enterprise Android modules and production stability for Japan.",
+    roleContributions: [
+      { icon: "lock", title: "Enterprise Auth", tag: "Access Flow" },
+      { icon: "cpu", title: "Shared Core", tag: "CAC Platform" },
+      { icon: "check", title: "Prod Stability", tag: "Bug Fixes" },
+    ],
     organization: "Fata Organa Solusi × CAC",
     summary:
       "Restricted-access Japanese enterprise Android app built for strict authentication boundaries, deterministic state, and zero-downtime releases.",
@@ -226,6 +298,19 @@ export const SHIPPED_APPS: ShippedApp[] = [
       "Maintained zero-downtime production stability across staged Japanese enterprise QA cycles.",
     ],
     stack: ["Kotlin", "Enterprise Auth", "Clean Architecture", "CI/CD Delivery"],
+    storeListing: {
+      iconPath: "/assets/store/opelab/icon.png",
+      packageId: "jp.co.cac.ope_shokken_lab",
+      storeUrl:
+        "https://play.google.com/store/apps/details?id=jp.co.cac.ope_shokken_lab",
+      storeLabel: "Google Play",
+      publisher: "CAC CORPORATION",
+      screenshots: [
+        "/assets/store/opelab/screen-1.jpg",
+        "/assets/store/opelab/screen-2.jpg",
+        "/assets/store/opelab/screen-3.jpg",
+      ],
+    },
     visualMode: "schematic",
     schematicSpec: {
       classification: "NDA-SAFE ARCHITECTURAL PREVIEW",
@@ -264,9 +349,15 @@ export const SHIPPED_APPS: ShippedApp[] = [
         "Multi-environment staging verified before production promotion",
       ],
     },
-    links: [],
+    links: [
+      {
+        label: "Google Play",
+        url: "https://play.google.com/store/apps/details?id=jp.co.cac.ope_shokken_lab",
+        kind: "playstore",
+      },
+    ],
     ndaNote:
-      "NDA-safe architectural schematic. No proprietary client screens or internal data exposed.",
+      "Public Google Play Store listing previews shown; internal enterprise workflows remain private.",
   },
   {
     id: "qlola",
@@ -274,7 +365,14 @@ export const SHIPPED_APPS: ShippedApp[] = [
     name: "QLola Mobile",
     subtitle: "Corporate banking Mobile Approval & TOTP security token",
     marketTag: "ID · ENTERPRISE BANKING",
-    role: "Mobile Developer",
+    role: "Mobile Developer · BRI",
+    roleSummary:
+      "Engineered Mobile Approval, TOTP security, and Android/iOS releases.",
+    roleContributions: [
+      { icon: "key", title: "TOTP & Approval", tag: "Auth Security" },
+      { icon: "smartphone", title: "Multi-Platform", tag: "Kotlin·Flutter·iOS" },
+      { icon: "cloud", title: "Dual-Store Ops", tag: "Play & App Store" },
+    ],
     organization: "Bank Rakyat Indonesia (BRI)",
     summary:
       "Corporate banking app for Bank Rakyat Indonesia powering Mobile Approval workflows and TOTP authentication across Android, Flutter, and iOS.",
@@ -283,7 +381,20 @@ export const SHIPPED_APPS: ShippedApp[] = [
       "Shipped features across native Android (Kotlin), Flutter, and native iOS (Swift).",
       "Managed dual-store Android and iOS release pipelines with backend and QA teams.",
     ],
-    stack: ["Kotlin", "Flutter", "Swift (iOS)", "TOTP Auth", "Release Engineering"],
+    stack: ["Kotlin", "Flutter", "Swift (iOS)", "TOTP Auth"],
+    storeListing: {
+      iconPath: "/assets/store/qlola/icon.png",
+      packageId: "id.co.bri.biz.app.token",
+      storeUrl:
+        "https://play.google.com/store/apps/details?id=id.co.bri.biz.app.token",
+      storeLabel: "Google Play",
+      publisher: "PT Bank Rakyat Indonesia",
+      screenshots: [
+        "/assets/store/qlola/screen-1.png",
+        "/assets/store/qlola/screen-2.png",
+        "/assets/store/qlola/screen-3.png",
+      ],
+    },
     visualMode: "device",
     deviceSpec: {
       themeColor: "#0B2545",
@@ -304,7 +415,7 @@ export const SHIPPED_APPS: ShippedApp[] = [
     },
     links: [
       {
-        label: "Google Play Store",
+        label: "Google Play",
         url: "https://play.google.com/store/apps/details?id=id.co.bri.biz.app.token",
         kind: "playstore",
       },
