@@ -14,10 +14,10 @@ export function ArchiveSection() {
         <RevealBand className="mx-auto max-w-7xl px-6 sm:px-10 py-10 sm:py-12 flex flex-col sm:flex-row sm:items-end sm:justify-between gap-4">
           <div>
             <p className="font-mono text-xs uppercase tracking-widest text-[var(--ink-muted)]">
-              EARLIER PERSONAL PROJECTS
+              EARLIER PERSONAL &amp; RESEARCH PROJECTS
             </p>
             <h2 className="mt-2 font-display font-medium tracking-[-0.01em] text-[22px] md:text-[32px] leading-[1.15] text-[var(--ink-primary)]">
-              Selected earlier builds &amp; experiments.
+              Selected earlier builds, ML &amp; competition works.
             </h2>
           </div>
           <p className="font-mono text-xs uppercase tracking-wider text-[var(--ink-muted)]">
@@ -40,10 +40,13 @@ export function ArchiveSection() {
               data-testid="archive-row"
               className="px-6 sm:px-10 py-5 grid grid-cols-1 lg:grid-cols-12 gap-4 items-start lg:items-center hover:bg-[var(--surface-secondary)] transition-colors"
             >
-              {/* Index & Type Badge */}
-              <div className="lg:col-span-2 flex items-center gap-3">
+              {/* Index, Year & Type Badge */}
+              <div className="lg:col-span-3 flex flex-wrap items-center gap-2">
                 <span className="font-mono text-xs text-[var(--ink-muted)]">
                   {indexLabel}
+                </span>
+                <span className="font-mono text-[11px] text-[var(--ink-secondary)]">
+                  {item.year}
                 </span>
                 <span className="px-2 py-0.5 rounded-[4px] border border-[var(--border-hairline)] bg-[var(--surface-cream)] font-mono text-[10px] uppercase tracking-wider text-[var(--ink-secondary)]">
                   {item.category}
@@ -51,7 +54,7 @@ export function ArchiveSection() {
               </div>
 
               {/* Title & Concise Summary */}
-              <div className="lg:col-span-5">
+              <div className="lg:col-span-4">
                 <h3 className="font-display font-medium text-base text-[var(--ink-primary)]">
                   {item.title}
                 </h3>

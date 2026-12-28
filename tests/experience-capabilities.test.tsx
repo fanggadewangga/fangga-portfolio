@@ -71,7 +71,7 @@ describe("Priority Sections 03, 04 & 05: PersonalWorksSection, CapabilitiesSecti
       ).toBeInTheDocument();
     });
 
-    it("renders Part B inverted #151524 dark navy band with Volta & Kameleoon code snippets and GitHub links", () => {
+    it("renders Part B inverted #151524 dark navy 3-column band with Isle, Volta & Kameleoon code snippets and GitHub links", () => {
       const { container } = render(<PersonalWorksSection />);
 
       const ossBand = screen.getByTestId("open-source-band");
@@ -79,10 +79,23 @@ describe("Priority Sections 03, 04 & 05: PersonalWorksSection, CapabilitiesSecti
       expect(ossBand.className).toContain("text-[var(--ink-invert)]");
 
       const cols = container.querySelectorAll("[data-testid='oss-library-col']");
-      expect(cols).toHaveLength(2);
+      expect(cols).toHaveLength(3);
+
+      // Isle (SwiftUI + Rust macOS app)
+      const isleCol = cols[0] as HTMLElement;
+      expect(within(isleCol).getByText("Isle")).toBeInTheDocument();
+      expect(
+        within(isleCol).getByTestId("code-snippet-frame").className
+      ).toContain("rounded-none");
+      expect(isleCol.querySelector("pre code")?.textContent).toContain(
+        "IsleNotchHub"
+      );
+      expect(
+        within(isleCol).getByRole("link", { name: /View on GitHub/i })
+      ).toHaveAttribute("href", "https://github.com/fanggadewangga/isle");
 
       // Volta
-      const voltaCol = cols[0] as HTMLElement;
+      const voltaCol = cols[1] as HTMLElement;
       expect(within(voltaCol).getByText("Volta")).toBeInTheDocument();
       expect(
         within(voltaCol).getByTestId("code-snippet-frame").className
@@ -95,7 +108,7 @@ describe("Priority Sections 03, 04 & 05: PersonalWorksSection, CapabilitiesSecti
       ).toHaveAttribute("href", "https://github.com/techie-labs/volta");
 
       // Kameleoon
-      const kameleoonCol = cols[1] as HTMLElement;
+      const kameleoonCol = cols[2] as HTMLElement;
       expect(within(kameleoonCol).getByText("Kameleoon")).toBeInTheDocument();
       expect(
         within(kameleoonCol).getByTestId("code-snippet-frame").className
@@ -175,22 +188,32 @@ describe("Priority Sections 03, 04 & 05: PersonalWorksSection, CapabilitiesSecti
         within(degreeCard).getByText("Universitas Brawijaya")
       ).toBeInTheDocument();
       expect(
-        within(degreeCard).getByText(
-          "B.Sc. Computer Science / Informatics Engineering"
-        )
+        within(degreeCard).getByText("B.Sc. Informatics Engineering")
       ).toBeInTheDocument();
+      expect(
+        within(degreeCard).getByTestId("education-gpa-badge")
+      ).toHaveTextContent("GPA 3.99 / 4.00");
+      expect(
+        within(degreeCard).getByText("Aug 2021 – Jan 2025")
+      ).toBeInTheDocument();
+
+      const informalStrip = screen.getByTestId("informal-education-strip");
+      expect(informalStrip).toHaveTextContent("IDCamp 2023 (Indosat × Dicoding)");
+      expect(informalStrip).toHaveTextContent("3,000+ applicants");
 
       const achievementRows = screen.getAllByTestId(
         "education-achievement-row"
       );
       expect(achievementRows).toHaveLength(3);
       expect(achievementRows[0]).toHaveTextContent(
-        "Google HackFest 2023 — 3rd Place Winner"
+        "Top 100 Finalist — Google Solution Challenge 2023"
       );
       expect(achievementRows[1]).toHaveTextContent(
-        "GSC Preparation Camp — 2nd Best Team"
+        "1st Winner — MAGE 8 ITS (Kapas)"
       );
-      expect(achievementRows[2]).toHaveTextContent("Technical Leadership");
+      expect(achievementRows[2]).toHaveTextContent(
+        "Lead of Mobile Dev — Raion Community"
+      );
 
       const pdfLink = screen.getByRole("link", {
         name: /Download Resume PDF/i,

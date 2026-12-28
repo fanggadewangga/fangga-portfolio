@@ -203,15 +203,23 @@ describe("portfolio domain data", () => {
   });
 
   describe("GO_DEEPER_ITEMS", () => {
-    it("includes Volta, Kameleoon, and Google HackFest with rich metadata", () => {
+    it("includes Isle, Volta, Kameleoon, and Google HackFest with rich metadata", () => {
       const titles = GO_DEEPER_ITEMS.map((item) => item.title);
-      expect(titles).toEqual(["Volta", "Kameleoon", "Google HackFest"]);
+      expect(titles).toEqual(["Isle", "Volta", "Kameleoon", "Google HackFest"]);
 
+      const isle = GO_DEEPER_ITEMS.find((i) => i.title === "Isle");
       const volta = GO_DEEPER_ITEMS.find((i) => i.title === "Volta");
       const kameleoon = GO_DEEPER_ITEMS.find((i) => i.title === "Kameleoon");
       const hackfest = GO_DEEPER_ITEMS.find(
         (i) => i.title === "Google HackFest"
       );
+
+      expect(isle?.url).toBe("https://github.com/fanggadewangga/isle");
+      expect(isle?.codeSnippet?.filename).toBe("IsleModule.swift");
+      expect(isle?.codeSnippet?.code.length).toBeGreaterThan(20);
+      for (const line of isle!.codeSnippet!.code.split("\n")) {
+        expect(line.length).toBeLessThanOrEqual(38);
+      }
 
       expect(volta?.url).toBe("https://github.com/techie-labs/volta");
       expect(volta?.codeSnippet?.code.length).toBeGreaterThan(20);
@@ -232,19 +240,31 @@ describe("portfolio domain data", () => {
   });
 
   describe("ARCHIVE_ITEMS", () => {
-    it("has zero duplicate GitHub URLs and fixes the Kapas -> Tangkis bug", () => {
+    it("includes all 9 verified personal & research builds with unique GitHub URLs including Bananalyze and Kapas", () => {
+      expect(ARCHIVE_ITEMS).toHaveLength(9);
       const definedUrls = ARCHIVE_ITEMS.map((item) => item.githubUrl).filter(
         (url): url is string => Boolean(url)
       );
 
+      expect(definedUrls).toHaveLength(9);
       expect(new Set(definedUrls).size).toBe(definedUrls.length);
 
-      const kapas = ARCHIVE_ITEMS.find((item) =>
-        item.title.toLowerCase().includes("kapas")
+      const bananalyze = ARCHIVE_ITEMS.find((item) => item.id === "bananalyze");
+      expect(bananalyze).toBeDefined();
+      expect(bananalyze?.githubUrl).toBe(
+        "https://github.com/techie-labs/bananalyze-android"
       );
+      expect(bananalyze?.summary).toContain("TensorFlow Lite");
+
+      const favoriteGadget = ARCHIVE_ITEMS.find(
+        (item) => item.id === "favorite-gadget"
+      );
+      expect(favoriteGadget?.stack).toContain("PostgreSQL");
+
+      const kapas = ARCHIVE_ITEMS.find((item) => item.id === "kapas");
       expect(kapas).toBeDefined();
-      expect(kapas?.githubUrl).toBeUndefined();
-      expect(kapas?.repoStatus).toBe("private");
+      expect(kapas?.githubUrl).toBe("https://github.com/fanggadewangga/Kapas");
+      expect(kapas?.repoStatus).toBe("public");
     });
   });
 
@@ -261,8 +281,10 @@ describe("portfolio domain data", () => {
       expect(FORMAL_EXPERIENCES[1].roleContributions).toHaveLength(3);
     });
 
-    it("separates FREELANCE_PROJECTS newest-first across JP CAC apps, Stealth, and Dopalearn", () => {
+    it("separates FREELANCE_PROJECTS active-first across Nifia, MinDTain (on-disk assets), JP CAC apps, Stealth, and Dopalearn", () => {
       expect(FREELANCE_PROJECTS.map((p) => p.id)).toEqual([
+        "nifia",
+        "mindtain",
         "kachimen",
         "kokorosensor",
         "opelab",
@@ -270,33 +292,58 @@ describe("portfolio domain data", () => {
         "dopalearn",
       ]);
 
-      for (let i = 1; i < FREELANCE_PROJECTS.length; i++) {
-        expect(
-          FREELANCE_PROJECTS[i - 1].startDate >= FREELANCE_PROJECTS[i].startDate
-        ).toBe(true);
-      }
+      const publicDir = path.resolve(process.cwd(), "public");
 
-      // First 3 have real Play Store listings; Stealth & Dopalearn have explicit client URLs
-      expect(FREELANCE_PROJECTS[0].shippedApp?.storeListing.packageId).toBe(
+      // Nifia (Ongoing)
+      const nifia = FREELANCE_PROJECTS[0];
+      expect(nifia.statusBadge).toBe("ONGOING");
+      expect(nifia.periodLabel).toBe("Ongoing");
+      expect(nifia.ongoingSpec?.statusLabel).toBe("IN ACTIVE DEVELOPMENT");
+
+      // MinDTain with verified on-disk logo.svg & preview.svg
+      const mindtain = FREELANCE_PROJECTS[1];
+      expect(mindtain.url).toBe("https://mindtain.id");
+      expect(mindtain.clientLogo).toBe("/assets/store/mindtain/logo.svg");
+      expect(mindtain.visualPreview?.imagePath).toBe(
+        "/assets/store/mindtain/preview.svg"
+      );
+      expect(
+        fs.existsSync(path.join(publicDir, mindtain.clientLogo!)),
+        "Missing public/assets/store/mindtain/logo.svg"
+      ).toBe(true);
+      expect(
+        fs.existsSync(
+          path.join(publicDir, mindtain.visualPreview!.imagePath)
+        ),
+        "Missing public/assets/store/mindtain/preview.svg"
+      ).toBe(true);
+
+      // 3 JP CAC Play Store apps
+      expect(FREELANCE_PROJECTS[2].shippedApp?.storeListing.packageId).toBe(
         "jp.co.cac.kachimen"
       );
-      expect(FREELANCE_PROJECTS[1].shippedApp?.storeListing.packageId).toBe(
+      expect(FREELANCE_PROJECTS[3].shippedApp?.storeListing.packageId).toBe(
         "jp.rstaffing.kokorosensor"
       );
-      expect(FREELANCE_PROJECTS[2].shippedApp?.storeListing.packageId).toBe(
+      expect(FREELANCE_PROJECTS[4].shippedApp?.storeListing.packageId).toBe(
         "jp.co.cac.ope_shokken_lab"
       );
-      expect(FREELANCE_PROJECTS[3].url).toBe(
+
+      // Stealth & Dopalearn (with Google Play Billing)
+      expect(FREELANCE_PROJECTS[5].url).toBe(
         "https://www.linkedin.com/company/stealth-startup-community/"
       );
-      expect(FREELANCE_PROJECTS[4].url).toBe("https://www.dopalearn.com/");
+      expect(FREELANCE_PROJECTS[6].url).toBe("https://www.dopalearn.com/");
+      expect(
+        FREELANCE_PROJECTS[6].roleContributions.map((c) => c.title)
+      ).toContain("Google Play Billing");
 
       for (const item of FREELANCE_PROJECTS) {
         expect(item.roleContributions).toHaveLength(3);
       }
     });
 
-    it("exposes PERSONAL_INDIE_APP (MuslimPath), OPEN_SOURCE_LIBRARIES (Volta, Kameleoon), and EDUCATION_DATA with on-disk photos", () => {
+    it("exposes PERSONAL_INDIE_APP (MuslimPath), OPEN_SOURCE_LIBRARIES (Isle, Volta, Kameleoon), and enriched EDUCATION_DATA with GPA 3.99 & IDCamp 2023", () => {
       expect(PERSONAL_INDIE_APP.id).toBe("muslimpath");
       expect(PERSONAL_INDIE_APP.storeListing.packageId).toBe(
         "com.muslimpath.team"
@@ -304,6 +351,7 @@ describe("portfolio domain data", () => {
       expect(PERSONAL_INDIE_APP.roleContributions).toHaveLength(3);
 
       expect(OPEN_SOURCE_LIBRARIES.map((lib) => lib.id)).toEqual([
+        "isle",
         "volta",
         "kameleoon",
       ]);
@@ -314,6 +362,9 @@ describe("portfolio domain data", () => {
       }
 
       expect(EDUCATION_DATA.institution).toBe("Universitas Brawijaya");
+      expect(EDUCATION_DATA.period).toBe("Aug 2021 – Jan 2025");
+      expect(EDUCATION_DATA.gpaBadge).toBe("GPA 3.99 / 4.00");
+      expect(EDUCATION_DATA.informalEducation.program).toContain("IDCamp 2023");
       expect(EDUCATION_DATA.achievements).toHaveLength(3);
       expect(EDUCATION_DATA.photos.map((p) => p.src)).toEqual([
         "/assets/images/hackfest.jpg",

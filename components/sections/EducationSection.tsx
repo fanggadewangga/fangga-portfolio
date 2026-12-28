@@ -54,10 +54,18 @@ export function EducationSection() {
               data-testid="education-degree-card"
               className="p-5 border border-[var(--border-hairline)] bg-[var(--surface-primary)] space-y-3"
             >
-              <div className="flex items-center justify-between gap-3">
-                <span className="inline-flex items-center px-2 py-0.5 rounded-[3px] bg-[#151524] text-[#fafaf4] border border-[var(--border-invert)] font-mono text-[10px] uppercase tracking-wider">
-                  {EDUCATION_DATA.badge}
-                </span>
+              <div className="flex flex-wrap items-center justify-between gap-2">
+                <div className="flex flex-wrap items-center gap-2">
+                  <span className="inline-flex items-center px-2 py-0.5 rounded-[3px] bg-[#151524] text-[#fafaf4] border border-[var(--border-invert)] font-mono text-[10px] uppercase tracking-wider">
+                    {EDUCATION_DATA.badge}
+                  </span>
+                  <span
+                    data-testid="education-gpa-badge"
+                    className="inline-flex items-center px-2 py-0.5 rounded-[3px] bg-[var(--accent-yellow)] text-[#18181b] font-mono text-[10px] font-medium uppercase tracking-wider"
+                  >
+                    {EDUCATION_DATA.gpaBadge}
+                  </span>
+                </div>
                 <span
                   aria-hidden="true"
                   className="w-8 h-8 border border-[var(--border-hairline)] bg-[var(--surface-secondary)] flex items-center justify-center text-[var(--accent-orange)]"
@@ -67,9 +75,14 @@ export function EducationSection() {
               </div>
 
               <div>
-                <h3 className="font-display font-medium tracking-[-0.01em] text-xl sm:text-2xl text-[var(--ink-primary)]">
-                  {EDUCATION_DATA.institution}
-                </h3>
+                <div className="flex flex-wrap items-baseline justify-between gap-2">
+                  <h3 className="font-display font-medium tracking-[-0.01em] text-xl sm:text-2xl text-[var(--ink-primary)]">
+                    {EDUCATION_DATA.institution}
+                  </h3>
+                  <span className="font-mono text-[11px] uppercase tracking-wider text-[var(--ink-secondary)]">
+                    {EDUCATION_DATA.period}
+                  </span>
+                </div>
                 <p className="mt-0.5 text-sm font-medium text-[var(--ink-secondary)]">
                   {EDUCATION_DATA.degree}
                 </p>
@@ -80,10 +93,31 @@ export function EducationSection() {
               </p>
             </div>
 
-            {/* Achievements & Community — 3 Crisp 1px-Separated Visual Rows */}
+            {/* Informal Education Hairline Strip — IDCamp 2023 */}
+            <div
+              data-testid="informal-education-strip"
+              className="px-5 py-4 border border-[var(--border-hairline)] bg-[var(--surface-primary)] flex flex-col gap-1.5"
+            >
+              <div className="flex flex-wrap items-center justify-between gap-2">
+                <span className="font-mono text-[10px] uppercase tracking-widest text-[var(--accent-orange)]">
+                  {EDUCATION_DATA.informalEducation.badge}
+                </span>
+                <span className="font-mono text-[10px] uppercase tracking-wider text-[var(--ink-muted)]">
+                  {EDUCATION_DATA.informalEducation.organizer}
+                </span>
+              </div>
+              <p className="font-display text-sm sm:text-base font-medium text-[var(--ink-primary)]">
+                {EDUCATION_DATA.informalEducation.program}
+              </p>
+              <p className="text-xs leading-relaxed text-[var(--ink-secondary)]">
+                {EDUCATION_DATA.informalEducation.summary}
+              </p>
+            </div>
+
+            {/* Honors & Leadership — 3 Crisp 1px-Separated Visual Rows */}
             <div>
               <p className="font-mono text-[11px] uppercase tracking-widest text-[var(--ink-secondary)] mb-2.5">
-                ACHIEVEMENTS &amp; COMMUNITY
+                HONORS &amp; LEADERSHIP
               </p>
               <ul
                 data-testid="education-achievements-list"

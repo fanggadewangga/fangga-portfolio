@@ -1,6 +1,7 @@
 import React from "react";
 import {
   Activity,
+  Award,
   Bell,
   BookOpen,
   CheckCircle2,
@@ -8,6 +9,7 @@ import {
   Code2,
   Compass,
   Cpu,
+  CreditCard,
   Flame,
   Globe,
   KeyRound,
@@ -45,6 +47,8 @@ const CONTRIBUTION_ICON_MAP: Record<RoleContributionIcon, LucideIcon> = {
   flame: Flame,
   globe: Globe,
   code: Code2,
+  "credit-card": CreditCard,
+  award: Award,
 };
 
 export interface RoleContributionsGridProps {

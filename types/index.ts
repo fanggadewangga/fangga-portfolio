@@ -108,7 +108,9 @@ export type RoleContributionIcon =
     | "link"
     | "flame"
     | "globe"
-    | "code";
+    | "code"
+    | "credit-card"
+    | "award";
 
 export interface RoleContribution {
     icon: RoleContributionIcon;
@@ -133,22 +135,45 @@ export interface FormalExperienceItem {
     shippedApp?: ShippedApp;
 }
 
+export interface ProjectVisualPreview {
+    imagePath: string;
+    alt: string;
+    badge: string;
+    metadataLeft: string;
+    metadataRight: string;
+}
+
+export interface ProjectOngoingSpec {
+    statusLabel: string;
+    headline: string;
+    pillars: {
+        label: string;
+        value: string;
+    }[];
+    metadataLeft: string;
+    metadataRight: string;
+}
+
 export interface FreelanceProjectItem {
     id: string;
     index: string;
     name: string;
     clientLabel: string;
-    clientLogo: string;
+    clientLogo?: string;
     marketTag: string;
     periodLabel: string;
     startDate: string;
+    statusBadge?: string;
+    statusTone?: "ongoing" | "live";
     role: string;
     roleSummary: string;
     roleContributions: RoleContribution[];
     stack: string[];
-    url: string;
-    ctaLabel: string;
+    url?: string;
+    ctaLabel?: string;
     shippedApp?: ShippedApp;
+    visualPreview?: ProjectVisualPreview;
+    ongoingSpec?: ProjectOngoingSpec;
 }
 
 export type EducationAwardIcon = "trophy" | "award" | "users";
@@ -167,11 +192,21 @@ export interface EducationPhoto {
     wide?: boolean;
 }
 
+export interface InformalEducationItem {
+    badge: string;
+    program: string;
+    organizer: string;
+    summary: string;
+}
+
 export interface EducationData {
     institution: string;
     degree: string;
+    period: string;
+    gpaBadge: string;
     badge: string;
     highlight: string;
+    informalEducation: InformalEducationItem;
     achievements: EducationAwardItem[];
     photos: EducationPhoto[];
 }
@@ -258,12 +293,13 @@ export interface OpenSourceAwardItem {
 export interface ArchiveItem {
     id: string;
     title: string;
-    category: "Mobile App" | "Web App";
+    year: string;
+    category: string;
     summary: string;
     stack: string[];
     githubUrl?: string;
     repoStatus: "public" | "private";
-    thumbnailUrl: string;
+    thumbnailUrl?: string;
 }
 
 export interface HeroMetric {

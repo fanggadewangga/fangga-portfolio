@@ -35,33 +35,41 @@ describe("Archive, Sunset Footer & Priority Homepage Assembly", () => {
   });
 
   describe("ArchiveSection (#archive)", () => {
-    it("renders section#archive labeled EARLIER PERSONAL PROJECTS with all 6 builds and Private / Archive badge for Kapas", () => {
+    it("renders section#archive labeled EARLIER PERSONAL & RESEARCH PROJECTS with all 9 verified public repos including Bananalyze & Kapas", () => {
       const { container } = render(<ArchiveSection />);
 
       const section = container.querySelector("section#archive");
       expect(section).toBeInTheDocument();
-      expect(screen.getByText("EARLIER PERSONAL PROJECTS")).toBeInTheDocument();
+      expect(
+        screen.getByText("EARLIER PERSONAL & RESEARCH PROJECTS")
+      ).toBeInTheDocument();
 
       const rows = container.querySelectorAll("[data-testid='archive-row']");
       expect(rows).toHaveLength(ARCHIVE_ITEMS.length);
+      expect(rows).toHaveLength(9);
 
       ARCHIVE_ITEMS.forEach((item, index) => {
         const row = rows[index] as HTMLElement;
         expect(within(row).getByText(item.title)).toBeInTheDocument();
+        expect(within(row).getByText(item.year)).toBeInTheDocument();
         expect(within(row).getByText(item.category)).toBeInTheDocument();
 
-        if (item.githubUrl) {
-          const link = within(row).getByRole("link", { name: /GitHub/i });
-          expect(link).toHaveAttribute("href", item.githubUrl);
-          expect(link).toHaveAttribute("target", "_blank");
-          expect(link).toHaveAttribute("rel", "noopener noreferrer");
-        } else {
-          expect(
-            within(row).getByText(/Private \/ Archive/i)
-          ).toBeInTheDocument();
-          expect(within(row).queryByRole("link")).toBeNull();
-        }
+        const link = within(row).getByRole("link", { name: /GitHub/i });
+        expect(link).toHaveAttribute("href", item.githubUrl);
+        expect(link).toHaveAttribute("target", "_blank");
+        expect(link).toHaveAttribute("rel", "noopener noreferrer");
       });
+
+      expect(
+        screen.getByText("Bananalyze (Banana Identifier)")
+      ).toBeInTheDocument();
+      const kapasLink = within(rows[3] as HTMLElement).getByRole("link", {
+        name: /GitHub/i,
+      });
+      expect(kapasLink).toHaveAttribute(
+        "href",
+        "https://github.com/fanggadewangga/Kapas"
+      );
     });
   });
 

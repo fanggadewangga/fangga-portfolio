@@ -128,7 +128,7 @@ describe("Priority Sections 01 & 02: FormalWorkSection, FreelanceSection & AppVi
   });
 
   describe("FreelanceSection (#freelance)", () => {
-    it("renders section#freelance on sand surface with 5 newest-first client projects and switches across all 5 cleanly", () => {
+    it("renders section#freelance on sand surface with 7 active-first client projects including Nifia (Ongoing) & MinDTain and switches cleanly", () => {
       const { container } = render(<FreelanceSection />);
 
       const section = container.querySelector("section#freelance");
@@ -149,14 +149,17 @@ describe("Priority Sections 01 & 02: FormalWorkSection, FreelanceSection & AppVi
       });
       expect(tablist.className).toContain("lg:sticky");
       const tabs = within(tablist).getAllByRole("tab");
-      expect(tabs).toHaveLength(5);
-      expect(tabs[0]).toHaveTextContent("Kachimen (KCM)");
-      expect(tabs[1]).toHaveTextContent("KokoroSensor");
-      expect(tabs[2]).toHaveTextContent("OpeLab (OPE職見Lab)");
-      expect(tabs[3]).toHaveTextContent("Stealth Dating App");
-      expect(tabs[4]).toHaveTextContent("Dopalearn");
+      expect(tabs).toHaveLength(7);
+      expect(tabs[0]).toHaveTextContent("Nifia");
+      expect(tabs[0]).toHaveTextContent("ONGOING");
+      expect(tabs[1]).toHaveTextContent("MinDTain");
+      expect(tabs[2]).toHaveTextContent("Kachimen (KCM)");
+      expect(tabs[3]).toHaveTextContent("KokoroSensor");
+      expect(tabs[4]).toHaveTextContent("OpeLab (OPE職見Lab)");
+      expect(tabs[5]).toHaveTextContent("Stealth Dating App");
+      expect(tabs[6]).toHaveTextContent("Dopalearn");
 
-      // Iterate all 5 freelance tabs and verify Play Store apps vs client engagements
+      // Iterate all 7 freelance tabs and verify Nifia, MinDTain, Play Store apps & client engagements
       FREELANCE_PROJECTS.forEach((project, idx) => {
         const tab = tabs[idx];
         fireEvent.click(tab);
@@ -165,12 +168,14 @@ describe("Priority Sections 01 & 02: FormalWorkSection, FreelanceSection & AppVi
         const panel = screen.getByRole("tabpanel");
         expect(panel.className).toContain("bg-[var(--surface-primary)]");
 
-        const cta = within(panel).getByRole("link", {
-          name: new RegExp(project.ctaLabel, "i"),
-        });
-        expect(cta).toHaveAttribute("href", project.url);
-        expect(cta).toHaveAttribute("target", "_blank");
-        expect(cta).toHaveAttribute("rel", "noopener noreferrer");
+        if (project.url && project.ctaLabel) {
+          const cta = within(panel).getByRole("link", {
+            name: new RegExp(project.ctaLabel, "i"),
+          });
+          expect(cta).toHaveAttribute("href", project.url);
+          expect(cta).toHaveAttribute("target", "_blank");
+          expect(cta).toHaveAttribute("rel", "noopener noreferrer");
+        }
 
         if (project.shippedApp) {
           expect(
@@ -179,6 +184,27 @@ describe("Priority Sections 01 & 02: FormalWorkSection, FreelanceSection & AppVi
           expect(
             within(panel).getByTestId("store-gallery-frame")
           ).toBeInTheDocument();
+        } else if (project.visualPreview) {
+          expect(
+            within(panel).getByTestId("logo-plate").className
+          ).toContain("bg-[#fafaf4]");
+          const previewFrame = within(panel).getByTestId(
+            "project-preview-frame"
+          );
+          expect(previewFrame.querySelector("img")).toHaveAttribute(
+            "src",
+            project.visualPreview.imagePath
+          );
+          expect(
+            within(panel).getByTestId("project-preview-metadata")
+          ).toHaveTextContent(project.visualPreview.metadataLeft);
+        } else if (project.ongoingSpec) {
+          expect(
+            within(panel).getByTestId("detail-ongoing-badge")
+          ).toHaveTextContent("ONGOING");
+          expect(
+            within(panel).getByTestId("ongoing-status-frame")
+          ).toHaveTextContent("IN ACTIVE DEVELOPMENT");
         } else {
           expect(
             within(panel).getByTestId("logo-plate").className
@@ -191,12 +217,19 @@ describe("Priority Sections 01 & 02: FormalWorkSection, FreelanceSection & AppVi
         ).toHaveLength(3);
       });
 
-      // Keyboard navigation: End -> Dopalearn, Home -> Kachimen
+      // Keyboard navigation: End -> Dopalearn (with Google Play Billing), Home -> Nifia
       fireEvent.keyDown(tabs[0], { key: "End" });
-      expect(tabs[4]).toHaveAttribute("aria-selected", "true");
-      expect(document.activeElement).toBe(tabs[4]);
+      expect(tabs[6]).toHaveAttribute("aria-selected", "true");
+      expect(document.activeElement).toBe(tabs[6]);
+      const contributionsGrid = within(screen.getByRole("tabpanel")).getByTestId(
+        "role-contributions-grid"
+      );
+      expect(
+        within(contributionsGrid).getByText("Google Play Billing")
+      ).toBeInTheDocument();
+      expect(within(contributionsGrid).getByText("IAP & Subs")).toBeInTheDocument();
 
-      fireEvent.keyDown(tabs[4], { key: "Home" });
+      fireEvent.keyDown(tabs[6], { key: "Home" });
       expect(tabs[0]).toHaveAttribute("aria-selected", "true");
       expect(document.activeElement).toBe(tabs[0]);
     });

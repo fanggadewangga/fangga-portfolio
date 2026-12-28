@@ -542,7 +542,7 @@ export const CAPABILITY_GROUPS: CapabilityGroup[] = [
       "Kotlin Multiplatform",
       "Compose Multiplatform",
       "Flutter & Dart",
-      "Swift / iOS",
+      "Swift / SwiftUI & Rust",
     ],
   },
   {
@@ -579,18 +579,48 @@ export const CAPABILITY_GROUPS: CapabilityGroup[] = [
 
 export const GO_DEEPER_ITEMS: OpenSourceAwardItem[] = [
   {
+    id: "isle",
+    kind: "oss",
+    badge: "MACOS UTILITY · SWIFTUI + RUST",
+    title: "Isle",
+    subtitle: "macOS Dynamic Island & utility hub in SwiftUI + Rust",
+    description:
+      "Native macOS notch hub unifying Now Playing, system HUD, file shelf, clipboard history, and cleaner.",
+    highlights: [
+      "SwiftUI notch HUD for Now Playing & quick system controls.",
+      "Rust core for file shelf, clipboard history, and cleaner.",
+    ],
+    stack: ["SwiftUI", "Rust", "macOS", "Native HUD"],
+    url: "https://github.com/fanggadewangga/isle",
+    linkLabel: "fanggadewangga/isle",
+    codeSnippet: {
+      language: "swift",
+      filename: "IsleModule.swift",
+      code: `struct IsleNotchHub: View {
+  @State var shelf = RustShelf()
+  var body: some View {
+    NotchShell {
+      NowPlayingHUD()
+      FileShelfStrip(shelf)
+      ClipboardCleanerBar()
+    }
+  }
+}`,
+    },
+  },
+  {
     id: "volta",
     kind: "oss",
-    badge: "KMP LIBRARY · OPEN SOURCE",
+    badge: "KMP LIBRARY · MAVEN CENTRAL",
     title: "Volta",
-    subtitle: "Compose Multiplatform battery telemetry for 4 targets",
+    subtitle: "Compose Multiplatform Battery Intelligence Library",
     description:
-      "Reactive KMP library exposing battery level, charging state, and power-saving telemetry across Android, iOS, Desktop, and Web.",
+      "Reactive KMP library on Maven Central exposing battery level, charging state, and power telemetry across Android, iOS, Desktop, and Web.",
     highlights: [
       "Unified Coroutines Flow API across 4 Compose targets.",
-      "Zero-boilerplate rememberVolta() hook for Compose UI.",
+      "Zero-boilerplate rememberVolta() hook on Maven Central.",
     ],
-    stack: ["Kotlin Multiplatform", "Compose Multiplatform", "Coroutines Flow"],
+    stack: ["Kotlin Multiplatform", "Compose Multiplatform", "Maven Central"],
     url: "https://github.com/techie-labs/volta",
     linkLabel: "techie-labs/volta",
     codeSnippet: {
@@ -614,14 +644,14 @@ fun BatteryBanner(
     kind: "oss",
     badge: "KMP TEMPLATE · TOOLING",
     title: "Kameleoon",
-    subtitle: "Production KMP & Compose Multiplatform library scaffold",
+    subtitle: "Production KMP & Compose Multiplatform Library Template",
     description:
-      "Open-source KMP library template pre-wired with Maven Central publishing, GitHub Actions CI/CD, Spotless, and Detekt.",
+      "Open-source KMP library scaffold pre-wired with CI/CD, Maven Central publishing, Spotless, and Detekt.",
     highlights: [
-      "Automated Maven Central signing and CI verification pipeline.",
+      "Automated Maven Central signing and GitHub Actions CI/CD.",
       "Pre-configured Spotless formatting and Detekt static rules.",
     ],
-    stack: ["KMP", "Maven Publishing", "GitHub Actions", "Spotless & Detekt"],
+    stack: ["KMP", "Maven Central", "CI/CD", "Spotless & Detekt"],
     url: "https://github.com/techie-labs/kameleoon",
     linkLabel: "techie-labs/kameleoon",
     codeSnippet: {
@@ -657,20 +687,57 @@ fun BatteryBanner(
 
 export const ARCHIVE_ITEMS: ArchiveItem[] = [
   {
+    id: "bananalyze",
+    title: "Bananalyze (Banana Identifier)",
+    year: "2024",
+    category: "Mobile · ML",
+    summary:
+      "TensorFlow Lite real-time banana ripeness detection Android app built with FILKOM UB.",
+    stack: ["Kotlin", "TensorFlow Lite", "CameraX", "Android"],
+    githubUrl: "https://github.com/techie-labs/bananalyze-android",
+    repoStatus: "public",
+  },
+  {
+    id: "favorite-gadget",
+    title: "Favorite Gadget",
+    year: "2024",
+    category: "Web",
+    summary:
+      "Pre-owned smartphone catalog built with Next.js, TypeScript, and PostgreSQL.",
+    stack: ["Next.js", "TypeScript", "PostgreSQL", "Tailwind CSS"],
+    githubUrl: "https://github.com/fanggadewangga/favorite-gadget",
+    repoStatus: "public",
+    thumbnailUrl: "/assets/images/favorite-gadget.png",
+  },
+  {
     id: "stuntion",
     title: "Stuntion: Stunting Prevention",
-    category: "Mobile App",
+    year: "2023",
+    category: "Mobile · Top 100 GSC",
     summary:
-      "Android stunting prevention app with Jetpack Compose, Ktor, PostgreSQL, and Firebase.",
-    stack: ["Kotlin", "Jetpack Compose", "Firebase", "Ktor", "PostgreSQL"],
+      "Child nutrition & stunting prevention Android app with Jetpack Compose, Ktor, PostgreSQL, and Firebase.",
+    stack: ["Kotlin", "Jetpack Compose", "Ktor", "PostgreSQL", "Firebase"],
     githubUrl: "https://github.com/fanggadewangga/Stuntion",
     repoStatus: "public",
     thumbnailUrl: "/assets/images/stuntion.png",
   },
   {
+    id: "kapas",
+    title: "Kapas: Kerja Lepas",
+    year: "2023",
+    category: "Mobile · 1st MAGE 8 ITS",
+    summary:
+      "Location-based daily-work Android app with application tracking and employer reviews.",
+    stack: ["Kotlin", "Jetpack Compose", "Firebase", "Ktor", "Google Maps"],
+    githubUrl: "https://github.com/fanggadewangga/Kapas",
+    repoStatus: "public",
+    thumbnailUrl: "/assets/images/kapas.png",
+  },
+  {
     id: "tangkis",
-    title: "Tangkis: Tangani Kekerasan Seksual",
-    category: "Mobile App",
+    title: "Tangkis",
+    year: "2023",
+    category: "Mobile",
     summary:
       "Safety and mental health Android app with emergency reporting and Google Maps.",
     stack: ["Kotlin", "Jetpack Compose", "Firebase", "Ktor", "Google Maps"],
@@ -679,20 +746,10 @@ export const ARCHIVE_ITEMS: ArchiveItem[] = [
     thumbnailUrl: "/assets/images/tangkis.png",
   },
   {
-    id: "favorite-gadget",
-    title: "Favorite Gadget",
-    category: "Web App",
-    summary:
-      "Pre-owned smartphone storefront with Next.js SSR, TypeScript, Tailwind, and MongoDB.",
-    stack: ["Next.js", "TypeScript", "Tailwind CSS", "MongoDB"],
-    githubUrl: "https://github.com/fanggadewangga/favorite-gadget",
-    repoStatus: "public",
-    thumbnailUrl: "/assets/images/favorite-gadget.png",
-  },
-  {
     id: "e-wak",
     title: "E-Wak",
-    category: "Mobile App",
+    year: "2023",
+    category: "Mobile",
     summary:
       "Fisheries education platform built with Flutter, Firebase, and Google Maps.",
     stack: ["Flutter", "Dart", "Firebase", "Google Maps"],
@@ -703,7 +760,8 @@ export const ARCHIVE_ITEMS: ArchiveItem[] = [
   {
     id: "bank-sampah-delima",
     title: "Bank Sampah Delima",
-    category: "Mobile App",
+    year: "2023",
+    category: "Mobile",
     summary:
       "Community waste-bank Android app for RW 5 Dinoyo tracking recycling deposits.",
     stack: ["Kotlin", "Jetpack Compose", "Firebase"],
@@ -712,15 +770,26 @@ export const ARCHIVE_ITEMS: ArchiveItem[] = [
     thumbnailUrl: "/assets/images/delima.png",
   },
   {
-    id: "kapas",
-    title: "Kapas: Kerja Lepas",
-    category: "Mobile App",
+    id: "asha",
+    title: "Asha",
+    year: "2022",
+    category: "Mobile · 2nd GSC Prep",
     summary:
-      "Location-based daily-work Android app with application tracking and employer reviews.",
-    stack: ["Kotlin", "Jetpack Compose", "Firebase", "Ktor", "Google Maps"],
-    githubUrl: undefined,
-    repoStatus: "private",
-    thumbnailUrl: "/assets/images/kapas.png",
+      "Social impact Android build awarded 2nd Best at GSC Preparation Camp UB.",
+    stack: ["Kotlin", "Android", "Firebase"],
+    githubUrl: "https://github.com/fanggadewangga/asha",
+    repoStatus: "public",
+  },
+  {
+    id: "hunter",
+    title: "Hunter",
+    year: "2022",
+    category: "Mobile · 3rd Hackjam",
+    summary:
+      "Android build securing 3rd Winner at Raion Hackjam among university teams.",
+    stack: ["Kotlin", "Android", "Firebase"],
+    githubUrl: "https://github.com/fanggadewangga/Hunter",
+    repoStatus: "public",
   },
 ];
 
@@ -818,8 +887,93 @@ export const FORMAL_EXPERIENCES: FormalExperienceItem[] = [
 
 export const FREELANCE_PROJECTS: FreelanceProjectItem[] = [
   {
-    id: "kachimen",
+    id: "nifia",
     index: "01",
+    name: "Nifia",
+    clientLabel: "Independent / Client Build",
+    marketTag: "ONGOING · PRODUCT BUILD",
+    periodLabel: "Ongoing",
+    startDate: "2026-01",
+    statusBadge: "ONGOING",
+    statusTone: "ongoing",
+    role: "Software & Mobile Engineer",
+    roleSummary:
+      "Active ongoing product build — mobile & software architecture in progress.",
+    roleContributions: [
+      {
+        icon: "layers",
+        title: "Architecture",
+        tag: "In Progress",
+      },
+      {
+        icon: "smartphone",
+        title: "Mobile & Web",
+        tag: "Cross-Platform",
+      },
+      {
+        icon: "code",
+        title: "Product Build",
+        tag: "Active Dev",
+      },
+    ],
+    stack: ["Mobile & Web", "Cross-Platform", "System Architecture"],
+    ongoingSpec: {
+      statusLabel: "IN ACTIVE DEVELOPMENT",
+      headline: "Private build currently under active mobile & software engineering.",
+      pillars: [
+        { label: "Stage", value: "Active Build" },
+        { label: "Architecture", value: "In Progress" },
+        { label: "Targets", value: "Mobile & Web" },
+      ],
+      metadataLeft: "NIFIA · PRIVATE BUILD",
+      metadataRight: "STATUS: ONGOING",
+    },
+  },
+  {
+    id: "mindtain",
+    index: "02",
+    name: "MinDTain",
+    clientLabel: "Techie Labs × FKG Universitas Brawijaya & UNAIR",
+    clientLogo: "/assets/store/mindtain/logo.svg",
+    marketTag: "ID · HEALTH-TECH RESEARCH",
+    periodLabel: "Jan 2025 – Present",
+    startDate: "2025-01",
+    statusBadge: "LIVE WEB & MOBILE",
+    statusTone: "live",
+    role: "Android & Platform Engineer",
+    roleSummary:
+      "Engineered pediatric Caries Risk Assessment (CRA) mobile & screening platform with FKG UB.",
+    roleContributions: [
+      {
+        icon: "activity",
+        title: "Multilevel CRA",
+        tag: "Ages 6–12",
+      },
+      {
+        icon: "layers",
+        title: "Multi-Module UI",
+        tag: "Jetpack Compose",
+      },
+      {
+        icon: "award",
+        title: "HKI SINTA 6671204",
+        tag: "UB × UNAIR",
+      },
+    ],
+    stack: ["Kotlin", "Jetpack Compose", "MVVM Clean", "Firebase"],
+    url: "https://mindtain.id",
+    ctaLabel: "Visit MinDTain",
+    visualPreview: {
+      imagePath: "/assets/store/mindtain/preview.svg",
+      alt: "MinDTain pediatric Caries Risk Assessment (CRA) platform preview",
+      badge: "LIVE WEB & MOBILE",
+      metadataLeft: "mindtain.id · HKI SINTA 6671204",
+      metadataRight: "FKG UB × UNAIR",
+    },
+  },
+  {
+    id: "kachimen",
+    index: "03",
     name: APP_BY_ID.kachimen.name,
     clientLabel: "Fata Organa Solusi × CAC · Japan",
     clientLogo: "/assets/images/fos.png",
@@ -836,7 +990,7 @@ export const FREELANCE_PROJECTS: FreelanceProjectItem[] = [
   },
   {
     id: "kokorosensor",
-    index: "02",
+    index: "04",
     name: APP_BY_ID.kokorosensor.name,
     clientLabel: "Fata Organa Solusi × CAC · Japan",
     clientLogo: "/assets/images/fos.png",
@@ -853,7 +1007,7 @@ export const FREELANCE_PROJECTS: FreelanceProjectItem[] = [
   },
   {
     id: "opelab",
-    index: "03",
+    index: "05",
     name: APP_BY_ID.opelab.name,
     clientLabel: "Fata Organa Solusi × CAC · Japan",
     clientLogo: "/assets/images/fos.png",
@@ -870,7 +1024,7 @@ export const FREELANCE_PROJECTS: FreelanceProjectItem[] = [
   },
   {
     id: "stealth",
-    index: "04",
+    index: "06",
     name: "Stealth Dating App",
     clientLabel: "Multinational Team · RU / IN / EG",
     clientLogo: "/assets/images/stealth.png",
@@ -903,16 +1057,16 @@ export const FREELANCE_PROJECTS: FreelanceProjectItem[] = [
   },
   {
     id: "dopalearn",
-    index: "05",
+    index: "07",
     name: "Dopalearn",
-    clientLabel: "Little Brain Boosters · Global EdTech",
+    clientLabel: "Little Brain Boosters · Amsterdam",
     clientLogo: "/assets/images/lbb.png",
-    marketTag: "GLOBAL · EDTECH",
+    marketTag: "NL · EDTECH",
     periodLabel: "Aug 2023 – Dec 2024",
     startDate: "2023-08",
     role: "Android Developer · Remote",
     roleSummary:
-      "Developed responsive Kotlin screens and Firebase backend flows for global learners.",
+      "Developed Kotlin screens, Google Play Billing, and Firebase flows for global learners.",
     roleContributions: [
       {
         icon: "smartphone",
@@ -920,17 +1074,17 @@ export const FREELANCE_PROJECTS: FreelanceProjectItem[] = [
         tag: "Responsive UX",
       },
       {
+        icon: "credit-card",
+        title: "Google Play Billing",
+        tag: "IAP & Subs",
+      },
+      {
         icon: "flame",
         title: "Firebase Backend",
         tag: "Sync & Analytics",
       },
-      {
-        icon: "globe",
-        title: "Global Remote Delivery",
-        tag: "EdTech Product",
-      },
     ],
-    stack: ["Kotlin", "Firebase", "Android SDK"],
+    stack: ["Kotlin", "Google Play Billing", "Firebase", "Android SDK"],
     url: "https://www.dopalearn.com/",
     ctaLabel: "Visit Dopalearn",
   },
@@ -941,28 +1095,37 @@ export const OPEN_SOURCE_LIBRARIES: OpenSourceAwardItem[] =
 
 export const EDUCATION_DATA: EducationData = {
   institution: "Universitas Brawijaya",
-  degree: "B.Sc. Computer Science / Informatics Engineering",
-  badge: "B.SC. COMPUTER SCIENCE",
+  degree: "B.Sc. Informatics Engineering",
+  period: "Aug 2021 – Jan 2025",
+  gpaBadge: "GPA 3.99 / 4.00",
+  badge: "B.SC. INFORMATICS ENGINEERING",
   highlight:
-    "Focused on software engineering, mobile architecture, and active developer community leadership.",
+    "Lab TA (Algorithms & Data Structures, 40 students) · Focused on software & mobile engineering.",
+  informalEducation: {
+    badge: "INFORMAL EDUCATION",
+    program: "IDCamp 2023 (Indosat × Dicoding)",
+    organizer: "Indosat × Dicoding",
+    summary:
+      "Selected from 3,000+ applicants · 6 Android / Kotlin / Compose / Dart Certifications.",
+  },
   achievements: [
     {
-      id: "google-hackfest",
+      id: "gsc-hackfest",
       icon: "trophy",
-      title: "Google HackFest 2023 — 3rd Place Winner",
-      tag: "Stuntion · Team Killjoy · Rp2.5M",
+      title: "Top 100 Finalist — Google Solution Challenge 2023",
+      tag: "3rd Winner — Google HackFest · Stuntion",
     },
     {
-      id: "gsc-prep",
+      id: "national-hackathons",
       icon: "award",
-      title: "GSC Preparation Camp — 2nd Best Team",
-      tag: "Universitas Brawijaya",
+      title: "1st Winner — MAGE 8 ITS (Kapas)",
+      tag: "3rd Winner — Raion Hackjam (Hunter) · 2nd Best — GSC Prep Camp (Asha)",
     },
     {
-      id: "technical-leadership",
+      id: "community-leadership",
       icon: "users",
-      title: "Technical Leadership",
-      tag: "GDSC UB Workshop Speaker & Raion Community",
+      title: "Lead of Mobile Dev — Raion Community",
+      tag: "26 members · Android Core Team — GDSC UB (400+ members)",
     },
   ],
   photos: [

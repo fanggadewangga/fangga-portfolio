@@ -117,7 +117,7 @@ export function PersonalWorksSection() {
         </RevealBand>
       </div>
 
-      {/* Part B: Inverted #151524 Dark Navy Band — Open Source KMP Libraries */}
+      {/* Part B: Inverted #151524 Dark Navy Band — Open Source Desktop & KMP */}
       <div
         data-testid="open-source-band"
         className="bg-[var(--surface-invert)] text-[var(--ink-invert)]"
@@ -130,16 +130,16 @@ export function PersonalWorksSection() {
                 className="w-2 h-2 bg-[var(--accent-orange)] shrink-0"
               />
               <p className="font-mono text-xs uppercase tracking-widest text-[var(--accent-yellow)]">
-                OPEN SOURCE · KMP LIBRARIES
+                OPEN SOURCE · DESKTOP &amp; KMP
               </p>
             </div>
             <p className="font-mono text-[11px] uppercase tracking-wider text-[var(--ink-invert-muted)]">
-              TECHIE-LABS · KOTLIN MULTIPLATFORM
+              SWIFTUI · RUST · KOTLIN MULTIPLATFORM
             </p>
           </RevealBand>
         </div>
 
-        <div className="mx-auto max-w-7xl grid grid-cols-1 lg:grid-cols-2 divide-y lg:divide-y-0 lg:divide-x divide-[var(--border-invert)]">
+        <div className="mx-auto max-w-7xl grid grid-cols-1 lg:grid-cols-3 divide-y lg:divide-y-0 lg:divide-x divide-[var(--border-invert)]">
           {OPEN_SOURCE_LIBRARIES.map((item, idx) => {
             const indexLabel = String(idx + 1).padStart(2, "0");
 
@@ -147,7 +147,7 @@ export function PersonalWorksSection() {
               <RevealItem key={item.id} delay={idx * 0.08} className="flex">
                 <article
                   data-testid="oss-library-col"
-                  className="flex flex-col justify-between gap-6 p-6 sm:p-8 lg:p-10 rounded-none w-full hover:bg-[#1a1a2c] transition-colors"
+                  className="flex flex-col justify-between gap-6 p-6 sm:p-7 lg:p-8 rounded-none w-full hover:bg-[#1a1a2c] transition-colors"
                 >
                   <div className="space-y-4">
                     <div className="flex items-center gap-2.5">
