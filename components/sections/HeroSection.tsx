@@ -55,7 +55,7 @@ export function HeroSection() {
           href="#work"
           className="mt-8 inline-flex items-center gap-2.5 px-3.5 py-2 rounded-[6px] bg-[var(--surface-secondary)] border border-[var(--border-hairline)] hover:border-[var(--border-secondary)] text-xs sm:text-[13px] text-[var(--ink-secondary)] hover:text-[var(--ink-primary)] transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent-orange)]"
         >
-          <span className="inline-flex items-center px-1.5 py-0.5 rounded-[4px] bg-[var(--accent-orange)] text-white font-mono text-[10px] font-medium uppercase tracking-wider">
+          <span className="inline-flex items-center px-1.5 py-0.5 rounded-[4px] bg-[var(--accent-yellow)] text-[#18181b] font-mono text-[10px] font-medium uppercase tracking-wider">
             LIVE
           </span>
           <span>

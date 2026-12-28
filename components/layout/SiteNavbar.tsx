@@ -30,7 +30,7 @@ export function SiteNavbar() {
   const closeMenu = () => setOpen(false);
 
   return (
-    <header className="sticky top-0 z-50 h-12 w-full bg-[var(--surface-primary)]/95 backdrop-blur-sm border-b border-[var(--border-hairline)]">
+    <header className="sticky top-0 z-50 h-12 w-full bg-[var(--surface-primary)] border-b border-[var(--border-hairline)]">
       <div className="h-full w-full flex items-stretch justify-between">
         {/* Brand cell */}
         <a
@@ -101,7 +101,7 @@ export function SiteNavbar() {
         <nav
           id="mobile-nav-drawer"
           aria-label="Mobile navigation"
-          className="md:hidden w-full bg-[var(--surface-primary)] border-b border-[var(--border-hairline)] divide-y divide-[var(--border-hairline)]"
+          className="md:hidden absolute top-full left-0 right-0 w-full bg-[var(--surface-primary)] border-b border-[var(--border-hairline)] divide-y divide-[var(--border-hairline)]"
         >
           {NAV_ITEMS.map((item) => (
             <a

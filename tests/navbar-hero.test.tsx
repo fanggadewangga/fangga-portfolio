@@ -33,6 +33,8 @@ describe("Task 3: Mistral Architectural Primitives, Navbar, Hero & Trust Strip",
       const header = container.querySelector("header");
       expect(header).toBeInTheDocument();
       expect(header?.className).toContain("h-12");
+      expect(header?.className).toContain("bg-[var(--surface-primary)]");
+      expect(header?.className).not.toContain("bg-[var(--surface-primary)]/95");
 
       // Brand wordmark
       expect(screen.getByText(/FANGGA/i)).toBeInTheDocument();
@@ -72,6 +74,8 @@ describe("Task 3: Mistral Architectural Primitives, Navbar, Hero & Trust Strip",
       expect(toggleBtn).toHaveAttribute("aria-expanded", "true");
 
       const mobileNav = screen.getByRole("navigation", { name: /mobile navigation/i });
+      expect(mobileNav.className).toContain("absolute");
+      expect(mobileNav.className).toContain("top-full");
       for (const item of EXPECTED_LINKS) {
         const link = within(mobileNav).getByRole("link", { name: item.label });
         expect(link).toHaveAttribute("href", item.href);
@@ -113,8 +117,12 @@ describe("Task 3: Mistral Architectural Primitives, Navbar, Hero & Trust Strip",
       expect(h1).toHaveTextContent(HERO_DATA.headline);
       expect(screen.getByText(HERO_DATA.subheadline)).toBeInTheDocument();
 
-      // Compact announcement pill highlighting MuslimPath
+      // Compact announcement pill highlighting MuslimPath with WCAG-compliant LIVE badge
       expect(screen.getByText(/MuslimPath/i)).toBeInTheDocument();
+      const liveBadge = screen.getByText("LIVE");
+      expect(liveBadge.className).toContain("bg-[var(--accent-yellow)]");
+      expect(liveBadge.className).toContain("text-[#18181b]");
+      expect(liveBadge.className).not.toContain("bg-[var(--accent-orange)]");
 
       // Primary CTAs
       expect(

@@ -8,7 +8,7 @@ export function TrustLogoStrip() {
       className="w-full bg-[var(--surface-primary)] border-b border-[var(--border-hairline)]"
     >
       {/* Single 1px hairline grid via gap-px on border-hairline background (zero double 2px seams) */}
-      <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-px bg-[var(--border-hairline)]">
+      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-px bg-[var(--border-hairline)]">
         {TRUST_LOGOS.map((logo) => {
           const content = (
             <>
@@ -16,7 +16,7 @@ export function TrustLogoStrip() {
                 {logo.market}
               </span>
               <div className="flex items-center gap-2.5">
-                <span className="flex items-center justify-center w-7 h-7 rounded-[4px] bg-[var(--surface-cream)] border border-[var(--border-hairline)] p-1 shrink-0">
+                <span className="flex items-center justify-center w-7 h-7 rounded-[4px] bg-[#fafaf4] border border-[var(--border-hairline)] p-1 shrink-0">
                   <img
                     src={logo.logoPath}
                     alt={`${logo.name} logo`}
@@ -38,7 +38,7 @@ export function TrustLogoStrip() {
                 href={logo.url}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="bg-[var(--surface-primary)] hover:bg-[var(--surface-secondary)] transition-colors rounded-none px-5 py-5 flex flex-col justify-between gap-3 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-[var(--accent-orange)]"
+                className="sm:last:col-span-2 lg:last:col-span-1 bg-[var(--surface-primary)] hover:bg-[var(--surface-secondary)] transition-colors rounded-none px-5 py-5 flex flex-col justify-between gap-3 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-[var(--accent-orange)]"
               >
                 {content}
               </a>
@@ -48,7 +48,7 @@ export function TrustLogoStrip() {
           return (
             <div
               key={logo.id}
-              className="bg-[var(--surface-primary)] rounded-none px-5 py-5 flex flex-col justify-between gap-3"
+              className="sm:last:col-span-2 lg:last:col-span-1 bg-[var(--surface-primary)] rounded-none px-5 py-5 flex flex-col justify-between gap-3"
             >
               {content}
             </div>
