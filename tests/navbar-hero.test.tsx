@@ -24,7 +24,7 @@ import {
   RevealBand,
   RevealItem,
 } from "@/components/motion/MistralMotion";
-import { HERO_DATA, RESUME_URL, TRUST_LOGOS } from "@/data/portfolio";
+import { HERO_DATA, TRUST_LOGOS } from "@/data/portfolio";
 
 describe("Task 3: Mistral Architectural Primitives, Navbar, Hero, Trust Marquee & Kinetic Band", () => {
   afterEach(() => {
@@ -35,12 +35,10 @@ describe("Task 3: Mistral Architectural Primitives, Navbar, Hero, Trust Marquee 
     const EXPECTED_LINKS = [
       { label: "Work", href: "#work" },
       { label: "Experience", href: "#experience" },
-      { label: "Open Source", href: "#open-source" },
       { label: "About", href: "#about" },
-      { label: "Contact", href: "#contact" },
     ];
 
-    it("renders desktop 48px hairline navbar with brand, 5 nav links, Resume, and CTA", () => {
+    it("renders minimal 48px hairline navbar with brand, 3 core links, and Get in touch CTA", () => {
       const { container } = render(<SiteNavbar />);
 
       const header = container.querySelector("header");
@@ -63,11 +61,7 @@ describe("Task 3: Mistral Architectural Primitives, Navbar, Hero, Trust Marquee 
         expect(link.className).toContain("whitespace-nowrap");
       }
 
-      // Resume & CTA
-      const resumeLink = screen.getByRole("link", { name: /resume/i });
-      expect(resumeLink).toHaveAttribute("href", RESUME_URL);
-      expect(resumeLink.className).toContain("whitespace-nowrap");
-
+      // Single clean right CTA
       const ctaLink = screen.getByRole("link", { name: /get in touch/i });
       expect(ctaLink).toHaveAttribute("href", "#contact");
       expect(ctaLink.className).toContain("whitespace-nowrap");
@@ -102,9 +96,6 @@ describe("Task 3: Mistral Architectural Primitives, Navbar, Hero, Trust Marquee 
         expect(link).toHaveAttribute("href", item.href);
         expect(link.className).toContain("focus-visible:ring-2");
       }
-      const mobileResume = within(mobileNav).getByRole("link", { name: /resume/i });
-      expect(mobileResume).toHaveAttribute("href", RESUME_URL);
-      expect(mobileResume.className).toContain("focus-visible:ring-2");
       const mobileCta = within(mobileNav).getByRole("link", { name: /get in touch/i });
       expect(mobileCta).toHaveAttribute("href", "#contact");
       expect(mobileCta.className).toContain("focus-visible:ring-2");
@@ -125,52 +116,38 @@ describe("Task 3: Mistral Architectural Primitives, Navbar, Hero, Trust Marquee 
   });
 
   describe("HeroSection", () => {
-    it("renders architectural #home hero with inline pixel phone sprite, stepped rooftop scenes, announcement card, CTAs, and zero Mistral trademarks", () => {
+    it("renders decluttered Mistral #home hero with personal greeting, inline pixel phone sprite, graphic art, rooftop scenes, and single announcement pill", () => {
       const { container } = render(<HeroSection />);
 
       const section = container.querySelector("section#home");
       expect(section).toBeInTheDocument();
       expect(section?.className).toContain("min-h-[540px]");
 
-      // Personal greeting, eyebrow & monumental H1 with inline animated pixel phone sprite
-      expect(screen.getByText(HERO_DATA.eyebrow)).toBeInTheDocument();
+      // Personal greeting & monumental H1 with inline animated pixel phone sprite (no noisy top metadata bar)
+      expect(screen.queryByText(HERO_DATA.eyebrow)).not.toBeInTheDocument();
       expect(screen.getByText(/Hi, I'm/i)).toBeInTheDocument();
       expect(screen.getByText(HERO_DATA.name)).toBeInTheDocument();
       const h1 = screen.getByRole("heading", { level: 1 });
       expect(h1).toHaveTextContent(/Mobile\s*Developer\s*building scalable apps\./i);
       expect(within(h1).getByTestId("pixel-inline-phone-sprite")).toBeInTheDocument();
 
-      // Single crisp supporting line
-      expect(screen.getByText(HERO_DATA.subheadline)).toBeInTheDocument();
-
-      // Stepped warm monoliths with animated rooftop scenes
+      // Clean architectural graphic animations + stepped warm monoliths with animated rooftop scenes
+      expect(screen.getByTestId("hero-graphic-art")).toBeInTheDocument();
       expect(screen.getByTestId("sunset-hero-blocks")).toBeInTheDocument();
       expect(screen.getByTestId("pixel-launchpad-scene")).toBeInTheDocument();
       expect(screen.getByTestId("pixel-device-orbit-scene")).toBeInTheDocument();
 
-      // Mistral-style offset announcement card highlighting MuslimPath with WCAG AAA LIVE badge
+      // Single Mistral-style offset announcement card with WCAG AAA LIVE badge
       const announcementCard = screen.getByTestId("hero-announcement-card");
       expect(announcementCard).toHaveAttribute("href", "#work");
+      expect(announcementCard.className).toContain(
+        "focus-visible:ring-offset-[var(--surface-primary)]"
+      );
       expect(within(announcementCard).getByText(/MuslimPath/i)).toBeInTheDocument();
       const liveBadge = within(announcementCard).getByText("LIVE");
       expect(liveBadge.className).toContain("bg-[var(--accent-yellow)]");
       expect(liveBadge.className).toContain("text-[#18181b]");
       expect(liveBadge.className).not.toContain("bg-[var(--accent-orange)]");
-
-      // Primary CTAs with dark-mode-safe ring offset & animated download arrow
-      const viewWorkLink = screen.getByRole("link", {
-        name: /view shipped work/i,
-      });
-      expect(viewWorkLink).toHaveAttribute("href", "#work");
-      expect(viewWorkLink.className).toContain(
-        "focus-visible:ring-offset-[var(--surface-primary)]"
-      );
-      const resumePdfLink = screen.getByRole("link", { name: /resume pdf/i });
-      expect(resumePdfLink).toHaveAttribute("href", RESUME_URL);
-      expect(resumePdfLink.className).toContain(
-        "focus-visible:ring-offset-[var(--surface-primary)]"
-      );
-      expect(resumePdfLink.querySelector(".download-arrow-bounce")).toBeInTheDocument();
 
       // Zero Mistral trademark M/cat branding text
       const fullText = container.textContent ?? "";

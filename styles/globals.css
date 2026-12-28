@@ -131,6 +131,71 @@
   }
 }
 
+@keyframes hero-node-glide {
+  0% {
+    left: 6%;
+    opacity: 0;
+  }
+  12% {
+    opacity: 1;
+  }
+  88% {
+    opacity: 1;
+  }
+  100% {
+    left: 94%;
+    opacity: 0;
+  }
+}
+
+@keyframes hero-bar-wave {
+  0%,
+  100% {
+    transform: scaleY(0.45);
+  }
+  50% {
+    transform: scaleY(1);
+  }
+}
+
+@keyframes hero-reticle-spin {
+  0% {
+    transform: rotate(0deg);
+  }
+  100% {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes hero-scroll-cue {
+  0%,
+  100% {
+    transform: translateY(0px);
+    opacity: 0.45;
+  }
+  50% {
+    transform: translateY(4px);
+    opacity: 1;
+  }
+}
+
+.hero-node-glide {
+  animation: hero-node-glide 9s linear infinite;
+}
+
+.hero-bar-wave {
+  transform-origin: bottom;
+  animation: hero-bar-wave 1.8s ease-in-out infinite;
+}
+
+.hero-reticle-spin {
+  animation: hero-reticle-spin 20s linear infinite;
+}
+
+.hero-scroll-cue {
+  animation: hero-scroll-cue 2.2s ease-in-out infinite;
+}
+
 .pixel-bob-step {
   animation: pixel-bob 1.2s steps(2, end) infinite;
 }
@@ -193,6 +258,10 @@
   .pixel-pulse-step-delay,
   .arc-vertex-pulse,
   .kinetic-tag-float,
+  .hero-node-glide,
+  .hero-bar-wave,
+  .hero-reticle-spin,
+  .hero-scroll-cue,
   .trust-marquee-track,
   .group:hover .download-arrow-bounce,
   .group:focus-visible .download-arrow-bounce {

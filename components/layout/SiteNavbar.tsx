@@ -1,16 +1,13 @@
 "use client";
 
 import React, { useEffect, useState } from "react";
-import { ArrowUpRight, Menu, X } from "lucide-react";
-import { RESUME_URL } from "@/data/portfolio";
+import { Menu, X } from "lucide-react";
 import { PixelChevron, PixelFMark } from "@/components/layout/PixelMotifs";
 
 const NAV_ITEMS = [
   { label: "Work", href: "#work" },
   { label: "Experience", href: "#experience" },
-  { label: "Open Source", href: "#open-source" },
   { label: "About", href: "#about" },
-  { label: "Contact", href: "#contact" },
 ] as const;
 
 export function SiteNavbar() {
@@ -60,17 +57,8 @@ export function SiteNavbar() {
           ))}
         </nav>
 
-        {/* Desktop right action cells */}
+        {/* Desktop right CTA cell */}
         <div className="hidden lg:flex items-stretch">
-          <a
-            href={RESUME_URL}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="flex items-center gap-1.5 px-4 lg:px-5 whitespace-nowrap shrink-0 font-mono text-xs uppercase tracking-wider text-[var(--ink-secondary)] hover:text-[var(--ink-primary)] hover:bg-[var(--surface-secondary)] border-l border-[var(--border-hairline)] transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-[var(--accent-orange)]"
-          >
-            <span>Resume</span>
-            <ArrowUpRight className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
-          </a>
           <a
             href="#contact"
             className="flex items-center gap-2 px-5 lg:px-6 whitespace-nowrap shrink-0 text-[13px] font-medium bg-[var(--cta-bg)] text-[var(--cta-ink)] hover:opacity-90 transition-opacity focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-[var(--accent-orange)]"
@@ -119,20 +107,6 @@ export function SiteNavbar() {
               />
             </a>
           ))}
-          <a
-            href={RESUME_URL}
-            target="_blank"
-            rel="noopener noreferrer"
-            onClick={closeMenu}
-            className="flex items-center justify-between px-5 py-3.5 font-mono text-xs uppercase tracking-wider text-[var(--ink-secondary)] hover:text-[var(--ink-primary)] hover:bg-[var(--surface-secondary)] transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-[var(--accent-orange)]"
-          >
-            <span>Resume</span>
-            <PixelChevron
-              direction="right"
-              size={9}
-              className="text-[var(--ink-muted)]"
-            />
-          </a>
           <a
             href="#contact"
             onClick={closeMenu}

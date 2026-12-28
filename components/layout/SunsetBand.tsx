@@ -115,7 +115,7 @@ export function SunsetBand({ variant, className = "" }: SunsetBandProps) {
 
         {/* Floating rotated 45deg golden diamond */}
         <div
-          className="absolute bottom-[64px] right-3 sm:bottom-[90px] sm:right-5 lg:bottom-[130px] lg:right-7 w-5 h-5 sm:w-6 sm:h-6 lg:w-8 lg:h-8 rounded-none rotate-45"
+          className="kinetic-tag-float absolute bottom-[64px] right-3 sm:bottom-[90px] sm:right-5 lg:bottom-[130px] lg:right-7 w-5 h-5 sm:w-6 sm:h-6 lg:w-8 lg:h-8 rounded-none rotate-45"
           style={{ backgroundColor: "#ffaf01" }}
         />
       </div>
