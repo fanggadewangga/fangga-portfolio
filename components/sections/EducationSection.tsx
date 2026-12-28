@@ -1,74 +1,123 @@
 import React from "react";
-import { ArrowUpRight } from "lucide-react";
-import { HERO_DATA, RESUME_DRIVE_URL, RESUME_URL } from "@/data/portfolio";
+import {
+  ArrowUpRight,
+  Award,
+  GraduationCap,
+  Trophy,
+  Users,
+  type LucideIcon,
+} from "lucide-react";
+import {
+  EDUCATION_DATA,
+  HERO_DATA,
+  RESUME_DRIVE_URL,
+  RESUME_URL,
+} from "@/data/portfolio";
+import type { EducationAwardIcon } from "@/types";
 import {
   AnimatedDownloadArrow,
   RevealBand,
   RevealItem,
 } from "@/components/motion/MistralMotion";
 
-export function AboutEditorialSection() {
+const AWARD_ICON_MAP: Record<EducationAwardIcon, LucideIcon> = {
+  trophy: Trophy,
+  award: Award,
+  users: Users,
+};
+
+export function EducationSection() {
   return (
     <section
-      id="about"
+      id="education"
       className="bg-[var(--surface-sand)] border-b border-[var(--border-hairline)]"
     >
-      {/* 2-Column 1px-Bordered Editorial Band */}
+      {/* Editorial Header Band */}
+      <div className="border-b border-[var(--border-hairline)]">
+        <RevealBand className="mx-auto max-w-7xl px-6 sm:px-10 py-12 sm:py-14">
+          <p className="font-mono text-xs uppercase tracking-widest text-[var(--ink-secondary)]">
+            05 · EDUCATION &amp; RECOGNITION
+          </p>
+          <h2 className="mt-2.5 font-display font-medium tracking-[-0.01em] text-[28px] md:text-[42px] leading-[1.1] text-[var(--ink-primary)] max-w-3xl">
+            Academic foundation, community &amp; awards.
+          </h2>
+        </RevealBand>
+      </div>
+
+      {/* 2-Column 1px-Divided Architectural Grid */}
       <div className="mx-auto max-w-7xl grid grid-cols-1 lg:grid-cols-12 divide-y lg:divide-y-0 lg:divide-x divide-[var(--border-hairline)]">
-        {/* Left Column: Bio Narrative & Dual Resume CTAs */}
-        <RevealBand className="lg:col-span-6 p-6 sm:p-10 lg:p-12 flex flex-col justify-between gap-8">
+        {/* Left Column: Universitas Brawijaya Card, Awards, Metadata & Dual Resume Buttons */}
+        <RevealBand className="lg:col-span-6 p-6 sm:p-10 lg:p-12 flex flex-col justify-between gap-7">
           <div className="space-y-6">
+            {/* Universitas Brawijaya Elevated Card */}
+            <div
+              data-testid="education-degree-card"
+              className="p-5 border border-[var(--border-hairline)] bg-[var(--surface-primary)] space-y-3"
+            >
+              <div className="flex items-center justify-between gap-3">
+                <span className="inline-flex items-center px-2 py-0.5 rounded-[3px] bg-[#151524] text-[#fafaf4] border border-[var(--border-invert)] font-mono text-[10px] uppercase tracking-wider">
+                  {EDUCATION_DATA.badge}
+                </span>
+                <span
+                  aria-hidden="true"
+                  className="w-8 h-8 border border-[var(--border-hairline)] bg-[var(--surface-secondary)] flex items-center justify-center text-[var(--accent-orange)]"
+                >
+                  <GraduationCap className="w-4 h-4" />
+                </span>
+              </div>
+
+              <div>
+                <h3 className="font-display font-medium tracking-[-0.01em] text-xl sm:text-2xl text-[var(--ink-primary)]">
+                  {EDUCATION_DATA.institution}
+                </h3>
+                <p className="mt-0.5 text-sm font-medium text-[var(--ink-secondary)]">
+                  {EDUCATION_DATA.degree}
+                </p>
+              </div>
+
+              <p className="text-xs sm:text-sm leading-relaxed text-[var(--ink-secondary)]">
+                {EDUCATION_DATA.highlight}
+              </p>
+            </div>
+
+            {/* Achievements & Community — 3 Crisp 1px-Separated Visual Rows */}
             <div>
-              <p className="font-mono text-xs uppercase tracking-widest text-[var(--ink-secondary)]">
-                ABOUT · ENGINEERING PROFILE
+              <p className="font-mono text-[11px] uppercase tracking-widest text-[var(--ink-secondary)] mb-2.5">
+                ACHIEVEMENTS &amp; COMMUNITY
               </p>
-              <h2 className="mt-3 font-display font-medium tracking-[-0.01em] text-[28px] md:text-[40px] leading-[1.1] text-[var(--ink-primary)]">
-                Fa&apos;iq Arya Dewangga
-              </h2>
+              <ul
+                data-testid="education-achievements-list"
+                className="border border-[var(--border-hairline)] bg-[var(--surface-primary)] divide-y divide-[var(--border-hairline)]"
+              >
+                {EDUCATION_DATA.achievements.map((item) => {
+                  const Icon = AWARD_ICON_MAP[item.icon];
+                  return (
+                    <li
+                      key={item.id}
+                      data-testid="education-achievement-row"
+                      className="p-4 flex items-center gap-3.5"
+                    >
+                      <span
+                        aria-hidden="true"
+                        className="w-9 h-9 shrink-0 border border-[var(--border-hairline)] bg-[var(--surface-secondary)] flex items-center justify-center text-[var(--accent-orange)]"
+                      >
+                        <Icon className="w-4 h-4" />
+                      </span>
+                      <div className="min-w-0">
+                        <p className="font-display text-sm font-medium text-[var(--ink-primary)]">
+                          {item.title}
+                        </p>
+                        <p className="mt-0.5 font-mono text-[11px] text-[var(--ink-secondary)]">
+                          {item.tag}
+                        </p>
+                      </div>
+                    </li>
+                  );
+                })}
+              </ul>
             </div>
 
-            <div className="space-y-4 text-sm sm:text-base leading-relaxed text-[var(--ink-secondary)]">
-              <p>
-                At{" "}
-                <strong className="font-medium text-[var(--ink-primary)]">
-                  Bank Rakyat Indonesia (BRI)
-                </strong>
-                , I build{" "}
-                <strong className="font-medium text-[var(--ink-primary)]">
-                  QLola Mobile
-                </strong>{" "}
-                corporate approvals and TOTP security across Android, Flutter,
-                and iOS. Alongside banking, I ship Japan-market Android apps
-                with{" "}
-                <strong className="font-medium text-[var(--ink-primary)]">
-                  Fata Organa Solusi × CAC
-                </strong>{" "}
-                (Kachimen, KokoroSensor, OpeLab) and maintain{" "}
-                <strong className="font-medium text-[var(--ink-primary)]">
-                  MuslimPath
-                </strong>{" "}
-                on Google Play.
-              </p>
-
-              <p>
-                A Computer Science graduate from{" "}
-                <strong className="font-medium text-[var(--ink-primary)]">
-                  Universitas Brawijaya
-                </strong>
-                , I focus on{" "}
-                <strong className="font-medium text-[var(--ink-primary)]">
-                  Kotlin Multiplatform (KMP)
-                </strong>
-                ,{" "}
-                <strong className="font-medium text-[var(--ink-primary)]">
-                  Compose Multiplatform
-                </strong>
-                , clean architecture, and developer experience — turning complex
-                mobile specs into reliable production systems.
-              </p>
-            </div>
-
-            {/* Structured 1px Metadata Strip */}
+            {/* Compact Profile Metadata */}
             <dl className="border-y border-[var(--border-hairline)] divide-y divide-[var(--border-hairline)] text-xs">
               <div className="py-2.5 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-1">
                 <dt className="font-mono uppercase tracking-wider text-[var(--ink-secondary)]">
@@ -76,14 +125,6 @@ export function AboutEditorialSection() {
                 </dt>
                 <dd className="font-mono text-[var(--ink-primary)]">
                   {HERO_DATA.location}
-                </dd>
-              </div>
-              <div className="py-2.5 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-1">
-                <dt className="font-mono uppercase tracking-wider text-[var(--ink-secondary)]">
-                  Education
-                </dt>
-                <dd className="font-mono text-[var(--ink-primary)]">
-                  {HERO_DATA.education}
                 </dd>
               </div>
               <div className="py-2.5 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-1">
@@ -98,7 +139,7 @@ export function AboutEditorialSection() {
           </div>
 
           {/* Dual Resume CTA Buttons */}
-          <div className="flex flex-wrap items-center gap-3 pt-2">
+          <div className="flex flex-wrap items-center gap-3 pt-1">
             <a
               href={RESUME_URL}
               target="_blank"
@@ -124,10 +165,10 @@ export function AboutEditorialSection() {
           </div>
         </RevealBand>
 
-        {/* Right Column: Structured 1px-Bordered Captioned Photo Grid */}
+        {/* Right Column: Zero-Whitespace 1px-Bordered Captioned Photo Grid */}
         <div className="lg:col-span-6 bg-[var(--surface-sand)] flex flex-col">
           <div className="grid grid-cols-1 sm:grid-cols-2 flex-1">
-            {HERO_DATA.aboutPhotos.map((photo, idx) => {
+            {EDUCATION_DATA.photos.map((photo, idx) => {
               const indexLabel = String(idx + 1).padStart(2, "0");
               return (
                 <RevealItem
@@ -153,7 +194,7 @@ export function AboutEditorialSection() {
                         src={photo.src}
                         alt={photo.alt}
                         className={`w-full h-full object-cover transition-transform duration-500 group-hover:scale-[1.02] ${
-                          idx === 0 ? "object-top" : "object-[center_20%]"
+                          idx === 1 ? "object-top" : "object-[center_20%]"
                         }`}
                       />
                     </div>
@@ -174,4 +215,4 @@ export function AboutEditorialSection() {
   );
 }
 
-export default AboutEditorialSection;
+export default EducationSection;

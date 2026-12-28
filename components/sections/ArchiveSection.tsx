@@ -7,17 +7,17 @@ export function ArchiveSection() {
   return (
     <section
       id="archive"
-      className="bg-[var(--surface-primary)] border-b border-[var(--border-hairline)]"
+      className="bg-[var(--surface-cream)] border-b border-[var(--border-hairline)]"
     >
       {/* Editorial Header Band */}
       <div className="border-b border-[var(--border-hairline)]">
-        <RevealBand className="mx-auto max-w-7xl px-6 sm:px-10 py-12 sm:py-14 flex flex-col sm:flex-row sm:items-end sm:justify-between gap-4">
+        <RevealBand className="mx-auto max-w-7xl px-6 sm:px-10 py-10 sm:py-12 flex flex-col sm:flex-row sm:items-end sm:justify-between gap-4">
           <div>
             <p className="font-mono text-xs uppercase tracking-widest text-[var(--ink-muted)]">
-              ARCHIVE · EARLIER WORK
+              EARLIER PERSONAL PROJECTS
             </p>
-            <h2 className="mt-2.5 font-display font-medium tracking-[-0.01em] text-[24px] md:text-[36px] leading-[1.12] text-[var(--ink-primary)]">
-              Selected earlier projects &amp; builds.
+            <h2 className="mt-2 font-display font-medium tracking-[-0.01em] text-[22px] md:text-[32px] leading-[1.15] text-[var(--ink-primary)]">
+              Selected earlier builds &amp; experiments.
             </h2>
           </div>
           <p className="font-mono text-xs uppercase tracking-wider text-[var(--ink-muted)]">

@@ -3,12 +3,12 @@ import { SiteNavbar } from "@/components/layout/SiteNavbar";
 import { HeroSection } from "@/components/sections/HeroSection";
 import { TrustLogoStrip } from "@/components/sections/TrustLogoStrip";
 import { KineticStatementBand } from "@/components/sections/KineticStatementBand";
-import { ShippedWorkSection } from "@/components/sections/ShippedWorkSection";
-import { ExperienceSection } from "@/components/sections/ExperienceSection";
-import { CapabilitiesSection } from "@/components/sections/CapabilitiesSection";
-import { GoDeeperSection } from "@/components/sections/GoDeeperSection";
-import { AboutEditorialSection } from "@/components/sections/AboutEditorialSection";
+import { FormalWorkSection } from "@/components/sections/FormalWorkSection";
+import { FreelanceSection } from "@/components/sections/FreelanceSection";
+import { PersonalWorksSection } from "@/components/sections/PersonalWorksSection";
 import { ArchiveSection } from "@/components/sections/ArchiveSection";
+import { CapabilitiesSection } from "@/components/sections/CapabilitiesSection";
+import { EducationSection } from "@/components/sections/EducationSection";
 import { SiteFooter } from "@/components/layout/SiteFooter";
 
 export default function Page() {
@@ -25,12 +25,12 @@ export default function Page() {
         <HeroSection />
         <TrustLogoStrip />
         <KineticStatementBand />
-        <ShippedWorkSection />
-        <ExperienceSection />
-        <CapabilitiesSection />
-        <GoDeeperSection />
-        <AboutEditorialSection />
+        <FormalWorkSection />
+        <FreelanceSection />
+        <PersonalWorksSection />
         <ArchiveSection />
+        <CapabilitiesSection />
+        <EducationSection />
       </main>
       <SiteFooter />
     </div>

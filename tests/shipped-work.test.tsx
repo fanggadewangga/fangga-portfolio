@@ -7,159 +7,203 @@ import {
   screen,
   within,
 } from "@testing-library/react";
-import { ShippedWorkSection } from "@/components/sections/ShippedWorkSection";
+import { FormalWorkSection } from "@/components/sections/FormalWorkSection";
+import { FreelanceSection } from "@/components/sections/FreelanceSection";
 import { AppVisualFrame } from "@/components/sections/AppVisualFrame";
-import { SHIPPED_APPS } from "@/data/portfolio";
+import {
+  FORMAL_EXPERIENCES,
+  FREELANCE_PROJECTS,
+  SHIPPED_APPS,
+} from "@/data/portfolio";
 
-describe("Shipped Apps Store Listing Showcase & AppVisualFrame", () => {
+describe("Priority Sections 01 & 02: FormalWorkSection, FreelanceSection & AppVisualFrame", () => {
   afterEach(() => {
     cleanup();
   });
 
-  describe("ShippedWorkSection", () => {
-    it("renders section#work with concise header and all 5 apps in the selector rail with 01..05", () => {
-      const { container } = render(<ShippedWorkSection />);
+  describe("FormalWorkSection (#formal-work)", () => {
+    it("renders section#formal-work with BRI active by default, QLola Mobile Play Store showcase, and PT Otak Kanan", () => {
+      const { container } = render(<FormalWorkSection />);
 
-      const section = container.querySelector("section#work");
+      const section = container.querySelector("section#formal-work");
       expect(section).toBeInTheDocument();
+      expect(section?.className).toContain("bg-[var(--surface-primary)]");
 
-      // Concise editorial header
-      expect(screen.getByText("SHIPPED APPS")).toBeInTheDocument();
+      expect(screen.getByText("01 · FORMAL EMPLOYMENT")).toBeInTheDocument();
       expect(
         screen.getByRole("heading", {
-          name: /Live on Google Play across ID & JP\./i,
+          name: /Full-time enterprise mobile engineering\./i,
         })
       ).toBeInTheDocument();
-
-      // Selector rail contains all 5 apps with indices 01..05
-      const tablist = screen.getByRole("tablist", {
-        name: /shipped production apps/i,
-      });
-      const tabs = within(tablist).getAllByRole("tab");
-      expect(tabs).toHaveLength(5);
-
-      SHIPPED_APPS.forEach((app, idx) => {
-        expect(tabs[idx]).toHaveTextContent(app.index);
-        expect(tabs[idx]).toHaveTextContent(app.name);
-      });
-
-      // Default active tab is 01 MuslimPath with Mistral orange tint
-      expect(tabs[0]).toHaveAttribute("aria-selected", "true");
-      expect(tabs[0].className).toContain("bg-[var(--surface-orange-tint)]");
-      expect(tabs[1]).toHaveAttribute("aria-selected", "false");
-
-      // Active detail panel shows icon, store gallery, MY ROLE, concise roleSummary, and 3 graphic contribution cards
-      const panel = screen.getByRole("tabpanel");
-      const muslimpath = SHIPPED_APPS[0];
-      expect(
-        within(panel).getByAltText(`${muslimpath.name} app icon`)
-      ).toHaveAttribute("src", muslimpath.storeListing.iconPath);
-      expect(
-        within(panel).getByTestId("store-gallery-frame")
-      ).toBeInTheDocument();
-      expect(within(panel).getByText("MY ROLE")).toBeInTheDocument();
-      expect(within(panel).getByText(muslimpath.roleSummary)).toBeInTheDocument();
-      expect(
-        within(panel).getAllByTestId("role-contribution-card")
-      ).toHaveLength(3);
-
-      // Zero dense informational highlight list or summary wall-of-text
-      expect(
-        within(panel).queryByText("TECHNICAL HIGHLIGHTS")
-      ).not.toBeInTheDocument();
-      expect(within(panel).queryByText(muslimpath.summary)).not.toBeInTheDocument();
-    });
-
-    it("switches across all 5 apps displaying verified Play Store CTA, icon, screenshots, and 3 graphic role contributions", () => {
-      render(<ShippedWorkSection />);
-
-      for (const app of SHIPPED_APPS) {
-        const tab = screen.getByRole("tab", {
-          name: new RegExp(app.index, "i"),
-        });
-        fireEvent.click(tab);
-        expect(tab).toHaveAttribute("aria-selected", "true");
-
-        const panel = screen.getByRole("tabpanel");
-
-        // Official icon
-        expect(
-          within(panel).getByAltText(`${app.name} app icon`)
-        ).toHaveAttribute("src", app.storeListing.iconPath);
-
-        // Verified Google Play CTA link
-        const storeLink = within(panel).getByRole("link", {
-          name: /Google Play/i,
-        });
-        expect(storeLink).toHaveAttribute("href", app.storeListing.storeUrl);
-        expect(storeLink).toHaveAttribute("target", "_blank");
-        expect(storeLink).toHaveAttribute("rel", "noopener noreferrer");
-
-        // Store gallery screenshots & package metadata
-        const gallery = within(panel).getByTestId("store-gallery-frame");
-        const imgs = gallery.querySelectorAll("img");
-        expect(imgs).toHaveLength(app.storeListing.screenshots.length);
-        app.storeListing.screenshots.forEach((src, i) => {
-          expect(imgs[i]).toHaveAttribute("src", src);
-        });
-        expect(
-          within(gallery).getByText(app.storeListing.packageId)
-        ).toBeInTheDocument();
-        expect(
-          within(gallery).getByText(app.storeListing.publisher)
-        ).toBeInTheDocument();
-
-        // Concise role summary + 3 graphic contribution cards
-        expect(within(panel).getByText(app.roleSummary)).toBeInTheDocument();
-        const cards = within(panel).getAllByTestId("role-contribution-card");
-        expect(cards).toHaveLength(3);
-        app.roleContributions.forEach((contrib, i) => {
-          expect(within(cards[i]).getByText(contrib.title)).toBeInTheDocument();
-          expect(within(cards[i]).getByText(contrib.tag)).toBeInTheDocument();
-        });
-      }
-    });
-
-    it("supports WAI-ARIA roving tabindex and Arrow/Home/End keyboard navigation with full-height aside border", () => {
-      const { container } = render(<ShippedWorkSection />);
 
       const aside = container.querySelector("aside");
       expect(aside?.className).not.toContain("lg:self-start");
       const tablist = screen.getByRole("tablist", {
-        name: /shipped production apps/i,
+        name: /formal employment roles/i,
       });
       expect(tablist.className).toContain("lg:sticky");
       expect(tablist.className).toContain("lg:top-12");
 
       const tabs = within(tablist).getAllByRole("tab");
-      expect(tabs[0]).toHaveAttribute("tabindex", "0");
-      expect(tabs[1]).toHaveAttribute("tabindex", "-1");
+      expect(tabs).toHaveLength(2);
+      expect(tabs[0]).toHaveTextContent("Bank Rakyat Indonesia (BRI)");
+      expect(tabs[1]).toHaveTextContent("PT Otak Kanan");
 
-      // ArrowDown moves to 02 Kachimen
+      // BRI is active by default with orange tint & CURRENT badge
+      expect(tabs[0]).toHaveAttribute("aria-selected", "true");
+      expect(tabs[0].className).toContain("bg-[var(--surface-orange-tint)]");
+
+      const panel = screen.getByRole("tabpanel");
+      expect(within(panel).getByText("CURRENT")).toBeInTheDocument();
+      expect(within(panel).getByText("QLola Mobile")).toBeInTheDocument();
+      expect(
+        within(panel).getByAltText("QLola Mobile app icon")
+      ).toHaveAttribute("src", "/assets/store/qlola/icon.png");
+
+      const storeLink = within(panel).getByRole("link", {
+        name: /Google Play/i,
+      });
+      expect(storeLink).toHaveAttribute(
+        "href",
+        "https://play.google.com/store/apps/details?id=id.co.bri.biz.app.token"
+      );
+      expect(
+        within(panel).getByTestId("store-gallery-frame")
+      ).toBeInTheDocument();
+      expect(
+        within(panel).getAllByTestId("role-contribution-card")
+      ).toHaveLength(3);
+      expect(within(panel).getByText("TOTP & Approval")).toBeInTheDocument();
+      expect(within(panel).getByText("Multi-Platform")).toBeInTheDocument();
+      expect(within(panel).getByText("Dual-Store Releases")).toBeInTheDocument();
+
+      // Logo plates use fixed #fafaf4 light background
+      const plates = container.querySelectorAll("[data-testid='logo-plate']");
+      expect(plates.length).toBeGreaterThanOrEqual(3);
+      plates.forEach((plate) => {
+        expect(plate.className).toContain("bg-[#fafaf4]");
+      });
+    });
+
+    it("switches to PT Otak Kanan with explicit website CTA and 3 graphic contribution cards, supporting WAI-ARIA keyboard nav", () => {
+      render(<FormalWorkSection />);
+
+      const tablist = screen.getByRole("tablist", {
+        name: /formal employment roles/i,
+      });
+      const tabs = within(tablist).getAllByRole("tab");
+
       fireEvent.keyDown(tabs[0], { key: "ArrowDown" });
       expect(tabs[1]).toHaveAttribute("aria-selected", "true");
-      expect(tabs[1]).toHaveAttribute("tabindex", "0");
       expect(document.activeElement).toBe(tabs[1]);
 
-      // End jumps to 05 QLola Mobile
-      fireEvent.keyDown(tabs[1], { key: "End" });
+      const panel = screen.getByRole("tabpanel");
+      expect(within(panel).getByText("PT Otak Kanan")).toBeInTheDocument();
+      const websiteLink = within(panel).getByRole("link", {
+        name: /Visit Website/i,
+      });
+      expect(websiteLink).toHaveAttribute("href", "https://otakkanan.co.id/");
+      expect(websiteLink).toHaveAttribute("target", "_blank");
+      expect(websiteLink).toHaveAttribute("rel", "noopener noreferrer");
+
+      expect(
+        within(panel).getAllByTestId("role-contribution-card")
+      ).toHaveLength(3);
+      expect(within(panel).getByText("Flutter & Kotlin Apps")).toBeInTheDocument();
+      expect(within(panel).getByText("WorkManager & Push")).toBeInTheDocument();
+      expect(
+        within(panel).getByText("Deep Linking & Firebase")
+      ).toBeInTheDocument();
+
+      // Home returns to BRI
+      fireEvent.keyDown(tabs[1], { key: "Home" });
+      expect(tabs[0]).toHaveAttribute("aria-selected", "true");
+      expect(document.activeElement).toBe(tabs[0]);
+    });
+
+    it("never uses invalid Tailwind v3 /opacity modifiers on CSS variables", () => {
+      const { container } = render(<FormalWorkSection />);
+      expect(container.innerHTML).not.toMatch(/(?:bg|border)-\[var\([^\]]+\)\]\//);
+    });
+  });
+
+  describe("FreelanceSection (#freelance)", () => {
+    it("renders section#freelance on sand surface with 5 newest-first client projects and switches across all 5 cleanly", () => {
+      const { container } = render(<FreelanceSection />);
+
+      const section = container.querySelector("section#freelance");
+      expect(section).toBeInTheDocument();
+      expect(section?.className).toContain("bg-[var(--surface-sand)]");
+
+      expect(
+        screen.getByText("02 · FREELANCE & CLIENT PROJECTS")
+      ).toBeInTheDocument();
+      expect(
+        screen.getByRole("heading", {
+          name: /Production delivery for international teams\./i,
+        })
+      ).toBeInTheDocument();
+
+      const tablist = screen.getByRole("tablist", {
+        name: /freelance and international client projects/i,
+      });
+      expect(tablist.className).toContain("lg:sticky");
+      const tabs = within(tablist).getAllByRole("tab");
+      expect(tabs).toHaveLength(5);
+      expect(tabs[0]).toHaveTextContent("Kachimen (KCM)");
+      expect(tabs[1]).toHaveTextContent("KokoroSensor");
+      expect(tabs[2]).toHaveTextContent("OpeLab (OPE職見Lab)");
+      expect(tabs[3]).toHaveTextContent("Stealth Dating App");
+      expect(tabs[4]).toHaveTextContent("Dopalearn");
+
+      // Iterate all 5 freelance tabs and verify Play Store apps vs client engagements
+      FREELANCE_PROJECTS.forEach((project, idx) => {
+        const tab = tabs[idx];
+        fireEvent.click(tab);
+        expect(tab).toHaveAttribute("aria-selected", "true");
+
+        const panel = screen.getByRole("tabpanel");
+        expect(panel.className).toContain("bg-[var(--surface-primary)]");
+
+        const cta = within(panel).getByRole("link", {
+          name: new RegExp(project.ctaLabel, "i"),
+        });
+        expect(cta).toHaveAttribute("href", project.url);
+        expect(cta).toHaveAttribute("target", "_blank");
+        expect(cta).toHaveAttribute("rel", "noopener noreferrer");
+
+        if (project.shippedApp) {
+          expect(
+            within(panel).getByAltText(`${project.name} app icon`)
+          ).toHaveAttribute("src", project.shippedApp.storeListing.iconPath);
+          expect(
+            within(panel).getByTestId("store-gallery-frame")
+          ).toBeInTheDocument();
+        } else {
+          expect(
+            within(panel).getByTestId("logo-plate").className
+          ).toContain("bg-[#fafaf4]");
+        }
+
+        expect(within(panel).getByText(project.roleSummary)).toBeInTheDocument();
+        expect(
+          within(panel).getAllByTestId("role-contribution-card")
+        ).toHaveLength(3);
+      });
+
+      // Keyboard navigation: End -> Dopalearn, Home -> Kachimen
+      fireEvent.keyDown(tabs[0], { key: "End" });
       expect(tabs[4]).toHaveAttribute("aria-selected", "true");
       expect(document.activeElement).toBe(tabs[4]);
 
-      // Home jumps back to 01 MuslimPath
       fireEvent.keyDown(tabs[4], { key: "Home" });
       expect(tabs[0]).toHaveAttribute("aria-selected", "true");
       expect(document.activeElement).toBe(tabs[0]);
-
-      // ArrowUp wraps to last tab (05 QLola Mobile)
-      fireEvent.keyDown(tabs[0], { key: "ArrowUp" });
-      expect(tabs[4]).toHaveAttribute("aria-selected", "true");
-      expect(document.activeElement).toBe(tabs[4]);
     });
 
-    it("never uses Tailwind v3 invalid /opacity modifiers on CSS variable backgrounds", () => {
-      const { container } = render(<ShippedWorkSection />);
-      expect(container.innerHTML).not.toMatch(/bg-\[var\([^\]]+\)\]\//);
+    it("never uses invalid Tailwind v3 /opacity modifiers on CSS variables", () => {
+      const { container } = render(<FreelanceSection />);
+      expect(container.innerHTML).not.toMatch(/(?:bg|border)-\[var\([^\]]+\)\]\//);
     });
   });
 
@@ -179,10 +223,18 @@ describe("Shipped Apps Store Listing Showcase & AppVisualFrame", () => {
         });
 
         const strip = within(frame).getByTestId("store-metadata-strip");
-        expect(within(strip).getByText(app.storeListing.packageId)).toBeInTheDocument();
-        expect(within(strip).getByText(app.storeListing.publisher)).toBeInTheDocument();
+        expect(
+          within(strip).getByText(app.storeListing.packageId)
+        ).toBeInTheDocument();
+        expect(
+          within(strip).getByText(app.storeListing.publisher)
+        ).toBeInTheDocument();
         cleanup();
       }
     });
+  });
+
+  it("ensures formal experiences array stays cleanly typed and non-empty", () => {
+    expect(FORMAL_EXPERIENCES).toHaveLength(2);
   });
 });

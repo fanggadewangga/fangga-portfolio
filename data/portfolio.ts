@@ -1,7 +1,10 @@
 import type {
   ArchiveItem,
   CapabilityGroup,
+  EducationData,
   ExperienceItem,
+  FormalExperienceItem,
+  FreelanceProjectItem,
   HeroData,
   OpenSourceAwardItem,
   ShippedApp,
@@ -102,7 +105,7 @@ export const SHIPPED_APPS: ShippedApp[] = [
     roleContributions: [
       { icon: "book", title: "Quran & Audio", tag: "Offline Cache" },
       { icon: "compass", title: "Prayer & Qibla", tag: "GPS & Compass" },
-      { icon: "rocket", title: "Play Release", tag: "End-to-End" },
+      { icon: "rocket", title: "End-to-End Release", tag: "Play Store" },
     ],
     organization: "Independent Release",
     summary:
@@ -367,11 +370,11 @@ export const SHIPPED_APPS: ShippedApp[] = [
     marketTag: "ID · ENTERPRISE BANKING",
     role: "Mobile Developer · BRI",
     roleSummary:
-      "Engineered Mobile Approval, TOTP security, and Android/iOS releases.",
+      "Engineered Mobile Approval, TOTP security, and dual-store Android/iOS releases.",
     roleContributions: [
       { icon: "key", title: "TOTP & Approval", tag: "Auth Security" },
-      { icon: "smartphone", title: "Multi-Platform", tag: "Kotlin·Flutter·iOS" },
-      { icon: "cloud", title: "Dual-Store Ops", tag: "Play & App Store" },
+      { icon: "smartphone", title: "Multi-Platform", tag: "Kotlin · Flutter · iOS" },
+      { icon: "cloud", title: "Dual-Store Releases", tag: "Play & App Store" },
     ],
     organization: "Bank Rakyat Indonesia (BRI)",
     summary:
@@ -751,3 +754,233 @@ export const SOCIAL_LINKS: SocialLink[] = [
     kind: "instagram",
   },
 ];
+
+/* ==========================================================================
+   Priority-Separated Career Domains (Derived from Single Source of Truth)
+   ========================================================================== */
+
+const APP_BY_ID: Record<string, ShippedApp> = Object.fromEntries(
+  SHIPPED_APPS.map((app) => [app.id, app])
+);
+
+export const PERSONAL_INDIE_APP: ShippedApp = APP_BY_ID.muslimpath;
+
+export const FORMAL_EXPERIENCES: FormalExperienceItem[] = [
+  {
+    id: "bri",
+    index: "01",
+    role: "Mobile Developer",
+    company: "Bank Rakyat Indonesia (BRI)",
+    companyLogo: "/assets/images/bri.svg",
+    location: "Indonesia · Full-Time",
+    periodLabel: "Aug 2025 – Present",
+    isCurrent: true,
+    url: APP_BY_ID.qlola.storeListing.storeUrl,
+    ctaLabel: "Google Play",
+    roleSummary: APP_BY_ID.qlola.roleSummary,
+    roleContributions: APP_BY_ID.qlola.roleContributions,
+    stack: APP_BY_ID.qlola.stack,
+    shippedApp: APP_BY_ID.qlola,
+  },
+  {
+    id: "pt-otak-kanan",
+    index: "02",
+    role: "Mobile Developer",
+    company: "PT Otak Kanan",
+    companyLogo: "/assets/images/otak-kanan.png",
+    location: "Indonesia · Full-Time",
+    periodLabel: "Feb 2024 – Jun 2024",
+    isCurrent: false,
+    url: "https://otakkanan.co.id/",
+    ctaLabel: "Visit Website",
+    roleSummary:
+      "Built internal and client mobile apps across Kotlin, Jetpack Compose, and Flutter.",
+    roleContributions: [
+      {
+        icon: "smartphone",
+        title: "Flutter & Kotlin Apps",
+        tag: "Compose · Dart",
+      },
+      {
+        icon: "bell",
+        title: "WorkManager & Push",
+        tag: "Background Jobs",
+      },
+      {
+        icon: "link",
+        title: "Deep Linking & Firebase",
+        tag: "App Routing",
+      },
+    ],
+    stack: ["Kotlin", "Jetpack Compose", "Flutter", "Dart", "Firebase"],
+  },
+];
+
+export const FREELANCE_PROJECTS: FreelanceProjectItem[] = [
+  {
+    id: "kachimen",
+    index: "01",
+    name: APP_BY_ID.kachimen.name,
+    clientLabel: "Fata Organa Solusi × CAC · Japan",
+    clientLogo: "/assets/images/fos.png",
+    marketTag: APP_BY_ID.kachimen.marketTag,
+    periodLabel: "Jun 2025 – Present",
+    startDate: "2025-06",
+    role: APP_BY_ID.kachimen.role,
+    roleSummary: APP_BY_ID.kachimen.roleSummary,
+    roleContributions: APP_BY_ID.kachimen.roleContributions,
+    stack: APP_BY_ID.kachimen.stack,
+    url: APP_BY_ID.kachimen.storeListing.storeUrl,
+    ctaLabel: APP_BY_ID.kachimen.storeListing.storeLabel,
+    shippedApp: APP_BY_ID.kachimen,
+  },
+  {
+    id: "kokorosensor",
+    index: "02",
+    name: APP_BY_ID.kokorosensor.name,
+    clientLabel: "Fata Organa Solusi × CAC · Japan",
+    clientLogo: "/assets/images/fos.png",
+    marketTag: APP_BY_ID.kokorosensor.marketTag,
+    periodLabel: "Jun 2025 – Present",
+    startDate: "2025-06",
+    role: APP_BY_ID.kokorosensor.role,
+    roleSummary: APP_BY_ID.kokorosensor.roleSummary,
+    roleContributions: APP_BY_ID.kokorosensor.roleContributions,
+    stack: APP_BY_ID.kokorosensor.stack,
+    url: APP_BY_ID.kokorosensor.storeListing.storeUrl,
+    ctaLabel: APP_BY_ID.kokorosensor.storeListing.storeLabel,
+    shippedApp: APP_BY_ID.kokorosensor,
+  },
+  {
+    id: "opelab",
+    index: "03",
+    name: APP_BY_ID.opelab.name,
+    clientLabel: "Fata Organa Solusi × CAC · Japan",
+    clientLogo: "/assets/images/fos.png",
+    marketTag: APP_BY_ID.opelab.marketTag,
+    periodLabel: "Jun 2025 – Present",
+    startDate: "2025-06",
+    role: APP_BY_ID.opelab.role,
+    roleSummary: APP_BY_ID.opelab.roleSummary,
+    roleContributions: APP_BY_ID.opelab.roleContributions,
+    stack: APP_BY_ID.opelab.stack,
+    url: APP_BY_ID.opelab.storeListing.storeUrl,
+    ctaLabel: APP_BY_ID.opelab.storeListing.storeLabel,
+    shippedApp: APP_BY_ID.opelab,
+  },
+  {
+    id: "stealth",
+    index: "04",
+    name: "Stealth Dating App",
+    clientLabel: "Multinational Team · RU / IN / EG",
+    clientLogo: "/assets/images/stealth.png",
+    marketTag: "RU · CONSUMER",
+    periodLabel: "Mar 2025 – May 2025",
+    startDate: "2025-03",
+    role: "Android Developer · Freelance",
+    roleSummary:
+      "Built core Kotlin features and Firebase flows with engineers across RU, IN, and EG.",
+    roleContributions: [
+      {
+        icon: "code",
+        title: "Core Kotlin Features",
+        tag: "Consumer App",
+      },
+      {
+        icon: "flame",
+        title: "Firebase Integration",
+        tag: "Auth & Realtime",
+      },
+      {
+        icon: "globe",
+        title: "English Multinational Ops",
+        tag: "RU · IN · EG",
+      },
+    ],
+    stack: ["Kotlin", "Firebase", "REST API"],
+    url: "https://www.linkedin.com/company/stealth-startup-community/",
+    ctaLabel: "Visit Stealth",
+  },
+  {
+    id: "dopalearn",
+    index: "05",
+    name: "Dopalearn",
+    clientLabel: "Little Brain Boosters · Global EdTech",
+    clientLogo: "/assets/images/lbb.png",
+    marketTag: "GLOBAL · EDTECH",
+    periodLabel: "Aug 2023 – Dec 2024",
+    startDate: "2023-08",
+    role: "Android Developer · Remote",
+    roleSummary:
+      "Developed responsive Kotlin screens and Firebase backend flows for global learners.",
+    roleContributions: [
+      {
+        icon: "smartphone",
+        title: "Kotlin Mobile UI",
+        tag: "Responsive UX",
+      },
+      {
+        icon: "flame",
+        title: "Firebase Backend",
+        tag: "Sync & Analytics",
+      },
+      {
+        icon: "globe",
+        title: "Global Remote Delivery",
+        tag: "EdTech Product",
+      },
+    ],
+    stack: ["Kotlin", "Firebase", "Android SDK"],
+    url: "https://www.dopalearn.com/",
+    ctaLabel: "Visit Dopalearn",
+  },
+];
+
+export const OPEN_SOURCE_LIBRARIES: OpenSourceAwardItem[] =
+  GO_DEEPER_ITEMS.filter((item) => item.kind === "oss");
+
+export const EDUCATION_DATA: EducationData = {
+  institution: "Universitas Brawijaya",
+  degree: "B.Sc. Computer Science / Informatics Engineering",
+  badge: "B.SC. COMPUTER SCIENCE",
+  highlight:
+    "Focused on software engineering, mobile architecture, and active developer community leadership.",
+  achievements: [
+    {
+      id: "google-hackfest",
+      icon: "trophy",
+      title: "Google HackFest 2023 — 3rd Place Winner",
+      tag: "Stuntion · Team Killjoy · Rp2.5M",
+    },
+    {
+      id: "gsc-prep",
+      icon: "award",
+      title: "GSC Preparation Camp — 2nd Best Team",
+      tag: "Universitas Brawijaya",
+    },
+    {
+      id: "technical-leadership",
+      icon: "users",
+      title: "Technical Leadership",
+      tag: "GDSC UB Workshop Speaker & Raion Community",
+    },
+  ],
+  photos: [
+    {
+      src: "/assets/images/hackfest.jpg",
+      alt: "Google HackFest 2023 — 3rd Place Winner on stage with Team Killjoy",
+      caption: "Google HackFest 2023 — 3rd Place Winner on stage",
+    },
+    {
+      src: "/assets/images/about1.jpeg",
+      alt: "Fa'iq Arya Dewangga speaking at GDSC UB Workshop",
+      caption: "GDSC UB Workshop Speaker",
+    },
+    {
+      src: "/assets/images/gscprep2.jpg",
+      alt: "GSC Preparation Camp — 2nd Best Team at Universitas Brawijaya",
+      caption: "GSC Preparation Camp — 2nd Best Team · Universitas Brawijaya",
+      wide: true,
+    },
+  ],
+};

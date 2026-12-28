@@ -103,12 +103,77 @@ export type RoleContributionIcon =
     | "check"
     | "key"
     | "smartphone"
-    | "cloud";
+    | "cloud"
+    | "bell"
+    | "link"
+    | "flame"
+    | "globe"
+    | "code";
 
 export interface RoleContribution {
     icon: RoleContributionIcon;
     title: string;
     tag: string;
+}
+
+export interface FormalExperienceItem {
+    id: string;
+    index: string;
+    role: string;
+    company: string;
+    companyLogo: string;
+    location: string;
+    periodLabel: string;
+    isCurrent: boolean;
+    url: string;
+    ctaLabel: string;
+    roleSummary: string;
+    roleContributions: RoleContribution[];
+    stack: string[];
+    shippedApp?: ShippedApp;
+}
+
+export interface FreelanceProjectItem {
+    id: string;
+    index: string;
+    name: string;
+    clientLabel: string;
+    clientLogo: string;
+    marketTag: string;
+    periodLabel: string;
+    startDate: string;
+    role: string;
+    roleSummary: string;
+    roleContributions: RoleContribution[];
+    stack: string[];
+    url: string;
+    ctaLabel: string;
+    shippedApp?: ShippedApp;
+}
+
+export type EducationAwardIcon = "trophy" | "award" | "users";
+
+export interface EducationAwardItem {
+    id: string;
+    icon: EducationAwardIcon;
+    title: string;
+    tag: string;
+}
+
+export interface EducationPhoto {
+    src: string;
+    alt: string;
+    caption: string;
+    wide?: boolean;
+}
+
+export interface EducationData {
+    institution: string;
+    degree: string;
+    badge: string;
+    highlight: string;
+    achievements: EducationAwardItem[];
+    photos: EducationPhoto[];
 }
 
 export interface StoreListingData {

@@ -5,9 +5,10 @@ import { Menu, X } from "lucide-react";
 import { PixelChevron, PixelFMark } from "@/components/layout/PixelMotifs";
 
 const NAV_ITEMS = [
-  { label: "Work", href: "#work" },
-  { label: "Experience", href: "#experience" },
-  { label: "About", href: "#about" },
+  { label: "Work", href: "#formal-work" },
+  { label: "Freelance", href: "#freelance" },
+  { label: "Personal", href: "#personal-works" },
+  { label: "Education", href: "#education" },
 ] as const;
 
 export function SiteNavbar() {

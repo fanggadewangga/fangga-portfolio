@@ -16,13 +16,28 @@ import {
 } from "@/components/motion/MistralMotion";
 
 const FOOTER_NAV_LINKS = [
-  { label: "Home", href: "#home" },
-  { label: "Shipped Work", href: "#work" },
-  { label: "Experience", href: "#experience" },
+  { label: "Work", href: "#formal-work" },
+  { label: "Freelance", href: "#freelance" },
+  { label: "Personal Works", href: "#personal-works" },
   { label: "Capabilities", href: "#capabilities" },
-  { label: "Open Source", href: "#open-source" },
-  { label: "About", href: "#about" },
-  { label: "Archive", href: "#archive" },
+  { label: "Education", href: "#education" },
+  { label: "Contact", href: "#contact" },
+] as const;
+
+const SHIPPED_APP_SECTION_HREF: Record<string, string> = {
+  qlola: "#formal-work",
+  kachimen: "#freelance",
+  kokorosensor: "#freelance",
+  opelab: "#freelance",
+  muslimpath: "#personal-works",
+};
+
+const FOOTER_SHIPPED_APP_ORDER = [
+  "qlola",
+  "kachimen",
+  "kokorosensor",
+  "opelab",
+  "muslimpath",
 ] as const;
 
 export function SiteFooter() {
@@ -154,22 +169,26 @@ export function SiteFooter() {
               Shipped Apps
             </h3>
             <ul className="mt-5 space-y-3">
-              {SHIPPED_APPS.map((app) => (
-                <li
-                  key={app.id}
-                  className="flex flex-col items-start gap-0.5 min-w-0"
-                >
-                  <a
-                    href="#work"
-                    className="text-sm text-[var(--ink-secondary)] hover:text-[var(--ink-primary)] transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent-orange)] rounded-[2px]"
+              {FOOTER_SHIPPED_APP_ORDER.map((id) => {
+                const app = SHIPPED_APPS.find((item) => item.id === id);
+                if (!app) return null;
+                return (
+                  <li
+                    key={app.id}
+                    className="flex flex-col items-start gap-0.5 min-w-0"
                   >
-                    {app.name}
-                  </a>
-                  <span className="font-mono text-[10px] uppercase tracking-wider text-[var(--ink-muted)]">
-                    {app.marketTag}
-                  </span>
-                </li>
-              ))}
+                    <a
+                      href={SHIPPED_APP_SECTION_HREF[app.id] ?? "#formal-work"}
+                      className="text-sm text-[var(--ink-secondary)] hover:text-[var(--ink-primary)] transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent-orange)] rounded-[2px]"
+                    >
+                      {app.name}
+                    </a>
+                    <span className="font-mono text-[10px] uppercase tracking-wider text-[var(--ink-muted)]">
+                      {app.marketTag}
+                    </span>
+                  </li>
+                );
+              })}
             </ul>
           </div>
 

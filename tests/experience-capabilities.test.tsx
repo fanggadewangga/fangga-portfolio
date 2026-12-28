@@ -1,156 +1,129 @@
 import React from "react";
 import { afterEach, describe, expect, it } from "vitest";
-import {
-  cleanup,
-  fireEvent,
-  render,
-  screen,
-  within,
-} from "@testing-library/react";
-import { ExperienceSection } from "@/components/sections/ExperienceSection";
+import { cleanup, render, screen, within } from "@testing-library/react";
+import { PersonalWorksSection } from "@/components/sections/PersonalWorksSection";
 import { CapabilitiesSection } from "@/components/sections/CapabilitiesSection";
-import { AboutEditorialSection } from "@/components/sections/AboutEditorialSection";
+import { EducationSection } from "@/components/sections/EducationSection";
 import {
   CAPABILITY_GROUPS,
-  EXPERIENCES,
+  PERSONAL_INDIE_APP,
   RESUME_DRIVE_URL,
   RESUME_URL,
 } from "@/data/portfolio";
 
-describe("Task 5: Tabbed Work Experience, Capabilities Matrix & About Editorial Band", () => {
+describe("Priority Sections 03, 04 & 05: PersonalWorksSection, CapabilitiesSection & EducationSection", () => {
   afterEach(() => {
     cleanup();
   });
 
-  describe("ExperienceSection", () => {
-    it("renders section#experience with editorial header and all 5 experiences newest-first (BRI first, Fata Organa Solusi second)", () => {
-      const { container } = render(<ExperienceSection />);
+  describe("PersonalWorksSection (#personal-works)", () => {
+    it("renders Part A MuslimPath indie showcase with real Play Store screenshots and 3 graphic contribution cards", () => {
+      const { container } = render(<PersonalWorksSection />);
 
-      const section = container.querySelector("section#experience");
+      const section = container.querySelector("section#personal-works");
       expect(section).toBeInTheDocument();
-      expect(section?.className).toContain("bg-[var(--surface-sand)]");
 
-      expect(screen.getByText("WORK EXPERIENCE")).toBeInTheDocument();
+      expect(
+        screen.getByText("03 · PERSONAL WORKS & OPEN SOURCE")
+      ).toBeInTheDocument();
       expect(
         screen.getByRole("heading", {
-          name: /Production engineering across enterprise banking & international teams\./i,
+          name: /Independent apps & developer libraries\./i,
         })
       ).toBeInTheDocument();
 
-      const tablist = screen.getByRole("tablist", {
-        name: /work experience/i,
+      const indieShowcase = screen.getByTestId("indie-app-showcase");
+      expect(
+        within(indieShowcase).getByText("MuslimPath")
+      ).toBeInTheDocument();
+      expect(
+        within(indieShowcase).getByAltText("MuslimPath app icon")
+      ).toHaveAttribute("src", PERSONAL_INDIE_APP.storeListing.iconPath);
+
+      const storeLink = within(indieShowcase).getByRole("link", {
+        name: /Google Play/i,
       });
-      const tabs = within(tablist).getAllByRole("tab");
-      expect(tabs).toHaveLength(5);
+      expect(storeLink).toHaveAttribute(
+        "href",
+        "https://play.google.com/store/apps/details?id=com.muslimpath.team"
+      );
+      expect(
+        within(indieShowcase).getByTestId("store-gallery-frame")
+      ).toBeInTheDocument();
+      expect(
+        within(indieShowcase).getByText(
+          "Owned architecture, UI craft, and Google Play release end-to-end."
+        )
+      ).toBeInTheDocument();
 
-      // Strictly newest-first order
-      expect(tabs[0]).toHaveTextContent("Bank Rakyat Indonesia");
-      expect(tabs[1]).toHaveTextContent("Fata Organa Solusi");
-      expect(tabs[2]).toHaveTextContent("Stealth");
-      expect(tabs[3]).toHaveTextContent("PT Otak Kanan");
-      expect(tabs[4]).toHaveTextContent("Little Brain Boosters");
-
-      // Tabs must be buttons, never hidden full-card <a> wrappers
-      for (const tab of tabs) {
-        expect(tab.tagName).toBe("BUTTON");
-        expect(tab.querySelector("a")).toBeNull();
-      }
-
-      // Default active tab is BRI with warm Mistral orange tint & elevated primary detail card
-      expect(tabs[0]).toHaveAttribute("aria-selected", "true");
-      expect(tabs[0].className).toContain("bg-[var(--surface-orange-tint)]");
-      const panel = screen.getByRole("tabpanel");
-      expect(panel.className).toContain("bg-[var(--surface-primary)]");
-      expect(within(panel).getByText(EXPERIENCES[0].summary)).toBeInTheDocument();
+      const cards = within(indieShowcase).getAllByTestId(
+        "role-contribution-card"
+      );
+      expect(cards).toHaveLength(3);
+      expect(
+        within(indieShowcase).getByText("Quran & Audio")
+      ).toBeInTheDocument();
+      expect(
+        within(indieShowcase).getByText("Prayer & Qibla")
+      ).toBeInTheDocument();
+      expect(
+        within(indieShowcase).getByText("End-to-End Release")
+      ).toBeInTheDocument();
     });
 
-    it("renders high-contrast fixed light logo plates (bg-[#fafaf4]) in both rail and detail panel", () => {
-      const { container } = render(<ExperienceSection />);
+    it("renders Part B inverted #151524 dark navy band with Volta & Kameleoon code snippets and GitHub links", () => {
+      const { container } = render(<PersonalWorksSection />);
 
-      const logoPlates = container.querySelectorAll("[data-testid='logo-plate']");
-      // 5 in rail + 1 in active detail panel
-      expect(logoPlates.length).toBeGreaterThanOrEqual(6);
+      const ossBand = screen.getByTestId("open-source-band");
+      expect(ossBand.className).toContain("bg-[var(--surface-invert)]");
+      expect(ossBand.className).toContain("text-[var(--ink-invert)]");
 
-      logoPlates.forEach((plate) => {
-        expect(plate.className).toContain("bg-[#fafaf4]");
-        expect(plate.querySelector("img")).not.toBeNull();
-      });
+      const cols = container.querySelectorAll("[data-testid='oss-library-col']");
+      expect(cols).toHaveLength(2);
+
+      // Volta
+      const voltaCol = cols[0] as HTMLElement;
+      expect(within(voltaCol).getByText("Volta")).toBeInTheDocument();
+      expect(
+        within(voltaCol).getByTestId("code-snippet-frame").className
+      ).toContain("rounded-none");
+      expect(voltaCol.querySelector("pre code")?.textContent).toContain(
+        "rememberVolta"
+      );
+      expect(
+        within(voltaCol).getByRole("link", { name: /View on GitHub/i })
+      ).toHaveAttribute("href", "https://github.com/techie-labs/volta");
+
+      // Kameleoon
+      const kameleoonCol = cols[1] as HTMLElement;
+      expect(within(kameleoonCol).getByText("Kameleoon")).toBeInTheDocument();
+      expect(
+        within(kameleoonCol).getByTestId("code-snippet-frame").className
+      ).toContain("rounded-none");
+      expect(kameleoonCol.querySelector("pre code")?.textContent).toContain(
+        "spotlessCheck"
+      );
+      expect(
+        within(kameleoonCol).getByRole("link", { name: /View on GitHub/i })
+      ).toHaveAttribute("href", "https://github.com/techie-labs/kameleoon");
     });
 
-    it("switches to Fata Organa Solusi and displays Kachimen, KokoroSensor, OpeLab chips and explicit external link CTA", () => {
-      render(<ExperienceSection />);
-
-      const fos = EXPERIENCES.find((e) => e.id === "fata-organa-solusi")!;
-      const fosTab = screen.getByRole("tab", {
-        name: /Fata Organa Solusi/i,
-      });
-
-      fireEvent.click(fosTab);
-
-      expect(fosTab).toHaveAttribute("aria-selected", "true");
-
-      const panel = screen.getByRole("tabpanel");
-      expect(within(panel).getByText(fos.summary)).toBeInTheDocument();
-
-      // Shipped Apps chips
-      expect(within(panel).getByText("Kachimen (KCM)")).toBeInTheDocument();
-      expect(within(panel).getByText("KokoroSensor")).toBeInTheDocument();
-      expect(within(panel).getByText("OpeLab (OPE職見Lab)")).toBeInTheDocument();
-
-      // Explicit external link CTA
-      const externalLink = within(panel).getByRole("link");
-      expect(externalLink).toHaveAttribute("href", fos.url);
-      expect(externalLink).toHaveAttribute("target", "_blank");
-      expect(externalLink).toHaveAttribute("rel", "noopener noreferrer");
-
-      // Impact highlights & tech stack
-      for (const highlight of fos.highlights) {
-        expect(within(panel).getByText(highlight)).toBeInTheDocument();
-      }
-      for (const tech of fos.stack) {
-        expect(within(panel).getByText(tech)).toBeInTheDocument();
-      }
-    });
-
-    it("supports WAI-ARIA roving tabindex and Arrow/Home/End keyboard navigation", () => {
-      render(<ExperienceSection />);
-
-      const tablist = screen.getByRole("tablist", { name: /work experience/i });
-      expect(tablist.className).toContain("lg:sticky");
-      expect(tablist.className).toContain("lg:top-12");
-
-      const tabs = within(tablist).getAllByRole("tab");
-      expect(tabs[0]).toHaveAttribute("tabindex", "0");
-      expect(tabs[1]).toHaveAttribute("tabindex", "-1");
-
-      fireEvent.keyDown(tabs[0], { key: "ArrowDown" });
-      expect(tabs[1]).toHaveAttribute("aria-selected", "true");
-      expect(tabs[1]).toHaveAttribute("tabindex", "0");
-      expect(document.activeElement).toBe(tabs[1]);
-
-      fireEvent.keyDown(tabs[1], { key: "End" });
-      expect(tabs[4]).toHaveAttribute("aria-selected", "true");
-      expect(document.activeElement).toBe(tabs[4]);
-
-      fireEvent.keyDown(tabs[4], { key: "Home" });
-      expect(tabs[0]).toHaveAttribute("aria-selected", "true");
-      expect(document.activeElement).toBe(tabs[0]);
-    });
-
-    it("never uses Tailwind v3 invalid /opacity modifiers on CSS variable backgrounds", () => {
-      const { container } = render(<ExperienceSection />);
-      expect(container.innerHTML).not.toMatch(/bg-\[var\([^\]]+\)\]\//);
+    it("never uses invalid Tailwind v3 /opacity modifiers on CSS variables", () => {
+      const { container } = render(<PersonalWorksSection />);
+      expect(container.innerHTML).not.toMatch(/(?:bg|border)-\[var\([^\]]+\)\]\//);
     });
   });
 
-  describe("CapabilitiesSection", () => {
+  describe("CapabilitiesSection (#capabilities)", () => {
     it("renders section#capabilities with 3 equal columns matching CAPABILITY_GROUPS", () => {
       const { container } = render(<CapabilitiesSection />);
 
       const section = container.querySelector("section#capabilities");
       expect(section).toBeInTheDocument();
 
-      expect(screen.getByText("ENGINEERING CAPABILITIES")).toBeInTheDocument();
+      expect(
+        screen.getByText("04 · ENGINEERING CAPABILITIES")
+      ).toBeInTheDocument();
 
       const grid = container.querySelector("[data-testid='capabilities-grid']");
       expect(grid).toBeInTheDocument();
@@ -173,27 +146,51 @@ describe("Task 5: Tabbed Work Experience, Capabilities Matrix & About Editorial 
       });
     });
 
-    it("never uses Tailwind v3 invalid /opacity modifiers on CSS variable backgrounds", () => {
+    it("never uses invalid Tailwind v3 /opacity modifiers on CSS variables", () => {
       const { container } = render(<CapabilitiesSection />);
-      expect(container.innerHTML).not.toMatch(/bg-\[var\([^\]]+\)\]\//);
+      expect(container.innerHTML).not.toMatch(/(?:bg|border)-\[var\([^\]]+\)\]\//);
     });
   });
 
-  describe("AboutEditorialSection", () => {
-    it("renders section#about with bio narrative and dual resume CTAs", () => {
-      const { container } = render(<AboutEditorialSection />);
+  describe("EducationSection (#education)", () => {
+    it("renders section#education on sand surface with Universitas Brawijaya degree card, 3 achievement rows, and dual resume CTAs", () => {
+      const { container } = render(<EducationSection />);
 
-      const section = container.querySelector("section#about");
+      const section = container.querySelector("section#education");
       expect(section).toBeInTheDocument();
       expect(section?.className).toContain("bg-[var(--surface-sand)]");
 
-      expect(screen.getAllByText(/Fa'iq Arya Dewangga/i).length).toBeGreaterThan(
-        0
+      expect(
+        screen.getByText("05 · EDUCATION & RECOGNITION")
+      ).toBeInTheDocument();
+      expect(
+        screen.getByRole("heading", {
+          name: /Academic foundation, community & awards\./i,
+        })
+      ).toBeInTheDocument();
+
+      const degreeCard = screen.getByTestId("education-degree-card");
+      expect(degreeCard.className).toContain("bg-[var(--surface-primary)]");
+      expect(
+        within(degreeCard).getByText("Universitas Brawijaya")
+      ).toBeInTheDocument();
+      expect(
+        within(degreeCard).getByText(
+          "B.Sc. Computer Science / Informatics Engineering"
+        )
+      ).toBeInTheDocument();
+
+      const achievementRows = screen.getAllByTestId(
+        "education-achievement-row"
       );
-      expect(screen.getByText(/QLola Mobile/i)).toBeInTheDocument();
-      expect(screen.getByText(/Fata Organa Solusi/i)).toBeInTheDocument();
-      expect(screen.getByText(/MuslimPath/i)).toBeInTheDocument();
-      expect(screen.getAllByText(/Brawijaya/i).length).toBeGreaterThan(0);
+      expect(achievementRows).toHaveLength(3);
+      expect(achievementRows[0]).toHaveTextContent(
+        "Google HackFest 2023 — 3rd Place Winner"
+      );
+      expect(achievementRows[1]).toHaveTextContent(
+        "GSC Preparation Camp — 2nd Best Team"
+      );
+      expect(achievementRows[2]).toHaveTextContent("Technical Leadership");
 
       const pdfLink = screen.getByRole("link", {
         name: /Download Resume PDF/i,
@@ -210,11 +207,8 @@ describe("Task 5: Tabbed Work Experience, Capabilities Matrix & About Editorial 
       expect(driveLink).toHaveAttribute("rel", "noopener noreferrer");
     });
 
-    it("renders captioned photo grid from HERO_DATA.aboutPhotos with real captions and Universitas Brawijaya consistency", () => {
-      const { container } = render(<AboutEditorialSection />);
-
-      expect(container.textContent).toContain("Universitas Brawijaya");
-      expect(container.textContent).not.toContain("University of Brawijaya");
+    it("renders the 3 captioned editorial photos (hackfest.jpg, about1.jpeg, gscprep2.jpg) with #151524 badges", () => {
+      const { container } = render(<EducationSection />);
 
       const figures = container.querySelectorAll("figure");
       expect(figures).toHaveLength(3);
@@ -223,35 +217,25 @@ describe("Task 5: Tabbed Work Experience, Capabilities Matrix & About Editorial 
         fig.querySelector("img")?.getAttribute("src")
       );
       expect(imgSrcs).toEqual([
+        "/assets/images/hackfest.jpg",
         "/assets/images/about1.jpeg",
-        "/assets/images/about2.jpg",
         "/assets/images/gscprep2.jpg",
       ]);
 
-      // Every photo must have a non-empty visible figcaption matching real images
-      figures.forEach((fig) => {
-        const caption = fig.querySelector("figcaption");
-        expect(caption).toBeInTheDocument();
-        expect(caption?.textContent?.trim().length).toBeGreaterThan(10);
-      });
-
       expect(figures[0].querySelector("figcaption")?.textContent).toMatch(
-        /GDSC UB Workshop Speaker/i
+        /01.*Google HackFest 2023/i
       );
       expect(figures[1].querySelector("figcaption")?.textContent).toMatch(
-        /Google HackFest 2023/i
+        /02.*GDSC UB Workshop Speaker/i
       );
       expect(figures[2].querySelector("figcaption")?.textContent).toMatch(
-        /GSC Preparation Camp/i
-      );
-      expect(figures[2].querySelector("figcaption")?.textContent).toMatch(
-        /Universitas Brawijaya/i
+        /03.*GSC Preparation Camp/i
       );
     });
 
-    it("never uses Tailwind v3 invalid /opacity modifiers on CSS variable backgrounds", () => {
-      const { container } = render(<AboutEditorialSection />);
-      expect(container.innerHTML).not.toMatch(/bg-\[var\([^\]]+\)\]\//);
+    it("never uses invalid Tailwind v3 /opacity modifiers on CSS variables", () => {
+      const { container } = render(<EducationSection />);
+      expect(container.innerHTML).not.toMatch(/(?:bg|border)-\[var\([^\]]+\)\]\//);
     });
   });
 });

@@ -12,7 +12,7 @@ export function CapabilitiesSection() {
       <div className="border-b border-[var(--border-hairline)]">
         <RevealBand className="mx-auto max-w-7xl px-6 sm:px-10 py-14 sm:py-16">
           <p className="font-mono text-xs uppercase tracking-widest text-[var(--ink-muted)]">
-            ENGINEERING CAPABILITIES
+            04 · ENGINEERING CAPABILITIES
           </p>
           <h2 className="mt-3 font-display font-medium tracking-[-0.01em] text-[28px] md:text-[44px] leading-[1.1] text-[var(--ink-primary)] max-w-3xl">
             Full-lifecycle mobile engineering from architecture to release.

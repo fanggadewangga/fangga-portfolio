@@ -4,9 +4,14 @@ import { describe, expect, it } from "vitest";
 import {
   ARCHIVE_ITEMS,
   CAPABILITY_GROUPS,
+  EDUCATION_DATA,
   EXPERIENCES,
+  FORMAL_EXPERIENCES,
+  FREELANCE_PROJECTS,
   GO_DEEPER_ITEMS,
   HERO_DATA,
+  OPEN_SOURCE_LIBRARIES,
+  PERSONAL_INDIE_APP,
   RESUME_DRIVE_URL,
   RESUME_URL,
   SHIPPED_APPS,
@@ -240,6 +245,86 @@ describe("portfolio domain data", () => {
       expect(kapas).toBeDefined();
       expect(kapas?.githubUrl).toBeUndefined();
       expect(kapas?.repoStatus).toBe("private");
+    });
+  });
+
+  describe("Priority-Separated Domain Exports", () => {
+    it("separates FORMAL_EXPERIENCES with BRI (current + QLola Mobile) first and PT Otak Kanan second", () => {
+      expect(FORMAL_EXPERIENCES.map((e) => e.id)).toEqual([
+        "bri",
+        "pt-otak-kanan",
+      ]);
+      expect(FORMAL_EXPERIENCES[0].isCurrent).toBe(true);
+      expect(FORMAL_EXPERIENCES[0].shippedApp?.id).toBe("qlola");
+      expect(FORMAL_EXPERIENCES[0].roleContributions).toHaveLength(3);
+      expect(FORMAL_EXPERIENCES[1].url).toBe("https://otakkanan.co.id/");
+      expect(FORMAL_EXPERIENCES[1].roleContributions).toHaveLength(3);
+    });
+
+    it("separates FREELANCE_PROJECTS newest-first across JP CAC apps, Stealth, and Dopalearn", () => {
+      expect(FREELANCE_PROJECTS.map((p) => p.id)).toEqual([
+        "kachimen",
+        "kokorosensor",
+        "opelab",
+        "stealth",
+        "dopalearn",
+      ]);
+
+      for (let i = 1; i < FREELANCE_PROJECTS.length; i++) {
+        expect(
+          FREELANCE_PROJECTS[i - 1].startDate >= FREELANCE_PROJECTS[i].startDate
+        ).toBe(true);
+      }
+
+      // First 3 have real Play Store listings; Stealth & Dopalearn have explicit client URLs
+      expect(FREELANCE_PROJECTS[0].shippedApp?.storeListing.packageId).toBe(
+        "jp.co.cac.kachimen"
+      );
+      expect(FREELANCE_PROJECTS[1].shippedApp?.storeListing.packageId).toBe(
+        "jp.rstaffing.kokorosensor"
+      );
+      expect(FREELANCE_PROJECTS[2].shippedApp?.storeListing.packageId).toBe(
+        "jp.co.cac.ope_shokken_lab"
+      );
+      expect(FREELANCE_PROJECTS[3].url).toBe(
+        "https://www.linkedin.com/company/stealth-startup-community/"
+      );
+      expect(FREELANCE_PROJECTS[4].url).toBe("https://www.dopalearn.com/");
+
+      for (const item of FREELANCE_PROJECTS) {
+        expect(item.roleContributions).toHaveLength(3);
+      }
+    });
+
+    it("exposes PERSONAL_INDIE_APP (MuslimPath), OPEN_SOURCE_LIBRARIES (Volta, Kameleoon), and EDUCATION_DATA with on-disk photos", () => {
+      expect(PERSONAL_INDIE_APP.id).toBe("muslimpath");
+      expect(PERSONAL_INDIE_APP.storeListing.packageId).toBe(
+        "com.muslimpath.team"
+      );
+      expect(PERSONAL_INDIE_APP.roleContributions).toHaveLength(3);
+
+      expect(OPEN_SOURCE_LIBRARIES.map((lib) => lib.id)).toEqual([
+        "volta",
+        "kameleoon",
+      ]);
+      for (const lib of OPEN_SOURCE_LIBRARIES) {
+        for (const line of lib.codeSnippet!.code.split("\n")) {
+          expect(line.length).toBeLessThanOrEqual(38);
+        }
+      }
+
+      expect(EDUCATION_DATA.institution).toBe("Universitas Brawijaya");
+      expect(EDUCATION_DATA.achievements).toHaveLength(3);
+      expect(EDUCATION_DATA.photos.map((p) => p.src)).toEqual([
+        "/assets/images/hackfest.jpg",
+        "/assets/images/about1.jpeg",
+        "/assets/images/gscprep2.jpg",
+      ]);
+
+      const publicDir = path.resolve(process.cwd(), "public");
+      for (const photo of EDUCATION_DATA.photos) {
+        expect(fs.existsSync(path.join(publicDir, photo.src))).toBe(true);
+      }
     });
   });
 });

@@ -33,12 +33,13 @@ describe("Task 3: Mistral Architectural Primitives, Navbar, Hero, Trust Marquee 
 
   describe("SiteNavbar", () => {
     const EXPECTED_LINKS = [
-      { label: "Work", href: "#work" },
-      { label: "Experience", href: "#experience" },
-      { label: "About", href: "#about" },
+      { label: "Work", href: "#formal-work" },
+      { label: "Freelance", href: "#freelance" },
+      { label: "Personal", href: "#personal-works" },
+      { label: "Education", href: "#education" },
     ];
 
-    it("renders minimal 48px hairline navbar with brand, 3 core links, and Get in touch CTA", () => {
+    it("renders minimal 48px hairline navbar with brand, 4 core links, and Get in touch CTA", () => {
       const { container } = render(<SiteNavbar />);
 
       const header = container.querySelector("header");
