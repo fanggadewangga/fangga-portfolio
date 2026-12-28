@@ -40,9 +40,7 @@ describe("Priority Sections 03, 04 & 05: PersonalWorksSection, CapabilitiesSecti
       expect(
         within(indieShowcase).getByAltText("MuslimPath app icon")
       ).toHaveAttribute("src", PERSONAL_INDIE_APP.storeListing.iconPath);
-      expect(
-        within(indieShowcase).getByText("INDIE OWNERSHIP").className
-      ).toContain("text-[var(--ink-accent)]");
+      expect(within(indieShowcase).getByText("INDIE")).toBeInTheDocument();
 
       const storeLink = within(indieShowcase).getByRole("link", {
         name: /Google Play/i,

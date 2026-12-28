@@ -178,71 +178,40 @@ export function FreelanceSection() {
           >
             {activeProject.shippedApp ? (
               <>
-                {/* Play Store Project Identity Header + Client Chip */}
-                <div className="space-y-4">
-                  <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
-                    <div className="flex items-center gap-4 min-w-0">
-                      <img
-                        src={activeProject.shippedApp.storeListing.iconPath}
-                        alt={`${activeProject.name} app icon`}
-                        width={56}
-                        height={56}
-                        className="w-14 h-14 shrink-0 rounded-[12px] border border-[var(--border-hairline)] bg-[var(--surface-logo-plate)] object-cover"
+                {/* Clean Play Store Project Header (minimal text, zero boxed metadata bar) */}
+                <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
+                  <div className="flex items-center gap-3.5 min-w-0">
+                    <img
+                      src={activeProject.shippedApp.storeListing.iconPath}
+                      alt={`${activeProject.name} app icon`}
+                      width={56}
+                      height={56}
+                      className="w-14 h-14 shrink-0 rounded-[14px] border border-[var(--border-hairline)] bg-[var(--surface-logo-plate)] object-cover"
+                    />
+                    <div className="min-w-0">
+                      <h3 className="font-display font-medium tracking-[-0.01em] text-xl sm:text-2xl text-[var(--ink-primary)] truncate">
+                        {activeProject.name}
+                      </h3>
+                      <p className="mt-0.5 text-xs sm:text-sm text-[var(--ink-secondary)] truncate">
+                        {activeProject.clientLabel} &middot; {activeProject.periodLabel}
+                      </p>
+                    </div>
+                  </div>
+
+                  {activeProject.url && activeProject.ctaLabel && (
+                    <a
+                      href={activeProject.url}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="group shrink-0 self-start sm:self-center inline-flex items-center gap-1.5 px-4 py-2.5 rounded-[6px] bg-[var(--cta-bg)] text-[var(--cta-ink)] text-xs sm:text-sm font-medium hover:opacity-90 transition-opacity focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:ring-offset-[var(--surface-primary)] focus-visible:ring-[var(--accent-orange)]"
+                    >
+                      <span>{activeProject.ctaLabel}</span>
+                      <ArrowUpRight
+                        className="w-4 h-4 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5 motion-reduce:transition-none motion-reduce:transform-none"
+                        aria-hidden="true"
                       />
-                      <div className="min-w-0">
-                        <div className="flex items-center gap-2 font-mono text-[11px] uppercase tracking-widest text-[var(--ink-muted)]">
-                          <span>{activeProject.index}</span>
-                          <span aria-hidden="true">·</span>
-                          <span>{activeProject.marketTag}</span>
-                        </div>
-                        <h3 className="mt-0.5 font-display font-medium tracking-[-0.01em] text-xl sm:text-2xl text-[var(--ink-primary)] truncate">
-                          {activeProject.name}
-                        </h3>
-                        <p className="text-xs sm:text-sm text-[var(--ink-secondary)] truncate">
-                          {activeProject.shippedApp.subtitle}
-                        </p>
-                      </div>
-                    </div>
-
-                    {activeProject.url && activeProject.ctaLabel && (
-                      <a
-                        href={activeProject.url}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className="group shrink-0 self-start sm:self-center inline-flex items-center gap-1.5 px-4 py-2.5 rounded-[6px] bg-[var(--cta-bg)] text-[var(--cta-ink)] text-xs sm:text-sm font-medium hover:opacity-90 transition-opacity focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:ring-offset-[var(--surface-primary)] focus-visible:ring-[var(--accent-orange)]"
-                      >
-                        <span>{activeProject.ctaLabel}</span>
-                        <ArrowUpRight
-                          className="w-4 h-4 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5 motion-reduce:transition-none motion-reduce:transform-none"
-                          aria-hidden="true"
-                        />
-                      </a>
-                    )}
-                  </div>
-
-                  {/* Client Partner Chip with Invariant Light Logo Plate */}
-                  <div className="flex flex-wrap items-center justify-between gap-3 px-3.5 py-2.5 border border-[var(--border-hairline)] bg-[var(--surface-secondary)]">
-                    <div className="flex items-center gap-2.5 min-w-0">
-                      {activeProject.clientLogo && (
-                        <div
-                          data-testid="logo-plate"
-                          className="w-7 h-7 p-1 rounded-[4px] bg-[var(--surface-logo-plate)] border border-[var(--border-hairline)] flex items-center justify-center shrink-0"
-                        >
-                          <img
-                            src={activeProject.clientLogo}
-                            alt={`${activeProject.clientLabel} logo`}
-                            className="w-full h-full object-contain"
-                          />
-                        </div>
-                      )}
-                      <span className="font-mono text-xs text-[var(--ink-primary)] truncate">
-                        {activeProject.clientLabel}
-                      </span>
-                    </div>
-                    <span className="font-mono text-[11px] text-[var(--ink-secondary)] shrink-0">
-                      {activeProject.periodLabel}
-                    </span>
-                  </div>
+                    </a>
+                  )}
                 </div>
 
                 {/* Real Google Play Store Screenshots Gallery */}
@@ -310,44 +279,19 @@ export function FreelanceSection() {
 
                 <div
                   data-testid="project-preview-frame"
-                  className="relative overflow-hidden rounded-none border border-[var(--border-hairline)] bg-[var(--surface-showcase)]"
+                  className="relative overflow-hidden rounded-[12px] border border-[var(--border-hairline)] bg-[var(--surface-showcase)]"
                 >
                   <SunsetStrip />
-                  <div
-                    className="p-4 sm:p-6 bg-[var(--surface-showcase)]"
-                    style={{
-                      backgroundImage:
-                        "linear-gradient(to right, var(--border-hairline) 1px, transparent 1px), linear-gradient(to bottom, var(--border-hairline) 1px, transparent 1px)",
-                      backgroundSize: "24px 24px",
-                    }}
-                  >
-                    <div className="border border-[var(--border-secondary)] bg-[var(--surface-logo-plate)] p-2 sm:p-3">
+                  <div className="p-5 sm:p-7 bg-[var(--surface-showcase)]">
+                    <div className="rounded-[16px] overflow-hidden border border-[var(--border-secondary)] bg-[var(--surface-logo-plate)] p-3">
                       <img
                         src={activeProject.visualPreview.imagePath}
                         alt={activeProject.visualPreview.alt}
                         loading="lazy"
                         decoding="async"
-                        className="w-full h-auto max-h-[340px] object-contain mx-auto"
+                        className="w-full h-auto max-h-[340px] object-contain mx-auto rounded-[10px]"
                       />
                     </div>
-                  </div>
-                  <SunsetStrip reversed />
-                  <div
-                    data-testid="project-preview-metadata"
-                    className="border-t border-[var(--border-hairline)] bg-[var(--surface-primary)] px-4 py-2.5 flex flex-wrap items-center justify-between gap-x-4 gap-y-1 font-mono text-[11px]"
-                  >
-                    <div className="flex items-center gap-2 min-w-0">
-                      <span
-                        aria-hidden="true"
-                        className="w-2 h-2 shrink-0 bg-[var(--accent-orange)]"
-                      />
-                      <span className="text-[var(--ink-primary)] truncate">
-                        {activeProject.visualPreview.metadataLeft}
-                      </span>
-                    </div>
-                    <span className="text-[var(--ink-muted)] truncate">
-                      {activeProject.visualPreview.metadataRight}
-                    </span>
                   </div>
                 </div>
               </>
@@ -512,24 +456,10 @@ export function FreelanceSection() {
 
             {/* Concise Role Summary + Compact Stack + 3 Graphic Contribution Cards */}
             <div className="space-y-4">
-              <div className="flex flex-col sm:flex-row sm:items-end sm:justify-between gap-3">
-                <div className="space-y-1">
-                  <div className="flex flex-wrap items-center gap-2 font-mono text-[11px] uppercase tracking-widest">
-                    <span className="text-[var(--ink-accent)]">MY ROLE</span>
-                    <span
-                      aria-hidden="true"
-                      className="text-[var(--border-secondary)]"
-                    >
-                      /
-                    </span>
-                    <span className="text-[var(--ink-primary)]">
-                      {activeProject.role}
-                    </span>
-                  </div>
-                  <p className="text-sm sm:text-[15px] leading-[1.55] font-normal text-[var(--ink-secondary)]">
-                    {activeProject.roleSummary}
-                  </p>
-                </div>
+              <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
+                <p className="text-sm sm:text-[15px] leading-[1.55] font-normal text-[var(--ink-secondary)]">
+                  {activeProject.roleSummary}
+                </p>
 
                 <div className="flex flex-wrap gap-1.5 shrink-0">
                   {activeProject.stack.slice(0, 4).map((tech) => (

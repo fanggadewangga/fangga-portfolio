@@ -233,17 +233,12 @@ export function FormalWorkSection() {
                     <img
                       src={activeExp.shippedApp.storeListing.iconPath}
                       alt={`${activeExp.shippedApp.name} app icon`}
-                      width={56}
-                      height={56}
-                      className="w-14 h-14 shrink-0 rounded-[12px] border border-[var(--border-hairline)] bg-[var(--surface-logo-plate)] object-cover"
+                      width={52}
+                      height={52}
+                      className="w-13 h-13 sm:w-14 sm:h-14 shrink-0 rounded-[14px] border border-[var(--border-hairline)] bg-[var(--surface-logo-plate)] object-cover"
                     />
                     <div className="min-w-0">
-                      <div className="flex items-center gap-2 font-mono text-[11px] uppercase tracking-widest text-[var(--ink-muted)]">
-                        <span>SHIPPED PRODUCT</span>
-                        <span aria-hidden="true">·</span>
-                        <span>{activeExp.shippedApp.marketTag}</span>
-                      </div>
-                      <h4 className="mt-0.5 font-display font-medium text-lg sm:text-xl text-[var(--ink-primary)] truncate">
+                      <h4 className="font-display font-medium text-lg sm:text-xl text-[var(--ink-primary)] truncate">
                         {activeExp.shippedApp.name}
                       </h4>
                       <p className="text-xs sm:text-sm text-[var(--ink-secondary)] truncate">
@@ -272,26 +267,10 @@ export function FormalWorkSection() {
 
             {/* Concise Role Summary + Compact Stack + 3 Graphic Contribution Cards */}
             <div className="space-y-4">
-              <div className="flex flex-col sm:flex-row sm:items-end sm:justify-between gap-3">
-                <div className="space-y-1">
-                  <div className="flex flex-wrap items-center gap-2 font-mono text-[11px] uppercase tracking-widest">
-                    <span className="text-[var(--ink-accent)]">
-                      MY CONTRIBUTION
-                    </span>
-                    <span
-                      aria-hidden="true"
-                      className="text-[var(--border-secondary)]"
-                    >
-                      /
-                    </span>
-                    <span className="text-[var(--ink-primary)]">
-                      {activeExp.role}
-                    </span>
-                  </div>
-                  <p className="text-sm sm:text-[15px] leading-[1.55] font-normal text-[var(--ink-secondary)]">
-                    {activeExp.roleSummary}
-                  </p>
-                </div>
+              <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
+                <p className="text-sm sm:text-[15px] leading-[1.55] font-normal text-[var(--ink-secondary)]">
+                  {activeExp.roleSummary}
+                </p>
 
                 <div className="flex flex-wrap gap-1.5 shrink-0">
                   {activeExp.stack.map((tech) => (

@@ -34,27 +34,24 @@ export function PersonalWorksSection() {
         >
           {/* Identity Bar */}
           <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
-            <div className="flex items-center gap-4 min-w-0">
+            <div className="flex items-center gap-3.5 min-w-0">
               <img
                 src={indieApp.storeListing.iconPath}
                 alt={`${indieApp.name} app icon`}
                 width={56}
                 height={56}
-                className="w-14 h-14 shrink-0 rounded-[12px] border border-[var(--border-hairline)] bg-[var(--surface-logo-plate)] object-cover"
+                className="w-14 h-14 shrink-0 rounded-[14px] border border-[var(--border-hairline)] bg-[var(--surface-logo-plate)] object-cover"
               />
               <div className="min-w-0">
-                <div className="flex flex-wrap items-center gap-2 font-mono text-[11px] uppercase tracking-widest text-[var(--ink-muted)]">
-                  <span className="px-1.5 py-0.5 rounded-[3px] bg-[var(--accent-yellow)] text-[var(--ink-on-accent)] font-bold">
-                    INDIE APP
+                <div className="flex items-center gap-2">
+                  <h3 className="font-display font-medium tracking-[-0.01em] text-xl sm:text-2xl text-[var(--ink-primary)] truncate">
+                    {indieApp.name}
+                  </h3>
+                  <span className="px-1.5 py-0.5 rounded-[4px] bg-[var(--accent-yellow)] text-[var(--ink-on-accent)] font-mono text-[11px] uppercase tracking-wider font-medium shrink-0">
+                    INDIE
                   </span>
-                  <span>{indieApp.role}</span>
-                  <span aria-hidden="true">·</span>
-                  <span>{indieApp.marketTag}</span>
                 </div>
-                <h3 className="mt-1 font-display font-medium tracking-[-0.01em] text-xl sm:text-2xl text-[var(--ink-primary)] truncate">
-                  {indieApp.name}
-                </h3>
-                <p className="text-xs sm:text-sm text-[var(--ink-secondary)] truncate">
+                <p className="mt-0.5 text-xs sm:text-sm text-[var(--ink-secondary)] truncate">
                   {indieApp.subtitle}
                 </p>
               </div>
@@ -79,26 +76,10 @@ export function PersonalWorksSection() {
 
           {/* Concise Role Summary + Stack + 3 Graphic Contribution Cards */}
           <div className="space-y-4">
-            <div className="flex flex-col sm:flex-row sm:items-end sm:justify-between gap-3">
-              <div className="space-y-1">
-                <div className="flex flex-wrap items-center gap-2 font-mono text-[11px] uppercase tracking-widest">
-                  <span className="text-[var(--ink-accent)]">
-                    INDIE OWNERSHIP
-                  </span>
-                  <span
-                    aria-hidden="true"
-                    className="text-[var(--border-secondary)]"
-                  >
-                    /
-                  </span>
-                  <span className="text-[var(--ink-primary)]">
-                    {indieApp.role}
-                  </span>
-                </div>
-                <p className="text-sm sm:text-[15px] leading-[1.55] font-normal text-[var(--ink-secondary)]">
-                  {indieApp.roleSummary}
-                </p>
-              </div>
+            <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
+              <p className="text-sm sm:text-[15px] leading-[1.55] font-normal text-[var(--ink-secondary)]">
+                {indieApp.roleSummary}
+              </p>
 
               <div className="flex flex-wrap gap-1.5 shrink-0">
                 {indieApp.stack.map((tech) => (

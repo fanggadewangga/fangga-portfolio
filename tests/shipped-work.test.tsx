@@ -72,11 +72,6 @@ describe("Priority Sections 01 & 02: FormalWorkSection, FreelanceSection & AppVi
         within(panel).getByTestId("store-gallery-frame")
       ).toBeInTheDocument();
 
-      // Accessible --ink-accent small label
-      expect(
-        within(panel).getByText("MY CONTRIBUTION").className
-      ).toContain("text-[var(--ink-accent)]");
-
       // Stacked vertical contribution cards (zero truncation at 1024px)
       const cards = within(panel).getAllByTestId("role-contribution-card");
       expect(cards).toHaveLength(3);
@@ -183,9 +178,6 @@ describe("Priority Sections 01 & 02: FormalWorkSection, FreelanceSection & AppVi
 
         const panel = screen.getByRole("tabpanel");
         expect(panel.className).toContain("bg-[var(--surface-primary)]");
-        expect(within(panel).getByText("MY ROLE").className).toContain(
-          "text-[var(--ink-accent)]"
-        );
 
         if (project.url && project.ctaLabel) {
           const cta = within(panel).getByRole("link", {
@@ -219,8 +211,8 @@ describe("Priority Sections 01 & 02: FormalWorkSection, FreelanceSection & AppVi
             project.visualPreview.imagePath
           );
           expect(
-            within(panel).getByTestId("project-preview-metadata")
-          ).toHaveTextContent(project.visualPreview.metadataLeft);
+            within(panel).queryByTestId("project-preview-metadata")
+          ).not.toBeInTheDocument();
         } else if (project.ongoingSpec) {
           expect(
             within(panel).getByTestId("detail-ongoing-badge")
@@ -267,13 +259,19 @@ describe("Priority Sections 01 & 02: FormalWorkSection, FreelanceSection & AppVi
   });
 
   describe("AppVisualFrame", () => {
-    it("renders real Play Store screenshots and metadata strip inside sharp 0px Mistral frame for all 5 apps", () => {
+    it("renders clean rounded Play Store screenshot mockups without packageId clutter for all 5 apps", () => {
       for (const app of SHIPPED_APPS) {
         render(<AppVisualFrame app={app} />);
         const frame = screen.getByTestId("store-gallery-frame");
         expect(frame).toBeInTheDocument();
-        expect(frame.className).toContain("rounded-none");
+        expect(frame.className).toContain("rounded-[12px]");
         expect(frame.className).toContain("bg-[var(--surface-showcase)]");
+
+        const mockups = within(frame).getAllByTestId("store-phone-mockup");
+        expect(mockups).toHaveLength(app.storeListing.screenshots.length);
+        mockups.forEach((m) => {
+          expect(m.className).toContain("rounded-[22px]");
+        });
 
         const imgs = frame.querySelectorAll("img");
         expect(imgs).toHaveLength(app.storeListing.screenshots.length);
@@ -281,13 +279,13 @@ describe("Priority Sections 01 & 02: FormalWorkSection, FreelanceSection & AppVi
           expect(imgs[i]).toHaveAttribute("src", src);
         });
 
-        const strip = within(frame).getByTestId("store-metadata-strip");
+        // Raw packageId & noisy store metadata strip must not clutter the mockup
         expect(
-          within(strip).getByText(app.storeListing.packageId)
-        ).toBeInTheDocument();
-        expect(
-          within(strip).getByText(app.storeListing.publisher)
-        ).toBeInTheDocument();
+          within(frame).queryByTestId("store-metadata-strip")
+        ).not.toBeInTheDocument();
+        expect(frame.textContent ?? "").not.toContain(
+          app.storeListing.packageId
+        );
         cleanup();
       }
     });
