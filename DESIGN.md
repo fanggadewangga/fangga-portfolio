@@ -1,6 +1,6 @@
 # DESIGN.md — Editorial Technical Design Contract
 
-This document is the binding design contract for Dewangga Putra's portfolio redesign, built around the latest Mistral AI architectural design language adapted to Dewangga's original personal identity.
+This document is the binding design contract for Fa'iq Arya Dewangga's (Fangga) portfolio redesign, built around the latest Mistral AI architectural design language adapted to Fa'iq's original personal identity.
 
 ---
 
@@ -93,7 +93,7 @@ All typefaces are 100% free, self-hosted via `next/font/google` with zero extern
 
 1. **Original Brand Mark (`pixel-F`):**
    - Dewangga's personal monogram is an original geometric **pixel-`F`** SVG constructed on a crisp pixel grid using the 6-step warm accent palette (`#ffaf01` → `#c4001d`) or monochrome ink.
-   - **Strictly Forbidden:** Never copy, trace, or adapt Mistral AI's `M` logo or Mistral's pixel cat mascot. All geometric marks, drafting-arc SVGs, and pixel illustrations must be original to Dewangga Putra.
+   - **Strictly Forbidden:** Never copy, trace, or adapt Mistral AI's `M` logo or Mistral's pixel cat mascot. All geometric marks, drafting-arc SVGs, and pixel illustrations must be original to Fa'iq Arya Dewangga (Fangga).
 2. **Fonts:** `next/font/google` (`Instrument Sans`, `Inter`, `DM Mono`) — SIL Open Font License (100% free).
 3. **Icons:** `lucide-react` (MIT License) for all UI iconography.
 4. **Media & Photography:** Only real, verified repository assets stored under `public/assets/` (project screenshots, personal photos, verified icons). No unverified remote URLs or paid stock assets.
@@ -106,5 +106,5 @@ Every major milestone is reviewed against four independent audit lenses:
 
 1. **Visual Design & Mistral Fidelity:** Warm `#fbfbf8` light canvas, `#101013` steel dark canvas, `#151524` inverted band, `1px` hairlines, `0px` structural geometry, disciplined `#fa500f` accent usage, and zero legacy purple/indigo gradients.
 2. **Engineering & Accessibility:** Strict TypeScript (`tsc --noEmit`), zero hydration mismatches, keyboard-accessible controls with visible focus states, WCAG AA contrast in both light and dark modes, and `prefers-reduced-motion` support.
-3. **Content & Originality:** Authentic Dewangga Putra copy, verified project/experience data, original pixel-`F` and drafting-arc artwork, and zero copied Mistral brand marks.
+3. **Content & Originality:** Authentic Fa'iq Arya Dewangga copy, verified project/experience data, original pixel-`F` and drafting-arc artwork, and zero copied Mistral brand marks.
 4. **Verification & Performance:** Passing Vitest unit/component suites, clean `next build`, optimized `next/font` and `next/image` usage, and no horizontal overflow (`overflow-x-clip`).
