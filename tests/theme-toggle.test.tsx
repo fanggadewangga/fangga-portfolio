@@ -1,12 +1,12 @@
 import React from "react";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
-import { cleanup, fireEvent, render, screen } from "@testing-library/react";
+import { act, cleanup, fireEvent, render, screen } from "@testing-library/react";
 import {
   THEME_STORAGE_KEY,
   ThemeProvider,
   getThemeInitScript,
 } from "@/components/theme/ThemeProvider";
-import ThemeToggle from "@/components/theme/ThemeToggle";
+import ThemeToggle, { ThemeToggle as NamedThemeToggle } from "@/components/theme/ThemeToggle";
 
 function mockMatchMedia(prefersDark: boolean) {
   const listeners = new Set<(event: MediaQueryListEvent) => void>();
@@ -113,5 +113,49 @@ describe("ThemeProvider & ThemeToggle", () => {
     expect(script).toContain("fangga-theme");
     expect(script).toContain("prefers-color-scheme: dark");
     expect(script).toContain("classList");
+  });
+
+  it("does not strip pre-hydrated dark class on mount when localStorage is dark on a light OS", () => {
+    mockMatchMedia(false);
+    localStorage.setItem(THEME_STORAGE_KEY, "dark");
+    document.documentElement.classList.add("dark");
+
+    const toggleSpy = vi.spyOn(document.documentElement.classList, "toggle");
+    const removeSpy = vi.spyOn(document.documentElement.classList, "remove");
+
+    render(
+      <ThemeProvider>
+        <NamedThemeToggle />
+      </ThemeProvider>
+    );
+
+    expect(document.documentElement.classList.contains("dark")).toBe(true);
+    expect(removeSpy).not.toHaveBeenCalledWith("dark");
+    expect(toggleSpy).not.toHaveBeenCalledWith("dark", false);
+
+    toggleSpy.mockRestore();
+    removeSpy.mockRestore();
+  });
+
+  it("updates document dark class on live OS color-scheme change in system mode", () => {
+    const media = mockMatchMedia(false);
+
+    render(
+      <ThemeProvider>
+        <ThemeToggle />
+      </ThemeProvider>
+    );
+
+    expect(document.documentElement.classList.contains("dark")).toBe(false);
+
+    act(() => {
+      media.setMatches(true);
+    });
+    expect(document.documentElement.classList.contains("dark")).toBe(true);
+
+    act(() => {
+      media.setMatches(false);
+    });
+    expect(document.documentElement.classList.contains("dark")).toBe(false);
   });
 });

@@ -49,6 +49,7 @@ function applyThemeToDocument(mode: ThemeMode): ResolvedTheme {
 export function ThemeProvider({ children }: { children: React.ReactNode }) {
   const [mode, setModeState] = useState<ThemeMode>("system");
   const [resolvedTheme, setResolvedTheme] = useState<ResolvedTheme>("light");
+  const [hydrated, setHydrated] = useState(false);
 
   useEffect(() => {
     let initialMode: ThemeMode = "system";
@@ -63,9 +64,14 @@ export function ThemeProvider({ children }: { children: React.ReactNode }) {
 
     setModeState(initialMode);
     setResolvedTheme(applyThemeToDocument(initialMode));
+    setHydrated(true);
   }, []);
 
   useEffect(() => {
+    if (!hydrated) {
+      return;
+    }
+
     setResolvedTheme(applyThemeToDocument(mode));
 
     if (
@@ -88,7 +94,7 @@ export function ThemeProvider({ children }: { children: React.ReactNode }) {
 
     mediaQuery.addListener(handleChange);
     return () => mediaQuery.removeListener(handleChange);
-  }, [mode]);
+  }, [hydrated, mode]);
 
   const setMode = useCallback((nextMode: ThemeMode) => {
     setModeState(nextMode);

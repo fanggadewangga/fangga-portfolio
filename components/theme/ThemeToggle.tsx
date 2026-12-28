@@ -21,7 +21,7 @@ export interface ThemeToggleProps {
   compact?: boolean;
 }
 
-export default function ThemeToggle({
+export function ThemeToggle({
   className = "",
   compact = false,
 }: ThemeToggleProps) {
@@ -57,3 +57,5 @@ export default function ThemeToggle({
     </div>
   );
 }
+
+export default ThemeToggle;
