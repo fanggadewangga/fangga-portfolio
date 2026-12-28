@@ -38,7 +38,7 @@ export function KineticStatementBand() {
     <section
       aria-label="Engineering philosophy"
       data-testid="kinetic-statement-band"
-      className="relative overflow-hidden bg-[var(--surface-cream)] border-b border-[var(--border-hairline)] py-14 sm:py-20"
+      className="relative overflow-hidden bg-[var(--surface-warm-tint)] border-b border-[var(--border-hairline)] py-14 sm:py-20"
     >
       {/* Crossing diagonal 1px hairline strings */}
       <svg
@@ -52,7 +52,8 @@ export function KineticStatementBand() {
           y1="32"
           x2="1440"
           y2="248"
-          stroke="var(--border-hairline)"
+          stroke="var(--border-secondary)"
+          strokeOpacity="0.65"
           strokeWidth="1"
           vectorEffect="non-scaling-stroke"
         />
@@ -61,7 +62,8 @@ export function KineticStatementBand() {
           y1="248"
           x2="1440"
           y2="32"
-          stroke="var(--border-hairline)"
+          stroke="var(--border-secondary)"
+          strokeOpacity="0.65"
           strokeWidth="1"
           vectorEffect="non-scaling-stroke"
         />
@@ -70,7 +72,8 @@ export function KineticStatementBand() {
           y1="0"
           x2="1240"
           y2="280"
-          stroke="var(--border-hairline)"
+          stroke="var(--border-secondary)"
+          strokeOpacity="0.65"
           strokeWidth="1"
           vectorEffect="non-scaling-stroke"
         />
@@ -79,7 +82,8 @@ export function KineticStatementBand() {
           y1="0"
           x2="200"
           y2="280"
-          stroke="var(--border-hairline)"
+          stroke="var(--border-secondary)"
+          strokeOpacity="0.65"
           strokeWidth="1"
           vectorEffect="non-scaling-stroke"
         />
@@ -127,7 +131,7 @@ export function KineticStatementBand() {
               key={tag.label}
               data-testid="kinetic-tag"
               style={{ animationDelay: tag.delay }}
-              className={`kinetic-tag-float lg:absolute ${tag.positionClass} inline-flex items-center gap-2 px-2.5 py-1 rounded-[4px] bg-[var(--surface-primary)] border border-[var(--border-hairline)] font-mono text-[11px] uppercase tracking-wider text-[var(--ink-secondary)]`}
+              className={`kinetic-tag-float lg:absolute ${tag.positionClass} inline-flex items-center gap-2 px-2.5 py-1 rounded-[4px] bg-[var(--surface-orange-tint)] border border-[var(--border-secondary)] font-mono text-[11px] uppercase tracking-wider text-[var(--ink-primary)]`}
             >
               <span
                 aria-hidden="true"

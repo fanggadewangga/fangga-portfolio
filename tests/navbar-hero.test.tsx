@@ -44,8 +44,8 @@ describe("Task 3: Mistral Architectural Primitives, Navbar, Hero, Trust Marquee 
       const header = container.querySelector("header");
       expect(header).toBeInTheDocument();
       expect(header?.className).toContain("h-12");
-      expect(header?.className).toContain("bg-[var(--surface-primary)]");
-      expect(header?.className).not.toContain("bg-[var(--surface-primary)]/95");
+      expect(header?.className).toContain("bg-[var(--surface-secondary)]");
+      expect(header?.className).not.toContain("bg-[var(--surface-secondary)]/95");
 
       // Brand wordmark with editorial tracking
       const brandWordmark = screen.getByText(/FANGGA/i);
@@ -158,7 +158,10 @@ describe("Task 3: Mistral Architectural Primitives, Navbar, Hero, Trust Marquee 
 
   describe("TrustLogoStrip", () => {
     it("renders Mistral-style animated marquee with accessible primary track and aria-hidden visual duplicate", () => {
-      render(<TrustLogoStrip />);
+      const { container } = render(<TrustLogoStrip />);
+
+      const section = container.querySelector("section");
+      expect(section?.className).toContain("bg-[var(--surface-sand)]");
 
       const primaryTrack = screen.getByTestId("trust-marquee-primary");
       const cloneTrack = screen.getByTestId("trust-marquee-clone");
@@ -187,6 +190,7 @@ describe("Task 3: Mistral Architectural Primitives, Navbar, Hero, Trust Marquee 
 
       const band = screen.getByTestId("kinetic-statement-band");
       expect(band).toBeInTheDocument();
+      expect(band.className).toContain("bg-[var(--surface-warm-tint)]");
       expect(
         screen.getByRole("heading", {
           level: 2,
@@ -205,6 +209,9 @@ describe("Task 3: Mistral Architectural Primitives, Navbar, Hero, Trust Marquee 
       ];
       const tagNodes = screen.getAllByTestId("kinetic-tag");
       expect(tagNodes).toHaveLength(4);
+      for (const tagNode of tagNodes) {
+        expect(tagNode.className).toContain("bg-[var(--surface-orange-tint)]");
+      }
       for (const label of expectedTags) {
         expect(screen.getByText(label)).toBeInTheDocument();
       }

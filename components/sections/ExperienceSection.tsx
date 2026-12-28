@@ -50,12 +50,12 @@ export function ExperienceSection() {
   return (
     <section
       id="experience"
-      className="bg-[var(--surface-primary)] border-b border-[var(--border-hairline)]"
+      className="bg-[var(--surface-sand)] border-b border-[var(--border-hairline)]"
     >
       {/* Editorial Header Band */}
       <div className="border-b border-[var(--border-hairline)]">
         <RevealBand className="mx-auto max-w-7xl px-6 sm:px-10 py-14 sm:py-16">
-          <p className="font-mono text-xs uppercase tracking-widest text-[var(--ink-muted)]">
+          <p className="font-mono text-xs uppercase tracking-widest text-[var(--ink-secondary)]">
             WORK EXPERIENCE
           </p>
           <h2 className="mt-3 font-display font-medium tracking-[-0.01em] text-[28px] md:text-[44px] leading-[1.1] text-[var(--ink-primary)] max-w-3xl">
@@ -71,7 +71,7 @@ export function ExperienceSection() {
         className="mx-auto max-w-7xl grid grid-cols-1 lg:grid-cols-12"
       >
         {/* Left Vertical Tab Rail (Full-height border rail with sticky inner tablist) */}
-        <aside className="lg:col-span-4 lg:border-r lg:border-[var(--border-hairline)] bg-[var(--surface-primary)]">
+        <aside className="lg:col-span-4 lg:border-r lg:border-[var(--border-hairline)] bg-[var(--surface-sand)]">
           <div
             role="tablist"
             aria-label="Work experience"
@@ -95,8 +95,8 @@ export function ExperienceSection() {
                   onKeyDown={(e) => handleTabKeyDown(e, index)}
                   className={`group relative shrink-0 lg:shrink w-64 sm:w-72 lg:w-full text-left px-5 py-4 lg:px-6 lg:py-5 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-[var(--accent-orange)] ${
                     isActive
-                      ? "bg-[var(--surface-secondary)] text-[var(--ink-primary)]"
-                      : "bg-[var(--surface-primary)] text-[var(--ink-secondary)] hover:bg-[var(--surface-secondary)] hover:text-[var(--ink-primary)]"
+                      ? "bg-[var(--surface-orange-tint)] text-[var(--ink-primary)]"
+                      : "bg-[var(--surface-sand)] text-[var(--ink-secondary)] hover:bg-[var(--surface-primary)] hover:text-[var(--ink-primary)]"
                   }`}
                 >
                   {/* Active warm orange indicator bar */}

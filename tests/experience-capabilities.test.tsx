@@ -28,6 +28,7 @@ describe("Task 5: Tabbed Work Experience, Capabilities Matrix & About Editorial 
 
       const section = container.querySelector("section#experience");
       expect(section).toBeInTheDocument();
+      expect(section?.className).toContain("bg-[var(--surface-sand)]");
 
       expect(screen.getByText("WORK EXPERIENCE")).toBeInTheDocument();
       expect(
@@ -55,9 +56,11 @@ describe("Task 5: Tabbed Work Experience, Capabilities Matrix & About Editorial 
         expect(tab.querySelector("a")).toBeNull();
       }
 
-      // Default active tab is BRI
+      // Default active tab is BRI with warm Mistral orange tint & elevated primary detail card
       expect(tabs[0]).toHaveAttribute("aria-selected", "true");
+      expect(tabs[0].className).toContain("bg-[var(--surface-orange-tint)]");
       const panel = screen.getByRole("tabpanel");
+      expect(panel.className).toContain("bg-[var(--surface-primary)]");
       expect(within(panel).getByText(EXPERIENCES[0].summary)).toBeInTheDocument();
     });
 
@@ -182,6 +185,7 @@ describe("Task 5: Tabbed Work Experience, Capabilities Matrix & About Editorial 
 
       const section = container.querySelector("section#about");
       expect(section).toBeInTheDocument();
+      expect(section?.className).toContain("bg-[var(--surface-sand)]");
 
       expect(screen.getAllByText(/Fa'iq Arya Dewangga/i).length).toBeGreaterThan(
         0

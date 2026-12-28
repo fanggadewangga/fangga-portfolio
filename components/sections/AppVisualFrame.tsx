@@ -19,17 +19,44 @@ function PixelCornerMosaic({
   return (
     <div
       aria-hidden="true"
-      className={`pointer-events-none select-none absolute ${posClass} grid grid-cols-3 grid-rows-3 w-9 h-9`}
+      className={`pointer-events-none select-none absolute ${posClass} grid grid-cols-4 grid-rows-4 w-12 h-12`}
     >
       <span className="bg-transparent" />
       <span style={{ backgroundColor: "#ffaf01" }} />
       <span style={{ backgroundColor: "#ff8204" }} />
+      <span style={{ backgroundColor: "#ff5229" }} />
       <span className="bg-transparent" />
       <span className="bg-transparent" />
-      <span style={{ backgroundColor: "#fa500f" }} />
+      <span style={{ backgroundColor: "#ff8204" }} />
+      <span style={{ backgroundColor: "#ff5229" }} />
+      <span className="bg-transparent" />
       <span className="bg-transparent" />
       <span className="bg-transparent" />
       <span style={{ backgroundColor: "#e51300" }} />
+      <span className="bg-transparent" />
+      <span className="bg-transparent" />
+      <span className="bg-transparent" />
+      <span style={{ backgroundColor: "#e51300" }} />
+    </div>
+  );
+}
+
+/**
+ * Stepped warm Mistral sunset accent bar framing the top and bottom of the showcase canvas.
+ */
+function WarmSunsetAccentStrip({ reversed = false }: { reversed?: boolean }) {
+  const stops = reversed
+    ? ["#e51300", "#ff5229", "#ff8204", "#ffaf01"]
+    : ["#ffaf01", "#ff8204", "#ff5229", "#e51300"];
+
+  return (
+    <div
+      aria-hidden="true"
+      className="grid grid-cols-4 w-full h-1.5"
+    >
+      {stops.map((color, idx) => (
+        <span key={`${color}-${idx}`} style={{ backgroundColor: color }} />
+      ))}
     </div>
   );
 }
@@ -44,15 +71,17 @@ export function AppVisualFrame({ app }: AppVisualFrameProps) {
   return (
     <div
       data-testid="store-gallery-frame"
-      className="relative overflow-hidden rounded-none border border-[var(--border-hairline)] bg-[var(--surface-secondary)]"
+      className="relative overflow-hidden rounded-none border border-[var(--border-hairline)] bg-[var(--surface-showcase)]"
     >
-      {/* Architectural Canvas with Real Play Store Screenshots */}
+      <WarmSunsetAccentStrip />
+
+      {/* Architectural Warm Sunset Canvas with Real Play Store Screenshots */}
       <div
-        className="relative p-4 sm:p-6"
+        className="relative p-4 sm:p-6 bg-[var(--surface-showcase)]"
         style={{
           backgroundImage:
-            "radial-gradient(var(--border-secondary) 1px, transparent 1px)",
-          backgroundSize: "18px 18px",
+            "linear-gradient(to right, var(--border-hairline) 1px, transparent 1px), linear-gradient(to bottom, var(--border-hairline) 1px, transparent 1px)",
+          backgroundSize: "24px 24px",
         }}
       >
         <PixelCornerMosaic position="top-right" />
@@ -83,6 +112,8 @@ export function AppVisualFrame({ app }: AppVisualFrameProps) {
           ))}
         </div>
       </div>
+
+      <WarmSunsetAccentStrip reversed />
 
       {/* Compact Store Metadata Strip */}
       <div

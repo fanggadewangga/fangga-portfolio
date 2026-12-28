@@ -9,6 +9,14 @@
   --surface-secondary: #f5f4ef;
   --surface-tertiary: #ebe9e0;
 
+  /* Mistral Warm Tint & Brand Surfaces */
+  --surface-brand: #ff5229;
+  --surface-brand-border: #de4408;
+  --surface-warm-tint: #fff4d2;
+  --surface-orange-tint: #ffdccf;
+  --surface-sand: #f2f1e8;
+  --surface-showcase: #fff0eb;
+
   --border-hairline: #e4e3de;
   --border-secondary: #c9c9c4;
 
@@ -46,6 +54,14 @@ html.dark {
   --surface-cream: #141418;
   --surface-secondary: #1a1a1e;
   --surface-tertiary: #27272b;
+
+  /* Mistral Warm Tint & Brand Surfaces (Dark) */
+  --surface-brand: #d93f1a;
+  --surface-brand-border: #a82e12;
+  --surface-warm-tint: #1d1912;
+  --surface-orange-tint: #2b1812;
+  --surface-sand: #16161a;
+  --surface-showcase: #1c1514;
 
   --border-hairline: #27272b;
   --border-secondary: #474754;

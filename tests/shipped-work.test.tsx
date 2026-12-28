@@ -43,8 +43,9 @@ describe("Shipped Apps Store Listing Showcase & AppVisualFrame", () => {
         expect(tabs[idx]).toHaveTextContent(app.name);
       });
 
-      // Default active tab is 01 MuslimPath
+      // Default active tab is 01 MuslimPath with Mistral orange tint
       expect(tabs[0]).toHaveAttribute("aria-selected", "true");
+      expect(tabs[0].className).toContain("bg-[var(--surface-orange-tint)]");
       expect(tabs[1]).toHaveAttribute("aria-selected", "false");
 
       // Active detail panel shows icon, store gallery, MY ROLE, concise roleSummary, and 3 graphic contribution cards
@@ -169,6 +170,7 @@ describe("Shipped Apps Store Listing Showcase & AppVisualFrame", () => {
         const frame = screen.getByTestId("store-gallery-frame");
         expect(frame).toBeInTheDocument();
         expect(frame.className).toContain("rounded-none");
+        expect(frame.className).toContain("bg-[var(--surface-showcase)]");
 
         const imgs = frame.querySelectorAll("img");
         expect(imgs).toHaveLength(app.storeListing.screenshots.length);

@@ -123,7 +123,7 @@ export function ShippedWorkSection() {
                   onKeyDown={(e) => handleTabKeyDown(e, index)}
                   className={`group shrink-0 lg:shrink w-auto lg:w-full text-left px-5 py-4 lg:px-7 lg:py-5 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-[var(--accent-orange)] ${
                     isActive
-                      ? "bg-[var(--surface-secondary)] text-[var(--ink-primary)]"
+                      ? "bg-[var(--surface-orange-tint)] text-[var(--ink-primary)]"
                       : "bg-[var(--surface-primary)] text-[var(--ink-secondary)] hover:bg-[var(--surface-secondary)] hover:text-[var(--ink-primary)]"
                   }`}
                 >

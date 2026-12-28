@@ -95,6 +95,7 @@ export function PixelChevron({
 export interface DraftingArcProps {
   corner?: "top-left" | "top-right" | "bottom-left" | "bottom-right";
   size?: number;
+  tone?: "default" | "brand";
   className?: string;
 }
 
@@ -104,6 +105,7 @@ export interface DraftingArcProps {
 export function DraftingArc({
   corner = "top-left",
   size = 180,
+  tone = "default",
   className = "",
 }: DraftingArcProps) {
   const rotationMap: Record<NonNullable<DraftingArcProps["corner"]>, string> = {
@@ -112,6 +114,14 @@ export function DraftingArc({
     "bottom-right": "rotate(180 90 90)",
     "bottom-left": "rotate(270 90 90)",
   };
+
+  const isBrand = tone === "brand";
+  const arcStroke = isBrand ? "#ffffff" : "var(--border-hairline)";
+  const arcOpacity = isBrand ? 0.35 : 1;
+  const vertexFill = isBrand ? "#ffffff" : "var(--border-secondary)";
+  const vertexOpacity = isBrand ? 0.7 : 1;
+  const accentFill = isBrand ? "#ffaf01" : "var(--accent-orange)";
+  const accentOpacity = isBrand ? 0.95 : 0.65;
 
   return (
     <svg
@@ -127,7 +137,8 @@ export function DraftingArc({
         {/* Quarter-circle architectural arc */}
         <path
           d="M 16 164 A 148 148 0 0 1 164 16"
-          stroke="var(--border-hairline)"
+          stroke={arcStroke}
+          strokeOpacity={arcOpacity}
           strokeWidth="1"
           fill="none"
         />
@@ -137,7 +148,8 @@ export function DraftingArc({
           y="162"
           width="4"
           height="4"
-          fill="var(--border-secondary)"
+          fill={vertexFill}
+          fillOpacity={vertexOpacity}
           className="arc-vertex-pulse"
         />
         <rect
@@ -145,7 +157,8 @@ export function DraftingArc({
           y="14"
           width="4"
           height="4"
-          fill="var(--border-secondary)"
+          fill={vertexFill}
+          fillOpacity={vertexOpacity}
           className="arc-vertex-pulse"
           style={{ animationDelay: "1.1s" }}
         />
@@ -154,8 +167,8 @@ export function DraftingArc({
           y="14"
           width="4"
           height="4"
-          fill="var(--accent-orange)"
-          fillOpacity="0.65"
+          fill={accentFill}
+          fillOpacity={accentOpacity}
           className="arc-vertex-pulse"
           style={{ animationDelay: "0.55s" }}
         />

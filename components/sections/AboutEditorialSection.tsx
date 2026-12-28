@@ -11,7 +11,7 @@ export function AboutEditorialSection() {
   return (
     <section
       id="about"
-      className="bg-[var(--surface-primary)] border-b border-[var(--border-hairline)]"
+      className="bg-[var(--surface-sand)] border-b border-[var(--border-hairline)]"
     >
       {/* 2-Column 1px-Bordered Editorial Band */}
       <div className="mx-auto max-w-7xl grid grid-cols-1 lg:grid-cols-12 divide-y lg:divide-y-0 lg:divide-x divide-[var(--border-hairline)]">
@@ -19,7 +19,7 @@ export function AboutEditorialSection() {
         <RevealBand className="lg:col-span-6 p-6 sm:p-10 lg:p-12 flex flex-col justify-between gap-8">
           <div className="space-y-6">
             <div>
-              <p className="font-mono text-xs uppercase tracking-widest text-[var(--ink-muted)]">
+              <p className="font-mono text-xs uppercase tracking-widest text-[var(--ink-secondary)]">
                 ABOUT · ENGINEERING PROFILE
               </p>
               <h2 className="mt-3 font-display font-medium tracking-[-0.01em] text-[28px] md:text-[40px] leading-[1.1] text-[var(--ink-primary)]">
@@ -71,7 +71,7 @@ export function AboutEditorialSection() {
             {/* Structured 1px Metadata Strip */}
             <dl className="border-y border-[var(--border-hairline)] divide-y divide-[var(--border-hairline)] text-xs">
               <div className="py-2.5 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-1">
-                <dt className="font-mono uppercase tracking-wider text-[var(--ink-muted)]">
+                <dt className="font-mono uppercase tracking-wider text-[var(--ink-secondary)]">
                   Base
                 </dt>
                 <dd className="font-mono text-[var(--ink-primary)]">
@@ -79,7 +79,7 @@ export function AboutEditorialSection() {
                 </dd>
               </div>
               <div className="py-2.5 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-1">
-                <dt className="font-mono uppercase tracking-wider text-[var(--ink-muted)]">
+                <dt className="font-mono uppercase tracking-wider text-[var(--ink-secondary)]">
                   Education
                 </dt>
                 <dd className="font-mono text-[var(--ink-primary)]">
@@ -87,7 +87,7 @@ export function AboutEditorialSection() {
                 </dd>
               </div>
               <div className="py-2.5 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-1">
-                <dt className="font-mono uppercase tracking-wider text-[var(--ink-muted)]">
+                <dt className="font-mono uppercase tracking-wider text-[var(--ink-secondary)]">
                   Availability
                 </dt>
                 <dd className="font-mono text-[var(--ink-primary)]">
@@ -103,7 +103,7 @@ export function AboutEditorialSection() {
               href={RESUME_URL}
               target="_blank"
               rel="noopener noreferrer"
-              className="group inline-flex items-center gap-2 px-5 py-2.5 rounded-[6px] bg-[var(--cta-bg)] text-[var(--cta-ink)] text-sm font-medium hover:opacity-90 transition-opacity focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:ring-offset-[var(--surface-primary)] focus-visible:ring-[var(--accent-orange)]"
+              className="group inline-flex items-center gap-2 px-5 py-2.5 rounded-[6px] bg-[var(--cta-bg)] text-[var(--cta-ink)] text-sm font-medium hover:opacity-90 transition-opacity focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:ring-offset-[var(--surface-sand)] focus-visible:ring-[var(--accent-orange)]"
             >
               <AnimatedDownloadArrow />
               <span>Download Resume PDF</span>
@@ -113,7 +113,7 @@ export function AboutEditorialSection() {
               href={RESUME_DRIVE_URL}
               target="_blank"
               rel="noopener noreferrer"
-              className="group inline-flex items-center gap-2 px-5 py-2.5 rounded-[6px] border border-[var(--border-secondary)] bg-[var(--surface-primary)] text-[var(--ink-primary)] hover:bg-[var(--surface-secondary)] text-sm font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:ring-offset-[var(--surface-primary)] focus-visible:ring-[var(--accent-orange)]"
+              className="group inline-flex items-center gap-2 px-5 py-2.5 rounded-[6px] border border-[var(--border-secondary)] bg-[var(--surface-primary)] text-[var(--ink-primary)] hover:bg-[var(--surface-secondary)] text-sm font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:ring-offset-[var(--surface-sand)] focus-visible:ring-[var(--accent-orange)]"
             >
               <span>View on Google Drive</span>
               <ArrowUpRight
@@ -125,7 +125,7 @@ export function AboutEditorialSection() {
         </RevealBand>
 
         {/* Right Column: Structured 1px-Bordered Captioned Photo Grid */}
-        <div className="lg:col-span-6 bg-[var(--surface-secondary)] flex flex-col">
+        <div className="lg:col-span-6 bg-[var(--surface-sand)] flex flex-col">
           <div className="grid grid-cols-1 sm:grid-cols-2 flex-1">
             {HERO_DATA.aboutPhotos.map((photo, idx) => {
               const indexLabel = String(idx + 1).padStart(2, "0");
@@ -157,12 +157,8 @@ export function AboutEditorialSection() {
                         }`}
                       />
                     </div>
-                    <figcaption className="px-4 py-2.5 border-t border-[var(--border-hairline)] bg-[var(--surface-cream)] font-mono text-[10px] sm:text-[11px] uppercase tracking-wider text-[var(--ink-secondary)] flex items-center gap-2">
-                      <span
-                        aria-hidden="true"
-                        className="w-1.5 h-1.5 shrink-0 bg-[var(--accent-orange)]"
-                      />
-                      <span className="text-[var(--ink-primary)] font-medium shrink-0">
+                    <figcaption className="px-4 py-2.5 border-t border-[var(--border-hairline)] bg-[var(--surface-primary)] font-mono text-[10px] sm:text-[11px] uppercase tracking-wider text-[var(--ink-secondary)] flex items-center gap-2.5">
+                      <span className="inline-flex items-center px-1.5 py-0.5 rounded-[3px] bg-[#151524] text-[#fafaf4] border border-[var(--border-invert)] font-medium shrink-0">
                         {indexLabel}
                       </span>
                       <span className="leading-snug">{photo.caption}</span>

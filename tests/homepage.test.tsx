@@ -158,19 +158,28 @@ describe("Task 6: Go Deeper Band, Compact Archive, Sunset Footer & Complete Page
       const footer = container.querySelector("footer#contact");
       expect(footer).toBeInTheDocument();
 
+      // Signature full-bleed Mistral Coral-Orange CTA band
+      const brandCta = screen.getByTestId("footer-brand-cta");
+      expect(brandCta.className).toContain("bg-[var(--surface-brand)]");
+      expect(brandCta.className).toContain("border-[var(--surface-brand-border)]");
+
       expect(
         screen.getByRole("heading", {
           name: /Let's build something reliable together\./i,
         })
       ).toBeInTheDocument();
 
-      // Direct action buttons
-      expect(
-        screen.getByRole("link", { name: /Email Fa'iq/i })
-      ).toHaveAttribute("href", "mailto:faiqarya.dev@gmail.com");
-      expect(
-        screen.getByRole("link", { name: /Download Resume PDF/i })
-      ).toHaveAttribute("href", RESUME_URL);
+      // Direct action buttons with high-contrast Mistral dual-button pairing
+      const emailBtn = screen.getByRole("link", { name: /Email Fa'iq/i });
+      expect(emailBtn).toHaveAttribute("href", "mailto:faiqarya.dev@gmail.com");
+      expect(emailBtn.className).toContain("bg-[#fafaf4]");
+      expect(emailBtn.className).toContain("text-[#18181b]");
+      const resumeBtn = screen.getByRole("link", {
+        name: /Download Resume PDF/i,
+      });
+      expect(resumeBtn).toHaveAttribute("href", RESUME_URL);
+      expect(resumeBtn.className).toContain("bg-[#09090b]");
+      expect(resumeBtn.className).toContain("text-[#ffffff]");
 
       // 3-column directory headings
       expect(screen.getByText("Navigation")).toBeInTheDocument();
@@ -250,8 +259,8 @@ describe("Task 6: Go Deeper Band, Compact Archive, Sunset Footer & Complete Page
       // No legacy purple hero-bg class
       expect(container.querySelector(".hero-bg")).toBeNull();
 
-      // No Tailwind v3 invalid bg-[var(--...)]/opacity modifiers anywhere
-      expect(container.innerHTML).not.toMatch(/bg-\[var\([^\]]+\)\]\//);
+      // No Tailwind v3 invalid bg-[var(--...)]/opacity or border-[var(--...)]/opacity modifiers anywhere
+      expect(container.innerHTML).not.toMatch(/(?:bg|border)-\[var\([^\]]+\)\]\//);
     });
   });
 });

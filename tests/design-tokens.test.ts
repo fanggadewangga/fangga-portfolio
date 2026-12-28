@@ -18,6 +18,12 @@ describe("Mistral design tokens & contract", () => {
     expect(tokensCss).toContain("--surface-cream: #fafaf4;");
     expect(tokensCss).toContain("--surface-secondary: #f5f4ef;");
     expect(tokensCss).toContain("--surface-tertiary: #ebe9e0;");
+    expect(tokensCss).toContain("--surface-brand: #ff5229;");
+    expect(tokensCss).toContain("--surface-brand-border: #de4408;");
+    expect(tokensCss).toContain("--surface-warm-tint: #fff4d2;");
+    expect(tokensCss).toContain("--surface-orange-tint: #ffdccf;");
+    expect(tokensCss).toContain("--surface-sand: #f2f1e8;");
+    expect(tokensCss).toContain("--surface-showcase: #fff0eb;");
     expect(tokensCss).toContain("--border-hairline: #e4e3de;");
     expect(tokensCss).toContain("--border-secondary: #c9c9c4;");
     expect(tokensCss).toContain("--ink-primary: #18181b;");
@@ -32,6 +38,12 @@ describe("Mistral design tokens & contract", () => {
     expect(tokensCss).toContain("--surface-cream: #141418;");
     expect(tokensCss).toContain("--surface-secondary: #1a1a1e;");
     expect(tokensCss).toContain("--surface-tertiary: #27272b;");
+    expect(tokensCss).toContain("--surface-brand: #d93f1a;");
+    expect(tokensCss).toContain("--surface-brand-border: #a82e12;");
+    expect(tokensCss).toContain("--surface-warm-tint: #1d1912;");
+    expect(tokensCss).toContain("--surface-orange-tint: #2b1812;");
+    expect(tokensCss).toContain("--surface-sand: #16161a;");
+    expect(tokensCss).toContain("--surface-showcase: #1c1514;");
     expect(tokensCss).toContain("--border-hairline: #27272b;");
     expect(tokensCss).toContain("--border-secondary: #474754;");
     expect(tokensCss).toContain("--ink-primary: #fafaf4;");

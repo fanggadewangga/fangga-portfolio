@@ -43,29 +43,39 @@ export function SiteFooter() {
       id="contact"
       className="relative overflow-x-clip bg-[var(--surface-primary)] text-[var(--ink-primary)]"
     >
-      {/* Top Contact CTA Band */}
-      <div className="relative border-b border-[var(--border-hairline)]">
+      {/* Top Contact CTA Band — Full-Bleed Mistral Brand Coral-Orange */}
+      <div
+        data-testid="footer-brand-cta"
+        className="relative bg-[var(--surface-brand)] text-white border-b border-[var(--surface-brand-border)]"
+      >
         <DraftingArc
           corner="top-right"
           size={180}
+          tone="brand"
           className="hidden md:block pointer-events-none select-none absolute top-0 right-0"
+        />
+        <DraftingArc
+          corner="bottom-left"
+          size={140}
+          tone="brand"
+          className="hidden lg:block pointer-events-none select-none absolute bottom-0 left-0"
         />
 
         <RevealBand className="relative z-10 mx-auto max-w-7xl px-6 sm:px-10 py-16 sm:py-20">
-          <p className="font-mono text-xs uppercase tracking-widest text-[var(--ink-muted)]">
+          <p className="inline-flex items-center px-2.5 py-1 rounded-[4px] bg-[#09090b] text-[#ffffff] font-mono text-xs uppercase tracking-widest">
             GET IN TOUCH
           </p>
-          <h2 className="mt-3 font-display font-medium tracking-[-0.01em] text-[30px] sm:text-[42px] lg:text-[48px] leading-[1.08] text-[var(--ink-primary)] max-w-3xl">
+          <h2 className="mt-4 font-display font-medium tracking-[-0.015em] text-[30px] sm:text-[42px] lg:text-[48px] leading-[1.08] text-white max-w-3xl">
             Let&apos;s build something reliable together.
           </h2>
-          <p className="mt-4 text-sm sm:text-base text-[var(--ink-secondary)] max-w-2xl">
+          <p className="mt-4 text-[18px] sm:text-[19px] font-medium text-white max-w-2xl">
             {HERO_DATA.availability}.
           </p>
 
           <div className="mt-8 flex flex-wrap items-center gap-3">
             <a
               href={emailLink}
-              className="inline-flex items-center gap-2 px-5 py-2.5 rounded-[6px] bg-[var(--cta-bg)] text-[var(--cta-ink)] text-sm font-medium hover:opacity-90 transition-opacity focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:ring-offset-[var(--surface-primary)] focus-visible:ring-[var(--accent-orange)]"
+              className="inline-flex items-center gap-2 px-5 py-2.5 rounded-[6px] bg-[#fafaf4] text-[#18181b] hover:bg-[#f2f1e8] text-sm font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:ring-offset-[var(--surface-brand)] focus-visible:ring-white"
             >
               <Mail className="w-4 h-4" aria-hidden="true" />
               <span>Email Fa&apos;iq</span>
@@ -75,7 +85,7 @@ export function SiteFooter() {
               href={RESUME_URL}
               target="_blank"
               rel="noopener noreferrer"
-              className="group inline-flex items-center gap-2 px-5 py-2.5 rounded-[6px] border border-[var(--border-secondary)] bg-[var(--surface-primary)] text-[var(--ink-primary)] hover:bg-[var(--surface-secondary)] text-sm font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:ring-offset-[var(--surface-primary)] focus-visible:ring-[var(--accent-orange)]"
+              className="group inline-flex items-center gap-2 px-5 py-2.5 rounded-[6px] bg-[#09090b] text-[#ffffff] hover:bg-[#18181b] text-sm font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:ring-offset-[var(--surface-brand)] focus-visible:ring-white"
             >
               <AnimatedDownloadArrow />
               <span>Download Resume PDF</span>
@@ -85,7 +95,7 @@ export function SiteFooter() {
               href={githubLink}
               target="_blank"
               rel="noopener noreferrer"
-              className="group inline-flex items-center gap-1.5 px-4 py-2.5 rounded-[6px] border border-[var(--border-hairline)] bg-[var(--surface-cream)] text-[var(--ink-primary)] hover:border-[var(--border-secondary)] hover:bg-[var(--surface-secondary)] text-sm font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:ring-offset-[var(--surface-primary)] focus-visible:ring-[var(--accent-orange)]"
+              className="group inline-flex items-center gap-1.5 px-4 py-2.5 rounded-[6px] border border-[#ffffff66] bg-[#18181b] text-[#ffffff] hover:bg-[#09090b] text-sm font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:ring-offset-[var(--surface-brand)] focus-visible:ring-white"
             >
               <span>GitHub</span>
               <ArrowUpRight
@@ -98,7 +108,7 @@ export function SiteFooter() {
               href={linkedinLink}
               target="_blank"
               rel="noopener noreferrer"
-              className="group inline-flex items-center gap-1.5 px-4 py-2.5 rounded-[6px] border border-[var(--border-hairline)] bg-[var(--surface-cream)] text-[var(--ink-primary)] hover:border-[var(--border-secondary)] hover:bg-[var(--surface-secondary)] text-sm font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:ring-offset-[var(--surface-primary)] focus-visible:ring-[var(--accent-orange)]"
+              className="group inline-flex items-center gap-1.5 px-4 py-2.5 rounded-[6px] border border-[#ffffff66] bg-[#18181b] text-[#ffffff] hover:bg-[#09090b] text-sm font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:ring-offset-[var(--surface-brand)] focus-visible:ring-white"
             >
               <span>LinkedIn</span>
               <ArrowUpRight
