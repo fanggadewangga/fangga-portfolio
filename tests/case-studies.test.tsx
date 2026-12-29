@@ -38,8 +38,15 @@ describe("Dedicated Mistral-Style Project Detail Pages (/projects/[slug])", () =
     expect(params[8]).toEqual({ slug: "volta" });
 
     const qlolaMeta = generateMetadata({ params: { slug: "qlola-mobile" } });
-    expect(qlolaMeta.title).toContain("QLola Mobile");
-    expect(qlolaMeta.title).toContain("Fa'iq Arya Dewangga");
+    const qlolaTitle =
+      typeof qlolaMeta.title === "string"
+        ? qlolaMeta.title
+        : qlolaMeta.title && "absolute" in qlolaMeta.title
+          ? qlolaMeta.title.absolute
+          : "";
+    expect(qlolaTitle).toContain("QLola Mobile");
+    expect(qlolaTitle).toContain("Fa'iq Arya Dewangga");
+    expect(qlolaMeta.alternates?.canonical).toBe("/projects/qlola-mobile");
 
     const missingMeta = generateMetadata({ params: { slug: "does-not-exist" } });
     expect(missingMeta.title).toContain("Not Found");
