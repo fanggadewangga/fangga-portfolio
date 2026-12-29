@@ -168,16 +168,28 @@ describe("Task 3: Mistral Architectural Primitives, Navbar, Hero, Trust Marquee 
       // Initially dropdown is closed
       expect(screen.queryByTestId("nav-dropdown")).not.toBeInTheDocument();
 
-      // Hover Work -> opens morphing dropdown with all 5 formal employers + nested Shipped Apps flyout
+      // Hover Work -> opens morphing dropdown with all 5 formal employers + nested Shipped Apps flyout + orange slide hover cards
       fireEvent.mouseEnter(within(desktopNav).getByRole("link", { name: "Work" }));
+      expect(screen.getByTestId("nav-tab-slide-work").className).toContain(
+        "bg-[var(--surface-brand)]"
+      );
       const dropdown = screen.getByTestId("nav-dropdown");
       expect(dropdown).toHaveAttribute("data-active-nav", "work");
       expect(within(dropdown).getByText("Bank Rakyat Indonesia")).toBeInTheDocument();
+      expect(
+        within(dropdown).getByTestId("nav-item-slide-bri").className
+      ).toContain("bg-[var(--surface-brand)]");
+      expect(
+        within(dropdown).getByTestId("nav-item-slide-bri").className
+      ).toContain("group-hover/item:translate-x-0");
       expect(within(dropdown).getByText("Fata Organa Solusi")).toBeInTheDocument();
       expect(within(dropdown).getByText("PT Otak Kanan")).toBeInTheDocument();
 
       const nestedTrigger = screen.getByTestId("nav-nested-trigger");
       expect(nestedTrigger).toHaveTextContent("Shipped Apps");
+      expect(
+        within(nestedTrigger).getByTestId("nav-nested-slide-bg").className
+      ).toContain("bg-[var(--surface-brand)]");
       expect(screen.getByTestId("nav-nested-flyout")).toHaveAttribute(
         "data-drawer-open",
         "false"

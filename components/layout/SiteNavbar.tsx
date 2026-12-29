@@ -2,7 +2,11 @@
 
 import React, { useCallback, useEffect, useRef, useState } from "react";
 import { ArrowUpRight, Menu, X } from "lucide-react";
-import { PixelChevron, PixelFMark } from "@/components/layout/PixelMotifs";
+import {
+  MistralSwapArrow,
+  PixelChevron,
+  PixelFMark,
+} from "@/components/layout/PixelMotifs";
 import { RESUME_URL } from "@/data/portfolio";
 
 interface SubmenuLinkItem {
@@ -505,18 +509,30 @@ export function SiteNavbar() {
                   onMouseEnter={() => openNavIndex(index)}
                   onFocus={() => openNavIndex(index)}
                   onClick={() => closeAllDesktopMenus()}
-                  className={`relative flex items-center px-4 lg:px-5 whitespace-nowrap shrink-0 text-[13px] font-medium border-r border-[var(--border-hairline)] transition-colors duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-[var(--accent-orange)] ${
+                  className={`group/tab relative overflow-hidden flex items-center px-4 lg:px-5 whitespace-nowrap shrink-0 text-[13px] font-medium border-r border-[var(--border-hairline)] transition-colors duration-300 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-[var(--accent-orange)] ${
                     isActive
-                      ? "bg-[var(--surface-primary)] text-[var(--ink-primary)]"
-                      : "text-[var(--ink-secondary)] hover:text-[var(--ink-primary)] hover:bg-[var(--surface-primary)]"
+                      ? "text-white"
+                      : "text-[var(--ink-secondary)] hover:text-white focus-visible:text-white"
                   }`}
                 >
-                  <span>{item.label}</span>
-                  {/* Subtle top hairline highlight when item's submenu is active */}
+                  {/* Sliding Mistral Brand Orange tab backdrop */}
                   <span
                     aria-hidden="true"
-                    className={`pointer-events-none absolute bottom-0 left-0 right-0 h-[2px] bg-[var(--accent-orange)] transition-transform duration-200 origin-left motion-reduce:transition-none ${
-                      isActive ? "scale-x-100" : "scale-x-0"
+                    data-testid={`nav-tab-slide-${item.id}`}
+                    className={`pointer-events-none absolute inset-0 bg-[var(--surface-brand)] transition-transform duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] motion-reduce:transition-none ${
+                      isActive
+                        ? "translate-y-0"
+                        : "translate-y-full group-hover/tab:translate-y-0 group-focus-visible/tab:translate-y-0"
+                    }`}
+                  />
+                  <span className="relative z-10">{item.label}</span>
+                  {/* Crisp yellow micro-accent bar along bottom edge when active/hovered */}
+                  <span
+                    aria-hidden="true"
+                    className={`pointer-events-none absolute bottom-0 left-0 right-0 z-10 h-[2px] bg-[var(--accent-yellow)] transition-transform duration-200 origin-left motion-reduce:transition-none ${
+                      isActive
+                        ? "scale-x-100"
+                        : "scale-x-0 group-hover/tab:scale-x-100"
                     }`}
                   />
                 </a>
@@ -567,25 +583,38 @@ export function SiteNavbar() {
                       aria-controls="nav-nested-flyout"
                       onClick={() => setNestedFlyoutOpen((prev) => !prev)}
                       onFocus={() => setNestedFlyoutOpen(true)}
-                      className={`group/link relative w-full px-4 py-3.5 flex items-center justify-between gap-3 text-left overflow-hidden transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-[var(--accent-orange)] ${
+                      className={`group/link relative w-full px-4 py-3.5 flex items-center justify-between gap-3 text-left overflow-hidden bg-[var(--surface-primary)] transition-colors duration-300 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-[var(--accent-yellow)] ${
                         nestedFlyoutOpen
-                          ? "bg-[var(--surface-secondary)] text-[var(--ink-primary)]"
-                          : "bg-[var(--surface-primary)] text-[var(--ink-primary)] hover:bg-[var(--surface-secondary)]"
+                          ? "text-white"
+                          : "text-[var(--ink-primary)] hover:text-white focus-visible:text-white"
                       }`}
                     >
-                      <span className="relative flex items-center min-w-0">
+                      {/* Sliding Mistral Brand Orange card fill */}
+                      <span
+                        aria-hidden="true"
+                        data-testid="nav-nested-slide-bg"
+                        className={`pointer-events-none absolute inset-0 bg-[var(--surface-brand)] transition-transform duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] motion-reduce:transition-none ${
+                          nestedFlyoutOpen
+                            ? "translate-x-0"
+                            : "-translate-x-full group-hover/link:translate-x-0 group-focus-visible/link:translate-x-0"
+                        }`}
+                      >
+                        <span className="brand-grain-overlay absolute inset-0 opacity-[0.14] mix-blend-overlay" />
+                      </span>
+
+                      <span className="relative z-10 flex items-center min-w-0">
                         <PixelArrowIcon
-                          className={`absolute left-0 text-[var(--accent-orange)] transition-transform duration-300 motion-reduce:hidden ${
+                          className={`absolute left-0 text-[var(--accent-yellow)] transition-transform duration-300 motion-reduce:hidden ${
                             nestedFlyoutOpen
                               ? "translate-x-0"
-                              : "-translate-x-8 group-hover/link:translate-x-0"
+                              : "-translate-x-8 group-hover/link:translate-x-0 group-focus-visible/link:translate-x-0"
                           }`}
                         />
                         <span
                           className={`font-display text-[15px] font-medium transition-transform duration-300 motion-reduce:transform-none ${
                             nestedFlyoutOpen
                               ? "translate-x-6"
-                              : "group-hover/link:translate-x-6"
+                              : "group-hover/link:translate-x-6 group-focus-visible/link:translate-x-6"
                           }`}
                         >
                           {activeNavConfig.nestedFlyout.label}
@@ -594,10 +623,10 @@ export function SiteNavbar() {
                       <PixelChevron
                         direction="right"
                         size={9}
-                        className={`text-[var(--ink-secondary)] transition-transform duration-300 motion-reduce:transform-none ${
+                        className={`relative z-10 text-[var(--ink-secondary)] transition-transform duration-300 motion-reduce:transform-none ${
                           nestedFlyoutOpen
                             ? "translate-x-8 opacity-0"
-                            : "group-hover/link:translate-x-8 group-hover/link:opacity-0"
+                            : "group-hover/link:translate-x-8 group-hover/link:opacity-0 group-focus-visible/link:translate-x-8 group-focus-visible/link:opacity-0"
                         }`}
                       />
                     </button>
@@ -625,9 +654,17 @@ export function SiteNavbar() {
                               app.external ? "noopener noreferrer" : undefined
                             }
                             onClick={closeAllDesktopMenus}
-                            className="group/fly flex items-center justify-between gap-3 px-4 py-3 text-[var(--ink-primary)] hover:bg-[var(--surface-secondary)] transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-[var(--accent-orange)]"
+                            className="group group/fly relative overflow-hidden flex items-center justify-between gap-3 px-4 py-3 bg-[var(--surface-primary)] text-[var(--ink-primary)] hover:text-white focus-visible:text-white transition-colors duration-300 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-[var(--accent-yellow)]"
                           >
-                            <span className="flex items-center gap-3 min-w-0">
+                            {/* Sliding Mistral Brand Orange card fill */}
+                            <span
+                              aria-hidden="true"
+                              className="pointer-events-none absolute inset-0 bg-[var(--surface-brand)] -translate-x-full group-hover/fly:translate-x-0 group-focus-visible/fly:translate-x-0 transition-transform duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] motion-reduce:transition-none"
+                            >
+                              <span className="brand-grain-overlay absolute inset-0 opacity-[0.14] mix-blend-overlay" />
+                            </span>
+
+                            <span className="relative z-10 flex items-center gap-3 min-w-0">
                               {app.iconPath && (
                                 <img
                                   src={app.iconPath}
@@ -641,9 +678,11 @@ export function SiteNavbar() {
                                 {app.label}
                               </span>
                             </span>
-                            <ArrowUpRight
-                              className="w-3.5 h-3.5 text-[var(--ink-muted)] group-hover/fly:text-[var(--ink-primary)] group-hover/fly:translate-x-0.5 group-hover/fly:-translate-y-0.5 transition-transform shrink-0 motion-reduce:transition-none motion-reduce:transform-none"
-                              aria-hidden="true"
+                            <MistralSwapArrow
+                              direction="up-right"
+                              size={10}
+                              tone="invert"
+                              className="relative z-10 text-[var(--ink-muted)] group-hover/fly:text-white"
                             />
                           </a>
                         ))}
@@ -652,7 +691,7 @@ export function SiteNavbar() {
                   </div>
                 )}
 
-                {/* Standard Submenu Rows with Dual-Arrow Hover Slide Micro-Interaction */}
+                {/* Standard Submenu Rows with Sliding Mistral Orange Background + Dual-Arrow Micro-Interaction */}
                 {activeNavConfig.children?.map((child) => (
                   <a
                     key={child.id}
@@ -661,11 +700,20 @@ export function SiteNavbar() {
                     rel={child.external ? "noopener noreferrer" : undefined}
                     onMouseEnter={() => setNestedFlyoutOpen(false)}
                     onClick={closeAllDesktopMenus}
-                    className="group/item relative flex items-center justify-between gap-3 px-4 py-3.5 overflow-hidden text-[var(--ink-primary)] hover:bg-[var(--surface-secondary)] transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-[var(--accent-orange)]"
+                    className="group/item relative flex items-center justify-between gap-3 px-4 py-3.5 overflow-hidden last:rounded-b-[7px] bg-[var(--surface-primary)] text-[var(--ink-primary)] hover:text-white focus-visible:text-white transition-colors duration-300 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-[var(--accent-yellow)]"
                   >
-                    <span className="relative flex items-center gap-2.5 min-w-0">
-                      <PixelArrowIcon className="absolute left-0 -translate-x-8 text-[var(--accent-orange)] transition-transform duration-300 group-hover/item:translate-x-0 motion-reduce:hidden" />
-                      <span className="flex items-center gap-2.5 min-w-0 transition-transform duration-300 group-hover/item:translate-x-6 motion-reduce:transform-none">
+                    {/* Sliding Mistral Brand Orange card fill */}
+                    <span
+                      aria-hidden="true"
+                      data-testid={`nav-item-slide-${child.id}`}
+                      className="pointer-events-none absolute inset-0 bg-[var(--surface-brand)] -translate-x-full group-hover/item:translate-x-0 group-focus-visible/item:translate-x-0 transition-transform duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] motion-reduce:transition-none"
+                    >
+                      <span className="brand-grain-overlay absolute inset-0 opacity-[0.14] mix-blend-overlay" />
+                    </span>
+
+                    <span className="relative z-10 flex items-center gap-2.5 min-w-0">
+                      <PixelArrowIcon className="absolute left-0 -translate-x-8 text-[var(--accent-yellow)] transition-transform duration-300 group-hover/item:translate-x-0 group-focus-visible/item:translate-x-0 motion-reduce:hidden" />
+                      <span className="flex items-center gap-2.5 min-w-0 transition-transform duration-300 group-hover/item:translate-x-6 group-focus-visible/item:translate-x-6 motion-reduce:transform-none">
                         {child.iconPath && (
                           <img
                             src={child.iconPath}
@@ -681,7 +729,7 @@ export function SiteNavbar() {
                       </span>
                     </span>
 
-                    <span className="flex items-center gap-2 shrink-0">
+                    <span className="relative z-10 flex items-center gap-2 shrink-0">
                       {child.badge && (
                         <span className="px-1.5 py-0.5 rounded-[4px] bg-[var(--accent-yellow)] text-[var(--ink-on-accent)] font-mono text-[11px] font-bold uppercase tracking-wider">
                           {child.badge}
@@ -689,14 +737,14 @@ export function SiteNavbar() {
                       )}
                       {child.external ? (
                         <ArrowUpRight
-                          className="w-3.5 h-3.5 text-[var(--ink-muted)] group-hover/item:text-[var(--ink-primary)] transition-colors"
+                          className="w-3.5 h-3.5 text-[var(--ink-muted)] group-hover/item:text-white group-focus-visible/item:text-white transition-colors"
                           aria-hidden="true"
                         />
                       ) : (
                         <PixelChevron
                           direction="right"
                           size={8}
-                          className="text-[var(--ink-muted)] transition-transform duration-300 group-hover/item:translate-x-6 group-hover/item:opacity-0 motion-reduce:transition-none motion-reduce:transform-none"
+                          className="text-[var(--ink-muted)] transition-transform duration-300 group-hover/item:translate-x-6 group-hover/item:opacity-0 group-focus-visible/item:translate-x-6 group-focus-visible/item:opacity-0 motion-reduce:transition-none motion-reduce:transform-none"
                         />
                       )}
                     </span>
@@ -770,19 +818,29 @@ export function SiteNavbar() {
                     target={action.external ? "_blank" : undefined}
                     rel={action.external ? "noopener noreferrer" : undefined}
                     onClick={closeAllDesktopMenus}
-                    className="group/act flex items-center justify-between gap-3 px-4 py-3 text-[var(--ink-primary)] hover:bg-[var(--surface-secondary)] transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-[var(--accent-orange)]"
+                    className="group group/act relative overflow-hidden flex items-center justify-between gap-3 px-4 py-3 bg-[var(--surface-primary)] text-[var(--ink-primary)] hover:text-white focus-visible:text-white transition-colors duration-300 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-[var(--accent-yellow)]"
                   >
-                    <span className="min-w-0">
+                    {/* Sliding Mistral Brand Orange card fill */}
+                    <span
+                      aria-hidden="true"
+                      className="pointer-events-none absolute inset-0 bg-[var(--surface-brand)] -translate-x-full group-hover/act:translate-x-0 group-focus-visible/act:translate-x-0 transition-transform duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] motion-reduce:transition-none"
+                    >
+                      <span className="brand-grain-overlay absolute inset-0 opacity-[0.14] mix-blend-overlay" />
+                    </span>
+
+                    <span className="relative z-10 min-w-0">
                       <span className="block font-display text-sm font-medium leading-snug">
                         {action.label}
                       </span>
-                      <span className="block font-mono text-[11px] text-[var(--ink-muted)] truncate">
+                      <span className="block font-mono text-[11px] text-[var(--ink-muted)] group-hover/act:text-white/90 group-focus-visible/act:text-white/90 truncate transition-colors">
                         {action.meta}
                       </span>
                     </span>
-                    <ArrowUpRight
-                      className="w-4 h-4 text-[var(--ink-muted)] group-hover/act:text-[var(--ink-primary)] group-hover/act:translate-x-0.5 group-hover/act:-translate-y-0.5 transition-transform shrink-0 motion-reduce:transition-none motion-reduce:transform-none"
-                      aria-hidden="true"
+                    <MistralSwapArrow
+                      direction="up-right"
+                      size={10}
+                      tone="invert"
+                      className="relative z-10 text-[var(--ink-muted)] group-hover/act:text-white"
                     />
                   </a>
                 ))}
