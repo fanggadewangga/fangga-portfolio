@@ -56,14 +56,14 @@ describe("Priority Sections 01 & 02: FormalWorkSection, FreelanceSection & AppVi
         screen.getByTestId("formal-nav-item-fata-organa-solusi")
       ).toHaveAttribute("data-active", "false");
 
-      // All 5 stacked cards visible simultaneously with alternating zigzag lg:order-last
+      // All 5 stacked cards visible simultaneously with alternating zigzag xl:order-last
       const briCard = screen.getByTestId("formal-card-bri");
       const fosCard = screen.getByTestId("formal-card-fata-organa-solusi");
       const stealthCard = screen.getByTestId("formal-card-stealth");
       const otakCard = screen.getByTestId("formal-card-pt-otak-kanan");
       const lbbCard = screen.getByTestId("formal-card-little-brain-boosters");
-      expect(fosCard.innerHTML).toContain("lg:order-last");
-      expect(otakCard.innerHTML).toContain("lg:order-last");
+      expect(fosCard.innerHTML).toContain("xl:order-last");
+      expect(otakCard.innerHTML).toContain("xl:order-last");
 
       // Card 1: BRI + QLola Mobile showcase
       expect(

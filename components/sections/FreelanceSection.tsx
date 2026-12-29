@@ -38,7 +38,7 @@ function ProjectPreviewGallery({ preview }: { preview: ProjectVisualPreview }) {
       className="relative overflow-hidden rounded-none border border-[var(--border-hairline)] bg-[var(--surface-showcase)]"
     >
       <WarmSunsetHairline />
-      <div className="p-4 sm:p-6 bg-[var(--surface-showcase)] space-y-3.5">
+      <div className="p-3 sm:p-5 bg-[var(--surface-showcase)] space-y-3.5">
         {screens.length > 1 && (
           <div className="flex flex-wrap items-center justify-between gap-2">
             <div
@@ -78,7 +78,7 @@ function ProjectPreviewGallery({ preview }: { preview: ProjectVisualPreview }) {
             alt={activeScreen.alt}
             loading="lazy"
             decoding="async"
-            className="w-full h-auto max-h-[390px] object-cover object-top mx-auto"
+            className="w-full h-auto max-h-[460px] object-cover object-top mx-auto"
           />
         </div>
       </div>

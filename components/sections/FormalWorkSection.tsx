@@ -178,16 +178,16 @@ function ExperienceArchitectureVisual({
         {spec.modules.map((mod) => (
           <div
             key={mod.id}
-            className="bg-[var(--surface-primary)] border border-[var(--border-hairline)] p-4 flex flex-col justify-between gap-4"
+            className="min-w-0 bg-[var(--surface-primary)] border border-[var(--border-hairline)] p-3.5 sm:p-4 flex flex-col justify-between gap-3.5"
           >
-            <div className="w-10 h-10 rounded-[4px] border border-[var(--border-hairline)] bg-[var(--surface-secondary)] flex items-center justify-center">
+            <div className="w-10 h-10 rounded-[4px] border border-[var(--border-hairline)] bg-[var(--surface-secondary)] flex items-center justify-center shrink-0">
               <ArchitecturePixelIcon kind={mod.iconKind} />
             </div>
-            <div>
-              <p className="font-mono text-[11px] uppercase tracking-wider text-[var(--ink-muted)]">
+            <div className="min-w-0">
+              <p className="font-mono text-[11px] uppercase tracking-wider text-[var(--ink-muted)] leading-snug break-words">
                 {mod.meta}
               </p>
-              <p className="mt-1 font-display text-sm font-medium text-[var(--ink-primary)] leading-snug">
+              <p className="mt-1 font-display text-sm font-medium text-[var(--ink-primary)] leading-snug break-words">
                 {mod.title}
               </p>
             </div>
@@ -196,7 +196,7 @@ function ExperienceArchitectureVisual({
       </div>
 
       {/* Bottom status hairline */}
-      <div className="pt-3 border-t border-[var(--border-hairline)] flex items-center justify-between font-mono text-[11px] uppercase tracking-wider text-[var(--ink-muted)]">
+      <div className="pt-3 border-t border-[var(--border-hairline)] flex flex-wrap items-center justify-between gap-x-4 gap-y-1 font-mono text-[11px] uppercase tracking-wider text-[var(--ink-muted)]">
         <span>{spec.footerLeft}</span>
         <span className="text-[var(--ink-primary)]">{spec.footerRight}</span>
       </div>
@@ -272,12 +272,12 @@ function FormalExperienceCard({
       ref={cardRef}
       data-exp-id={exp.id}
       data-testid={`formal-card-${exp.id}`}
-      className="scroll-mt-20 border-b border-[var(--border-hairline)] p-5 sm:p-8 lg:p-10 flex flex-col lg:flex-row lg:items-center gap-6 lg:gap-10 bg-[var(--surface-primary)]"
+      className="scroll-mt-20 border-b border-[var(--border-hairline)] p-5 sm:p-7 lg:p-8 xl:p-9 flex flex-col xl:flex-row xl:items-center gap-6 xl:gap-8 bg-[var(--surface-primary)]"
     >
-      {/* Text + Metadata + CTA Column (alternates to right on even-index cards at lg+) */}
+      {/* Text + Metadata + CTA Column (stacks cleanly above visual on <1280px, alternates zigzag on xl+) */}
       <div
-        className={`flex flex-col items-start justify-between gap-6 lg:w-[38%] shrink-0 ${
-          isAlternated ? "lg:order-last" : ""
+        className={`flex flex-col items-start justify-between gap-5 xl:w-[34%] shrink-0 ${
+          isAlternated ? "xl:order-last" : ""
         }`}
       >
         <div className="space-y-3.5 w-full">
@@ -341,8 +341,8 @@ function FormalExperienceCard({
         <MistralSwapButton href={ctaHref} label={ctaLabel} />
       </div>
 
-      {/* Visual Showcase Area (~62% width on lg+) */}
-      <div className="w-full lg:w-[62%] min-w-0">
+      {/* Visual Showcase Area (100% width below xl, generous 66% width on xl+) */}
+      <div className="w-full xl:w-[66%] min-w-0">
         {activeApp ? (
           <div className="space-y-3">
             {/* Multi-App Pill Switcher when employer shipped multiple Play Store apps (e.g. Fata Organa Solusi) */}
@@ -490,21 +490,21 @@ export function FormalWorkSection() {
         </RevealBand>
       </div>
 
-      {/* Two-Column Sticky Split Layout: Sticky Left Rounded Nav Card + Right Bordered Zigzag Stack */}
-      <div className="mx-auto max-w-7xl w-full flex flex-col md:flex-row md:gap-8 lg:gap-12 justify-between items-start px-4 sm:px-6 lg:px-10">
-        {/* Sticky Left Navigation Card (Desktop) / Sticky Top Accordion Dropdown (Mobile) */}
+      {/* Two-Column Sticky Split Layout: Sticky Left Rounded Nav Card (lg+) / Top Accordion (< lg) + Right Bordered Stack */}
+      <div className="mx-auto max-w-7xl w-full flex flex-col lg:flex-row lg:gap-8 justify-between items-start px-4 sm:px-6 lg:px-8">
+        {/* Sticky Left Navigation Card (lg+) / Sticky Top Accordion Dropdown (< lg) */}
         <aside
           aria-label="Work experience navigation"
-          className="shrink-0 w-full md:w-1/4 md:max-w-[248px] sticky top-[var(--sticky-rail-top,3rem)] z-20 bg-[var(--surface-primary)] border-b md:border-b-0 border-[var(--border-hairline)] py-3 md:py-10"
+          className="shrink-0 w-full lg:w-[232px] sticky top-[var(--sticky-rail-top,3rem)] z-20 bg-[var(--surface-primary)] border-b lg:border-b-0 border-[var(--border-hairline)] py-3 lg:py-10"
         >
-          {/* Mobile Sticky Accordion Trigger (< md) */}
+          {/* Mobile & Tablet Sticky Accordion Trigger (< lg) */}
           <button
             type="button"
             data-testid="formal-mobile-trigger"
             aria-expanded={mobileMenuOpen}
             aria-controls="formal-nav-list"
             onClick={() => setMobileMenuOpen((prev) => !prev)}
-            className={`md:hidden w-full min-h-[48px] px-4 py-3 flex items-center justify-between gap-3 border border-[var(--border-hairline)] rounded-[8px] transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent-orange)] ${
+            className={`lg:hidden w-full min-h-[48px] px-4 py-3 flex items-center justify-between gap-3 border border-[var(--border-hairline)] rounded-[8px] transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent-orange)] ${
               mobileMenuOpen
                 ? "bg-[var(--surface-secondary)] rounded-b-none"
                 : "bg-[var(--surface-primary)]"
@@ -528,7 +528,7 @@ export function FormalWorkSection() {
             aria-label="Formal employment roles"
             className={`${
               mobileMenuOpen ? "block" : "hidden"
-            } md:block bg-[var(--surface-primary)] border border-t-0 md:border-t border-[var(--border-hairline)] rounded-b-[12px] md:rounded-[12px] overflow-hidden shadow-[0_1px_2px_rgba(24,24,27,0.04)]`}
+            } lg:block bg-[var(--surface-primary)] border border-t-0 lg:border-t border-[var(--border-hairline)] rounded-b-[12px] lg:rounded-[12px] overflow-hidden shadow-[0_1px_2px_rgba(24,24,27,0.04)]`}
           >
             <ul className="divide-y divide-[var(--border-hairline)]">
               {FORMAL_EXPERIENCES.map((exp) => {
@@ -571,8 +571,8 @@ export function FormalWorkSection() {
           </nav>
         </aside>
 
-        {/* Right Stacked Editorial Bordered Cards (zero vertical gap, alternating zigzag on lg+) */}
-        <div className="w-full md:w-3/4 border-x md:border-r border-[var(--border-hairline)]">
+        {/* Right Stacked Editorial Bordered Cards (zero vertical gap, alternating zigzag on xl+) */}
+        <div className="w-full flex-1 min-w-0 border-x lg:border-r border-[var(--border-hairline)]">
           <div className="-mb-px">
             {FORMAL_EXPERIENCES.map((exp, index) => (
               <FormalExperienceCard
@@ -589,7 +589,7 @@ export function FormalWorkSection() {
           {/* Signature Mistral bottom structural rail spacer */}
           <div
             aria-hidden="true"
-            className="hidden md:block h-10 w-full bg-[var(--surface-primary)]"
+            className="hidden lg:block h-10 w-full bg-[var(--surface-primary)]"
           />
         </div>
       </div>

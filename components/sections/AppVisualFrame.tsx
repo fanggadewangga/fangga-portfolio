@@ -21,8 +21,8 @@ export function WarmSunsetHairline() {
 }
 
 /**
- * Clean Mistral-framed Google Play Store Screenshot Gallery with refined
- * rounded phone mockups and zero noisy package-ID / metadata clutter.
+ * Clean Mistral-framed Google Play Store Screenshot Gallery with spacious,
+ * responsive rounded phone mockups and zero noisy package-ID clutter.
  */
 export function AppVisualFrame({ app }: AppVisualFrameProps) {
   const { screenshots } = app.storeListing;
@@ -35,12 +35,12 @@ export function AppVisualFrame({ app }: AppVisualFrameProps) {
     >
       <WarmSunsetHairline />
 
-      {/* Calm Warm Stone Canvas with Sleek Rounded Phone Mockups */}
-      <div className="p-5 sm:p-7 bg-[var(--surface-showcase)]">
+      {/* Spacious Warm Stone Canvas with Crisp, High-Readability Rounded Phone Mockups */}
+      <div className="p-3 sm:p-4 lg:p-5 bg-[var(--surface-showcase)]">
         <div
-          className={`flex overflow-x-auto snap-x snap-mandatory gap-4 pb-1 sm:pb-0 sm:overflow-visible sm:grid sm:gap-5 ${
+          className={`flex overflow-x-auto snap-x snap-mandatory gap-3.5 pb-1.5 sm:pb-0 sm:overflow-visible sm:grid sm:gap-3.5 lg:gap-4 ${
             isTwoUp
-              ? "sm:grid-cols-2 sm:max-w-[440px] sm:mx-auto"
+              ? "sm:grid-cols-2 sm:max-w-[520px] sm:mx-auto sm:gap-5"
               : "sm:grid-cols-3"
           }`}
         >
@@ -48,9 +48,9 @@ export function AppVisualFrame({ app }: AppVisualFrameProps) {
             <figure
               key={src}
               data-testid="store-phone-mockup"
-              className="shrink-0 w-[196px] sm:w-auto sm:shrink snap-start rounded-[22px] border border-[var(--border-secondary)] bg-[var(--surface-primary)] p-2 shadow-none transition-transform duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] hover:-translate-y-1 motion-reduce:transition-none motion-reduce:transform-none"
+              className="shrink-0 w-[224px] sm:w-auto sm:shrink snap-start rounded-[22px] border border-[var(--border-secondary)] bg-[var(--surface-primary)] p-1.5 shadow-none transition-transform duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] hover:-translate-y-1 motion-reduce:transition-none motion-reduce:transform-none"
             >
-              <div className="aspect-[9/17] w-full overflow-hidden rounded-[14px] bg-[var(--surface-cream)] flex items-center justify-center">
+              <div className="aspect-[9/18] w-full overflow-hidden rounded-[15px] bg-[var(--surface-cream)] flex items-center justify-center">
                 <img
                   src={src}
                   alt={`${app.name} store screenshot ${idx + 1}`}
