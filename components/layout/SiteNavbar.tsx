@@ -7,6 +7,7 @@ import {
   PixelChevron,
   PixelFMark,
 } from "@/components/layout/PixelMotifs";
+import { useOptionalTheme } from "@/components/theme/ThemeProvider";
 import { RESUME_URL } from "@/data/portfolio";
 
 interface SubmenuLinkItem {
@@ -248,7 +249,56 @@ function PixelArrowIcon({ className = "" }: { className?: string }) {
   );
 }
 
+/** Crisp integer-snapped 16x16 Mistral pixel Sun & Moon icons for navbar theme button */
+function PixelSunIcon({ className = "" }: { className?: string }) {
+  return (
+    <svg
+      width="16"
+      height="16"
+      viewBox="0 0 16 16"
+      fill="none"
+      shapeRendering="crispEdges"
+      aria-hidden="true"
+      className={className}
+    >
+      <rect x="7" y="1" width="2" height="2" fill="currentColor" />
+      <rect x="7" y="13" width="2" height="2" fill="currentColor" />
+      <rect x="1" y="7" width="2" height="2" fill="currentColor" />
+      <rect x="13" y="7" width="2" height="2" fill="currentColor" />
+      <rect x="3" y="3" width="2" height="2" fill="currentColor" />
+      <rect x="11" y="3" width="2" height="2" fill="currentColor" />
+      <rect x="3" y="11" width="2" height="2" fill="currentColor" />
+      <rect x="11" y="11" width="2" height="2" fill="currentColor" />
+      <rect x="5" y="5" width="6" height="6" fill="currentColor" />
+    </svg>
+  );
+}
+
+function PixelMoonIcon({ className = "" }: { className?: string }) {
+  return (
+    <svg
+      width="16"
+      height="16"
+      viewBox="0 0 16 16"
+      fill="none"
+      shapeRendering="crispEdges"
+      aria-hidden="true"
+      className={className}
+    >
+      <rect x="6" y="2" width="4" height="2" fill="currentColor" />
+      <rect x="4" y="4" width="3" height="2" fill="currentColor" />
+      <rect x="3" y="6" width="3" height="4" fill="currentColor" />
+      <rect x="4" y="10" width="3" height="2" fill="currentColor" />
+      <rect x="6" y="12" width="6" height="2" fill="currentColor" />
+      <rect x="10" y="10" width="3" height="2" fill="currentColor" />
+      <rect x="11" y="4" width="2" height="2" fill="#ffaf01" />
+    </svg>
+  );
+}
+
 export function SiteNavbar() {
+  const themeContext = useOptionalTheme();
+  const [fallbackDark, setFallbackDark] = useState(false);
   const [open, setOpen] = useState(false);
   const [mobileSubmenuId, setMobileSubmenuId] = useState<string | null>(null);
   const [visible, setVisible] = useState(true);
@@ -444,6 +494,22 @@ export function SiteNavbar() {
     setOpen(false);
     setMobileSubmenuId(null);
     closeAllDesktopMenus();
+  };
+
+  const isDark = themeContext
+    ? themeContext.resolvedTheme === "dark"
+    : fallbackDark;
+
+  const toggleTheme = () => {
+    const nextMode = isDark ? "light" : "dark";
+    if (themeContext) {
+      themeContext.setMode(nextMode);
+    } else {
+      setFallbackDark(!isDark);
+      if (typeof document !== "undefined") {
+        document.documentElement.classList.toggle("dark", !isDark);
+      }
+    }
   };
 
   const activeNavConfig =
@@ -755,12 +821,35 @@ export function SiteNavbar() {
           )}
         </div>
 
-        {/* Desktop Right Split CTA ("Get in touch" + Mistral Split Chevron Dropdown) */}
-        <div
-          ref={ctaContainerRef}
-          data-state={ctaMenuOpen ? "open" : "close"}
-          className="group/cta relative hidden md:flex items-stretch border-l border-[var(--border-hairline)]"
-        >
+        {/* Right Utility Controls: Theme Toggle + Desktop Split CTA + Mobile Menu Toggle */}
+        <div className="flex items-stretch shrink-0">
+          {/* Crisp 48x48 Mistral Pixel Theme Toggle Button (Desktop & Mobile) */}
+          <button
+            type="button"
+            data-testid="navbar-theme-toggle"
+            aria-label={
+              isDark ? "Switch to light theme" : "Switch to dark theme"
+            }
+            title={isDark ? "Switch to light theme" : "Switch to dark theme"}
+            aria-pressed={isDark}
+            onClick={toggleTheme}
+            className="group/theme relative overflow-hidden flex items-center justify-center w-12 h-full border-l border-[var(--border-hairline)] text-[var(--ink-primary)] hover:text-white focus-visible:text-white transition-colors duration-300 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-[var(--accent-orange)]"
+          >
+            <span
+              aria-hidden="true"
+              className="pointer-events-none absolute inset-0 bg-[var(--surface-brand)] translate-y-full group-hover/theme:translate-y-0 group-focus-visible/theme:translate-y-0 transition-transform duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] motion-reduce:transition-none"
+            />
+            <span className="relative z-10 flex items-center justify-center transition-transform duration-300 group-hover/theme:scale-110 motion-reduce:transition-none motion-reduce:transform-none">
+              {isDark ? <PixelSunIcon /> : <PixelMoonIcon />}
+            </span>
+          </button>
+
+          {/* Desktop Right Split CTA ("Get in touch" + Mistral Split Chevron Dropdown) */}
+          <div
+            ref={ctaContainerRef}
+            data-state={ctaMenuOpen ? "open" : "close"}
+            className="group/cta relative hidden md:flex items-stretch border-l border-[var(--border-hairline)]"
+          >
           <a
             href="#contact"
             onClick={closeAllDesktopMenus}
@@ -849,27 +938,28 @@ export function SiteNavbar() {
           </div>
         </div>
 
-        {/* Mobile hamburger toggle (high-contrast adaptive ink in Light & Dark) */}
-        <button
-          type="button"
-          aria-label="Toggle navigation menu"
-          aria-expanded={open}
-          aria-controls="mobile-nav-drawer"
-          onClick={() => {
-            setOpen((prev) => {
-              const next = !prev;
-              if (!next) setMobileSubmenuId(null);
-              return next;
-            });
-          }}
-          className="md:hidden flex items-center justify-center w-12 h-full border-l border-[var(--border-hairline)] text-[var(--ink-primary)] hover:bg-[var(--surface-primary)] transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-[var(--accent-orange)]"
-        >
-          {open ? (
-            <X className="w-5 h-5" aria-hidden="true" />
-          ) : (
-            <Menu className="w-5 h-5" aria-hidden="true" />
-          )}
-        </button>
+          {/* Mobile hamburger toggle (high-contrast adaptive ink in Light & Dark) */}
+          <button
+            type="button"
+            aria-label="Toggle navigation menu"
+            aria-expanded={open}
+            aria-controls="mobile-nav-drawer"
+            onClick={() => {
+              setOpen((prev) => {
+                const next = !prev;
+                if (!next) setMobileSubmenuId(null);
+                return next;
+              });
+            }}
+            className="md:hidden flex items-center justify-center w-12 h-full border-l border-[var(--border-hairline)] text-[var(--ink-primary)] hover:bg-[var(--surface-primary)] transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-[var(--accent-orange)]"
+          >
+            {open ? (
+              <X className="w-5 h-5" aria-hidden="true" />
+            ) : (
+              <Menu className="w-5 h-5" aria-hidden="true" />
+            )}
+          </button>
+        </div>
       </div>
 
       {/* Subtle Mistral warm orange scroll-progress hairline (rAF ref-driven, zero React re-renders) */}

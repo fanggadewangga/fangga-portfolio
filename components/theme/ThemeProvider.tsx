@@ -119,6 +119,10 @@ export function ThemeProvider({ children }: { children: React.ReactNode }) {
   );
 }
 
+export function useOptionalTheme(): ThemeContextValue | undefined {
+  return useContext(ThemeContext);
+}
+
 export function useTheme(): ThemeContextValue {
   const context = useContext(ThemeContext);
   if (!context) {

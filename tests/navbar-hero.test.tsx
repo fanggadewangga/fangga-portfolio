@@ -72,10 +72,19 @@ describe("Task 3: Mistral Architectural Primitives, Navbar, Hero, Trust Marquee 
         expect(link.className).toContain("whitespace-nowrap");
       }
 
-      // Single clean right CTA
+      // Single clean right CTA + 48px navbar theme toggle button
       const ctaLink = screen.getByRole("link", { name: /get in touch/i });
       expect(ctaLink).toHaveAttribute("href", "#contact");
       expect(ctaLink.className).toContain("whitespace-nowrap");
+
+      const themeBtn = screen.getByTestId("navbar-theme-toggle");
+      expect(themeBtn).toHaveAttribute("aria-label", "Switch to dark theme");
+      expect(themeBtn.className).toContain("w-12");
+      fireEvent.click(themeBtn);
+      expect(themeBtn).toHaveAttribute("aria-label", "Switch to light theme");
+      expect(document.documentElement.classList.contains("dark")).toBe(true);
+      fireEvent.click(themeBtn);
+      expect(document.documentElement.classList.contains("dark")).toBe(false);
     });
 
     it("renders accessible high-contrast mobile hamburger and toggles drawer cleanly", () => {
