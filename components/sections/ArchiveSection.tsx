@@ -11,7 +11,13 @@ import {
   RailPinDots,
 } from "@/components/layout/PixelMotifs";
 import { PixelArchiveDrawerSprite } from "@/components/layout/PixelSprites";
-import { RevealBand } from "@/components/motion/MistralMotion";
+import {
+  MISTRAL_EASE,
+  MistralHeadlineReveal,
+  RevealBand,
+  isEnvironmentWithoutIO,
+} from "@/components/motion/MistralMotion";
+import { motion } from "framer-motion";
 
 const DEFAULT_VISIBLE_COUNT = 4;
 
@@ -54,7 +60,7 @@ export function ArchiveSection() {
               </p>
             </div>
             <h2 className="mt-3 font-display font-medium tracking-[-0.015em] text-[24px] md:text-[34px] leading-[1.1] text-[var(--ink-primary)]">
-              Selected earlier builds.
+              <MistralHeadlineReveal text="Selected earlier builds." />
             </h2>
           </div>
           <div className="flex items-center gap-3">
@@ -82,11 +88,25 @@ export function ArchiveSection() {
           const isOpen = openId === item.id;
           const panelId = `archive-panel-${item.id}`;
 
+          const noIO = isEnvironmentWithoutIO();
+
           return (
-            <div
+            <motion.div
               key={item.id}
               data-testid="archive-row"
               data-expanded={isOpen ? "true" : "false"}
+              {...(noIO
+                ? {}
+                : {
+                    initial: { opacity: 0, y: 18 },
+                    whileInView: { opacity: 1, y: 0 },
+                    viewport: { once: true, amount: 0.15 },
+                    transition: {
+                      duration: 0.48,
+                      delay: Math.min(idx, 5) * 0.055,
+                      ease: MISTRAL_EASE,
+                    },
+                  })}
               className={`group relative transition-colors ${
                 isOpen
                   ? "bg-[var(--surface-primary)]"
@@ -208,7 +228,7 @@ export function ArchiveSection() {
                   </div>
                 </div>
               </div>
-            </div>
+            </motion.div>
           );
         })}
 

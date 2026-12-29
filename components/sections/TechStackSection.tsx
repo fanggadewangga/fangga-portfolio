@@ -1,6 +1,7 @@
 "use client";
 
 import React, { useState } from "react";
+import { motion } from "framer-motion";
 import { TECH_STACK_ITEMS } from "@/data/portfolio";
 import type { TechStackCategory } from "@/types";
 import {
@@ -10,7 +11,12 @@ import {
   RailPinDots,
 } from "@/components/layout/PixelMotifs";
 import { PixelMatrixGridSprite } from "@/components/layout/PixelSprites";
-import { RevealBand } from "@/components/motion/MistralMotion";
+import {
+  MISTRAL_POP_EASE,
+  MistralHeadlineReveal,
+  RevealBand,
+  isEnvironmentWithoutIO,
+} from "@/components/motion/MistralMotion";
 
 type FilterValue = "all" | TechStackCategory;
 
@@ -62,7 +68,7 @@ export function TechStackSection() {
               </p>
             </div>
             <h2 className="mt-3 font-display font-medium tracking-[-0.015em] text-[30px] md:text-[44px] leading-[1.08] text-[var(--ink-primary)]">
-              Tech stack.
+              <MistralHeadlineReveal text="Tech stack." />
             </h2>
             <p className="mt-2 inline-flex items-center gap-2 font-mono text-[11px] uppercase tracking-wider text-[var(--ink-muted)]">
               <PixelArrowTrail direction="right" size={7} />
@@ -108,10 +114,13 @@ export function TechStackSection() {
           data-testid="tech-stack-grid"
           className="grid grid-cols-2 sm:grid-cols-4 gap-px bg-[var(--border-hairline)]"
         >
-          {items.map((tech) => {
+          {items.map((tech, idx) => {
             const isPinned = pinnedId === tech.id;
+            const noIO = isEnvironmentWithoutIO();
+            // Diagonal wave stagger across the 4-column grid (mirrors Mistral /brand/ icon matrix)
+            const waveDelay = ((Math.floor(idx / 4) + (idx % 4)) % 7) * 0.045;
             return (
-              <div
+              <motion.div
                 key={tech.id}
                 role="button"
                 tabIndex={0}
@@ -119,6 +128,18 @@ export function TechStackSection() {
                 aria-label={`${tech.name} — used in ${tech.usedIn.join(", ")}`}
                 data-testid="tech-stack-cell"
                 data-pinned={isPinned ? "true" : "false"}
+                {...(noIO
+                  ? {}
+                  : {
+                      initial: { opacity: 0, y: 18, scale: 0.92 },
+                      whileInView: { opacity: 1, y: 0, scale: 1 },
+                      viewport: { once: true, amount: 0.12 },
+                      transition: {
+                        duration: 0.48,
+                        delay: waveDelay,
+                        ease: MISTRAL_POP_EASE,
+                      },
+                    })}
                 onClick={() => togglePin(tech.id)}
                 onKeyDown={(event) => {
                   if (event.key === "Enter" || event.key === " ") {
@@ -196,7 +217,7 @@ export function TechStackSection() {
                     ))}
                   </ul>
                 </div>
-              </div>
+              </motion.div>
             );
           })}
         </div>

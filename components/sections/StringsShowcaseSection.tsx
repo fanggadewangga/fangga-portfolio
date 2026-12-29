@@ -3,6 +3,7 @@
 import React, { useCallback, useEffect, useRef, useState } from "react";
 import { DraftingArc } from "@/components/layout/PixelMotifs";
 import { WarmSunsetHairline } from "@/components/sections/AppVisualFrame";
+import { MistralHeadlineReveal } from "@/components/motion/MistralMotion";
 
 type StringIconKind = "phone" | "cube" | "window" | "spark" | "terminal";
 
@@ -281,12 +282,12 @@ const DESKTOP_BREAKPOINT = 768;
 const STAGE_HEIGHT = 600;
 const ROW_START_Y = 178;
 const ROW_PITCH = 74;
-const CARD_STAGGER_MS = 52;
-const POP_DURATION_MS = 560;
-const SLIDE_DELAY_MS = 28;
-const SLIDE_DURATION_MS = 520;
-const LINE_STAGGER_MS = 18;
-const LINE_DURATION_MS = 380;
+const CARD_STAGGER_MS = 62;
+const POP_DURATION_MS = 620;
+const SLIDE_DELAY_MS = 32;
+const SLIDE_DURATION_MS = 560;
+const LINE_STAGGER_MS = 22;
+const LINE_DURATION_MS = 460;
 
 function easeOutBack(t: number, overshoot = 1.75): number {
   const c3 = overshoot + 1;
@@ -641,7 +642,7 @@ export function StringsShowcaseSection() {
           }
         }
       },
-      { threshold: 0.16 }
+      { threshold: 0.24 }
     );
 
     io.observe(stageEl);
@@ -746,7 +747,7 @@ export function StringsShowcaseSection() {
           id="strings-showcase-heading"
           className="font-display font-medium tracking-[-0.015em] text-[30px] sm:text-[42px] md:text-[50px] lg:text-[54px] leading-[1.08] text-[var(--ink-primary)]"
         >
-          One engineer across every product layer.
+          <MistralHeadlineReveal text="One engineer across every product layer." />
         </h2>
         <div className="md:hidden mx-auto mt-4 w-20 overflow-hidden">
           <WarmSunsetHairline />

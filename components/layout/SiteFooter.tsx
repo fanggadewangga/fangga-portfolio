@@ -14,6 +14,7 @@ import { SunsetBand } from "@/components/layout/SunsetBand";
 import { ThemeToggle } from "@/components/theme/ThemeToggle";
 import {
   AnimatedDownloadArrow,
+  MistralHeadlineReveal,
   RevealBand,
 } from "@/components/motion/MistralMotion";
 
@@ -80,7 +81,7 @@ export function SiteFooter() {
             GET IN TOUCH
           </p>
           <h2 className="mt-4 font-display font-medium tracking-[-0.015em] text-[30px] sm:text-[42px] lg:text-[48px] leading-[1.08] text-white max-w-3xl">
-            Let&apos;s build something reliable together.
+            <MistralHeadlineReveal text="Let's build something reliable together." />
           </h2>
           <p className="mt-4 text-[18px] sm:text-[19px] font-medium text-white max-w-2xl">
             {HERO_DATA.availability}.

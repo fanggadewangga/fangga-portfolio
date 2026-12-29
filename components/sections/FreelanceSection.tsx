@@ -24,6 +24,7 @@ import {
 } from "@/components/sections/AppVisualFrame";
 import {
   MISTRAL_EASE,
+  MistralHeadlineReveal,
   PanelTransition,
   RevealBand,
 } from "@/components/motion/MistralMotion";
@@ -171,7 +172,7 @@ export function FreelanceSection() {
               </p>
             </div>
             <h2 className="mt-3 font-display font-medium tracking-[-0.015em] text-[30px] md:text-[44px] leading-[1.08] text-[var(--ink-primary)] max-w-3xl">
-              Client software built through Techie Labs.
+              <MistralHeadlineReveal text="Client software built through Techie Labs." />
             </h2>
           </div>
 
@@ -199,9 +200,10 @@ export function FreelanceSection() {
         </RevealBand>
       </div>
 
-      {/* 2-Column Architectural Rail + Sticky Detail Panel */}
+      {/* 2-Column Architectural Rail + Sticky Detail Panel (mode="lift" preserves position:sticky) */}
       <RevealBand
         delay={0.05}
+        mode="lift"
         className="mx-auto max-w-7xl xl:border-x xl:border-[var(--border-hairline)] grid grid-cols-1 lg:grid-cols-12"
       >
         {/* Left Full-Height Border Rail */}

@@ -19,7 +19,14 @@ import {
   PixelBriefcaseSignalSprite,
   PixelTelemetryWave,
 } from "@/components/layout/PixelSprites";
-import { PanelTransition, RevealBand } from "@/components/motion/MistralMotion";
+import {
+  MISTRAL_EASE,
+  MistralHeadlineReveal,
+  PanelTransition,
+  RevealBand,
+  isEnvironmentWithoutIO,
+} from "@/components/motion/MistralMotion";
+import { motion } from "framer-motion";
 
 /** Crisp 16x16 integer-snapped pixelated right-arrow matching Mistral's sticky nav active indicator */
 function PixelArrowRight({ className = "" }: { className?: string }) {
@@ -281,12 +288,22 @@ function FormalExperienceCard({
       ? `${activeApp.name} on Play`
       : exp.ctaLabel;
 
+  const noIO = isEnvironmentWithoutIO();
+
   return (
-    <article
+    <motion.article
       id={`formal-card-${exp.id}`}
       ref={cardRef}
       data-exp-id={exp.id}
       data-testid={`formal-card-${exp.id}`}
+      {...(noIO
+        ? {}
+        : {
+            initial: { opacity: 0, y: 28, scale: 0.98 },
+            whileInView: { opacity: 1, y: 0, scale: 1 },
+            viewport: { once: true, amount: 0.14 },
+            transition: { duration: 0.62, ease: MISTRAL_EASE },
+          })}
       className="scroll-mt-36 lg:scroll-mt-20 border-b border-[var(--border-hairline)] p-5 sm:p-7 lg:p-8 flex flex-col xl:flex-row xl:items-center gap-6 xl:gap-7 bg-[var(--surface-primary)]"
     >
       {/* Text + Metadata + CTA Column (stacks cleanly above visual on <1280px, alternates zigzag on xl+) */}
@@ -414,7 +431,7 @@ function FormalExperienceCard({
           <ExperienceArchitectureVisual spec={exp.architectureVisual} />
         ) : null}
       </div>
-    </article>
+    </motion.article>
   );
 }
 
@@ -517,7 +534,7 @@ export function FormalWorkSection() {
             </p>
           </div>
           <h2 className="mt-4 mx-auto max-w-3xl font-display font-medium tracking-[-0.015em] text-[32px] sm:text-[44px] lg:text-[52px] leading-[1.08] text-[var(--ink-primary)]">
-            Full-time, part-time &amp; remote engineering roles.
+            <MistralHeadlineReveal text="Full-time, part-time & remote engineering roles." />
           </h2>
           <RailPinDots position="bottom" />
         </RevealBand>

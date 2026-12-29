@@ -8,7 +8,11 @@ import {
   RailPinDots,
 } from "@/components/layout/PixelMotifs";
 import { PixelInlinePhoneSprite } from "@/components/layout/PixelSprites";
-import { RevealBand, RevealItem } from "@/components/motion/MistralMotion";
+import {
+  MistralHeadlineReveal,
+  RevealBand,
+  RevealItem,
+} from "@/components/motion/MistralMotion";
 
 const OSS_HOVER_STOPS = ["#ffaf01", "#ff8204", "#fa500f"] as const;
 
@@ -37,7 +41,7 @@ export function PersonalWorksSection() {
               03 · PERSONAL WORKS &amp; OPEN SOURCE
             </p>
             <h2 className="mt-3 font-display font-medium tracking-[-0.015em] text-[30px] md:text-[44px] leading-[1.08] text-[var(--ink-primary)] max-w-3xl">
-              Independent apps &amp; developer libraries.
+              <MistralHeadlineReveal text="Independent apps & developer libraries." />
             </h2>
           </div>
           <PixelInlinePhoneSprite
@@ -144,7 +148,7 @@ export function PersonalWorksSection() {
             const isVectorBanner = item.previewImage?.endsWith(".svg");
 
             return (
-              <RevealItem key={item.id} delay={idx * 0.08} className="flex">
+              <RevealItem key={item.id} delay={idx * 0.09} mode="pop" className="flex">
                 <article
                   data-testid="oss-library-col"
                   className="group relative flex flex-col justify-between gap-5 px-6 sm:px-8 xl:px-10 py-7 rounded-none w-full hover:bg-[var(--surface-invert-hover)] transition-colors"

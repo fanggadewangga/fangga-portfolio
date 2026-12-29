@@ -3,7 +3,11 @@
 import React from "react";
 import { AnimatePresence, motion } from "framer-motion";
 
-export const MISTRAL_EASE = [0.22, 1, 0.36, 1] as const;
+/** Snappy Mistral Expo-Out curve (matches GSAP power4.out / architectural crispness) */
+export const MISTRAL_EASE = [0.16, 1, 0.3, 1] as const;
+
+/** Signature Mistral back-out overshoot curve for card/node pop-ins */
+export const MISTRAL_POP_EASE = [0.34, 1.32, 0.64, 1] as const;
 
 /**
  * Safely detects jsdom / test environments where `window` exists
@@ -12,10 +16,67 @@ export const MISTRAL_EASE = [0.22, 1, 0.36, 1] as const;
  * - In jsdom tests (window defined, IO undefined): returns true so elements stay visible immediately
  *   and tab transitions swap synchronously without waiting for exit timers.
  */
-function isEnvironmentWithoutIO(): boolean {
+export function isEnvironmentWithoutIO(): boolean {
   return (
     typeof window !== "undefined" &&
     typeof IntersectionObserver === "undefined"
+  );
+}
+
+export interface MistralHeadlineRevealProps {
+  text: string;
+  className?: string;
+  delay?: number;
+  stagger?: number;
+  /** Trigger immediately on mount (Hero) vs on scroll into viewport (Sections) */
+  immediate?: boolean;
+}
+
+/**
+ * Signature Mistral masked split-word upward slide reveal:
+ * Each word sits inside an overflow-hidden baseline clip mask and snaps crisply
+ * from translateY(112%) -> translateY(0%) with staggered architectural pacing.
+ */
+export function MistralHeadlineReveal({
+  text,
+  className = "",
+  delay = 0,
+  stagger = 0.045,
+  immediate = false,
+}: MistralHeadlineRevealProps) {
+  if (isEnvironmentWithoutIO()) {
+    return <span className={className}>{text}</span>;
+  }
+
+  const words = text.split(" ");
+
+  return (
+    <span className={className} data-mistral-headline="">
+      {words.map((word, idx) => (
+        <React.Fragment key={`${word}-${idx}`}>
+          <span className="inline-block overflow-hidden align-bottom pb-[0.08em] -mb-[0.08em]">
+            <motion.span
+              className="inline-block will-change-transform"
+              initial={{ y: "112%", opacity: 0.001 }}
+              {...(immediate
+                ? { animate: { y: "0%", opacity: 1 } }
+                : {
+                    whileInView: { y: "0%", opacity: 1 },
+                    viewport: { once: true, amount: 0.25 },
+                  })}
+              transition={{
+                duration: 0.62,
+                delay: delay + idx * stagger,
+                ease: MISTRAL_EASE,
+              }}
+            >
+              {word}
+            </motion.span>
+          </span>
+          {idx < words.length - 1 ? " " : null}
+        </React.Fragment>
+      ))}
+    </span>
   );
 }
 
@@ -24,6 +85,12 @@ export interface RevealBandProps {
   className?: string;
   delay?: number;
   y?: number;
+  /**
+   * "curtain": architectural clip-wipe + crisp vertical settle (default for headers & banners)
+   * "lift": transform-only lift without clip-path (safe for overflow-visible / sticky descendants)
+   * "pop": Mistral back-out scale pop
+   */
+  mode?: "curtain" | "lift" | "pop";
   "data-testid"?: string;
 }
 
@@ -35,7 +102,8 @@ export function RevealBand({
   children,
   className = "",
   delay = 0,
-  y = 18,
+  y = 24,
+  mode = "curtain",
   "data-testid": dataTestId,
 }: RevealBandProps) {
   if (isEnvironmentWithoutIO()) {
@@ -46,14 +114,32 @@ export function RevealBand({
     );
   }
 
+  const initial =
+    mode === "pop"
+      ? { opacity: 0, y, scale: 0.95 }
+      : mode === "lift"
+        ? { opacity: 0, y }
+        : { opacity: 0, y, clipPath: "inset(-6px -6px 16% -6px)" };
+
+  const target =
+    mode === "pop"
+      ? { opacity: 1, y: 0, scale: 1 }
+      : mode === "lift"
+        ? { opacity: 1, y: 0 }
+        : { opacity: 1, y: 0, clipPath: "inset(-6px -6px -6px -6px)" };
+
   return (
     <motion.div
       data-testid={dataTestId}
       className={className}
-      initial={{ opacity: 0, y }}
-      whileInView={{ opacity: 1, y: 0 }}
+      initial={initial}
+      whileInView={target}
       viewport={{ once: true, amount: 0.12 }}
-      transition={{ duration: 0.5, delay, ease: MISTRAL_EASE }}
+      transition={{
+        duration: mode === "pop" ? 0.56 : 0.62,
+        delay,
+        ease: mode === "pop" ? MISTRAL_POP_EASE : MISTRAL_EASE,
+      }}
     >
       {children}
     </motion.div>
@@ -65,17 +151,19 @@ export interface RevealItemProps {
   className?: string;
   delay?: number;
   y?: number;
+  mode?: "curtain" | "lift" | "pop";
   "data-testid"?: string;
 }
 
 /**
- * Staggered child reveal with fast, crisp easing.
+ * Staggered child reveal with Mistral architectural wipe or back-out scale pop.
  */
 export function RevealItem({
   children,
   className = "",
   delay = 0,
-  y = 12,
+  y = 20,
+  mode = "pop",
   "data-testid": dataTestId,
 }: RevealItemProps) {
   if (isEnvironmentWithoutIO()) {
@@ -86,14 +174,32 @@ export function RevealItem({
     );
   }
 
+  const initial =
+    mode === "pop"
+      ? { opacity: 0, y, scale: 0.94 }
+      : mode === "curtain"
+        ? { opacity: 0, y, clipPath: "inset(-4px -4px 16% -4px)" }
+        : { opacity: 0, y };
+
+  const target =
+    mode === "pop"
+      ? { opacity: 1, y: 0, scale: 1 }
+      : mode === "curtain"
+        ? { opacity: 1, y: 0, clipPath: "inset(-4px -4px -4px -4px)" }
+        : { opacity: 1, y: 0 };
+
   return (
     <motion.div
       data-testid={dataTestId}
       className={className}
-      initial={{ opacity: 0, y }}
-      whileInView={{ opacity: 1, y: 0 }}
+      initial={initial}
+      whileInView={target}
       viewport={{ once: true, amount: 0.1 }}
-      transition={{ duration: 0.42, delay, ease: MISTRAL_EASE }}
+      transition={{
+        duration: mode === "pop" ? 0.52 : 0.56,
+        delay,
+        ease: mode === "pop" ? MISTRAL_POP_EASE : MISTRAL_EASE,
+      }}
     >
       {children}
     </motion.div>
@@ -109,7 +215,7 @@ export interface PanelTransitionProps {
 
 /**
  * AnimatePresence mode="wait" wrapper for crisp tab-panel cross-slide transitions.
- * Snappy 0.12s exit / 0.2s enter using MISTRAL_EASE.
+ * Snappy 0.12s exit / 0.24s enter using MISTRAL_EASE.
  * Falls back to immediate render in jsdom tests so synchronous tab-click assertions pass cleanly.
  */
 export function PanelTransition({
@@ -133,15 +239,16 @@ export function PanelTransition({
       <motion.div
         key={activeKey}
         className={className}
-        initial={{ opacity: 0, y: 8 }}
+        initial={{ opacity: 0, y: 12, scale: 0.99 }}
         animate={{
           opacity: 1,
           y: 0,
-          transition: { duration: 0.2, ease: MISTRAL_EASE },
+          scale: 1,
+          transition: { duration: 0.26, ease: MISTRAL_EASE },
         }}
         exit={{
           opacity: 0,
-          y: -6,
+          y: -8,
           transition: { duration: 0.12, ease: MISTRAL_EASE },
         }}
       >

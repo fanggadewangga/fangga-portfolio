@@ -1,11 +1,18 @@
 "use client";
 
 import React, { useEffect, useRef, useState } from "react";
+import { motion } from "framer-motion";
 import { HERO_DATA, RESUME_URL } from "@/data/portfolio";
 import { MistralSwapArrow } from "@/components/layout/PixelMotifs";
 import { PixelInlineFlagSprite } from "@/components/layout/PixelSprites";
 import { HeroGraphicArt } from "@/components/layout/HeroGraphicArt";
 import { SunsetBand } from "@/components/layout/SunsetBand";
+import {
+  MISTRAL_EASE,
+  MISTRAL_POP_EASE,
+  MistralHeadlineReveal,
+  isEnvironmentWithoutIO,
+} from "@/components/motion/MistralMotion";
 
 export function HeroSection() {
   const stageRef = useRef<HTMLDivElement | null>(null);
@@ -62,12 +69,19 @@ export function HeroSection() {
         {/* Clean restrained Mistral-inspired pixel ceiling cluster, click-to-move crane claw & scroll cue */}
         <HeroGraphicArt craneX={craneX} craneAnimate={craneInteractive} />
 
-        {/* Clean, airy editorial stage with immediate LCP visibility (zero opacity-0 delay) */}
+        {/* Clean, airy editorial stage with Mistral split-word masked headline choreography */}
         <div className="relative z-10 flex-1 flex flex-col justify-center px-6 sm:px-10 pt-20 sm:pt-24 lg:pt-28 pb-40 sm:pb-52 lg:pb-56">
           <div className="max-w-4xl mx-auto w-full flex flex-col items-center text-center">
             {/* Editorial Mistral-framed Studio Portrait Identity Badge */}
-            <div
+            <motion.div
               data-testid="hero-portrait-badge"
+              initial={
+                isEnvironmentWithoutIO()
+                  ? false
+                  : { opacity: 0, y: 14, scale: 0.94 }
+              }
+              animate={{ opacity: 1, y: 0, scale: 1 }}
+              transition={{ duration: 0.5, delay: 0.04, ease: MISTRAL_POP_EASE }}
               className="mb-5 sm:mb-6 inline-flex items-center gap-3.5 pl-1.5 pr-4 py-1.5 rounded-[8px] border border-[var(--border-hairline)] bg-[var(--surface-secondary)]"
             >
               <span className="relative block w-11 h-11 sm:w-12 sm:h-12 shrink-0 rounded-[6px] overflow-hidden border border-[var(--border-secondary)] bg-[var(--surface-invert)]">
@@ -94,25 +108,52 @@ export function HeroSection() {
                   INDONESIA &middot; 5 SHIPPED APPS
                 </p>
               </div>
-            </div>
+            </motion.div>
 
             {/* Monumental Display Headline + inline animated waving pixel flag sprite */}
             <h1 className="font-display font-medium tracking-[-0.025em] text-[38px] sm:text-[58px] lg:text-[78px] leading-[1.03] text-[var(--ink-primary)] max-w-4xl">
               <span className="inline-flex flex-wrap items-center justify-center gap-x-2.5 sm:gap-x-3.5">
-                <span>Software</span>
-                <PixelInlineFlagSprite
-                  size={48}
-                  className="align-middle -mt-1 sm:-mt-1.5 w-8 h-8 sm:w-11 sm:h-11 lg:w-12 lg:h-12"
-                />
-                <span>Engineer</span>
+                <MistralHeadlineReveal text="Software" delay={0.08} immediate />
+                <motion.span
+                  className="inline-flex items-center"
+                  initial={
+                    isEnvironmentWithoutIO()
+                      ? false
+                      : { opacity: 0, scale: 0, rotate: -14 }
+                  }
+                  animate={{ opacity: 1, scale: 1, rotate: 0 }}
+                  transition={{
+                    duration: 0.52,
+                    delay: 0.16,
+                    ease: MISTRAL_POP_EASE,
+                  }}
+                >
+                  <PixelInlineFlagSprite
+                    size={48}
+                    className="align-middle -mt-1 sm:-mt-1.5 w-8 h-8 sm:w-11 sm:h-11 lg:w-12 lg:h-12"
+                  />
+                </motion.span>
+                <MistralHeadlineReveal text="Engineer" delay={0.2} immediate />
               </span>
               <span className="block mt-1 sm:mt-1.5">
-                building mobile &amp; web products.
+                <MistralHeadlineReveal
+                  text="building mobile & web products."
+                  delay={0.26}
+                  stagger={0.05}
+                  immediate
+                />
               </span>
             </h1>
 
             {/* Centered action row: availability pill + above-the-fold Resume PDF CTA */}
-            <div className="mt-9 sm:mt-11 w-full flex flex-wrap items-center justify-center gap-3">
+            <motion.div
+              initial={
+                isEnvironmentWithoutIO() ? false : { opacity: 0, y: 18 }
+              }
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.56, delay: 0.42, ease: MISTRAL_EASE }}
+              className="mt-9 sm:mt-11 w-full flex flex-wrap items-center justify-center gap-3"
+            >
               <a
                 href="#contact"
                 data-testid="hero-announcement-card"
@@ -152,7 +193,7 @@ export function HeroSection() {
                   className="text-[var(--ink-secondary)]"
                 />
               </a>
-            </div>
+            </motion.div>
           </div>
         </div>
       </div>

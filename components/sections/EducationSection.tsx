@@ -14,7 +14,11 @@ import {
   PixelLaurelAwardSprite,
 } from "@/components/layout/PixelSprites";
 import { WarmSunsetHairline } from "@/components/sections/AppVisualFrame";
-import { RevealBand, RevealItem } from "@/components/motion/MistralMotion";
+import {
+  MistralHeadlineReveal,
+  RevealBand,
+  RevealItem,
+} from "@/components/motion/MistralMotion";
 
 const RECOGNITION_SUMMARIES: Record<
   string,
@@ -65,7 +69,7 @@ export function EducationSection() {
             </p>
           </div>
           <h2 className="mt-3 font-display font-medium tracking-[-0.015em] text-[30px] md:text-[44px] leading-[1.08] text-[var(--ink-primary)] max-w-2xl">
-            Education &amp; awards.
+            <MistralHeadlineReveal text="Education & awards." />
           </h2>
           <RailPinDots position="bottom" />
         </RevealBand>
@@ -241,7 +245,8 @@ export function EducationSection() {
             {EDUCATION_DATA.photos.map((photo, idx) => (
               <RevealItem
                 key={photo.src}
-                delay={idx * 0.08}
+                delay={idx * 0.09}
+                mode="curtain"
                 className={`relative flex flex-col bg-[var(--surface-primary)] rounded-none ${
                   photo.wide
                     ? "sm:col-span-2 border-t border-[var(--border-hairline)]"
