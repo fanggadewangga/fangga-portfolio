@@ -8,7 +8,14 @@ export const size = {
 };
 export const contentType = "image/png";
 
-const SUNSET_STOPS = ["#ffaf01", "#ff8204", "#fa500f", "#e51300", "#c4001d"];
+const FOOTER_MOSAIC_SEGMENTS = [
+  { color: "#151524", flex: 3 },
+  { color: "#ffaf01", flex: 2 },
+  { color: "#fa500f", flex: 2 },
+  { color: "#2a9afb", flex: 1.5 },
+  { color: "#10b981", flex: 1 },
+  { color: "#151524", flex: 4 },
+];
 
 export default function OpenGraphImage() {
   return new ImageResponse(
@@ -153,12 +160,12 @@ export default function OpenGraphImage() {
           </div>
         </div>
 
-        {/* 5-Band Sunset Bottom Accent */}
+        {/* Segmented Architectural Mosaic Bottom Bar */}
         <div style={{ display: "flex", width: "100%", height: 22 }}>
-          {SUNSET_STOPS.map((color) => (
+          {FOOTER_MOSAIC_SEGMENTS.map((seg, idx) => (
             <div
-              key={color}
-              style={{ flex: 1, height: "100%", backgroundColor: color }}
+              key={`${seg.color}-${idx}`}
+              style={{ flex: seg.flex, height: "100%", backgroundColor: seg.color }}
             />
           ))}
         </div>
