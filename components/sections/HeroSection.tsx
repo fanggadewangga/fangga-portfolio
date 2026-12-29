@@ -10,7 +10,7 @@ import { SunsetBand } from "@/components/layout/SunsetBand";
 import {
   MISTRAL_EASE,
   MISTRAL_POP_EASE,
-  MistralHeadlineReveal,
+  MistralHeroPhrase,
   isEnvironmentWithoutIO,
 } from "@/components/motion/MistralMotion";
 
@@ -110,37 +110,31 @@ export function HeroSection() {
               </div>
             </motion.div>
 
-            {/* Monumental Display Headline + inline animated waving pixel flag sprite */}
-            <h1 className="font-display font-medium tracking-[-0.025em] text-[38px] sm:text-[58px] lg:text-[78px] leading-[1.03] text-[var(--ink-primary)] max-w-4xl">
+            {/* Monumental Display Headline + Mistral split-character vertical slot-roll reveal */}
+            <h1
+              className="font-display font-medium tracking-[-0.025em] text-[38px] sm:text-[58px] lg:text-[78px] leading-[1.05] text-[var(--ink-primary)] max-w-4xl"
+              style={{ fontKerning: "none" }}
+            >
               <span className="inline-flex flex-wrap items-center justify-center gap-x-2.5 sm:gap-x-3.5">
-                <MistralHeadlineReveal text="Software" delay={0.08} immediate />
-                <motion.span
-                  className="inline-flex items-center"
-                  initial={
-                    isEnvironmentWithoutIO()
-                      ? false
-                      : { opacity: 0, scale: 0, rotate: -14 }
-                  }
-                  animate={{ opacity: 1, scale: 1, rotate: 0 }}
-                  transition={{
-                    duration: 0.52,
-                    delay: 0.16,
-                    ease: MISTRAL_POP_EASE,
-                  }}
+                <MistralHeroPhrase text="Software" baseDelayMs={110} charStepMs={26} />
+                {" "}
+                <span
+                  className="inline-flex items-center mistral-flag-pop"
+                  style={{ animationDelay: "310ms" }}
                 >
                   <PixelInlineFlagSprite
                     size={48}
                     className="align-middle -mt-1 sm:-mt-1.5 w-8 h-8 sm:w-11 sm:h-11 lg:w-12 lg:h-12"
                   />
-                </motion.span>
-                <MistralHeadlineReveal text="Engineer" delay={0.2} immediate />
-              </span>
+                </span>
+                {" "}
+                <MistralHeroPhrase text="Engineer" baseDelayMs={340} charStepMs={26} />
+              </span>{" "}
               <span className="block mt-1 sm:mt-1.5">
-                <MistralHeadlineReveal
+                <MistralHeroPhrase
                   text="building mobile & web products."
-                  delay={0.26}
-                  stagger={0.05}
-                  immediate
+                  baseDelayMs={480}
+                  charStepMs={20}
                 />
               </span>
             </h1>

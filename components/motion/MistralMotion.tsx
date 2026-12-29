@@ -23,6 +23,71 @@ export function isEnvironmentWithoutIO(): boolean {
   );
 }
 
+export interface MistralHeroPhraseProps {
+  text: string;
+  baseDelayMs?: number;
+  charStepMs?: number;
+  className?: string;
+}
+
+/**
+ * Signature Mistral Hero H1 Split-Character Kinetic Slot-Roll Reveal
+ * (inspired by mistral.ai's <mistral-atom-text-hero-title> rolling character drum).
+ * - Preserves exact semantic textContent (no doubled DOM letters; rolling copy uses CSS ::before).
+ * - Keeps words intact via whitespace-nowrap wrappers so line breaks never split a word.
+ * - Pure GPU-composited CSS keyframes for immediate first-frame playback.
+ */
+export function MistralHeroPhrase({
+  text,
+  baseDelayMs = 120,
+  charStepMs = 24,
+  className = "",
+}: MistralHeroPhraseProps) {
+  const words = text.split(" ");
+  let globalCharIndex = 0;
+
+  return (
+    <span className={className} data-mistral-hero-phrase="">
+      {words.map((word, wordIdx) => {
+        const chars = Array.from(word);
+        return (
+          <React.Fragment key={`${word}-${wordIdx}`}>
+            <span className="inline-flex whitespace-nowrap">
+              {chars.map((ch, charIdx) => {
+                const idx = globalCharIndex;
+                globalCharIndex += 1;
+                // Deterministic Mistral-style rolling cadence (~every 2nd/3rd glyph rolls through warm orange)
+                const shouldRoll = idx % 3 === 0 || (idx % 5 === 2 && ch !== ".");
+                const delayMs = baseDelayMs + idx * charStepMs;
+
+                return (
+                  <span
+                    key={`${ch}-${charIdx}`}
+                    className="inline-block overflow-hidden align-bottom pb-[0.14em] -mb-[0.14em]"
+                  >
+                    <span
+                      data-char={shouldRoll ? ch : undefined}
+                      className={
+                        shouldRoll
+                          ? "inline-block mistral-char-roll"
+                          : "inline-block mistral-char-rise"
+                      }
+                      style={{ animationDelay: `${delayMs}ms` }}
+                    >
+                      {ch}
+                    </span>
+                  </span>
+                );
+              })}
+            </span>
+            {wordIdx < words.length - 1 ? " " : null}
+          </React.Fragment>
+        );
+      })}
+    </span>
+  );
+}
+
 export interface MistralHeadlineRevealProps {
   text: string;
   className?: string;

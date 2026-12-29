@@ -272,6 +272,83 @@
   animation: matrix-bar-pulse 1.8s steps(3, end) infinite;
 }
 
+/* ==========================================================================
+   Mistral Hero Split-Character Kinetic Slot-Roll Reveal (mistral.ai H1 DNA)
+   ========================================================================== */
+@keyframes mistral-char-rise {
+  0% {
+    transform: translate3d(0, 120%, 0);
+    opacity: 0;
+  }
+  18% {
+    opacity: 1;
+  }
+  100% {
+    transform: translate3d(0, 0%, 0);
+    opacity: 1;
+  }
+}
+
+@keyframes mistral-char-roll {
+  0% {
+    transform: translate3d(0, 230%, 0);
+    opacity: 0;
+  }
+  12% {
+    opacity: 1;
+  }
+  44% {
+    transform: translate3d(0, 115%, 0);
+    opacity: 1;
+  }
+  100% {
+    transform: translate3d(0, 0%, 0);
+    opacity: 1;
+  }
+}
+
+@keyframes mistral-flag-pop {
+  0% {
+    transform: translate3d(0, 60%, 0) scale(0) rotate(-16deg);
+    opacity: 0;
+  }
+  65% {
+    transform: translate3d(0, -4%, 0) scale(1.12) rotate(4deg);
+    opacity: 1;
+  }
+  100% {
+    transform: translate3d(0, 0, 0) scale(1) rotate(0deg);
+    opacity: 1;
+  }
+}
+
+.mistral-char-rise {
+  will-change: transform, opacity;
+  animation: mistral-char-rise 0.72s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.mistral-char-roll {
+  position: relative;
+  will-change: transform, opacity;
+  animation: mistral-char-roll 0.96s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.mistral-char-roll::before {
+  content: attr(data-char);
+  position: absolute;
+  left: 0;
+  top: -115%;
+  width: 100%;
+  color: var(--accent-orange);
+  pointer-events: none;
+  user-select: none;
+}
+
+.mistral-flag-pop {
+  will-change: transform, opacity;
+  animation: mistral-flag-pop 0.64s cubic-bezier(0.34, 1.32, 0.64, 1) both;
+}
+
 @keyframes hero-crane-lower {
   0%,
   100% {
@@ -559,6 +636,9 @@
   .pixel-sticker-float,
   .pixel-sticker-float-alt,
   .matrix-bar-pulse,
+  .mistral-char-rise,
+  .mistral-char-roll,
+  .mistral-flag-pop,
   .hero-crane-assembly,
   .hero-crane-cable,
   .hero-claw-left,
@@ -577,5 +657,16 @@
   .group:hover .download-arrow-bounce,
   .group:focus-visible .download-arrow-bounce {
     animation: none !important;
+  }
+
+  .mistral-char-rise,
+  .mistral-char-roll,
+  .mistral-flag-pop {
+    transform: none !important;
+    opacity: 1 !important;
+  }
+
+  .mistral-char-roll::before {
+    display: none !important;
   }
 }
