@@ -4,7 +4,7 @@ import React, { useEffect, useRef, useState } from "react";
 import { motion } from "framer-motion";
 import { HERO_DATA, RESUME_URL } from "@/data/portfolio";
 import { MistralSwapArrow } from "@/components/layout/PixelMotifs";
-import { PixelInlineFlagSprite } from "@/components/layout/PixelSprites";
+import { PixelInlinePhoneSprite } from "@/components/layout/PixelSprites";
 import { HeroGraphicArt } from "@/components/layout/HeroGraphicArt";
 import { SunsetBand } from "@/components/layout/SunsetBand";
 import {
@@ -156,15 +156,21 @@ export function HeroSection() {
               </div>
             </motion.div>
 
-            {/* Monumental Display Headline + Mistral split-character vertical slot-roll reveal (click flag to replay!) */}
+            {/* Monumental Display Headline with Split-Character Kinetic Reveal & Clickable Device Emblem */}
             <h1
               key={titleCycle}
               className="pointer-events-auto font-display font-medium tracking-[-0.025em] text-[38px] sm:text-[58px] lg:text-[78px] leading-[1.05] text-[var(--ink-primary)] max-w-4xl"
               style={{ fontKerning: "none" }}
             >
               <span className="inline-flex flex-wrap items-center justify-center gap-x-2.5 sm:gap-x-3.5">
-                <MistralHeroPhrase text="Software" baseDelayMs={110} charStepMs={26} />
-                {" "}
+                <MistralHeroPhrase text="Software Engineer" baseDelayMs={110} charStepMs={24} />
+              </span>{" "}
+              <span className="mt-1 sm:mt-1.5 inline-flex flex-wrap items-center justify-center gap-x-2.5 sm:gap-x-3">
+                <MistralHeroPhrase
+                  text="building mobile & web"
+                  baseDelayMs={420}
+                  charStepMs={20}
+                />
                 <button
                   type="button"
                   data-hero-interactive="true"
@@ -174,22 +180,18 @@ export function HeroSection() {
                   }}
                   aria-label="Replay headline kinetic animation"
                   title="Click to replay headline animation"
-                  className="inline-flex items-center cursor-pointer mistral-flag-pop hover:scale-110 active:scale-95 transition-transform focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent-orange)] rounded-[4px]"
-                  style={{ animationDelay: "310ms" }}
+                  className="inline-flex items-center cursor-pointer mistral-flag-pop hover:scale-110 active:scale-95 transition-transform focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent-orange)] rounded-[6px]"
+                  style={{ animationDelay: "520ms" }}
                 >
-                  <PixelInlineFlagSprite
-                    size={48}
-                    className="align-middle -mt-1 sm:-mt-1.5 w-8 h-8 sm:w-11 sm:h-11 lg:w-12 lg:h-12"
+                  <PixelInlinePhoneSprite
+                    size={44}
+                    className="align-middle w-8 h-8 sm:w-10 sm:h-10 lg:w-12 lg:h-12"
                   />
                 </button>
-                {" "}
-                <MistralHeroPhrase text="Engineer" baseDelayMs={340} charStepMs={26} />
-              </span>{" "}
-              <span className="block mt-1 sm:mt-1.5">
                 <MistralHeroPhrase
-                  text="building mobile & web products."
-                  baseDelayMs={480}
-                  charStepMs={20}
+                  text="products."
+                  baseDelayMs={660}
+                  charStepMs={22}
                 />
               </span>
             </h1>
