@@ -22,83 +22,95 @@ describe("Priority Sections 01 & 02: FormalWorkSection, FreelanceSection & AppVi
   });
 
   describe("FormalWorkSection (#formal-work)", () => {
-    it("renders full-width 2-col horizontal switcher with zero duplicate company headers, valid w-14 QLola icon, and no RoleContributionsGrid echo", () => {
+    it("renders Mistral 'Mistral lets you decide' sticky-nav + stacked zigzag cards layout with BRI QLola showcase and PT Otak Kanan architecture visual", () => {
       const { container } = render(<FormalWorkSection />);
 
       const section = container.querySelector("section#formal-work");
       expect(section).toBeInTheDocument();
       expect(section?.className).toContain("bg-[var(--surface-primary)]");
-      expect(container.innerHTML).toContain("xl:border-x");
 
-      const eyebrow = screen.getByText("01 · FORMAL EMPLOYMENT");
+      const eyebrow = screen.getByText("01 · WORK EXPERIENCE");
       expect(eyebrow.className).toContain("text-[var(--ink-muted)]");
 
       const h2 = screen.getByRole("heading", {
-        name: /Formal employment\./i,
+        level: 2,
+        name: /Formal work across enterprise banking & product teams\./i,
       });
-      expect(h2.className).toContain("text-[30px]");
-      expect(h2.className).toContain("md:text-[44px]");
+      expect(h2).toBeInTheDocument();
 
-      // Full-width 2-column horizontal switcher (no left sidebar)
-      expect(container.querySelector("aside")).toBeNull();
-      const tablist = screen.getByRole("tablist", {
+      // Sticky left rounded navigation card
+      const aside = container.querySelector("aside");
+      expect(aside).toBeInTheDocument();
+      expect(aside?.className).toContain("sticky");
+      expect(aside?.className).toContain("top-[var(--sticky-rail-top,3rem)]");
+
+      const nav = screen.getByRole("navigation", {
         name: /formal employment roles/i,
       });
-      expect(tablist.className).toContain("grid-cols-1");
-      expect(tablist.className).toContain("sm:grid-cols-2");
-      expect(tablist).toHaveAttribute("aria-orientation", "horizontal");
+      const briNavItem = screen.getByTestId("formal-nav-item-bri");
+      const otakNavItem = screen.getByTestId("formal-nav-item-pt-otak-kanan");
+      expect(within(nav).getAllByRole("link")).toHaveLength(2);
+      expect(briNavItem).toHaveAttribute("data-active", "true");
+      expect(otakNavItem).toHaveAttribute("data-active", "false");
 
-      const tabs = within(tablist).getAllByRole("tab");
-      expect(tabs).toHaveLength(2);
-      expect(tabs[0]).toHaveTextContent("Bank Rakyat Indonesia (BRI)");
-      expect(tabs[0]).toHaveTextContent("CURRENT");
-      expect(tabs[1]).toHaveTextContent("PT Otak Kanan");
+      // Both stacked cards visible simultaneously on right with alternating lg:order-last on 2nd card
+      const briCard = screen.getByTestId("formal-card-bri");
+      const otakCard = screen.getByTestId("formal-card-pt-otak-kanan");
+      expect(briCard).toBeInTheDocument();
+      expect(otakCard).toBeInTheDocument();
+      expect(otakCard.innerHTML).toContain("lg:order-last");
 
-      // BRI is active by default with orange tint
-      expect(tabs[0]).toHaveAttribute("aria-selected", "true");
-      expect(tabs[0].className).toContain("bg-[var(--surface-orange-tint)]");
-
-      // Company name appears ONCE (in switcher tab, NOT duplicated inside detail panel)
-      const panel = screen.getByRole("tabpanel");
+      // Card 1: BRI + QLola Mobile showcase + >= 48px Mistral swap button
       expect(
-        within(panel).queryByText("Bank Rakyat Indonesia (BRI)")
-      ).not.toBeInTheDocument();
-      expect(within(panel).queryByText("CURRENT")).not.toBeInTheDocument();
-
-      // Unified QLola Mobile header with valid w-14 h-14 icon & >= 44px CTA
-      const appHeading = within(panel).getByRole("heading", {
-        level: 3,
-        name: "QLola Mobile",
-      });
-      expect(appHeading).toBeInTheDocument();
-      const appIcon = within(panel).getByAltText("QLola Mobile app icon");
+        within(briCard).getByRole("heading", {
+          level: 3,
+          name: "Bank Rakyat Indonesia (BRI)",
+        })
+      ).toBeInTheDocument();
+      expect(within(briCard).getByText("CURRENT")).toBeInTheDocument();
+      expect(within(briCard).getByText("QLola Mobile")).toBeInTheDocument();
+      const appIcon = within(briCard).getByAltText("QLola Mobile app icon");
       expect(appIcon).toHaveAttribute("src", "/assets/store/qlola/icon.png");
-      expect(appIcon.className).toContain("w-14 h-14");
-      expect(appIcon.className).not.toContain("w-13");
+      expect(
+        within(briCard).getByTestId("store-gallery-frame")
+      ).toBeInTheDocument();
+      expect(
+        within(briCard).getByText(FORMAL_EXPERIENCES[0].roleSummary)
+      ).toBeInTheDocument();
 
-      const storeLink = within(panel).getByRole("link", {
+      const storeLink = within(briCard).getByRole("link", {
         name: /Google Play/i,
       });
       expect(storeLink).toHaveAttribute(
         "href",
         "https://play.google.com/store/apps/details?id=id.co.bri.biz.app.token"
       );
-      expect(storeLink.className).toContain("min-h-[44px]");
-      expect(
-        within(panel).getByTestId("store-gallery-frame")
-      ).toBeInTheDocument();
+      expect(storeLink.className).toContain("min-h-[48px]");
 
-      // Concise roleSummary + stack pills, zero RoleContributionsGrid duplication
+      // Card 2: PT Otak Kanan + Architectural visual panel + Website CTA
       expect(
-        within(panel).getByText(FORMAL_EXPERIENCES[0].roleSummary)
+        within(otakCard).getByRole("heading", {
+          level: 3,
+          name: "PT Otak Kanan",
+        })
       ).toBeInTheDocument();
       expect(
-        within(panel).queryByTestId("role-contribution-card")
-      ).not.toBeInTheDocument();
+        within(otakCard).getByTestId("formal-architecture-visual")
+      ).toBeInTheDocument();
+      expect(
+        within(otakCard).getByText(FORMAL_EXPERIENCES[1].roleSummary)
+      ).toBeInTheDocument();
+      const websiteLink = within(otakCard).getByRole("link", {
+        name: /Visit Website/i,
+      });
+      expect(websiteLink).toHaveAttribute("href", "https://otakkanan.co.id/");
+      expect(websiteLink).toHaveAttribute("target", "_blank");
+      expect(websiteLink).toHaveAttribute("rel", "noopener noreferrer");
+      expect(websiteLink.className).toContain("min-h-[48px]");
 
-      // Logo plates use semantic --surface-logo-plate token & standardized rounded-[4px]
+      // Logo plates use semantic --surface-logo-plate token
       const plates = container.querySelectorAll("[data-testid='logo-plate']");
-      expect(plates).toHaveLength(2);
+      expect(plates.length).toBeGreaterThanOrEqual(2);
       plates.forEach((plate) => {
         expect(plate.className).toContain("bg-[var(--surface-logo-plate)]");
       });
@@ -107,42 +119,25 @@ describe("Priority Sections 01 & 02: FormalWorkSection, FreelanceSection & AppVi
       expect(container.innerHTML).not.toMatch(/rounded-\[(?:2|3)px\]/);
     });
 
-    it("switches to PT Otak Kanan cleanly via ArrowRight/Home without duplicate company header", () => {
+    it("updates active sticky nav item on click and toggles the mobile accordion trigger cleanly", () => {
       render(<FormalWorkSection />);
 
-      const tablist = screen.getByRole("tablist", {
-        name: /formal employment roles/i,
-      });
-      const tabs = within(tablist).getAllByRole("tab");
+      const mobileTrigger = screen.getByTestId("formal-mobile-trigger");
+      expect(mobileTrigger).toHaveAttribute("aria-expanded", "false");
+      expect(mobileTrigger).toHaveTextContent("Bank Rakyat Indonesia (BRI)");
 
-      fireEvent.keyDown(tabs[0], { key: "ArrowRight" });
-      expect(tabs[1]).toHaveAttribute("aria-selected", "true");
-      expect(document.activeElement).toBe(tabs[1]);
+      fireEvent.click(mobileTrigger);
+      expect(mobileTrigger).toHaveAttribute("aria-expanded", "true");
 
-      const panel = screen.getByRole("tabpanel");
-      expect(
-        within(panel).queryByText("PT Otak Kanan")
-      ).not.toBeInTheDocument();
-      expect(
-        within(panel).getByText(FORMAL_EXPERIENCES[1].roleSummary)
-      ).toBeInTheDocument();
-
-      const websiteLink = within(panel).getByRole("link", {
-        name: /Visit Website/i,
-      });
-      expect(websiteLink).toHaveAttribute("href", "https://otakkanan.co.id/");
-      expect(websiteLink).toHaveAttribute("target", "_blank");
-      expect(websiteLink).toHaveAttribute("rel", "noopener noreferrer");
-      expect(websiteLink.className).toContain("min-h-[44px]");
-
-      expect(
-        within(panel).queryByTestId("role-contribution-card")
-      ).not.toBeInTheDocument();
-
-      // Home returns to BRI
-      fireEvent.keyDown(tabs[1], { key: "Home" });
-      expect(tabs[0]).toHaveAttribute("aria-selected", "true");
-      expect(document.activeElement).toBe(tabs[0]);
+      const otakNavItem = screen.getByTestId("formal-nav-item-pt-otak-kanan");
+      fireEvent.click(otakNavItem);
+      expect(otakNavItem).toHaveAttribute("data-active", "true");
+      expect(screen.getByTestId("formal-nav-item-bri")).toHaveAttribute(
+        "data-active",
+        "false"
+      );
+      expect(mobileTrigger).toHaveAttribute("aria-expanded", "false");
+      expect(mobileTrigger).toHaveTextContent("PT Otak Kanan");
     });
 
     it("never uses invalid Tailwind v3 /opacity modifiers on CSS variables", () => {
