@@ -1,4 +1,6 @@
-import React from "react";
+"use client";
+
+import React, { useEffect, useRef, useState } from "react";
 import { ArrowUpRight } from "lucide-react";
 import { HERO_DATA, RESUME_URL } from "@/data/portfolio";
 import { PixelChevron } from "@/components/layout/PixelMotifs";
@@ -7,26 +9,91 @@ import { HeroGraphicArt } from "@/components/layout/HeroGraphicArt";
 import { SunsetBand } from "@/components/layout/SunsetBand";
 
 export function HeroSection() {
+  const stageRef = useRef<HTMLDivElement | null>(null);
+  const [craneX, setCraneX] = useState<number | null>(null);
+
+  // Initialize pixel-accurate resting right position so the very first click glides smoothly px -> px
+  useEffect(() => {
+    const syncInitialCrane = () => {
+      const stageEl = stageRef.current;
+      if (!stageEl) return;
+      const clawWidth =
+        window.innerWidth >= 1024 ? 112 : window.innerWidth >= 640 ? 84 : 70;
+      const rightPad = window.innerWidth >= 640 ? 40 : 16;
+      setCraneX((prev) =>
+        prev === null
+          ? Math.max(16, Math.round(stageEl.clientWidth - clawWidth - rightPad))
+          : Math.min(prev, Math.max(16, Math.round(stageEl.clientWidth - clawWidth - 16)))
+      );
+    };
+    syncInitialCrane();
+    window.addEventListener("resize", syncInitialCrane);
+    return () => window.removeEventListener("resize", syncInitialCrane);
+  }, []);
+
+  // Mistral-style interactive click-to-move top crane claw (ignores clicks on links/buttons)
+  const handleStageClick = (event: React.MouseEvent<HTMLDivElement>) => {
+    const target = event.target as HTMLElement | null;
+    if (target?.closest("a, button")) return;
+    const stageEl = stageRef.current;
+    if (!stageEl) return;
+
+    const rect = stageEl.getBoundingClientRect();
+    const clawHalf = window.innerWidth >= 1024 ? 56 : window.innerWidth >= 640 ? 42 : 35;
+    const clampedX = Math.max(
+      16,
+      Math.min(rect.width - clawHalf * 2 - 16, event.clientX - rect.left - clawHalf)
+    );
+    setCraneX(Math.round(clampedX));
+  };
+
   return (
     <section
       id="home"
       className="relative overflow-x-clip bg-[var(--surface-primary)] border-b border-[var(--border-hairline)] min-h-[560px] sm:min-h-[620px] lg:min-h-[680px] flex flex-col"
     >
       {/* Full-height architectural hairline framing container (xl+) */}
-      <div className="relative flex-1 flex flex-col justify-center w-full max-w-7xl mx-auto xl:border-x xl:border-[var(--border-hairline)]">
-        {/* Clean restrained Mistral-inspired pixel ceiling cluster, crane claw & scroll cue */}
-        <HeroGraphicArt />
+      <div
+        ref={stageRef}
+        onClick={handleStageClick}
+        className="relative flex-1 flex flex-col justify-center w-full max-w-7xl mx-auto xl:border-x xl:border-[var(--border-hairline)]"
+      >
+        {/* Clean restrained Mistral-inspired pixel ceiling cluster, click-to-move crane claw & scroll cue */}
+        <HeroGraphicArt craneX={craneX} />
 
         {/* Clean, airy editorial stage with immediate LCP visibility (zero opacity-0 delay) */}
-        <div className="relative z-10 flex-1 flex flex-col justify-center px-6 sm:px-10 pt-24 sm:pt-28 lg:pt-32 pb-36 sm:pb-48 lg:pb-56">
+        <div className="relative z-10 flex-1 flex flex-col justify-center px-6 sm:px-10 pt-20 sm:pt-24 lg:pt-28 pb-40 sm:pb-52 lg:pb-56">
           <div className="max-w-4xl mx-auto w-full flex flex-col items-center text-center">
-            {/* Personal greeting */}
-            <p className="mb-4 sm:mb-5 text-sm sm:text-base text-[var(--ink-secondary)]">
-              Hi, I&apos;m{" "}
-              <span className="font-display font-medium text-[var(--ink-primary)]">
-                {HERO_DATA.name}
+            {/* Editorial Mistral-framed Studio Portrait Identity Badge */}
+            <div
+              data-testid="hero-portrait-badge"
+              className="mb-5 sm:mb-6 inline-flex items-center gap-3.5 pl-1.5 pr-4 py-1.5 rounded-[8px] border border-[var(--border-hairline)] bg-[var(--surface-secondary)]"
+            >
+              <span className="relative block w-11 h-11 sm:w-12 sm:h-12 shrink-0 rounded-[6px] overflow-hidden border border-[var(--border-secondary)] bg-[var(--surface-invert)]">
+                <img
+                  src="/assets/images/user-avatar.jpg"
+                  alt="Fa'iq Arya Dewangga portrait"
+                  width={48}
+                  height={48}
+                  className="w-full h-full object-cover object-top"
+                />
+                <span
+                  aria-hidden="true"
+                  className="absolute bottom-0 right-0 w-2 h-2 bg-[var(--accent-orange)]"
+                />
               </span>
-            </p>
+              <div className="text-left leading-tight">
+                <p className="text-xs sm:text-sm text-[var(--ink-secondary)]">
+                  Hi, I&apos;m{" "}
+                  <span className="font-display font-medium text-[var(--ink-primary)]">
+                    {HERO_DATA.name}
+                  </span>
+                </p>
+                <p className="mt-0.5 font-mono text-[11px] uppercase tracking-wider text-[var(--ink-muted)]">
+                  MOBILE &amp; SOFTWARE ENGINEER &middot; ID
+                </p>
+              </div>
+            </div>
 
             {/* Monumental Display Headline + inline animated waving pixel flag sprite */}
             <h1 className="font-display font-medium tracking-[-0.025em] text-[38px] sm:text-[58px] lg:text-[78px] leading-[1.03] text-[var(--ink-primary)] max-w-4xl">
@@ -44,7 +111,7 @@ export function HeroSection() {
             </h1>
 
             {/* Centered action row: availability pill + above-the-fold Resume PDF CTA */}
-            <div className="mt-10 sm:mt-12 w-full flex flex-wrap items-center justify-center gap-3">
+            <div className="mt-9 sm:mt-11 w-full flex flex-wrap items-center justify-center gap-3">
               <a
                 href="#contact"
                 data-testid="hero-announcement-card"
@@ -88,7 +155,7 @@ export function HeroSection() {
         </div>
       </div>
 
-      {/* Large sculptural stepped sunset monoliths + animated 8-bit rooftop scenes */}
+      {/* Large sculptural stepped sunset monoliths + Mistral 6-beat grid choreography */}
       <SunsetBand variant="hero-blocks" />
     </section>
   );

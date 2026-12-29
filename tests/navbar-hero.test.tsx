@@ -256,8 +256,13 @@ describe("Task 3: Mistral Architectural Primitives, Navbar, Hero, Trust Marquee 
       expect(section).toBeInTheDocument();
       expect(section?.className).toContain("min-h-[560px]");
 
-      // Personal greeting & monumental H1 with inline animated pixel phone sprite
+      // Personal greeting & editorial studio portrait badge + monumental H1 with inline animated pixel flag sprite
       expect(screen.queryByText(HERO_DATA.eyebrow)).not.toBeInTheDocument();
+      const portraitBadge = screen.getByTestId("hero-portrait-badge");
+      expect(portraitBadge).toBeInTheDocument();
+      expect(
+        within(portraitBadge).getByAltText("Fa'iq Arya Dewangga portrait")
+      ).toHaveAttribute("src", "/assets/images/user-avatar.jpg");
       expect(screen.getByText(/Hi, I'm/i)).toBeInTheDocument();
       expect(screen.getByText(HERO_DATA.name)).toBeInTheDocument();
       const h1 = screen.getByRole("heading", { level: 1 });
