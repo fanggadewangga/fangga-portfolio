@@ -693,7 +693,7 @@ export const ARCHIVE_ITEMS: ArchiveItem[] = [
     stack: ["Kotlin", "Jetpack Compose", "Ktor", "PostgreSQL", "Firebase"],
     githubUrl: "https://github.com/fanggadewangga/Stuntion",
     repoStatus: "public",
-    thumbnailUrl: "/assets/images/stuntion.png",
+    thumbnailUrl: "/assets/store/archive/stuntion.jpg",
   },
   {
     id: "kapas",
@@ -705,7 +705,7 @@ export const ARCHIVE_ITEMS: ArchiveItem[] = [
     stack: ["Kotlin", "Jetpack Compose", "Firebase", "Ktor", "Google Maps"],
     githubUrl: "https://github.com/fanggadewangga/Kapas",
     repoStatus: "public",
-    thumbnailUrl: "/assets/images/kapas.png",
+    thumbnailUrl: "/assets/store/archive/kapas.jpg",
   },
   {
     id: "tangkis",
@@ -717,7 +717,7 @@ export const ARCHIVE_ITEMS: ArchiveItem[] = [
     stack: ["Kotlin", "Jetpack Compose", "Firebase", "Ktor", "Google Maps"],
     githubUrl: "https://github.com/fanggadewangga/Tangkis",
     repoStatus: "public",
-    thumbnailUrl: "/assets/images/tangkis.png",
+    thumbnailUrl: "/assets/store/archive/tangkis.jpg",
   },
   {
     id: "bank-sampah-delima",
@@ -729,7 +729,7 @@ export const ARCHIVE_ITEMS: ArchiveItem[] = [
     stack: ["Kotlin", "Jetpack Compose", "Firebase"],
     githubUrl: "https://github.com/fahmigutawan/Jetpack-BankSampahRW5",
     repoStatus: "public",
-    thumbnailUrl: "/assets/images/delima.png",
+    thumbnailUrl: "/assets/store/archive/delima.jpg",
   },
   {
     id: "asha",

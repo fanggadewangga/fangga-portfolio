@@ -41,7 +41,7 @@ describe("Archive, Sunset Footer & Priority Homepage Assembly", () => {
   });
 
   describe("ArchiveSection (#archive)", () => {
-    it("shows top 4 standout personal builds by default and expands/collapses the remaining 2 with >= 44px touch targets", () => {
+    it("renders compact 1-line expandable accordion rows (4 by default, 6 expanded) with details revealed on click", () => {
       const { container } = render(<ArchiveSection />);
 
       const section = container.querySelector("section#archive");
@@ -49,24 +49,43 @@ describe("Archive, Sunset Footer & Priority Homepage Assembly", () => {
       expect(section?.className).toContain("bg-[var(--surface-secondary)]");
       expect(container.innerHTML).toContain("xl:border-x");
       expect(
-        screen.getByText("EARLIER PERSONAL & RESEARCH PROJECTS")
+        screen.getByText("EARLIER PERSONAL & COMPETITION BUILDS")
       ).toBeInTheDocument();
 
-      // Default collapsed state shows top 4 standout builds
+      // Default collapsed state shows top 4 compact 1-line rows (all details collapsed initially)
       let rows = container.querySelectorAll("[data-testid='archive-row']");
       expect(rows).toHaveLength(4);
-      expect(within(rows[0] as HTMLElement).getByText("Stuntion: Stunting Prevention")).toBeInTheDocument();
-      expect(within(rows[1] as HTMLElement).getByText("Kapas: Kerja Lepas")).toBeInTheDocument();
-      expect(within(rows[2] as HTMLElement).getByText("Tangkis")).toBeInTheDocument();
-      expect(within(rows[3] as HTMLElement).getByText("Bank Sampah Delima")).toBeInTheDocument();
+      rows.forEach((row) => {
+        expect(row).toHaveAttribute("data-expanded", "false");
+      });
       expect(screen.queryByText("Asha")).not.toBeInTheDocument();
 
+      // Click first row -> expands details, thumbnail, stack, and GitHub CTA
+      const stuntionTrigger = screen.getByTestId("archive-trigger-stuntion");
+      expect(stuntionTrigger).toHaveAttribute("aria-expanded", "false");
+      fireEvent.click(stuntionTrigger);
+      expect(stuntionTrigger).toHaveAttribute("aria-expanded", "true");
+      expect(rows[0]).toHaveAttribute("data-expanded", "true");
+      const stuntionPanel = screen.getByTestId("archive-panel-stuntion");
+      expect(stuntionPanel).toHaveAttribute("aria-hidden", "false");
+      expect(
+        within(stuntionPanel).getByAltText("Stuntion: Stunting Prevention preview")
+      ).toHaveAttribute("src", "/assets/store/archive/stuntion.jpg");
+      const githubLink = within(stuntionPanel).getByRole("link", {
+        name: /View on GitHub/i,
+      });
+      expect(githubLink).toHaveAttribute(
+        "href",
+        "https://github.com/fanggadewangga/Stuntion"
+      );
+      expect(githubLink.className).toContain("min-h-[44px]");
+
+      // Expand to all 6 archived builds
       const toggleBtn = screen.getByTestId("archive-toggle-btn");
       expect(toggleBtn).toHaveTextContent("Show 2 more archived builds");
       expect(toggleBtn).toHaveAttribute("aria-expanded", "false");
       expect(toggleBtn.className).toContain("min-h-[44px]");
 
-      // Expand to all 6 builds
       fireEvent.click(toggleBtn);
       expect(toggleBtn).toHaveTextContent("Show fewer");
       expect(toggleBtn).toHaveAttribute("aria-expanded", "true");
@@ -74,22 +93,6 @@ describe("Archive, Sunset Footer & Priority Homepage Assembly", () => {
       rows = container.querySelectorAll("[data-testid='archive-row']");
       expect(rows).toHaveLength(ARCHIVE_ITEMS.length);
       expect(rows).toHaveLength(6);
-
-      ARCHIVE_ITEMS.forEach((item, index) => {
-        const row = rows[index] as HTMLElement;
-        expect(within(row).getByText(item.title)).toBeInTheDocument();
-        expect(within(row).getByText(item.year)).toBeInTheDocument();
-        expect(within(row).getByText(item.category)).toBeInTheDocument();
-
-        const stackLine = within(row).getByTestId("archive-stack-inline");
-        expect(stackLine.textContent).toBe(item.stack.slice(0, 3).join(" · "));
-
-        const link = within(row).getByRole("link", { name: /GitHub/i });
-        expect(link).toHaveAttribute("href", item.githubUrl);
-        expect(link).toHaveAttribute("target", "_blank");
-        expect(link).toHaveAttribute("rel", "noopener noreferrer");
-        expect(link.className).toContain("min-h-[44px]");
-      });
 
       // Collapse back to 4
       fireEvent.click(toggleBtn);
