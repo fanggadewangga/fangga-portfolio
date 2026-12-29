@@ -48,7 +48,7 @@ export function EducationSection() {
   return (
     <section
       id="education"
-      className="bg-[var(--surface-sand)] border-b border-[var(--border-hairline)]"
+      className="bg-[var(--surface-sand)] border-b border-[var(--border-hairline)] lg:min-h-[100svh] flex flex-col"
     >
       {/* Editorial Header Band with Mistral Drafting Arc, Diagonal Cascade & Pixel Crest */}
       <div className="relative overflow-hidden border-b border-[var(--border-hairline)]">
@@ -76,7 +76,7 @@ export function EducationSection() {
       </div>
 
       {/* 2-Column 1px-Divided Architectural Grid */}
-      <div className="relative mx-auto max-w-7xl xl:border-x xl:border-[var(--border-hairline)] grid grid-cols-1 lg:grid-cols-12 divide-y lg:divide-y-0 lg:divide-x divide-[var(--border-hairline)]">
+      <div className="relative flex-1 w-full mx-auto max-w-7xl xl:border-x xl:border-[var(--border-hairline)] grid grid-cols-1 lg:grid-cols-12 divide-y lg:divide-y-0 lg:divide-x divide-[var(--border-hairline)]">
         {/* Left Column: 3 Compact, Scannable Compartments (~50% less default text) */}
         <RevealBand
           data-testid="education-left-column"
@@ -148,7 +148,7 @@ export function EducationSection() {
           </div>
 
           {/* Compartment 3: Compact 1-Line Expandable Recognition Rows */}
-          <div className="px-6 sm:px-10 py-5">
+          <div className="flex-1 flex flex-col justify-center px-6 sm:px-10 py-6">
             <div className="flex items-center justify-between gap-2">
               <p className="font-mono text-[11px] uppercase tracking-widest text-[var(--ink-muted)]">
                 RECOGNITION &amp; LEADERSHIP
@@ -239,7 +239,7 @@ export function EducationSection() {
         </RevealBand>
 
         {/* Right Column: Face-Safe Captioned Photo Grid with Mistral Accent Hover & Pin */}
-        <div className="relative lg:col-span-6 bg-[var(--surface-primary)]">
+        <div className="relative lg:col-span-6 bg-[var(--surface-primary)] flex flex-col justify-center">
           <PinnedBlueprintCorners />
           <div className="grid grid-cols-1 sm:grid-cols-2">
             {EDUCATION_DATA.photos.map((photo, idx) => (

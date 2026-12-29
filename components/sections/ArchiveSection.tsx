@@ -51,7 +51,7 @@ export function ArchiveSection() {
           size={128}
           className="hidden lg:block pointer-events-none select-none absolute top-0 left-0 opacity-70"
         />
-        <RevealBand className="relative mx-auto max-w-7xl xl:border-x xl:border-[var(--border-hairline)] px-6 sm:px-10 py-10 sm:py-12 flex flex-col sm:flex-row sm:items-end sm:justify-between gap-4">
+        <RevealBand className="relative mx-auto max-w-7xl xl:border-x xl:border-[var(--border-hairline)] px-6 sm:px-10 py-8 sm:py-10 flex flex-col sm:flex-row sm:items-end sm:justify-between gap-4">
           <div>
             <div className="flex items-center gap-2">
               <PixelArchiveDrawerSprite size={18} />

@@ -24,8 +24,9 @@ export function PersonalWorksSection() {
       id="personal-works"
       className="bg-[var(--surface-primary)] border-b border-[var(--border-hairline)]"
     >
-      {/* Part A: Indie Published App on Primary Surface */}
-      <div className="relative overflow-hidden border-b border-[var(--border-hairline)]">
+      {/* Part A: Indie Published App on Primary Surface (Full 100svh desktop showcase) */}
+      <div className="lg:min-h-[100svh] flex flex-col">
+        <div className="relative overflow-hidden border-b border-[var(--border-hairline)]">
         <div
           aria-hidden="true"
           className="mistral-bg-grid pointer-events-none absolute inset-0 opacity-35"
@@ -53,11 +54,11 @@ export function PersonalWorksSection() {
       </div>
 
       {/* Flagship Indie App Card — MuslimPath */}
-      <div>
+      <div className="flex-1 flex flex-col justify-center">
         <RevealBand
           delay={0.05}
           data-testid="indie-app-showcase"
-          className="mx-auto max-w-7xl xl:border-x xl:border-[var(--border-hairline)] px-6 sm:px-10 py-8 sm:py-10 space-y-6"
+          className="w-full mx-auto max-w-7xl xl:border-x xl:border-[var(--border-hairline)] px-6 sm:px-10 py-8 sm:py-10 space-y-6"
         >
           {/* Identity Bar */}
           <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
@@ -112,8 +113,9 @@ export function PersonalWorksSection() {
           </div>
         </RevealBand>
       </div>
+      </div>
 
-      {/* Part B: Inverted #151524 Dark Navy Band — Open Source Desktop & KMP */}
+      {/* Part B: Inverted #151524 Dark Navy Band — Open Source Desktop & KMP (paired with Archive into cohesive viewport flow) */}
       <div
         data-testid="open-source-band"
         className="relative overflow-hidden border-y border-[var(--border-invert)] bg-[var(--surface-invert)] text-[var(--ink-invert)]"
@@ -151,7 +153,7 @@ export function PersonalWorksSection() {
               <RevealItem key={item.id} delay={idx * 0.09} mode="pop" className="flex">
                 <article
                   data-testid="oss-library-col"
-                  className="group relative flex flex-col justify-between gap-5 px-6 sm:px-8 xl:px-10 py-7 rounded-none w-full hover:bg-[var(--surface-invert-hover)] transition-colors"
+                  className="group relative flex flex-col justify-between gap-4 px-6 sm:px-8 xl:px-10 py-5 sm:py-6 rounded-none w-full hover:bg-[var(--surface-invert-hover)] transition-colors"
                 >
                   <span
                     aria-hidden="true"

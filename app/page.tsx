@@ -22,8 +22,14 @@ export default function Page() {
       </a>
       <SiteNavbar />
       <main id="main-content">
-        <HeroSection />
-        <TrustLogoStrip />
+        {/* Viewport 1 (100svh): Hero + Trust Logo Marquee anchored flush at fold bottom */}
+        <div
+          data-testid="hero-viewport-fold"
+          className="flex flex-col lg:min-h-[calc(100svh-3rem)]"
+        >
+          <HeroSection />
+          <TrustLogoStrip />
+        </div>
         <StringsShowcaseSection />
         <FormalWorkSection />
         <FreelanceSection />

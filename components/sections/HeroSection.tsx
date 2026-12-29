@@ -58,7 +58,7 @@ export function HeroSection() {
   return (
     <section
       id="home"
-      className="relative overflow-x-clip bg-[var(--surface-primary)] border-b border-[var(--border-hairline)] min-h-[560px] sm:min-h-[620px] lg:min-h-[680px] flex flex-col"
+      className="relative flex-1 overflow-x-clip bg-[var(--surface-primary)] border-b border-[var(--border-hairline)] min-h-[560px] sm:min-h-[600px] flex flex-col"
     >
       {/* Full-height architectural hairline framing container (xl+) */}
       <div

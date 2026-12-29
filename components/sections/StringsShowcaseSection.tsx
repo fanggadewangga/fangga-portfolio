@@ -727,7 +727,7 @@ export function StringsShowcaseSection() {
       id="engineering-strings"
       data-testid="strings-showcase-section"
       aria-labelledby="strings-showcase-heading"
-      className="relative overflow-hidden bg-[var(--surface-secondary)] border-b border-[var(--border-hairline)] pt-16 sm:pt-20 md:pt-24 pb-10 md:pb-6"
+      className="relative overflow-hidden bg-[var(--surface-secondary)] border-b border-[var(--border-hairline)] lg:min-h-[100svh] flex flex-col justify-center pt-16 sm:pt-20 md:pt-24 pb-10 md:pb-8"
     >
       {/* Mistral architectural corner drafting arcs */}
       <DraftingArc
@@ -741,18 +741,20 @@ export function StringsShowcaseSection() {
         className="hidden lg:block pointer-events-none select-none absolute bottom-0 right-0 opacity-75"
       />
 
-      {/* Static centered Mistral-style display headline */}
-      <div className="relative z-10 mx-auto max-w-2xl px-6 text-center md:pointer-events-none md:absolute md:top-20 md:left-1/2 md:-translate-x-1/2 md:w-full">
-        <h2
-          id="strings-showcase-heading"
-          className="font-display font-medium tracking-[-0.015em] text-[30px] sm:text-[42px] md:text-[50px] lg:text-[54px] leading-[1.08] text-[var(--ink-primary)]"
-        >
-          <MistralHeadlineReveal text="One engineer across every product layer." />
-        </h2>
-        <div className="md:hidden mx-auto mt-4 w-20 overflow-hidden">
-          <WarmSunsetHairline />
+      {/* Centered stage container keeping headline locked at exact Mistral spacing above the 4 card rows */}
+      <div className="relative w-full">
+        {/* Static centered Mistral-style display headline */}
+        <div className="relative z-10 mx-auto max-w-2xl px-6 text-center md:pointer-events-none md:absolute md:top-6 md:left-1/2 md:-translate-x-1/2 md:w-full">
+          <h2
+            id="strings-showcase-heading"
+            className="font-display font-medium tracking-[-0.015em] text-[30px] sm:text-[42px] md:text-[50px] lg:text-[54px] leading-[1.08] text-[var(--ink-primary)]"
+          >
+            <MistralHeadlineReveal text="One engineer across every product layer." />
+          </h2>
+          <div className="md:hidden mx-auto mt-4 w-20 overflow-hidden">
+            <WarmSunsetHairline />
+          </div>
         </div>
-      </div>
 
       {/* Interactive 4-row tethered string stage (desktop absolute physics, mobile wrap stack) */}
       <div
@@ -849,6 +851,7 @@ export function StringsShowcaseSection() {
             DRAG ANY NODE
           </p>
         )}
+      </div>
       </div>
     </section>
   );

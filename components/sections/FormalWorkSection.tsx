@@ -508,7 +508,7 @@ export function FormalWorkSection() {
   return (
     <section
       id="formal-work"
-      className="bg-[var(--surface-primary)] border-b border-[var(--border-hairline)]"
+      className="bg-[var(--surface-primary)] border-b border-[var(--border-hairline)] lg:min-h-[100svh]"
     >
       {/* Top Centered Editorial Headline Band (mirrors "Mistral lets you decide how AI works in your organization.") */}
       <div className="relative overflow-hidden border-b border-[var(--border-hairline)]">

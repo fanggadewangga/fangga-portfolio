@@ -150,7 +150,7 @@ export function FreelanceSection() {
   return (
     <section
       id="freelance"
-      className="bg-[var(--surface-sand)] border-b border-[var(--border-hairline)]"
+      className="bg-[var(--surface-sand)] border-b border-[var(--border-hairline)] lg:min-h-[100svh] flex flex-col"
     >
       {/* Editorial Header Band */}
       <div className="relative overflow-hidden border-b border-[var(--border-hairline)]">
@@ -204,7 +204,7 @@ export function FreelanceSection() {
       <RevealBand
         delay={0.05}
         mode="lift"
-        className="mx-auto max-w-7xl xl:border-x xl:border-[var(--border-hairline)] grid grid-cols-1 lg:grid-cols-12"
+        className="flex-1 w-full mx-auto max-w-7xl xl:border-x xl:border-[var(--border-hairline)] grid grid-cols-1 lg:grid-cols-12"
       >
         {/* Left Full-Height Border Rail */}
         <aside className="relative lg:col-span-4 lg:border-r lg:border-[var(--border-hairline)] bg-[var(--surface-sand)] flex flex-col justify-between">

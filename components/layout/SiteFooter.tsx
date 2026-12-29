@@ -36,12 +36,12 @@ export function SiteFooter() {
   return (
     <footer
       id="contact"
-      className="relative overflow-x-clip bg-[var(--surface-primary)] text-[var(--ink-primary)]"
+      className="relative overflow-x-clip bg-[var(--surface-primary)] text-[var(--ink-primary)] lg:min-h-[100svh] flex flex-col"
     >
       {/* Top Contact CTA Band — Full-Bleed WCAG AA Mistral Brand Orange with Film-Grain Texture */}
       <div
         data-testid="footer-brand-cta"
-        className="relative overflow-hidden bg-[var(--surface-brand)] text-white border-b border-[var(--surface-brand-border)]"
+        className="relative flex-1 flex flex-col justify-center overflow-hidden bg-[var(--surface-brand)] text-white border-b border-[var(--surface-brand-border)]"
       >
         {/* Subtle inline SVG film-grain noise + architectural grid + diagonal pixel stairs */}
         <div
@@ -76,7 +76,7 @@ export function SiteFooter() {
           className="hidden lg:block pointer-events-none select-none absolute bottom-0 left-0"
         />
 
-        <RevealBand className="relative z-10 mx-auto max-w-7xl xl:border-x xl:border-[var(--surface-brand-border)] px-6 sm:px-10 py-14 sm:py-16">
+        <RevealBand className="relative z-10 flex-1 flex flex-col justify-center w-full mx-auto max-w-7xl xl:border-x xl:border-[var(--surface-brand-border)] px-6 sm:px-10 py-14 sm:py-16">
           <p className="inline-flex items-center px-2.5 py-1 rounded-[4px] bg-[#09090b] text-[#ffffff] font-mono text-xs uppercase tracking-widest">
             GET IN TOUCH
           </p>

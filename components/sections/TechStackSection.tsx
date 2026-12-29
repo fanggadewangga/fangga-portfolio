@@ -42,7 +42,7 @@ export function TechStackSection() {
   return (
     <section
       id="tech-stack"
-      className="bg-[var(--surface-primary)] border-b border-[var(--border-hairline)]"
+      className="bg-[var(--surface-primary)] border-b border-[var(--border-hairline)] lg:min-h-[100svh] flex flex-col"
     >
       {/* Editorial Header Band + Clean Mistral Mono Filter Tabs */}
       <div className="relative overflow-hidden border-b border-[var(--border-hairline)]">
@@ -107,12 +107,12 @@ export function TechStackSection() {
       </div>
 
       {/* Mistral /brand/-style 4-Column Square-Well Grid with Orange Curtain Usage Reveal */}
-      <div className="relative mx-auto max-w-7xl xl:border-x xl:border-[var(--border-hairline)] bg-[var(--border-hairline)]">
+      <div className="relative flex-1 flex flex-col w-full mx-auto max-w-7xl xl:border-x xl:border-[var(--border-hairline)] bg-[var(--border-hairline)]">
         <RailPinDots position="top" />
         <RailPinDots position="bottom" />
         <div
           data-testid="tech-stack-grid"
-          className="grid grid-cols-2 sm:grid-cols-4 gap-px bg-[var(--border-hairline)]"
+          className="flex-1 grid grid-cols-2 sm:grid-cols-4 gap-px bg-[var(--border-hairline)]"
         >
           {items.map((tech, idx) => {
             const isPinned = pinnedId === tech.id;
