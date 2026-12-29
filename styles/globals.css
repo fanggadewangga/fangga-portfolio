@@ -232,6 +232,100 @@
   animation: nav-drawer-reveal 0.2s cubic-bezier(0.22, 1, 0.36, 1) forwards;
 }
 
+/* 3-frame stepped waving pixel flag */
+@keyframes flag-frame-a {
+  0%, 33.3% { opacity: 1; }
+  33.4%, 100% { opacity: 0; }
+}
+
+@keyframes flag-frame-b {
+  0%, 33.3% { opacity: 0; }
+  33.4%, 66.6% { opacity: 1; }
+  66.7%, 100% { opacity: 0; }
+}
+
+@keyframes flag-frame-c {
+  0%, 66.6% { opacity: 0; }
+  66.7%, 100% { opacity: 1; }
+}
+
+.flag-frame-1 {
+  animation: flag-frame-a 0.9s steps(1, end) infinite;
+}
+
+.flag-frame-2 {
+  animation: flag-frame-b 0.9s steps(1, end) infinite;
+}
+
+.flag-frame-3 {
+  animation: flag-frame-c 0.9s steps(1, end) infinite;
+}
+
+/* Mistral Hero kinetic sunset blocks & balancing 45deg diamonds */
+@keyframes hero-block-breathe {
+  0%, 100% {
+    translate: 0 0;
+  }
+  50% {
+    translate: 0 -6px;
+  }
+}
+
+@keyframes hero-block-breathe-subtle {
+  0%, 100% {
+    translate: 0 0;
+  }
+  50% {
+    translate: 0 -3px;
+  }
+}
+
+@keyframes hero-diamond-rock {
+  0%, 100% {
+    transform: rotate(45deg);
+    translate: 0 0;
+  }
+  25% {
+    transform: rotate(51deg);
+    translate: 0 -5px;
+  }
+  50% {
+    transform: rotate(45deg);
+    translate: 0 -8px;
+  }
+  75% {
+    transform: rotate(39deg);
+    translate: 0 -4px;
+  }
+}
+
+@keyframes hero-diamond-rock-alt {
+  0%, 100% {
+    transform: rotate(45deg);
+    translate: 0 0;
+  }
+  50% {
+    transform: rotate(37deg);
+    translate: -4px -5px;
+  }
+}
+
+.hero-block-breathe {
+  animation: hero-block-breathe 3.8s cubic-bezier(0.22, 1, 0.36, 1) infinite;
+}
+
+.hero-block-breathe-delay {
+  animation: hero-block-breathe-subtle 4.4s cubic-bezier(0.22, 1, 0.36, 1) 0.7s infinite;
+}
+
+.hero-diamond-rock {
+  animation: hero-diamond-rock 4.6s ease-in-out infinite;
+}
+
+.hero-diamond-rock-alt {
+  animation: hero-diamond-rock-alt 3.6s ease-in-out 0.4s infinite;
+}
+
 .pixel-bob-step {
   animation: pixel-bob 1.2s steps(2, end) infinite;
 }
@@ -308,6 +402,13 @@
   .hero-claw-left,
   .hero-claw-right,
   .nav-drawer-reveal,
+  .flag-frame-1,
+  .flag-frame-2,
+  .flag-frame-3,
+  .hero-block-breathe,
+  .hero-block-breathe-delay,
+  .hero-diamond-rock,
+  .hero-diamond-rock-alt,
   .trust-marquee-track,
   .group:hover .download-arrow-bounce,
   .group:focus-visible .download-arrow-bounce {

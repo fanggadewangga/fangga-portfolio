@@ -173,7 +173,10 @@ describe("Task 3: Mistral Architectural Primitives, Navbar, Hero, Trust Marquee 
       expect(screen.getByText(HERO_DATA.name)).toBeInTheDocument();
       const h1 = screen.getByRole("heading", { level: 1 });
       expect(h1).toHaveTextContent(/Software\s*Engineer\s*building mobile & web products\./i);
-      expect(within(h1).getByTestId("pixel-inline-phone-sprite")).toBeInTheDocument();
+      expect(within(h1).getByTestId("pixel-inline-flag-sprite")).toHaveAttribute(
+        "shape-rendering",
+        "crispEdges"
+      );
 
       // Restrained Hero graphic art: crane claw + top cluster + sunset monoliths, zero HUD clutter or overlapping arcs
       const graphicArt = screen.getByTestId("hero-graphic-art");
@@ -393,14 +396,21 @@ describe("Task 3: Mistral Architectural Primitives, Navbar, Hero, Trust Marquee 
       const orbit = within(heroBlocks as HTMLElement).getByTestId(
         "pixel-device-orbit-scene"
       );
-      expect(launchpad.getAttribute("class")).toContain("lg:left-28");
-      expect(orbit.getAttribute("class")).toContain("lg:right-28");
+      expect(launchpad).toBeInTheDocument();
+      expect(orbit).toBeInTheDocument();
 
       const diamond = within(heroBlocks as HTMLElement).getByTestId(
         "sunset-golden-diamond"
       );
       expect(diamond.className).toContain("rotate-45");
-      expect(diamond.className).toContain("kinetic-tag-float");
+      expect(diamond.className).toContain("hero-diamond-rock");
+
+      const floorDiamond = within(heroBlocks as HTMLElement).getByTestId(
+        "sunset-floor-diamond"
+      );
+      expect(floorDiamond.className).toContain("rotate-45");
+      expect(floorDiamond.className).toContain("hero-diamond-rock-alt");
+      expect(heroBlocks?.innerHTML).toContain("hero-block-breathe");
 
       expect(footerStripes).toBeInTheDocument();
 

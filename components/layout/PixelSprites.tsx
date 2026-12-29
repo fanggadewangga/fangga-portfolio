@@ -6,9 +6,71 @@ export interface PixelSpriteProps {
 }
 
 /**
+ * Crisp 3-frame animated 8-bit waving pixel flag sprite (sky-blue pole +
+ * layered yellow/amber/orange/crimson fluttering pennant) — sits inline in Hero H1.
+ */
+export function PixelInlineFlagSprite({
+  size = 44,
+  className = "",
+}: PixelSpriteProps) {
+  return (
+    <svg
+      data-testid="pixel-inline-flag-sprite"
+      width={size}
+      height={size}
+      viewBox="0 0 16 16"
+      fill="none"
+      xmlns="http://www.w3.org/2000/svg"
+      shapeRendering="crispEdges"
+      aria-hidden="true"
+      className={`inline-block select-none ${className}`}
+    >
+      {/* Crisp blue pixel flagpole & stepped pedestal base */}
+      <rect x="3" y="2" width="2" height="11" fill="#2a9afb" />
+      <rect x="3" y="2" width="1" height="11" fill="#60a5fa" />
+      <rect x="2" y="13" width="4" height="1" fill="#2a9afb" />
+      <rect x="1" y="14" width="6" height="1" fill="#1d4ed8" />
+
+      {/* Flag static inner attachment (closest to pole) */}
+      <rect x="5" y="2" width="3" height="2" fill="#ffaf01" />
+      <rect x="5" y="4" width="3" height="2" fill="#ff8204" />
+      <rect x="5" y="6" width="3" height="2" fill="#ff5229" />
+      <rect x="5" y="8" width="2" height="1" fill="#e51300" />
+
+      {/* Frame 1 — standard wave */}
+      <g className="flag-frame-1">
+        <rect x="8" y="2" width="4" height="2" fill="#ffaf01" />
+        <rect x="12" y="3" width="3" height="1" fill="#ffaf01" />
+        <rect x="8" y="4" width="6" height="2" fill="#ff8204" />
+        <rect x="8" y="6" width="5" height="2" fill="#ff5229" />
+        <rect x="7" y="8" width="6" height="1" fill="#e51300" />
+      </g>
+
+      {/* Frame 2 — mid crest wave */}
+      <g className="flag-frame-2">
+        <rect x="8" y="3" width="3" height="1" fill="#ffaf01" />
+        <rect x="11" y="2" width="4" height="2" fill="#ffaf01" />
+        <rect x="8" y="4" width="4" height="2" fill="#ff8204" />
+        <rect x="12" y="3" width="3" height="2" fill="#ff8204" />
+        <rect x="8" y="6" width="6" height="2" fill="#ff5229" />
+        <rect x="7" y="8" width="5" height="1" fill="#e51300" />
+      </g>
+
+      {/* Frame 3 — trailing flutter */}
+      <g className="flag-frame-3">
+        <rect x="8" y="2" width="5" height="1" fill="#ffaf01" />
+        <rect x="8" y="3" width="6" height="2" fill="#ff8204" />
+        <rect x="13" y="4" width="2" height="2" fill="#ff5229" />
+        <rect x="8" y="5" width="5" height="2" fill="#ff5229" />
+        <rect x="7" y="7" width="6" height="2" fill="#e51300" />
+      </g>
+    </svg>
+  );
+}
+
+/**
  * Crisp animated 8-bit mobile device sprite with blinking warm screen cursor
- * and stepped orange/yellow radio signal waves — sits inline inside Hero H1.
- * 100% original Fangga engineering artwork (zero Mistral M / cat).
+ * and stepped orange/yellow radio signal waves.
  */
 export function PixelInlinePhoneSprite({
   size = 40,

@@ -2,7 +2,7 @@ import React from "react";
 import { ArrowUpRight } from "lucide-react";
 import { HERO_DATA, RESUME_URL } from "@/data/portfolio";
 import { PixelChevron } from "@/components/layout/PixelMotifs";
-import { PixelInlinePhoneSprite } from "@/components/layout/PixelSprites";
+import { PixelInlineFlagSprite } from "@/components/layout/PixelSprites";
 import { HeroGraphicArt } from "@/components/layout/HeroGraphicArt";
 import { SunsetBand } from "@/components/layout/SunsetBand";
 
@@ -28,11 +28,11 @@ export function HeroSection() {
               </span>
             </p>
 
-            {/* Monumental Display Headline + inline animated pixel phone sprite */}
+            {/* Monumental Display Headline + inline animated waving pixel flag sprite */}
             <h1 className="font-display font-medium tracking-[-0.025em] text-[38px] sm:text-[58px] lg:text-[78px] leading-[1.03] text-[var(--ink-primary)] max-w-4xl">
               <span className="inline-flex flex-wrap items-center justify-center gap-x-2.5 sm:gap-x-3.5">
                 <span>Software</span>
-                <PixelInlinePhoneSprite
+                <PixelInlineFlagSprite
                   size={48}
                   className="align-middle -mt-1 sm:-mt-1.5 w-8 h-8 sm:w-11 sm:h-11 lg:w-12 lg:h-12"
                 />
