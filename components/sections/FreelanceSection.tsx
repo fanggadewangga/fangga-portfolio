@@ -15,6 +15,77 @@ import {
   RevealBand,
 } from "@/components/motion/MistralMotion";
 
+import type { ProjectVisualPreview } from "@/types";
+
+function ProjectPreviewGallery({ preview }: { preview: ProjectVisualPreview }) {
+  const screens = preview.screens?.length
+    ? preview.screens
+    : [
+        {
+          id: "default",
+          label: "Preview",
+          imagePath: preview.imagePath,
+          alt: preview.alt,
+        },
+      ];
+  const [selectedId, setSelectedId] = useState<string>(screens[0].id);
+  const activeScreen =
+    screens.find((s) => s.id === selectedId) ?? screens[0];
+
+  return (
+    <div
+      data-testid="project-preview-frame"
+      className="relative overflow-hidden rounded-none border border-[var(--border-hairline)] bg-[var(--surface-showcase)]"
+    >
+      <WarmSunsetHairline />
+      <div className="p-4 sm:p-6 bg-[var(--surface-showcase)] space-y-3.5">
+        {screens.length > 1 && (
+          <div className="flex flex-wrap items-center justify-between gap-2">
+            <div
+              role="group"
+              aria-label="Project screen previews"
+              className="inline-flex flex-wrap items-center gap-1 p-1 rounded-[6px] border border-[var(--border-hairline)] bg-[var(--surface-primary)]"
+            >
+              {screens.map((screen) => {
+                const isSelected = screen.id === activeScreen.id;
+                return (
+                  <button
+                    key={screen.id}
+                    type="button"
+                    data-testid={`preview-screen-tab-${screen.id}`}
+                    aria-pressed={isSelected}
+                    onClick={() => setSelectedId(screen.id)}
+                    className={`min-h-[34px] px-3 rounded-[4px] font-mono text-[11px] uppercase tracking-wider transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent-orange)] ${
+                      isSelected
+                        ? "bg-[var(--cta-bg)] text-[var(--cta-ink)] font-medium"
+                        : "text-[var(--ink-secondary)] hover:text-[var(--ink-primary)]"
+                    }`}
+                  >
+                    {screen.label}
+                  </button>
+                );
+              })}
+            </div>
+            <span className="font-mono text-[11px] uppercase tracking-wider text-[var(--ink-muted)]">
+              {preview.metadataRight}
+            </span>
+          </div>
+        )}
+
+        <div className="rounded-[8px] overflow-hidden border border-[var(--border-secondary)] bg-[var(--surface-logo-plate)]">
+          <img
+            src={activeScreen.imagePath}
+            alt={activeScreen.alt}
+            loading="lazy"
+            decoding="async"
+            className="w-full h-auto max-h-[390px] object-cover object-top mx-auto"
+          />
+        </div>
+      </div>
+    </div>
+  );
+}
+
 export function FreelanceSection() {
   const [activeId, setActiveId] = useState<string>(FREELANCE_PROJECTS[0].id);
   const tabRefs = useRef<Array<HTMLButtonElement | null>>([]);
@@ -269,23 +340,10 @@ export function FreelanceSection() {
               {activeProject.shippedApp ? (
                 <AppVisualFrame app={activeProject.shippedApp} />
               ) : activeProject.visualPreview ? (
-                <div
-                  data-testid="project-preview-frame"
-                  className="relative overflow-hidden rounded-none border border-[var(--border-hairline)] bg-[var(--surface-showcase)]"
-                >
-                  <WarmSunsetHairline />
-                  <div className="p-5 sm:p-7 bg-[var(--surface-showcase)]">
-                    <div className="rounded-[8px] overflow-hidden border border-[var(--border-secondary)] bg-[var(--surface-logo-plate)] p-3">
-                      <img
-                        src={activeProject.visualPreview.imagePath}
-                        alt={activeProject.visualPreview.alt}
-                        loading="lazy"
-                        decoding="async"
-                        className="w-full h-auto max-h-[340px] object-contain mx-auto rounded-[4px]"
-                      />
-                    </div>
-                  </div>
-                </div>
+                <ProjectPreviewGallery
+                  key={activeProject.id}
+                  preview={activeProject.visualPreview}
+                />
               ) : activeProject.ongoingSpec ? (
                 <div
                   data-testid="ongoing-status-frame"

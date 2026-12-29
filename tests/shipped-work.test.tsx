@@ -191,7 +191,7 @@ describe("Priority Sections 01 & 02: FormalWorkSection, FreelanceSection & AppVi
       expect(tabs[2]).toHaveTextContent("Bananalyze");
       expect(tabs[3]).toHaveTextContent("E-Wak");
       expect(tabs[4]).toHaveTextContent("Nifia");
-      expect(tabs[4]).toHaveTextContent("In Progress");
+      expect(tabs[4]).toHaveTextContent("Health-Tech AI · Ongoing");
 
       // Iterate all 5 Techie Labs client project tabs
       FREELANCE_PROJECTS.forEach((project, idx) => {
@@ -225,12 +225,20 @@ describe("Priority Sections 01 & 02: FormalWorkSection, FreelanceSection & AppVi
             "src",
             project.visualPreview.imagePath
           );
-        } else if (project.ongoingSpec) {
-          expect(
-            within(panel).getByTestId("detail-ongoing-badge")
-          ).toHaveTextContent("ONGOING");
-          const ongoingFrame = within(panel).getByTestId("ongoing-status-frame");
-          expect(ongoingFrame).toHaveTextContent("IN ACTIVE DEVELOPMENT");
+
+          // Test multi-screen switcher on MinDTain and Nifia
+          if (project.visualPreview.screens && project.visualPreview.screens.length > 1) {
+            const secondScreen = project.visualPreview.screens[1];
+            const screenTab = within(previewFrame).getByTestId(
+              `preview-screen-tab-${secondScreen.id}`
+            );
+            fireEvent.click(screenTab);
+            expect(screenTab).toHaveAttribute("aria-pressed", "true");
+            expect(previewFrame.querySelector("img")).toHaveAttribute(
+              "src",
+              secondScreen.imagePath
+            );
+          }
         }
 
         expect(within(panel).getByText(project.roleSummary)).toBeInTheDocument();

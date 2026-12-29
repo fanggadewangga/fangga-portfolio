@@ -315,23 +315,24 @@ describe("portfolio domain data", () => {
 
       const publicDir = path.resolve(process.cwd(), "public");
 
-      // MinDTain with verified on-disk logo.svg & preview.svg
+      // MinDTain with verified on-disk logo.svg & 3 UI screens
       const mindtain = FREELANCE_PROJECTS[0];
       expect(mindtain.url).toBe("https://mindtain.id");
       expect(mindtain.clientLogo).toBe("/assets/store/mindtain/logo.svg");
       expect(mindtain.visualPreview?.imagePath).toBe(
-        "/assets/store/mindtain/preview.svg"
+        "/assets/store/mindtain/screen-landing.jpg"
       );
+      expect(mindtain.visualPreview?.screens).toHaveLength(3);
       expect(
         fs.existsSync(path.join(publicDir, mindtain.clientLogo!)),
         "Missing public/assets/store/mindtain/logo.svg"
       ).toBe(true);
-      expect(
-        fs.existsSync(
-          path.join(publicDir, mindtain.visualPreview!.imagePath)
-        ),
-        "Missing public/assets/store/mindtain/preview.svg"
-      ).toBe(true);
+      for (const screen of mindtain.visualPreview!.screens!) {
+        expect(
+          fs.existsSync(path.join(publicDir, screen.imagePath)),
+          `Missing ${screen.imagePath}`
+        ).toBe(true);
+      }
 
       // Favorite Gadget & E-Wak previews exist on disk
       expect(
@@ -348,12 +349,18 @@ describe("portfolio domain data", () => {
         )
       ).toBe(true);
 
-      // Nifia (Ongoing) at last slot
+      // Nifia (Ongoing) with 3 verified Figma UI screens
       const nifia = FREELANCE_PROJECTS[4];
       expect(nifia.statusBadge).toBe("ONGOING");
       expect(nifia.periodLabel).toBe("Ongoing");
-      expect(nifia.railMeta).toBe("In Progress");
-      expect(nifia.ongoingSpec?.statusLabel).toBe("IN ACTIVE DEVELOPMENT");
+      expect(nifia.railMeta).toBe("Health-Tech AI · Ongoing");
+      expect(nifia.visualPreview?.screens).toHaveLength(3);
+      for (const screen of nifia.visualPreview!.screens!) {
+        expect(
+          fs.existsSync(path.join(publicDir, screen.imagePath)),
+          `Missing ${screen.imagePath}`
+        ).toBe(true);
+      }
 
       for (const item of FREELANCE_PROJECTS) {
         expect(item.railMeta.length).toBeGreaterThan(0);

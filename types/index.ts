@@ -159,12 +159,20 @@ export interface FormalExperienceItem {
     architectureVisual?: ExperienceArchitectureSpec;
 }
 
+export interface ProjectPreviewScreen {
+    id: string;
+    label: string;
+    imagePath: string;
+    alt: string;
+}
+
 export interface ProjectVisualPreview {
     imagePath: string;
     alt: string;
     badge: string;
     metadataLeft: string;
     metadataRight: string;
+    screens?: ProjectPreviewScreen[];
 }
 
 export interface ProjectOngoingSpec {
