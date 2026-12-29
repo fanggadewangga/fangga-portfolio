@@ -10,6 +10,12 @@ import {
   getAdjacentCaseStudies,
   getCaseStudyBySlug,
 } from "@/data/case-studies";
+import {
+  SEO_ENTITY,
+  absoluteUrl,
+  getProjectJsonLd,
+  serializeJsonLd,
+} from "@/lib/seo";
 
 export interface ProjectDetailPageProps {
   params: {
@@ -27,12 +33,45 @@ export function generateMetadata({ params }: ProjectDetailPageProps): Metadata {
   if (!study) {
     return {
       title: "Project Not Found — Fa'iq Arya Dewangga (Fangga)",
+      robots: { index: false, follow: false },
     };
   }
 
+  const pageTitle = `${study.title} — Case Study · Fa'iq Arya Dewangga (Fangga)`;
+  const canonicalPath = `/projects/${study.slug}`;
+  const description = `${study.title} by ${SEO_ENTITY.legalName} (${SEO_ENTITY.asciiName} / ${SEO_ENTITY.shortName}): ${study.summary}`;
+
   return {
-    title: `${study.title} — Case Study · Fa'iq Arya Dewangga (Fangga)`,
-    description: study.summary,
+    title: {
+      absolute: pageTitle,
+    },
+    description,
+    keywords: [
+      study.title,
+      SEO_ENTITY.legalName,
+      SEO_ENTITY.asciiName,
+      SEO_ENTITY.shortName,
+      study.organization,
+      ...study.stack,
+    ],
+    alternates: {
+      canonical: canonicalPath,
+    },
+    openGraph: {
+      type: "article",
+      url: absoluteUrl(canonicalPath),
+      siteName: SEO_ENTITY.siteName,
+      title: pageTitle,
+      description,
+      authors: [SEO_ENTITY.legalName],
+      tags: study.stack,
+    },
+    twitter: {
+      card: "summary_large_image",
+      title: pageTitle,
+      description,
+      creator: `@${SEO_ENTITY.handle}`,
+    },
   };
 }
 
@@ -44,9 +83,14 @@ export default function ProjectDetailPage({ params }: ProjectDetailPageProps) {
   }
 
   const { prev, next } = getAdjacentCaseStudies(study.slug);
+  const projectJsonLd = getProjectJsonLd(study);
 
   return (
     <>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: serializeJsonLd(projectJsonLd) }}
+      />
       <SiteNavbar />
       <ProjectDetailView
         study={study}

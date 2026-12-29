@@ -162,7 +162,9 @@ export function SiteFooter({ homeHrefPrefix = "" }: SiteFooterProps = {}) {
                     <a
                       href={social.url}
                       target={isExternal ? "_blank" : undefined}
-                      rel={isExternal ? "noopener noreferrer" : undefined}
+                      rel={
+                        isExternal ? "me noopener noreferrer" : undefined
+                      }
                       className="group flex items-center justify-between gap-3 min-h-[44px] text-sm text-[var(--ink-secondary)] hover:text-[var(--ink-primary)] transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent-orange)] rounded-[4px]"
                     >
                       <span>{social.label}</span>
