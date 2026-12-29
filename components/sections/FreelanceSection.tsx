@@ -63,13 +63,28 @@ export function FreelanceSection() {
     >
       {/* Editorial Header Band */}
       <div className="border-b border-[var(--border-hairline)]">
-        <RevealBand className="mx-auto max-w-7xl xl:border-x xl:border-[var(--border-hairline)] px-6 sm:px-10 py-12 sm:py-14">
-          <p className="font-mono text-xs uppercase tracking-widest text-[var(--ink-muted)]">
-            02 · FREELANCE &amp; CLIENT PROJECTS
-          </p>
-          <h2 className="mt-3 font-display font-medium tracking-[-0.015em] text-[30px] md:text-[44px] leading-[1.08] text-[var(--ink-primary)] max-w-3xl">
-            Production delivery for international teams.
-          </h2>
+        <RevealBand className="mx-auto max-w-7xl xl:border-x xl:border-[var(--border-hairline)] px-6 sm:px-10 py-12 sm:py-14 flex flex-col sm:flex-row sm:items-end sm:justify-between gap-4">
+          <div>
+            <p className="font-mono text-xs uppercase tracking-widest text-[var(--ink-muted)]">
+              02 · CLIENT PROJECTS · TECHIE LABS
+            </p>
+            <h2 className="mt-3 font-display font-medium tracking-[-0.015em] text-[30px] md:text-[44px] leading-[1.08] text-[var(--ink-primary)] max-w-3xl">
+              Client software built through Techie Labs.
+            </h2>
+          </div>
+
+          <a
+            href="https://github.com/techie-labs"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="group shrink-0 self-start sm:self-end inline-flex items-center gap-1.5 min-h-[44px] px-3.5 py-2 rounded-[6px] border border-[var(--border-secondary)] bg-[var(--surface-primary)] hover:bg-[var(--surface-secondary)] font-mono text-xs text-[var(--ink-primary)] transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent-orange)]"
+          >
+            <span>github.com/techie-labs</span>
+            <ArrowUpRight
+              className="w-3.5 h-3.5 text-[var(--ink-secondary)] transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5 motion-reduce:transition-none motion-reduce:transform-none"
+              aria-hidden="true"
+            />
+          </a>
         </RevealBand>
       </div>
 
@@ -92,7 +107,7 @@ export function FreelanceSection() {
 
           <div
             role="tablist"
-            aria-label="Freelance and international client projects"
+            aria-label="Techie Labs client projects"
             className="flex lg:flex-col overflow-x-auto lg:overflow-visible lg:sticky lg:top-[var(--sticky-rail-top,3rem)] transition-[top] duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] motion-reduce:transition-none border-b border-[var(--border-hairline)] lg:-mb-px divide-x lg:divide-x-0 lg:divide-y divide-[var(--border-hairline)]"
           >
             {FREELANCE_PROJECTS.map((project, index) => {

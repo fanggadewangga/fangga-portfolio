@@ -35,7 +35,7 @@ describe("Task 3: Mistral Architectural Primitives, Navbar, Hero, Trust Marquee 
   describe("SiteNavbar", () => {
     const EXPECTED_LINKS = [
       { label: "Work", href: "#formal-work" },
-      { label: "Freelance", href: "#freelance" },
+      { label: "Techie Labs", href: "#freelance" },
       { label: "Personal", href: "#personal-works" },
       { label: "Stack", href: "#tech-stack" },
       { label: "Education", href: "#education" },
@@ -168,19 +168,14 @@ describe("Task 3: Mistral Architectural Primitives, Navbar, Hero, Trust Marquee 
       // Initially dropdown is closed
       expect(screen.queryByTestId("nav-dropdown")).not.toBeInTheDocument();
 
-      // Hover Work -> opens morphing dropdown with BRI & PT Otak Kanan
+      // Hover Work -> opens morphing dropdown with all 5 formal employers + nested Shipped Apps flyout
       fireEvent.mouseEnter(within(desktopNav).getByRole("link", { name: "Work" }));
       const dropdown = screen.getByTestId("nav-dropdown");
       expect(dropdown).toHaveAttribute("data-active-nav", "work");
       expect(within(dropdown).getByText("Bank Rakyat Indonesia")).toBeInTheDocument();
+      expect(within(dropdown).getByText("Fata Organa Solusi")).toBeInTheDocument();
       expect(within(dropdown).getByText("PT Otak Kanan")).toBeInTheDocument();
 
-      // Hover Freelance -> morphs smoothly to Freelance + nested Shipped Apps flyout
-      fireEvent.mouseEnter(within(desktopNav).getByRole("link", { name: "Freelance" }));
-      expect(screen.getByTestId("nav-dropdown")).toHaveAttribute(
-        "data-active-nav",
-        "freelance"
-      );
       const nestedTrigger = screen.getByTestId("nav-nested-trigger");
       expect(nestedTrigger).toHaveTextContent("Shipped Apps");
       expect(screen.getByTestId("nav-nested-flyout")).toHaveAttribute(
@@ -199,6 +194,19 @@ describe("Task 3: Mistral Architectural Primitives, Navbar, Hero, Trust Marquee 
       ).toBeInTheDocument();
       expect(
         within(screen.getByTestId("nav-nested-flyout")).getByText("Kachimen (KCM)")
+      ).toBeInTheDocument();
+
+      // Hover Techie Labs -> morphs smoothly to Techie Labs client projects
+      fireEvent.mouseEnter(within(desktopNav).getByRole("link", { name: "Techie Labs" }));
+      expect(screen.getByTestId("nav-dropdown")).toHaveAttribute(
+        "data-active-nav",
+        "techie-labs"
+      );
+      expect(
+        within(screen.getByTestId("nav-dropdown")).getByText("MinDTain")
+      ).toBeInTheDocument();
+      expect(
+        within(screen.getByTestId("nav-dropdown")).getByText("Favorite Gadget")
       ).toBeInTheDocument();
 
       // Hover direct link Stack -> closes dropdown
@@ -226,12 +234,12 @@ describe("Task 3: Mistral Architectural Primitives, Navbar, Hero, Trust Marquee 
         screen.getByRole("button", { name: "Toggle navigation menu" })
       );
       fireEvent.click(
-        screen.getByRole("button", { name: "Open Freelance submenu" })
+        screen.getByRole("button", { name: "Open Techie Labs submenu" })
       );
 
       const subPanel = screen.getByTestId("mobile-submenu-panel");
-      expect(within(subPanel).getByText("QLola Mobile")).toBeInTheDocument();
       expect(within(subPanel).getByText("MinDTain")).toBeInTheDocument();
+      expect(within(subPanel).getByText("Favorite Gadget")).toBeInTheDocument();
 
       fireEvent.click(screen.getByTestId("mobile-submenu-back"));
       expect(

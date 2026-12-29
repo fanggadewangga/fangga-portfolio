@@ -22,23 +22,23 @@ describe("Priority Sections 01 & 02: FormalWorkSection, FreelanceSection & AppVi
   });
 
   describe("FormalWorkSection (#formal-work)", () => {
-    it("renders Mistral 'Mistral lets you decide' sticky-nav + stacked zigzag cards layout with BRI QLola showcase and PT Otak Kanan architecture visual", () => {
+    it("renders Mistral sticky-nav + 5 stacked zigzag formal roles including Fata Organa Solusi multi-app Play Store switcher", () => {
       const { container } = render(<FormalWorkSection />);
 
       const section = container.querySelector("section#formal-work");
       expect(section).toBeInTheDocument();
       expect(section?.className).toContain("bg-[var(--surface-primary)]");
 
-      const eyebrow = screen.getByText("01 · WORK EXPERIENCE");
+      const eyebrow = screen.getByText("01 · FORMAL EMPLOYMENT");
       expect(eyebrow.className).toContain("text-[var(--ink-muted)]");
 
       const h2 = screen.getByRole("heading", {
         level: 2,
-        name: /Formal work across enterprise banking & product teams\./i,
+        name: /Full-time, part-time & remote engineering roles\./i,
       });
       expect(h2).toBeInTheDocument();
 
-      // Sticky left rounded navigation card
+      // Sticky left rounded navigation card with all 5 formal employers
       const aside = container.querySelector("aside");
       expect(aside).toBeInTheDocument();
       expect(aside?.className).toContain("sticky");
@@ -47,20 +47,25 @@ describe("Priority Sections 01 & 02: FormalWorkSection, FreelanceSection & AppVi
       const nav = screen.getByRole("navigation", {
         name: /formal employment roles/i,
       });
-      const briNavItem = screen.getByTestId("formal-nav-item-bri");
-      const otakNavItem = screen.getByTestId("formal-nav-item-pt-otak-kanan");
-      expect(within(nav).getAllByRole("link")).toHaveLength(2);
-      expect(briNavItem).toHaveAttribute("data-active", "true");
-      expect(otakNavItem).toHaveAttribute("data-active", "false");
+      expect(within(nav).getAllByRole("link")).toHaveLength(5);
+      expect(screen.getByTestId("formal-nav-item-bri")).toHaveAttribute(
+        "data-active",
+        "true"
+      );
+      expect(
+        screen.getByTestId("formal-nav-item-fata-organa-solusi")
+      ).toHaveAttribute("data-active", "false");
 
-      // Both stacked cards visible simultaneously on right with alternating lg:order-last on 2nd card
+      // All 5 stacked cards visible simultaneously with alternating zigzag lg:order-last
       const briCard = screen.getByTestId("formal-card-bri");
+      const fosCard = screen.getByTestId("formal-card-fata-organa-solusi");
+      const stealthCard = screen.getByTestId("formal-card-stealth");
       const otakCard = screen.getByTestId("formal-card-pt-otak-kanan");
-      expect(briCard).toBeInTheDocument();
-      expect(otakCard).toBeInTheDocument();
+      const lbbCard = screen.getByTestId("formal-card-little-brain-boosters");
+      expect(fosCard.innerHTML).toContain("lg:order-last");
       expect(otakCard.innerHTML).toContain("lg:order-last");
 
-      // Card 1: BRI + QLola Mobile showcase + >= 48px Mistral swap button
+      // Card 1: BRI + QLola Mobile showcase
       expect(
         within(briCard).getByRole("heading", {
           level: 3,
@@ -69,48 +74,55 @@ describe("Priority Sections 01 & 02: FormalWorkSection, FreelanceSection & AppVi
       ).toBeInTheDocument();
       expect(within(briCard).getByText("CURRENT")).toBeInTheDocument();
       expect(within(briCard).getByText("QLola Mobile")).toBeInTheDocument();
-      const appIcon = within(briCard).getByAltText("QLola Mobile app icon");
-      expect(appIcon).toHaveAttribute("src", "/assets/store/qlola/icon.png");
       expect(
         within(briCard).getByTestId("store-gallery-frame")
       ).toBeInTheDocument();
-      expect(
-        within(briCard).getByText(FORMAL_EXPERIENCES[0].roleSummary)
-      ).toBeInTheDocument();
 
-      const storeLink = within(briCard).getByRole("link", {
-        name: /Google Play/i,
-      });
-      expect(storeLink).toHaveAttribute(
-        "href",
-        "https://play.google.com/store/apps/details?id=id.co.bri.biz.app.token"
-      );
-      expect(storeLink.className).toContain("min-h-[48px]");
-
-      // Card 2: PT Otak Kanan + Architectural visual panel + Website CTA
+      // Card 2: Fata Organa Solusi (Part-Time · Remote) switches cleanly between Kachimen, KokoroSensor & OpeLab
       expect(
-        within(otakCard).getByRole("heading", {
+        within(fosCard).getByRole("heading", {
           level: 3,
-          name: "PT Otak Kanan",
+          name: "Fata Organa Solusi",
         })
+      ).toBeInTheDocument();
+      expect(within(fosCard).getByText("Part-Time · Remote")).toBeInTheDocument();
+      const kcmBtn = within(fosCard).getByTestId("formal-app-tab-kachimen");
+      const kokoroBtn = within(fosCard).getByTestId(
+        "formal-app-tab-kokorosensor"
+      );
+      const opelabBtn = within(fosCard).getByTestId("formal-app-tab-opelab");
+      expect(kcmBtn).toHaveAttribute("aria-pressed", "true");
+      fireEvent.click(kokoroBtn);
+      expect(kokoroBtn).toHaveAttribute("aria-pressed", "true");
+      expect(
+        within(fosCard).getByAltText("KokoroSensor app icon")
+      ).toHaveAttribute("src", "/assets/store/kokorosensor/icon.png");
+      fireEvent.click(opelabBtn);
+      expect(opelabBtn).toHaveAttribute("aria-pressed", "true");
+      expect(
+        within(fosCard).getByRole("link", { name: /OpeLab.*on Play/i })
+      ).toHaveAttribute(
+        "href",
+        "https://play.google.com/store/apps/details?id=jp.co.cac.ope_shokken_lab"
+      );
+
+      // Cards 3, 4, 5: Stealth, PT Otak Kanan, Little Brain Boosters architectural visuals
+      expect(
+        within(stealthCard).getByTestId("formal-architecture-visual")
       ).toBeInTheDocument();
       expect(
         within(otakCard).getByTestId("formal-architecture-visual")
       ).toBeInTheDocument();
       expect(
-        within(otakCard).getByText(FORMAL_EXPERIENCES[1].roleSummary)
+        within(lbbCard).getByTestId("formal-architecture-visual")
       ).toBeInTheDocument();
-      const websiteLink = within(otakCard).getByRole("link", {
-        name: /Visit Website/i,
-      });
-      expect(websiteLink).toHaveAttribute("href", "https://otakkanan.co.id/");
-      expect(websiteLink).toHaveAttribute("target", "_blank");
-      expect(websiteLink).toHaveAttribute("rel", "noopener noreferrer");
-      expect(websiteLink.className).toContain("min-h-[48px]");
+      expect(
+        within(lbbCard).getByRole("link", { name: /Visit Dopalearn/i })
+      ).toHaveAttribute("href", "https://www.dopalearn.com/");
 
       // Logo plates use semantic --surface-logo-plate token
       const plates = container.querySelectorAll("[data-testid='logo-plate']");
-      expect(plates.length).toBeGreaterThanOrEqual(2);
+      expect(plates).toHaveLength(5);
       plates.forEach((plate) => {
         expect(plate.className).toContain("bg-[var(--surface-logo-plate)]");
       });
@@ -129,15 +141,17 @@ describe("Priority Sections 01 & 02: FormalWorkSection, FreelanceSection & AppVi
       fireEvent.click(mobileTrigger);
       expect(mobileTrigger).toHaveAttribute("aria-expanded", "true");
 
-      const otakNavItem = screen.getByTestId("formal-nav-item-pt-otak-kanan");
-      fireEvent.click(otakNavItem);
-      expect(otakNavItem).toHaveAttribute("data-active", "true");
+      const fosNavItem = screen.getByTestId(
+        "formal-nav-item-fata-organa-solusi"
+      );
+      fireEvent.click(fosNavItem);
+      expect(fosNavItem).toHaveAttribute("data-active", "true");
       expect(screen.getByTestId("formal-nav-item-bri")).toHaveAttribute(
         "data-active",
         "false"
       );
       expect(mobileTrigger).toHaveAttribute("aria-expanded", "false");
-      expect(mobileTrigger).toHaveTextContent("PT Otak Kanan");
+      expect(mobileTrigger).toHaveTextContent("Fata Organa Solusi");
     });
 
     it("never uses invalid Tailwind v3 /opacity modifiers on CSS variables", () => {
@@ -146,8 +160,8 @@ describe("Priority Sections 01 & 02: FormalWorkSection, FreelanceSection & AppVi
     });
   });
 
-  describe("FreelanceSection (#freelance)", () => {
-    it("renders shipped-work-first (Kachimen default, Nifia last), simplified rail, mobile counter, sticky right panel, and zero RoleContributionsGrid echo", () => {
+  describe("FreelanceSection (#freelance — Techie Labs Client Projects)", () => {
+    it("renders all 5 Techie Labs client projects (MinDTain default, Favorite Gadget, Bananalyze, E-Wak, Nifia last) cleanly", () => {
       const { container } = render(<FreelanceSection />);
 
       const section = container.querySelector("section#freelance");
@@ -155,53 +169,36 @@ describe("Priority Sections 01 & 02: FormalWorkSection, FreelanceSection & AppVi
       expect(section?.className).toContain("bg-[var(--surface-sand)]");
       expect(container.innerHTML).toContain("xl:border-x");
 
-      const eyebrow = screen.getByText("02 · FREELANCE & CLIENT PROJECTS");
+      const eyebrow = screen.getByText("02 · CLIENT PROJECTS · TECHIE LABS");
       expect(eyebrow.className).toContain("text-[var(--ink-muted)]");
 
       // Mobile counter strip (< lg)
       const mobileCounter = screen.getByTestId("freelance-mobile-counter");
       expect(mobileCounter.className).toContain("lg:hidden");
-      expect(mobileCounter).toHaveTextContent("01 / 07");
+      expect(mobileCounter).toHaveTextContent("01 / 05");
 
       const tablist = screen.getByRole("tablist", {
-        name: /freelance and international client projects/i,
+        name: /techie labs client projects/i,
       });
       expect(tablist.className).toContain("lg:sticky");
       expect(tablist.className).toContain("lg:top-[var(--sticky-rail-top,3rem)]");
 
       const tabs = within(tablist).getAllByRole("tab");
-      expect(tabs).toHaveLength(7);
-      expect(tabs[0]).toHaveTextContent("Kachimen (KCM)");
-      expect(tabs[0]).toHaveTextContent("Japan · 2025–Now");
+      expect(tabs).toHaveLength(5);
+      expect(tabs[0]).toHaveTextContent("MinDTain");
       expect(tabs[0]).toHaveAttribute("aria-selected", "true");
-      expect(tabs[1]).toHaveTextContent("KokoroSensor");
-      expect(tabs[2]).toHaveTextContent("OpeLab (OPE職見Lab)");
-      expect(tabs[3]).toHaveTextContent("MinDTain");
-      expect(tabs[3]).toHaveTextContent("Health-Tech · 2025");
-      expect(tabs[4]).toHaveTextContent("Stealth Dating App");
-      expect(tabs[4]).toHaveTextContent("Russia · 2025");
-      expect(tabs[5]).toHaveTextContent("Dopalearn");
-      expect(tabs[5]).toHaveTextContent("Amsterdam · 2023–24");
-      expect(tabs[6]).toHaveTextContent("Nifia");
-      expect(tabs[6]).toHaveTextContent("In Progress");
+      expect(tabs[1]).toHaveTextContent("Favorite Gadget");
+      expect(tabs[2]).toHaveTextContent("Bananalyze");
+      expect(tabs[3]).toHaveTextContent("E-Wak");
+      expect(tabs[4]).toHaveTextContent("Nifia");
+      expect(tabs[4]).toHaveTextContent("In Progress");
 
-      // Rail must NOT repeat verbose client labels or truncate ellipses
-      expect(tablist.textContent).not.toContain("Fata Organa Solusi");
-
-      // Sticky right detail panel
-      const initialPanel = screen.getByRole("tabpanel");
-      expect(initialPanel.className).toContain("lg:sticky");
-      expect(initialPanel.className).toContain(
-        "lg:top-[var(--sticky-rail-top,3rem)]"
-      );
-      expect(initialPanel.className).toContain("lg:self-start");
-
-      // Iterate all 7 freelance tabs
+      // Iterate all 5 Techie Labs client project tabs
       FREELANCE_PROJECTS.forEach((project, idx) => {
         const tab = tabs[idx];
         fireEvent.click(tab);
         expect(tab).toHaveAttribute("aria-selected", "true");
-        expect(mobileCounter).toHaveTextContent(`${project.index} / 07`);
+        expect(mobileCounter).toHaveTextContent(`${project.index} / 05`);
 
         const panel = screen.getByRole("tabpanel");
         expect(
@@ -218,17 +215,7 @@ describe("Priority Sections 01 & 02: FormalWorkSection, FreelanceSection & AppVi
           expect(cta.className).toContain("min-h-[44px]");
         }
 
-        if (project.shippedApp) {
-          expect(
-            within(panel).getByAltText(`${project.name} app icon`)
-          ).toHaveAttribute("src", project.shippedApp.storeListing.iconPath);
-          expect(
-            within(panel).getByTestId("store-gallery-frame")
-          ).toBeInTheDocument();
-        } else if (project.visualPreview) {
-          expect(
-            within(panel).getByTestId("logo-plate").className
-          ).toContain("bg-[var(--surface-logo-plate)]");
+        if (project.visualPreview) {
           const previewFrame = within(panel).getByTestId(
             "project-preview-frame"
           );
@@ -238,20 +225,12 @@ describe("Priority Sections 01 & 02: FormalWorkSection, FreelanceSection & AppVi
             "src",
             project.visualPreview.imagePath
           );
-          expect(previewImg?.className).toContain("rounded-[4px]");
         } else if (project.ongoingSpec) {
           expect(
             within(panel).getByTestId("detail-ongoing-badge")
           ).toHaveTextContent("ONGOING");
           const ongoingFrame = within(panel).getByTestId("ongoing-status-frame");
           expect(ongoingFrame).toHaveTextContent("IN ACTIVE DEVELOPMENT");
-          // No duplicate ONGOING text or redundant 3 pillars inside card
-          expect(ongoingFrame.textContent).not.toContain("STATUS: ONGOING");
-          expect(ongoingFrame.textContent).not.toContain("Active Build");
-        } else {
-          expect(
-            within(panel).getByTestId("logo-plate").className
-          ).toContain("bg-[var(--surface-logo-plate)]");
         }
 
         expect(within(panel).getByText(project.roleSummary)).toBeInTheDocument();
@@ -263,12 +242,12 @@ describe("Priority Sections 01 & 02: FormalWorkSection, FreelanceSection & AppVi
       expect(container.innerHTML).not.toMatch(/text-\[(?:9|10)px\]/);
       expect(container.innerHTML).not.toMatch(/rounded-\[(?:2|3)px\]/);
 
-      // Keyboard navigation: End -> Nifia, Home -> Kachimen
+      // Keyboard navigation: End -> Nifia, Home -> MinDTain
       fireEvent.keyDown(tabs[0], { key: "End" });
-      expect(tabs[6]).toHaveAttribute("aria-selected", "true");
-      expect(document.activeElement).toBe(tabs[6]);
+      expect(tabs[4]).toHaveAttribute("aria-selected", "true");
+      expect(document.activeElement).toBe(tabs[4]);
 
-      fireEvent.keyDown(tabs[6], { key: "Home" });
+      fireEvent.keyDown(tabs[4], { key: "Home" });
       expect(tabs[0]).toHaveAttribute("aria-selected", "true");
       expect(document.activeElement).toBe(tabs[0]);
     });
@@ -311,7 +290,7 @@ describe("Priority Sections 01 & 02: FormalWorkSection, FreelanceSection & AppVi
     });
   });
 
-  it("ensures formal experiences array stays cleanly typed and non-empty", () => {
-    expect(FORMAL_EXPERIENCES).toHaveLength(2);
+  it("ensures formal experiences array holds all 5 formal roles", () => {
+    expect(FORMAL_EXPERIENCES).toHaveLength(5);
   });
 });

@@ -240,26 +240,20 @@ describe("portfolio domain data", () => {
   });
 
   describe("ARCHIVE_ITEMS", () => {
-    it("includes all 9 verified personal & research builds with unique GitHub URLs including Bananalyze and Kapas", () => {
-      expect(ARCHIVE_ITEMS).toHaveLength(9);
+    it("includes all 6 verified personal & competition builds with unique GitHub URLs including Stuntion and Kapas", () => {
+      expect(ARCHIVE_ITEMS).toHaveLength(6);
       const definedUrls = ARCHIVE_ITEMS.map((item) => item.githubUrl).filter(
         (url): url is string => Boolean(url)
       );
 
-      expect(definedUrls).toHaveLength(9);
+      expect(definedUrls).toHaveLength(6);
       expect(new Set(definedUrls).size).toBe(definedUrls.length);
 
-      const bananalyze = ARCHIVE_ITEMS.find((item) => item.id === "bananalyze");
-      expect(bananalyze).toBeDefined();
-      expect(bananalyze?.githubUrl).toBe(
-        "https://github.com/techie-labs/bananalyze-android"
+      const stuntion = ARCHIVE_ITEMS.find((item) => item.id === "stuntion");
+      expect(stuntion).toBeDefined();
+      expect(stuntion?.githubUrl).toBe(
+        "https://github.com/fanggadewangga/Stuntion"
       );
-      expect(bananalyze?.summary).toContain("TensorFlow Lite");
-
-      const favoriteGadget = ARCHIVE_ITEMS.find(
-        (item) => item.id === "favorite-gadget"
-      );
-      expect(favoriteGadget?.stack).toContain("PostgreSQL");
 
       const kapas = ARCHIVE_ITEMS.find((item) => item.id === "kapas");
       expect(kapas).toBeDefined();
@@ -269,26 +263,45 @@ describe("portfolio domain data", () => {
   });
 
   describe("Priority-Separated Domain Exports", () => {
-    it("separates FORMAL_EXPERIENCES with BRI (current + QLola Mobile) first and PT Otak Kanan second", () => {
+    it("separates FORMAL_EXPERIENCES across all 5 full-time, part-time, contract, and internship roles", () => {
       expect(FORMAL_EXPERIENCES.map((e) => e.id)).toEqual([
         "bri",
+        "fata-organa-solusi",
+        "stealth",
         "pt-otak-kanan",
+        "little-brain-boosters",
       ]);
       expect(FORMAL_EXPERIENCES[0].isCurrent).toBe(true);
-      expect(FORMAL_EXPERIENCES[0].shippedApp?.id).toBe("qlola");
-      expect(FORMAL_EXPERIENCES[0].roleContributions).toHaveLength(3);
-      expect(FORMAL_EXPERIENCES[1].url).toBe("https://otakkanan.co.id/");
-      expect(FORMAL_EXPERIENCES[1].roleContributions).toHaveLength(3);
-    });
+      expect(FORMAL_EXPERIENCES[0].employmentType).toBe("Full-Time");
+      expect(FORMAL_EXPERIENCES[0].shippedApps?.map((a) => a.id)).toEqual([
+        "qlola",
+      ]);
 
-    it("separates FREELANCE_PROJECTS shipped-work-first across JP CAC apps, MinDTain, Stealth, Dopalearn, and Nifia (ongoing) last", () => {
-      expect(FREELANCE_PROJECTS.map((p) => p.id)).toEqual([
+      // Fata Organa Solusi (Part-Time · Remote) bundles all 3 Japan Play Store apps
+      expect(FORMAL_EXPERIENCES[1].employmentType).toBe("Part-Time · Remote");
+      expect(FORMAL_EXPERIENCES[1].shippedApps?.map((a) => a.id)).toEqual([
         "kachimen",
         "kokorosensor",
         "opelab",
+      ]);
+
+      expect(FORMAL_EXPERIENCES[2].employmentType).toBe("Contract · Remote");
+      expect(FORMAL_EXPERIENCES[3].employmentType).toBe("Internship");
+      expect(FORMAL_EXPERIENCES[3].url).toBe("https://otakkanan.co.id/");
+      expect(FORMAL_EXPERIENCES[4].employmentType).toBe("Part-Time · Remote");
+      expect(FORMAL_EXPERIENCES[4].url).toBe("https://www.dopalearn.com/");
+
+      for (const exp of FORMAL_EXPERIENCES) {
+        expect(exp.roleContributions).toHaveLength(3);
+      }
+    });
+
+    it("separates FREELANCE_PROJECTS into Techie Labs client software builds (MinDTain, Favorite Gadget, Bananalyze, E-Wak, Nifia)", () => {
+      expect(FREELANCE_PROJECTS.map((p) => p.id)).toEqual([
         "mindtain",
-        "stealth",
-        "dopalearn",
+        "favorite-gadget",
+        "bananalyze",
+        "e-wak",
         "nifia",
       ]);
 
@@ -298,25 +311,12 @@ describe("portfolio domain data", () => {
         "03",
         "04",
         "05",
-        "06",
-        "07",
       ]);
 
       const publicDir = path.resolve(process.cwd(), "public");
 
-      // 3 JP CAC Play Store apps first
-      expect(FREELANCE_PROJECTS[0].shippedApp?.storeListing.packageId).toBe(
-        "jp.co.cac.kachimen"
-      );
-      expect(FREELANCE_PROJECTS[1].shippedApp?.storeListing.packageId).toBe(
-        "jp.rstaffing.kokorosensor"
-      );
-      expect(FREELANCE_PROJECTS[2].shippedApp?.storeListing.packageId).toBe(
-        "jp.co.cac.ope_shokken_lab"
-      );
-
       // MinDTain with verified on-disk logo.svg & preview.svg
-      const mindtain = FREELANCE_PROJECTS[3];
+      const mindtain = FREELANCE_PROJECTS[0];
       expect(mindtain.url).toBe("https://mindtain.id");
       expect(mindtain.clientLogo).toBe("/assets/store/mindtain/logo.svg");
       expect(mindtain.visualPreview?.imagePath).toBe(
@@ -333,17 +333,23 @@ describe("portfolio domain data", () => {
         "Missing public/assets/store/mindtain/preview.svg"
       ).toBe(true);
 
-      // Stealth & Dopalearn (with Google Play Billing)
-      expect(FREELANCE_PROJECTS[4].url).toBe(
-        "https://www.linkedin.com/company/stealth-startup-community/"
-      );
-      expect(FREELANCE_PROJECTS[5].url).toBe("https://www.dopalearn.com/");
+      // Favorite Gadget & E-Wak previews exist on disk
       expect(
-        FREELANCE_PROJECTS[5].roleContributions.map((c) => c.title)
-      ).toContain("Google Play Billing");
+        fs.existsSync(
+          path.join(publicDir, FREELANCE_PROJECTS[1].visualPreview!.imagePath)
+        )
+      ).toBe(true);
+      expect(FREELANCE_PROJECTS[2].url).toBe(
+        "https://github.com/techie-labs/bananalyze-android"
+      );
+      expect(
+        fs.existsSync(
+          path.join(publicDir, FREELANCE_PROJECTS[3].visualPreview!.imagePath)
+        )
+      ).toBe(true);
 
       // Nifia (Ongoing) at last slot
-      const nifia = FREELANCE_PROJECTS[6];
+      const nifia = FREELANCE_PROJECTS[4];
       expect(nifia.statusBadge).toBe("ONGOING");
       expect(nifia.periodLabel).toBe("Ongoing");
       expect(nifia.railMeta).toBe("In Progress");

@@ -41,7 +41,7 @@ describe("Archive, Sunset Footer & Priority Homepage Assembly", () => {
   });
 
   describe("ArchiveSection (#archive)", () => {
-    it("shows top 4 standout builds by default and expands/collapses the remaining 5 with >= 44px touch targets", () => {
+    it("shows top 4 standout personal builds by default and expands/collapses the remaining 2 with >= 44px touch targets", () => {
       const { container } = render(<ArchiveSection />);
 
       const section = container.querySelector("section#archive");
@@ -55,25 +55,25 @@ describe("Archive, Sunset Footer & Priority Homepage Assembly", () => {
       // Default collapsed state shows top 4 standout builds
       let rows = container.querySelectorAll("[data-testid='archive-row']");
       expect(rows).toHaveLength(4);
-      expect(within(rows[0] as HTMLElement).getByText("Bananalyze (Banana Identifier)")).toBeInTheDocument();
-      expect(within(rows[1] as HTMLElement).getByText("Stuntion: Stunting Prevention")).toBeInTheDocument();
-      expect(within(rows[2] as HTMLElement).getByText("Kapas: Kerja Lepas")).toBeInTheDocument();
-      expect(within(rows[3] as HTMLElement).getByText("Favorite Gadget")).toBeInTheDocument();
-      expect(screen.queryByText("Tangkis")).not.toBeInTheDocument();
+      expect(within(rows[0] as HTMLElement).getByText("Stuntion: Stunting Prevention")).toBeInTheDocument();
+      expect(within(rows[1] as HTMLElement).getByText("Kapas: Kerja Lepas")).toBeInTheDocument();
+      expect(within(rows[2] as HTMLElement).getByText("Tangkis")).toBeInTheDocument();
+      expect(within(rows[3] as HTMLElement).getByText("Bank Sampah Delima")).toBeInTheDocument();
+      expect(screen.queryByText("Asha")).not.toBeInTheDocument();
 
       const toggleBtn = screen.getByTestId("archive-toggle-btn");
-      expect(toggleBtn).toHaveTextContent("Show 5 more archived builds");
+      expect(toggleBtn).toHaveTextContent("Show 2 more archived builds");
       expect(toggleBtn).toHaveAttribute("aria-expanded", "false");
       expect(toggleBtn.className).toContain("min-h-[44px]");
 
-      // Expand to all 9 builds
+      // Expand to all 6 builds
       fireEvent.click(toggleBtn);
       expect(toggleBtn).toHaveTextContent("Show fewer");
       expect(toggleBtn).toHaveAttribute("aria-expanded", "true");
 
       rows = container.querySelectorAll("[data-testid='archive-row']");
       expect(rows).toHaveLength(ARCHIVE_ITEMS.length);
-      expect(rows).toHaveLength(9);
+      expect(rows).toHaveLength(6);
 
       ARCHIVE_ITEMS.forEach((item, index) => {
         const row = rows[index] as HTMLElement;
@@ -143,7 +143,7 @@ describe("Archive, Sunset Footer & Priority Homepage Assembly", () => {
       expect(workLink).toHaveAttribute("href", "#formal-work");
       expect(workLink.className).toContain("min-h-[44px]");
 
-      expect(screen.getByRole("link", { name: "Freelance" })).toHaveAttribute(
+      expect(screen.getByRole("link", { name: "Techie Labs" })).toHaveAttribute(
         "href",
         "#freelance"
       );

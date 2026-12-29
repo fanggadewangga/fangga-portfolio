@@ -2,9 +2,14 @@
 
 import React, { useEffect, useRef, useState } from "react";
 import { FORMAL_EXPERIENCES } from "@/data/portfolio";
+import type {
+  ArchitectureIconKind,
+  ExperienceArchitectureSpec,
+  FormalExperienceItem,
+} from "@/types";
 import { AppVisualFrame } from "@/components/sections/AppVisualFrame";
 import { PixelChevron } from "@/components/layout/PixelMotifs";
-import { RevealBand } from "@/components/motion/MistralMotion";
+import { PanelTransition, RevealBand } from "@/components/motion/MistralMotion";
 
 /** Crisp 15x15 pixelated right-arrow matching Mistral's sticky nav active indicator */
 function PixelArrowRight({ className = "" }: { className?: string }) {
@@ -28,14 +33,11 @@ function PixelArrowRight({ className = "" }: { className?: string }) {
   );
 }
 
-/** Mistral-style editorial blueprint visual panel for agency / multi-client mobile work */
-function AgencyArchitectureVisual() {
-  const modules = [
-    {
-      id: "ui",
-      title: "Compose & Flutter",
-      meta: "CROSS-PLATFORM UI",
-      icon: (
+/** Original 16x16 integer-grid pixel icons for engineering blueprint visuals */
+function ArchitecturePixelIcon({ kind }: { kind: ArchitectureIconKind }) {
+  switch (kind) {
+    case "ui":
+      return (
         <svg
           width="28"
           height="28"
@@ -51,13 +53,9 @@ function AgencyArchitectureVisual() {
           <rect x="9" y="7" width="2" height="4" fill="#ff8204" />
           <rect x="7" y="13" width="2" height="1" fill="#fafaf4" />
         </svg>
-      ),
-    },
-    {
-      id: "jobs",
-      title: "WorkManager & Push",
-      meta: "BACKGROUND SYNC",
-      icon: (
+      );
+    case "jobs":
+      return (
         <svg
           width="28"
           height="28"
@@ -72,13 +70,9 @@ function AgencyArchitectureVisual() {
           <rect x="6" y="12" width="4" height="2" fill="#18181b" />
           <rect x="11" y="2" width="3" height="3" fill="#e51300" />
         </svg>
-      ),
-    },
-    {
-      id: "links",
-      title: "Deep Links & Cloud",
-      meta: "FIREBASE ROUTING",
-      icon: (
+      );
+    case "links":
+      return (
         <svg
           width="28"
           height="28"
@@ -93,10 +87,70 @@ function AgencyArchitectureVisual() {
           <rect x="10" y="7" width="3" height="2" fill="#fa500f" />
           <rect x="6" y="7" width="4" height="2" fill="#ff8204" />
         </svg>
-      ),
-    },
-  ];
+      );
+    case "billing":
+      return (
+        <svg
+          width="28"
+          height="28"
+          viewBox="0 0 16 16"
+          fill="none"
+          shapeRendering="crispEdges"
+          aria-hidden="true"
+        >
+          <rect x="1" y="3" width="14" height="10" fill="#151524" />
+          <rect x="2" y="4" width="12" height="2" fill="#fa500f" />
+          <rect x="2" y="7" width="4" height="3" fill="#ffaf01" />
+          <rect x="8" y="8" width="5" height="1" fill="#fafaf4" />
+          <rect x="8" y="10" width="3" height="1" fill="#ff8204" />
+        </svg>
+      );
+    case "api":
+      return (
+        <svg
+          width="28"
+          height="28"
+          viewBox="0 0 16 16"
+          fill="none"
+          shapeRendering="crispEdges"
+          aria-hidden="true"
+        >
+          <rect x="2" y="2" width="12" height="4" fill="#151524" />
+          <rect x="3" y="3" width="2" height="2" fill="#ffaf01" />
+          <rect x="7" y="3" width="5" height="2" fill="#fa500f" />
+          <rect x="2" y="7" width="12" height="4" fill="#151524" />
+          <rect x="3" y="8" width="2" height="2" fill="#ff8204" />
+          <rect x="7" y="8" width="5" height="2" fill="#fafaf4" />
+          <rect x="6" y="12" width="4" height="2" fill="#fa500f" />
+        </svg>
+      );
+    case "globe":
+      return (
+        <svg
+          width="28"
+          height="28"
+          viewBox="0 0 16 16"
+          fill="none"
+          shapeRendering="crispEdges"
+          aria-hidden="true"
+        >
+          <rect x="5" y="2" width="6" height="2" fill="#fa500f" />
+          <rect x="3" y="4" width="10" height="8" fill="#ff8204" />
+          <rect x="5" y="4" width="6" height="8" fill="#ffaf01" />
+          <rect x="3" y="7" width="10" height="2" fill="#151524" />
+          <rect x="7" y="2" width="2" height="12" fill="#151524" />
+          <rect x="5" y="12" width="6" height="2" fill="#e51300" />
+        </svg>
+      );
+  }
+}
 
+/** Mistral-style editorial blueprint visual panel for roles without public store screenshots */
+function ExperienceArchitectureVisual({
+  spec,
+}: {
+  spec: ExperienceArchitectureSpec;
+}) {
   return (
     <div
       data-testid="formal-architecture-visual"
@@ -106,10 +160,10 @@ function AgencyArchitectureVisual() {
       <div className="flex items-center justify-between gap-3 pb-4 border-b border-[var(--border-hairline)]">
         <div className="min-w-0">
           <p className="font-mono text-[11px] uppercase tracking-wider text-[var(--ink-muted)] truncate">
-            CLIENT &amp; INTERNAL DELIVERY
+            {spec.eyebrow}
           </p>
           <p className="mt-0.5 font-display text-sm font-medium text-[var(--ink-primary)] truncate">
-            Mobile Engineering Architecture
+            {spec.title}
           </p>
         </div>
         <div className="flex items-center gap-1 shrink-0" aria-hidden="true">
@@ -121,13 +175,13 @@ function AgencyArchitectureVisual() {
 
       {/* 3 Pixel-craft delivery pillars inside crisp 1px architectural cells */}
       <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 my-auto">
-        {modules.map((mod) => (
+        {spec.modules.map((mod) => (
           <div
             key={mod.id}
             className="bg-[var(--surface-primary)] border border-[var(--border-hairline)] p-4 flex flex-col justify-between gap-4"
           >
             <div className="w-10 h-10 rounded-[4px] border border-[var(--border-hairline)] bg-[var(--surface-secondary)] flex items-center justify-center">
-              {mod.icon}
+              <ArchitecturePixelIcon kind={mod.iconKind} />
             </div>
             <div>
               <p className="font-mono text-[11px] uppercase tracking-wider text-[var(--ink-muted)]">
@@ -143,8 +197,8 @@ function AgencyArchitectureVisual() {
 
       {/* Bottom status hairline */}
       <div className="pt-3 border-t border-[var(--border-hairline)] flex items-center justify-between font-mono text-[11px] uppercase tracking-wider text-[var(--ink-muted)]">
-        <span>ANDROID · FLUTTER · FIREBASE</span>
-        <span className="text-[var(--ink-primary)]">PRODUCTION</span>
+        <span>{spec.footerLeft}</span>
+        <span className="text-[var(--ink-primary)]">{spec.footerRight}</span>
       </div>
     </div>
   );
@@ -184,6 +238,171 @@ function MistralSwapButton({
   );
 }
 
+/** Individual Formal Experience Card supporting single app, multi-app switcher, or blueprint visual */
+function FormalExperienceCard({
+  exp,
+  isAlternated,
+  cardRef,
+}: {
+  exp: FormalExperienceItem;
+  isAlternated: boolean;
+  cardRef: (el: HTMLElement | null) => void;
+}) {
+  const apps = exp.shippedApps?.length
+    ? exp.shippedApps
+    : exp.shippedApp
+      ? [exp.shippedApp]
+      : [];
+  const [selectedAppId, setSelectedAppId] = useState<string>(
+    apps[0]?.id ?? ""
+  );
+
+  const activeApp =
+    apps.find((a) => a.id === selectedAppId) ?? apps[0] ?? null;
+
+  const ctaHref = activeApp ? activeApp.storeListing.storeUrl : exp.url;
+  const ctaLabel =
+    apps.length > 1 && activeApp
+      ? `${activeApp.name} on Play`
+      : exp.ctaLabel;
+
+  return (
+    <article
+      id={`formal-card-${exp.id}`}
+      ref={cardRef}
+      data-exp-id={exp.id}
+      data-testid={`formal-card-${exp.id}`}
+      className="scroll-mt-20 border-b border-[var(--border-hairline)] p-5 sm:p-8 lg:p-10 flex flex-col lg:flex-row lg:items-center gap-6 lg:gap-10 bg-[var(--surface-primary)]"
+    >
+      {/* Text + Metadata + CTA Column (alternates to right on even-index cards at lg+) */}
+      <div
+        className={`flex flex-col items-start justify-between gap-6 lg:w-[38%] shrink-0 ${
+          isAlternated ? "lg:order-last" : ""
+        }`}
+      >
+        <div className="space-y-3.5 w-full">
+          {/* Company identity + employment type + period meta */}
+          <div className="flex items-center gap-3">
+            <div
+              data-testid="logo-plate"
+              className="w-10 h-10 p-1.5 rounded-[4px] bg-[var(--surface-logo-plate)] border border-[var(--border-hairline)] flex items-center justify-center shrink-0"
+            >
+              <img
+                src={exp.companyLogo}
+                alt={`${exp.company} logo`}
+                className="w-full h-full object-contain"
+              />
+            </div>
+            <div className="min-w-0">
+              <div className="flex flex-wrap items-center gap-1.5">
+                <span className="font-mono text-[11px] uppercase tracking-wider text-[var(--ink-muted)]">
+                  {exp.periodLabel}
+                </span>
+                {exp.isCurrent ? (
+                  <span className="inline-flex items-center px-1.5 py-0.5 rounded-[4px] bg-[var(--accent-yellow)] text-[var(--ink-on-accent)] font-mono text-[11px] font-bold uppercase tracking-wider">
+                    CURRENT
+                  </span>
+                ) : (
+                  <span className="inline-flex items-center px-1.5 py-0.5 rounded-[4px] border border-[var(--border-hairline)] bg-[var(--surface-secondary)] text-[var(--ink-secondary)] font-mono text-[11px] uppercase tracking-wider">
+                    {exp.employmentType}
+                  </span>
+                )}
+              </div>
+              <p className="mt-0.5 font-mono text-[11px] text-[var(--ink-secondary)]">
+                {exp.role} &middot; {exp.location}
+              </p>
+            </div>
+          </div>
+
+          {/* Card Headline (Mistral H4 28–30px medium) */}
+          <h3 className="font-display font-medium tracking-[-0.015em] text-[24px] sm:text-[28px] lg:text-[30px] leading-[1.15] text-[var(--ink-primary)]">
+            {exp.company}
+          </h3>
+
+          {/* Concise Role Impact Summary */}
+          <p className="text-sm sm:text-[15px] leading-[1.6] text-[var(--ink-secondary)]">
+            {exp.roleSummary}
+          </p>
+
+          {/* Compact Stack Tags */}
+          <div className="flex flex-wrap gap-1.5 pt-1">
+            {exp.stack.map((tech) => (
+              <span
+                key={tech}
+                className="px-2 py-0.5 rounded-[4px] border border-[var(--border-hairline)] bg-[var(--surface-secondary)] font-mono text-[11px] text-[var(--ink-secondary)]"
+              >
+                {tech}
+              </span>
+            ))}
+          </div>
+        </div>
+
+        {/* Mistral-style soft neutral hover-swap CTA */}
+        <MistralSwapButton href={ctaHref} label={ctaLabel} />
+      </div>
+
+      {/* Visual Showcase Area (~62% width on lg+) */}
+      <div className="w-full lg:w-[62%] min-w-0">
+        {activeApp ? (
+          <div className="space-y-3">
+            {/* Multi-App Pill Switcher when employer shipped multiple Play Store apps (e.g. Fata Organa Solusi) */}
+            {apps.length > 1 && (
+              <div
+                role="group"
+                aria-label={`Shipped apps at ${exp.company}`}
+                className="inline-flex flex-wrap items-center gap-1 p-1 rounded-[6px] border border-[var(--border-hairline)] bg-[var(--surface-secondary)]"
+              >
+                {apps.map((app) => {
+                  const isSelected = app.id === activeApp.id;
+                  return (
+                    <button
+                      key={app.id}
+                      type="button"
+                      data-testid={`formal-app-tab-${app.id}`}
+                      aria-pressed={isSelected}
+                      onClick={() => setSelectedAppId(app.id)}
+                      className={`min-h-[36px] px-3 rounded-[4px] font-mono text-[11px] uppercase tracking-wider transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent-orange)] ${
+                        isSelected
+                          ? "bg-[var(--cta-bg)] text-[var(--cta-ink)] font-medium"
+                          : "text-[var(--ink-secondary)] hover:text-[var(--ink-primary)]"
+                      }`}
+                    >
+                      {app.name}
+                    </button>
+                  );
+                })}
+              </div>
+            )}
+
+            <PanelTransition transitionKey={activeApp.id} className="space-y-3">
+              <div className="flex items-center gap-3">
+                <img
+                  src={activeApp.storeListing.iconPath}
+                  alt={`${activeApp.name} app icon`}
+                  width={40}
+                  height={40}
+                  className="w-10 h-10 shrink-0 rounded-[10px] border border-[var(--border-hairline)] bg-[var(--surface-logo-plate)] object-cover"
+                />
+                <div className="min-w-0">
+                  <p className="font-display text-sm sm:text-base font-medium text-[var(--ink-primary)] leading-tight">
+                    {activeApp.name}
+                  </p>
+                  <p className="font-mono text-[11px] text-[var(--ink-muted)] truncate">
+                    {activeApp.subtitle}
+                  </p>
+                </div>
+              </div>
+              <AppVisualFrame app={activeApp} />
+            </PanelTransition>
+          </div>
+        ) : exp.architectureVisual ? (
+          <ExperienceArchitectureVisual spec={exp.architectureVisual} />
+        ) : null}
+      </div>
+    </article>
+  );
+}
+
 export function FormalWorkSection() {
   const [activeId, setActiveId] = useState<string>(FORMAL_EXPERIENCES[0].id);
   const [mobileMenuOpen, setMobileMenuOpen] = useState<boolean>(false);
@@ -193,7 +412,7 @@ export function FormalWorkSection() {
     FORMAL_EXPERIENCES.find((exp) => exp.id === activeId) ??
     FORMAL_EXPERIENCES[0];
 
-  // Scroll-spy synced to the stacked right-hand cards (matches Mistral's "Mistral lets you decide" section)
+  // Scroll-spy synced to the 5 stacked right-hand employment cards
   useEffect(() => {
     if (
       typeof window === "undefined" ||
@@ -263,10 +482,10 @@ export function FormalWorkSection() {
       <div className="border-b border-[var(--border-hairline)]">
         <RevealBand className="mx-auto max-w-7xl px-6 sm:px-10 pt-16 sm:pt-20 lg:pt-28 pb-12 sm:pb-16 text-center">
           <p className="font-mono text-xs uppercase tracking-widest text-[var(--ink-muted)]">
-            01 · WORK EXPERIENCE
+            01 · FORMAL EMPLOYMENT
           </p>
           <h2 className="mt-4 mx-auto max-w-3xl font-display font-medium tracking-[-0.015em] text-[32px] sm:text-[44px] lg:text-[52px] leading-[1.08] text-[var(--ink-primary)]">
-            Formal work across enterprise banking &amp; product teams.
+            Full-time, part-time &amp; remote engineering roles.
           </h2>
         </RevealBand>
       </div>
@@ -322,19 +541,18 @@ export function FormalWorkSection() {
                       data-active={isActive ? "true" : "false"}
                       aria-current={isActive ? "true" : undefined}
                       onClick={(e) => handleSelectRole(e, exp.id)}
-                      className={`group w-full min-h-[48px] px-4 py-3.5 flex items-center justify-between gap-3 transition-colors duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-[var(--accent-orange)] ${
+                      className={`group w-full min-h-[48px] px-4 py-3 flex items-center justify-between gap-3 transition-colors duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-[var(--accent-orange)] ${
                         isActive
                           ? "text-[var(--ink-primary)]"
                           : "text-[var(--ink-muted)] hover:text-[var(--ink-primary)]"
                       }`}
                     >
                       <span className="min-w-0">
-                        <span className="block font-display text-[15px] font-medium leading-snug">
+                        <span className="block font-display text-[14px] font-medium leading-snug">
                           {exp.company}
                         </span>
                         <span className="mt-0.5 block font-mono text-[11px] uppercase tracking-wider text-[var(--ink-muted)]">
-                          {exp.isCurrent ? "Current · " : ""}
-                          {exp.periodLabel}
+                          {exp.employmentType}
                         </span>
                       </span>
 
@@ -356,112 +574,16 @@ export function FormalWorkSection() {
         {/* Right Stacked Editorial Bordered Cards (zero vertical gap, alternating zigzag on lg+) */}
         <div className="w-full md:w-3/4 border-x md:border-r border-[var(--border-hairline)]">
           <div className="-mb-px">
-            {FORMAL_EXPERIENCES.map((exp, index) => {
-              const isAlternated = index % 2 === 1;
-              return (
-                <article
-                  key={exp.id}
-                  id={`formal-card-${exp.id}`}
-                  ref={(el) => {
-                    cardRefs.current[exp.id] = el;
-                  }}
-                  data-exp-id={exp.id}
-                  data-testid={`formal-card-${exp.id}`}
-                  className="scroll-mt-20 border-b border-[var(--border-hairline)] p-5 sm:p-8 lg:p-10 flex flex-col lg:flex-row lg:items-center gap-6 lg:gap-10 bg-[var(--surface-primary)]"
-                >
-                  {/* Text + Metadata + CTA Column (alternates to right on even-index cards at lg+) */}
-                  <div
-                    className={`flex flex-col items-start justify-between gap-6 lg:w-[38%] shrink-0 ${
-                      isAlternated ? "lg:order-last" : ""
-                    }`}
-                  >
-                    <div className="space-y-3.5 w-full">
-                      {/* Company identity + period meta */}
-                      <div className="flex items-center gap-3">
-                        <div
-                          data-testid="logo-plate"
-                          className="w-10 h-10 p-1.5 rounded-[4px] bg-[var(--surface-logo-plate)] border border-[var(--border-hairline)] flex items-center justify-center shrink-0"
-                        >
-                          <img
-                            src={exp.companyLogo}
-                            alt={`${exp.company} logo`}
-                            className="w-full h-full object-contain"
-                          />
-                        </div>
-                        <div className="min-w-0">
-                          <div className="flex flex-wrap items-center gap-2">
-                            <span className="font-mono text-[11px] uppercase tracking-wider text-[var(--ink-muted)]">
-                              {exp.periodLabel}
-                            </span>
-                            {exp.isCurrent && (
-                              <span className="inline-flex items-center px-1.5 py-0.5 rounded-[4px] bg-[var(--accent-yellow)] text-[var(--ink-on-accent)] font-mono text-[11px] font-bold uppercase tracking-wider">
-                                CURRENT
-                              </span>
-                            )}
-                          </div>
-                          <p className="mt-0.5 font-mono text-[11px] text-[var(--ink-secondary)]">
-                            {exp.role} &middot; {exp.location}
-                          </p>
-                        </div>
-                      </div>
-
-                      {/* Card Headline (Mistral H4 28–32px medium) */}
-                      <h3 className="font-display font-medium tracking-[-0.015em] text-[24px] sm:text-[28px] lg:text-[30px] leading-[1.15] text-[var(--ink-primary)]">
-                        {exp.company}
-                      </h3>
-
-                      {/* Concise Role Impact Summary */}
-                      <p className="text-sm sm:text-[15px] leading-[1.6] text-[var(--ink-secondary)]">
-                        {exp.roleSummary}
-                      </p>
-
-                      {/* Compact Stack Tags */}
-                      <div className="flex flex-wrap gap-1.5 pt-1">
-                        {exp.stack.map((tech) => (
-                          <span
-                            key={tech}
-                            className="px-2 py-0.5 rounded-[4px] border border-[var(--border-hairline)] bg-[var(--surface-secondary)] font-mono text-[11px] text-[var(--ink-secondary)]"
-                          >
-                            {tech}
-                          </span>
-                        ))}
-                      </div>
-                    </div>
-
-                    {/* Mistral-style soft neutral hover-swap CTA */}
-                    <MistralSwapButton href={exp.url} label={exp.ctaLabel} />
-                  </div>
-
-                  {/* Visual Showcase Area (~62% width on lg+) */}
-                  <div className="w-full lg:w-[62%] min-w-0">
-                    {exp.shippedApp ? (
-                      <div className="space-y-3">
-                        <div className="flex items-center gap-3">
-                          <img
-                            src={exp.shippedApp.storeListing.iconPath}
-                            alt={`${exp.shippedApp.name} app icon`}
-                            width={40}
-                            height={40}
-                            className="w-10 h-10 shrink-0 rounded-[10px] border border-[var(--border-hairline)] bg-[var(--surface-logo-plate)] object-cover"
-                          />
-                          <div className="min-w-0">
-                            <p className="font-display text-sm sm:text-base font-medium text-[var(--ink-primary)] leading-tight">
-                              {exp.shippedApp.name}
-                            </p>
-                            <p className="font-mono text-[11px] text-[var(--ink-muted)] truncate">
-                              {exp.shippedApp.subtitle}
-                            </p>
-                          </div>
-                        </div>
-                        <AppVisualFrame app={exp.shippedApp} />
-                      </div>
-                    ) : (
-                      <AgencyArchitectureVisual />
-                    )}
-                  </div>
-                </article>
-              );
-            })}
+            {FORMAL_EXPERIENCES.map((exp, index) => (
+              <FormalExperienceCard
+                key={exp.id}
+                exp={exp}
+                isAlternated={index % 2 === 1}
+                cardRef={(el) => {
+                  cardRefs.current[exp.id] = el;
+                }}
+              />
+            ))}
           </div>
 
           {/* Signature Mistral bottom structural rail spacer */}

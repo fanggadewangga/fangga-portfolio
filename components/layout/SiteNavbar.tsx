@@ -34,7 +34,7 @@ const NAV_ITEMS: readonly NavItemConfig[] = [
     id: "work",
     label: "Work",
     href: "#formal-work",
-    dropdownWidth: 268,
+    dropdownWidth: 308,
     children: [
       {
         id: "bri",
@@ -43,39 +43,24 @@ const NAV_ITEMS: readonly NavItemConfig[] = [
         badge: "CURRENT",
       },
       {
+        id: "fos",
+        label: "Fata Organa Solusi",
+        href: "#formal-card-fata-organa-solusi",
+      },
+      {
+        id: "stealth",
+        label: "Stealth Startup",
+        href: "#formal-card-stealth",
+      },
+      {
         id: "otak-kanan",
         label: "PT Otak Kanan",
         href: "#formal-card-pt-otak-kanan",
       },
       {
-        id: "strings",
-        label: "Engineering Layers",
-        href: "#engineering-strings",
-      },
-    ],
-  },
-  {
-    id: "freelance",
-    label: "Freelance",
-    href: "#freelance",
-    dropdownWidth: 268,
-    children: [
-      {
-        id: "all-freelance",
-        label: "All Client Projects",
-        href: "#freelance",
-      },
-      {
-        id: "mindtain",
-        label: "MinDTain",
-        href: "https://mindtain.id",
-        external: true,
-      },
-      {
-        id: "nifia",
-        label: "Nifia",
-        href: "#freelance",
-        badge: "ONGOING",
+        id: "lbb",
+        label: "Little Brain Boosters",
+        href: "#formal-card-little-brain-boosters",
       },
     ],
     nestedFlyout: {
@@ -112,6 +97,42 @@ const NAV_ITEMS: readonly NavItemConfig[] = [
         },
       ],
     },
+  },
+  {
+    id: "techie-labs",
+    label: "Techie Labs",
+    href: "#freelance",
+    dropdownWidth: 268,
+    children: [
+      {
+        id: "mindtain",
+        label: "MinDTain",
+        href: "https://mindtain.id",
+        external: true,
+      },
+      {
+        id: "favorite-gadget",
+        label: "Favorite Gadget",
+        href: "#freelance",
+      },
+      {
+        id: "bananalyze",
+        label: "Bananalyze",
+        href: "https://github.com/techie-labs/bananalyze-android",
+        external: true,
+      },
+      {
+        id: "e-wak",
+        label: "E-Wak",
+        href: "#freelance",
+      },
+      {
+        id: "nifia",
+        label: "Nifia",
+        href: "#freelance",
+        badge: "ONGOING",
+      },
+    ],
   },
   {
     id: "personal",

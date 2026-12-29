@@ -12,7 +12,7 @@ import {
 
 const FOOTER_NAV_LINKS = [
   { label: "Work", href: "#formal-work" },
-  { label: "Freelance", href: "#freelance" },
+  { label: "Techie Labs", href: "#freelance" },
   { label: "Personal", href: "#personal-works" },
   { label: "Stack", href: "#tech-stack" },
   { label: "Education", href: "#education" },

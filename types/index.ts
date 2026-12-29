@@ -118,10 +118,32 @@ export interface RoleContribution {
     tag: string;
 }
 
+export type ArchitectureIconKind =
+    | "ui"
+    | "jobs"
+    | "links"
+    | "billing"
+    | "api"
+    | "globe";
+
+export interface ExperienceArchitectureSpec {
+    eyebrow: string;
+    title: string;
+    footerLeft: string;
+    footerRight: string;
+    modules: {
+        id: string;
+        title: string;
+        meta: string;
+        iconKind: ArchitectureIconKind;
+    }[];
+}
+
 export interface FormalExperienceItem {
     id: string;
     index: string;
     role: string;
+    employmentType: string;
     company: string;
     companyLogo: string;
     location: string;
@@ -133,6 +155,8 @@ export interface FormalExperienceItem {
     roleContributions: RoleContribution[];
     stack: string[];
     shippedApp?: ShippedApp;
+    shippedApps?: ShippedApp[];
+    architectureVisual?: ExperienceArchitectureSpec;
 }
 
 export interface ProjectVisualPreview {
