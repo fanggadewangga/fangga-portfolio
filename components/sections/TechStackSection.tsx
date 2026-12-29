@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useState } from "react";
+import React, { useEffect, useRef, useState } from "react";
 import { motion } from "framer-motion";
 import { TECH_STACK_ITEMS } from "@/data/portfolio";
 import type { TechStackCategory } from "@/types";
@@ -29,6 +29,32 @@ const FILTERS: Array<{ value: FilterValue; label: string }> = [
 export function TechStackSection() {
   const [filter, setFilter] = useState<FilterValue>("all");
   const [pinnedId, setPinnedId] = useState<string | null>(null);
+  const gridRef = useRef<HTMLDivElement | null>(null);
+  const noIO = isEnvironmentWithoutIO();
+  const [gridVisible, setGridVisible] = useState<boolean>(noIO);
+
+  useEffect(() => {
+    if (typeof window === "undefined" || typeof IntersectionObserver === "undefined") {
+      setGridVisible(true);
+      return;
+    }
+    const el = gridRef.current;
+    if (!el) {
+      setGridVisible(true);
+      return;
+    }
+    const observer = new IntersectionObserver(
+      (entries) => {
+        if (entries.some((entry) => entry.isIntersecting)) {
+          setGridVisible(true);
+          observer.disconnect();
+        }
+      },
+      { threshold: 0.01 }
+    );
+    observer.observe(el);
+    return () => observer.disconnect();
+  }, []);
 
   const items =
     filter === "all"
@@ -111,14 +137,14 @@ export function TechStackSection() {
         <RailPinDots position="top" />
         <RailPinDots position="bottom" />
         <div
+          ref={gridRef}
           data-testid="tech-stack-grid"
           className="flex-1 grid grid-cols-2 sm:grid-cols-4 gap-px bg-[var(--border-hairline)]"
         >
           {items.map((tech, idx) => {
             const isPinned = pinnedId === tech.id;
-            const noIO = isEnvironmentWithoutIO();
             // Diagonal wave stagger across the 4-column grid (mirrors Mistral /brand/ icon matrix)
-            const waveDelay = ((Math.floor(idx / 4) + (idx % 4)) % 7) * 0.045;
+            const waveDelay = ((Math.floor(idx / 4) + (idx % 4)) % 7) * 0.04;
             return (
               <motion.div
                 key={tech.id}
@@ -128,18 +154,17 @@ export function TechStackSection() {
                 aria-label={`${tech.name} — used in ${tech.usedIn.join(", ")}`}
                 data-testid="tech-stack-cell"
                 data-pinned={isPinned ? "true" : "false"}
-                {...(noIO
-                  ? {}
-                  : {
-                      initial: { opacity: 0, y: 18, scale: 0.92 },
-                      whileInView: { opacity: 1, y: 0, scale: 1 },
-                      viewport: { once: true, amount: 0.12 },
-                      transition: {
-                        duration: 0.48,
-                        delay: waveDelay,
-                        ease: MISTRAL_POP_EASE,
-                      },
-                    })}
+                initial={noIO ? false : { opacity: 0, y: 16, scale: 0.94 }}
+                animate={
+                  gridVisible
+                    ? { opacity: 1, y: 0, scale: 1 }
+                    : { opacity: 0, y: 16, scale: 0.94 }
+                }
+                transition={{
+                  duration: 0.44,
+                  delay: waveDelay,
+                  ease: MISTRAL_POP_EASE,
+                }}
                 onClick={() => togglePin(tech.id)}
                 onKeyDown={(event) => {
                   if (event.key === "Enter" || event.key === " ") {
@@ -165,11 +190,11 @@ export function TechStackSection() {
                   <img
                     src={tech.icon}
                     alt={tech.name}
-                    width={44}
-                    height={44}
-                    loading="lazy"
+                    width={48}
+                    height={48}
+                    loading="eager"
                     decoding="async"
-                    className="w-full h-full object-contain"
+                    className="block w-11 h-11 sm:w-12 sm:h-12 object-contain"
                   />
                 </div>
                 <span className="font-mono text-[11px] sm:text-xs uppercase tracking-wider text-[var(--ink-primary)] text-center leading-snug">

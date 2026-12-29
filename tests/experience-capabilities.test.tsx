@@ -77,14 +77,16 @@ describe("Priority Sections 03, 04 & 05: PersonalWorksSection, CapabilitiesSecti
       const cols = container.querySelectorAll("[data-testid='oss-library-col']");
       expect(cols).toHaveLength(3);
 
-      // Isle (SwiftUI + Rust macOS app) with official AppIcon & live UI preview
+      // Isle (SwiftUI + Rust macOS app) with clean official AppIcon only (no screenshot/banner clutter)
       const isleCol = cols[0] as HTMLElement;
       expect(within(isleCol).getByText("Isle")).toBeInTheDocument();
       expect(within(isleCol).getByAltText("Isle icon")).toHaveAttribute(
         "src",
         "/assets/store/isle/icon.png"
       );
-      expect(within(isleCol).getByTestId("oss-preview-isle")).toBeInTheDocument();
+      expect(
+        within(isleCol).queryByTestId("oss-preview-isle")
+      ).not.toBeInTheDocument();
       expect(isleCol.querySelector("ul")).toBeNull();
       expect(
         within(isleCol).getByTestId("code-snippet-frame").className

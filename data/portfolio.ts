@@ -610,7 +610,6 @@ export const GO_DEEPER_ITEMS: OpenSourceAwardItem[] = [
     url: "https://github.com/fanggadewangga/isle",
     linkLabel: "fanggadewangga/isle",
     iconPath: "/assets/store/isle/icon.png",
-    previewImage: "/assets/store/isle/preview.jpg",
     codeSnippet: {
       language: "swift",
       filename: "IsleModule.swift",
@@ -638,7 +637,6 @@ export const GO_DEEPER_ITEMS: OpenSourceAwardItem[] = [
     url: "https://github.com/techie-labs/volta",
     linkLabel: "techie-labs/volta",
     iconPath: "/assets/store/volta/logo.svg",
-    previewImage: "/assets/store/volta/banner.svg",
     codeSnippet: {
       language: "kotlin",
       filename: "BatteryStatusBanner.kt",
@@ -665,7 +663,6 @@ export const GO_DEEPER_ITEMS: OpenSourceAwardItem[] = [
     url: "https://github.com/techie-labs/kameleoon",
     linkLabel: "techie-labs/kameleoon",
     iconPath: "/assets/store/kameleoon/logo.svg",
-    previewImage: "/assets/store/kameleoon/banner.svg",
     codeSnippet: {
       language: "bash",
       filename: "publish-check.sh",
