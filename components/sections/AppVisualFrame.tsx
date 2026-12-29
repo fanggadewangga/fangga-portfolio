@@ -50,7 +50,7 @@ export function AppVisualFrame({ app }: AppVisualFrameProps) {
               data-testid="store-phone-mockup"
               className="shrink-0 w-[224px] sm:w-auto sm:shrink snap-start rounded-[22px] border border-[var(--border-secondary)] bg-[var(--surface-primary)] p-1.5 shadow-none transition-transform duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] hover:-translate-y-1 motion-reduce:transition-none motion-reduce:transform-none"
             >
-              <div className="aspect-[9/18] w-full overflow-hidden rounded-[15px] bg-[var(--surface-cream)] flex items-center justify-center">
+              <div className="aspect-[9/16] w-full overflow-hidden rounded-[15px] bg-[var(--surface-cream)] flex items-center justify-center">
                 <img
                   src={src}
                   alt={`${app.name} store screenshot ${idx + 1}`}

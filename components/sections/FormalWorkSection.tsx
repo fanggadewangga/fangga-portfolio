@@ -272,11 +272,11 @@ function FormalExperienceCard({
       ref={cardRef}
       data-exp-id={exp.id}
       data-testid={`formal-card-${exp.id}`}
-      className="scroll-mt-20 border-b border-[var(--border-hairline)] p-5 sm:p-7 lg:p-8 xl:p-9 flex flex-col xl:flex-row xl:items-center gap-6 xl:gap-8 bg-[var(--surface-primary)]"
+      className="scroll-mt-20 border-b border-[var(--border-hairline)] p-5 sm:p-7 lg:p-8 flex flex-col xl:flex-row xl:items-center gap-6 xl:gap-7 bg-[var(--surface-primary)]"
     >
       {/* Text + Metadata + CTA Column (stacks cleanly above visual on <1280px, alternates zigzag on xl+) */}
       <div
-        className={`flex flex-col items-start justify-between gap-5 xl:w-[34%] shrink-0 ${
+        className={`flex flex-col items-start justify-between gap-5 xl:w-[32%] shrink-0 ${
           isAlternated ? "xl:order-last" : ""
         }`}
       >
@@ -341,8 +341,8 @@ function FormalExperienceCard({
         <MistralSwapButton href={ctaHref} label={ctaLabel} />
       </div>
 
-      {/* Visual Showcase Area (100% width below xl, generous 66% width on xl+) */}
-      <div className="w-full xl:w-[66%] min-w-0">
+      {/* Visual Showcase Area (100% width below xl, generous 68% width on xl+) */}
+      <div className="w-full xl:w-[68%] min-w-0">
         {activeApp ? (
           <div className="space-y-3">
             {/* Multi-App Pill Switcher when employer shipped multiple Play Store apps (e.g. Fata Organa Solusi) */}
@@ -491,7 +491,7 @@ export function FormalWorkSection() {
       </div>
 
       {/* Two-Column Sticky Split Layout: Sticky Left Rounded Nav Card (lg+) / Top Accordion (< lg) + Right Bordered Stack */}
-      <div className="mx-auto max-w-7xl w-full flex flex-col lg:flex-row lg:gap-8 justify-between items-start px-4 sm:px-6 lg:px-8">
+      <div className="mx-auto max-w-[1400px] w-full flex flex-col lg:flex-row lg:gap-8 justify-between items-start px-4 sm:px-6 lg:px-8">
         {/* Sticky Left Navigation Card (lg+) / Sticky Top Accordion Dropdown (< lg) */}
         <aside
           aria-label="Work experience navigation"
