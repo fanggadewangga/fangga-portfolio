@@ -212,6 +212,15 @@ export interface EducationData {
     photos: EducationPhoto[];
 }
 
+export type TechStackCategory = "mobile" | "web-backend";
+
+export interface TechStackItem {
+    id: string;
+    name: string;
+    icon: string;
+    category: TechStackCategory;
+}
+
 export interface StoreListingData {
     iconPath: string;
     packageId: string;

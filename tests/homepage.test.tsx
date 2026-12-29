@@ -151,6 +151,10 @@ describe("Archive, Sunset Footer & Priority Homepage Assembly", () => {
         "href",
         "#personal-works"
       );
+      expect(screen.getByRole("link", { name: "Stack" })).toHaveAttribute(
+        "href",
+        "#tech-stack"
+      );
       expect(screen.getByRole("link", { name: "Education" })).toHaveAttribute(
         "href",
         "#education"
@@ -207,7 +211,7 @@ describe("Archive, Sunset Footer & Priority Homepage Assembly", () => {
         "#freelance",
         "#personal-works",
         "#archive",
-        "#capabilities",
+        "#tech-stack",
         "#education",
         "#contact",
       ];

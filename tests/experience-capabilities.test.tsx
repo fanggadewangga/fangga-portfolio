@@ -1,10 +1,12 @@
+import { existsSync } from "node:fs";
+import path from "node:path";
 import React from "react";
 import { afterEach, describe, expect, it } from "vitest";
-import { cleanup, render, screen, within } from "@testing-library/react";
+import { cleanup, fireEvent, render, screen, within } from "@testing-library/react";
 import { PersonalWorksSection } from "@/components/sections/PersonalWorksSection";
-import { CapabilitiesSection } from "@/components/sections/CapabilitiesSection";
+import { TechStackSection } from "@/components/sections/TechStackSection";
 import { EducationSection } from "@/components/sections/EducationSection";
-import { CAPABILITY_GROUPS, PERSONAL_INDIE_APP } from "@/data/portfolio";
+import { PERSONAL_INDIE_APP, TECH_STACK_ITEMS } from "@/data/portfolio";
 
 describe("Priority Sections 03, 04 & 05: PersonalWorksSection, CapabilitiesSection & EducationSection", () => {
   afterEach(() => {
@@ -133,52 +135,59 @@ describe("Priority Sections 03, 04 & 05: PersonalWorksSection, CapabilitiesSecti
     });
   });
 
-  describe("CapabilitiesSection (#capabilities)", () => {
-    it("renders compact 3-column items-start grid without descriptions, faux 01.1 indices, or false hover styles on static items", () => {
-      const { container } = render(<CapabilitiesSection />);
+  describe("TechStackSection (#tech-stack)", () => {
+    it("renders Mistral-style 4-column square-well icon grid with 16 verified icons and working category filters", () => {
+      const { container } = render(<TechStackSection />);
 
-      const section = container.querySelector("section#capabilities");
+      const section = container.querySelector("section#tech-stack");
       expect(section).toBeInTheDocument();
+      expect(container.innerHTML).toContain("xl:border-x");
 
-      const eyebrow = screen.getByText("04 · ENGINEERING CAPABILITIES");
+      const eyebrow = screen.getByText("04 · TECH STACK");
       expect(eyebrow.className).toContain("text-[var(--ink-muted)]");
+      expect(
+        screen.getByRole("heading", { name: /Tech stack\./i })
+      ).toBeInTheDocument();
 
-      const grid = container.querySelector("[data-testid='capabilities-grid']");
-      expect(grid).toBeInTheDocument();
-      expect(grid?.className).toContain("md:grid-cols-3");
-      expect(grid?.className).toContain("items-start");
-      expect(grid?.className).toContain("xl:border-x");
+      // Default "All" shows 16 balanced items (4x4 desktop, 2x8 mobile — zero orphans)
+      expect(TECH_STACK_ITEMS).toHaveLength(16);
+      let cells = container.querySelectorAll("[data-testid='tech-stack-cell']");
+      expect(cells).toHaveLength(16);
 
-      const columns = container.querySelectorAll(
-        "[data-testid='capability-column']"
-      );
-      expect(columns).toHaveLength(3);
-
-      CAPABILITY_GROUPS.forEach((group, idx) => {
-        const col = columns[idx] as HTMLElement;
-        expect(within(col).getByText(group.index)).toBeInTheDocument();
-        expect(within(col).getByText(group.title)).toBeInTheDocument();
-        expect(
-          within(col).queryByText(group.description)
-        ).not.toBeInTheDocument();
-
-        const list = col.querySelector("ul");
-        expect(list?.className).toContain("bg-[var(--surface-secondary)]");
-
-        for (const item of group.items) {
-          const itemEl = within(col).getByText(item);
-          expect(itemEl).toBeInTheDocument();
-          expect(itemEl.className).toContain("font-normal");
-          expect(itemEl.closest("li")?.className).not.toContain("hover:");
-        }
+      // Every local icon exists on disk and renders inside --surface-logo-plate
+      TECH_STACK_ITEMS.forEach((tech, idx) => {
+        const diskPath = path.join(process.cwd(), "public", tech.icon);
+        expect(existsSync(diskPath), `Missing icon ${tech.icon}`).toBe(true);
+        const cell = cells[idx] as HTMLElement;
+        expect(within(cell).getByText(tech.name)).toBeInTheDocument();
+        expect(within(cell).getByAltText(tech.name)).toHaveAttribute(
+          "src",
+          tech.icon
+        );
+        expect(within(cell).getByTestId("tech-icon-plate").className).toContain(
+          "bg-[var(--surface-logo-plate)]"
+        );
       });
 
-      expect(container.textContent).not.toContain("01.1");
-      expect(container.textContent).not.toContain("03.6");
-    });
+      // Filter to Mobile (8 items)
+      const mobileBtn = screen.getByRole("button", { name: "Mobile" });
+      fireEvent.click(mobileBtn);
+      expect(mobileBtn).toHaveAttribute("aria-pressed", "true");
+      cells = container.querySelectorAll("[data-testid='tech-stack-cell']");
+      expect(cells).toHaveLength(8);
+      expect(screen.getByText("Kotlin")).toBeInTheDocument();
+      expect(screen.queryByText("PostgreSQL")).not.toBeInTheDocument();
 
-    it("never uses invalid Tailwind v3 /opacity modifiers on CSS variables", () => {
-      const { container } = render(<CapabilitiesSection />);
+      // Filter to Web & Backend (8 items)
+      const webBtn = screen.getByRole("button", { name: "Web & Backend" });
+      fireEvent.click(webBtn);
+      expect(webBtn).toHaveAttribute("aria-pressed", "true");
+      cells = container.querySelectorAll("[data-testid='tech-stack-cell']");
+      expect(cells).toHaveLength(8);
+      expect(screen.getByText("PostgreSQL")).toBeInTheDocument();
+      expect(screen.queryByText("Kotlin")).not.toBeInTheDocument();
+
+      // Zero invalid Tailwind v3 /opacity modifiers
       expect(container.innerHTML).not.toMatch(/(?:bg|border)-\[var\([^\]]+\)\]\//);
     });
   });

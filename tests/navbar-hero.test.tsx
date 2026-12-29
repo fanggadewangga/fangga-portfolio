@@ -37,6 +37,7 @@ describe("Task 3: Mistral Architectural Primitives, Navbar, Hero, Trust Marquee 
       { label: "Work", href: "#formal-work" },
       { label: "Freelance", href: "#freelance" },
       { label: "Personal", href: "#personal-works" },
+      { label: "Stack", href: "#tech-stack" },
       { label: "Education", href: "#education" },
     ];
 

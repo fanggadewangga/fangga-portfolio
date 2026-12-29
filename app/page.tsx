@@ -6,7 +6,7 @@ import { FormalWorkSection } from "@/components/sections/FormalWorkSection";
 import { FreelanceSection } from "@/components/sections/FreelanceSection";
 import { PersonalWorksSection } from "@/components/sections/PersonalWorksSection";
 import { ArchiveSection } from "@/components/sections/ArchiveSection";
-import { CapabilitiesSection } from "@/components/sections/CapabilitiesSection";
+import { TechStackSection } from "@/components/sections/TechStackSection";
 import { EducationSection } from "@/components/sections/EducationSection";
 import { SiteFooter } from "@/components/layout/SiteFooter";
 
@@ -27,7 +27,7 @@ export default function Page() {
         <FreelanceSection />
         <PersonalWorksSection />
         <ArchiveSection />
-        <CapabilitiesSection />
+        <TechStackSection />
         <EducationSection />
       </main>
       <SiteFooter />
