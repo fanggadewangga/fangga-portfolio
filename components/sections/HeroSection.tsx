@@ -247,10 +247,10 @@ export function HeroSection() {
             </motion.div>
           </div>
         </div>
-      </div>
 
-      {/* Large sculptural stepped sunset monoliths + Mistral 6-beat grid choreography */}
-      <SunsetBand variant="hero-blocks" />
+        {/* Original Fangga workbench plinth & multi-platform stack docked flush inside vertical rails */}
+        <SunsetBand variant="hero-blocks" />
+      </div>
     </section>
   );
 }

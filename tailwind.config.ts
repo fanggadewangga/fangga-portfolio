@@ -9,6 +9,9 @@ const config: Config = {
   ],
   theme: {
     extend: {
+      maxWidth: {
+        "7xl": "1760px",
+      },
       fontFamily: {
         display: [
           "var(--font-display)",

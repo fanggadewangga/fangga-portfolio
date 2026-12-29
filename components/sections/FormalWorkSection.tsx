@@ -562,7 +562,7 @@ export function FormalWorkSection() {
       </div>
 
       {/* Two-Column Sticky Split Layout: Sticky Left Rounded Nav Card (lg+) / Top Accordion (< lg) + Right Bordered Stack */}
-      <div className="mx-auto max-w-[1400px] w-full flex flex-col lg:flex-row lg:gap-8 justify-between items-start px-4 sm:px-6 lg:px-8">
+      <div className="mx-auto max-w-7xl w-full flex flex-col lg:flex-row lg:gap-8 justify-between items-start px-4 sm:px-6 lg:px-8">
         {/* Sticky Left Navigation Card (lg+) / Sticky Top Accordion Dropdown (< lg) */}
         <aside
           aria-label="Work experience navigation"
