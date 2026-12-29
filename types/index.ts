@@ -251,6 +251,7 @@ export interface TechStackItem {
     name: string;
     icon: string;
     category: TechStackCategory;
+    usedIn: string[];
 }
 
 export interface StoreListingData {

@@ -15,11 +15,16 @@ const FILTERS: Array<{ value: FilterValue; label: string }> = [
 
 export function TechStackSection() {
   const [filter, setFilter] = useState<FilterValue>("all");
+  const [pinnedId, setPinnedId] = useState<string | null>(null);
 
   const items =
     filter === "all"
       ? TECH_STACK_ITEMS
       : TECH_STACK_ITEMS.filter((item) => item.category === filter);
+
+  const togglePin = (id: string) => {
+    setPinnedId((prev) => (prev === id ? null : id));
+  };
 
   return (
     <section
@@ -36,6 +41,9 @@ export function TechStackSection() {
             <h2 className="mt-3 font-display font-medium tracking-[-0.015em] text-[30px] md:text-[44px] leading-[1.08] text-[var(--ink-primary)]">
               Tech stack.
             </h2>
+            <p className="mt-2 font-mono text-[11px] uppercase tracking-wider text-[var(--ink-muted)]">
+              Hover or tap any card to see where it shipped
+            </p>
           </div>
 
           <div
@@ -50,7 +58,10 @@ export function TechStackSection() {
                   key={tab.value}
                   type="button"
                   aria-pressed={isActive}
-                  onClick={() => setFilter(tab.value)}
+                  onClick={() => {
+                    setFilter(tab.value);
+                    setPinnedId(null);
+                  }}
                   className={`min-h-[40px] sm:min-h-[36px] px-3.5 rounded-[4px] font-mono text-[11px] uppercase tracking-wider transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent-orange)] ${
                     isActive
                       ? "bg-[var(--cta-bg)] text-[var(--cta-ink)] font-medium"
@@ -65,37 +76,103 @@ export function TechStackSection() {
         </RevealBand>
       </div>
 
-      {/* Mistral /brand/-style 4-Column Square-Well Architectural Icon Grid */}
+      {/* Mistral /brand/-style 4-Column Square-Well Grid with Orange Curtain Usage Reveal */}
       <div className="mx-auto max-w-7xl xl:border-x xl:border-[var(--border-hairline)] bg-[var(--border-hairline)]">
         <div
           data-testid="tech-stack-grid"
           className="grid grid-cols-2 sm:grid-cols-4 gap-px bg-[var(--border-hairline)]"
         >
-          {items.map((tech) => (
-            <div
-              key={tech.id}
-              data-testid="tech-stack-cell"
-              className="flex flex-col items-center justify-center gap-4 px-4 py-8 sm:py-10 bg-[var(--surface-primary)]"
-            >
+          {items.map((tech) => {
+            const isPinned = pinnedId === tech.id;
+            return (
               <div
-                data-testid="tech-icon-plate"
-                className="w-16 h-16 sm:w-20 sm:h-20 p-3.5 sm:p-4 rounded-[8px] border border-[var(--border-hairline)] bg-[var(--surface-logo-plate)] flex items-center justify-center"
+                key={tech.id}
+                role="button"
+                tabIndex={0}
+                aria-pressed={isPinned}
+                aria-label={`${tech.name} — used in ${tech.usedIn.join(", ")}`}
+                data-testid="tech-stack-cell"
+                data-pinned={isPinned ? "true" : "false"}
+                onClick={() => togglePin(tech.id)}
+                onKeyDown={(event) => {
+                  if (event.key === "Enter" || event.key === " ") {
+                    event.preventDefault();
+                    togglePin(tech.id);
+                  } else if (event.key === "Escape") {
+                    setPinnedId(null);
+                  }
+                }}
+                className="group relative overflow-hidden min-h-[172px] sm:min-h-[192px] flex flex-col items-center justify-center gap-4 px-4 py-8 sm:py-10 bg-[var(--surface-primary)] cursor-pointer select-none focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-[var(--accent-orange)]"
               >
-                <img
-                  src={tech.icon}
-                  alt={tech.name}
-                  width={44}
-                  height={44}
-                  loading="lazy"
-                  decoding="async"
-                  className="w-full h-full object-contain"
+                {/* Quiet corner orange pixel dot hinting at hover/tap reveal */}
+                <span
+                  aria-hidden="true"
+                  className="pointer-events-none absolute top-3 right-3 w-1.5 h-1.5 bg-[var(--accent-orange)] opacity-45 group-hover:opacity-0 transition-opacity duration-200"
                 />
+
+                {/* Resting Icon + Label */}
+                <div
+                  data-testid="tech-icon-plate"
+                  className="w-16 h-16 sm:w-20 sm:h-20 p-3.5 sm:p-4 rounded-[8px] border border-[var(--border-hairline)] bg-[var(--surface-logo-plate)] flex items-center justify-center transition-transform duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:-translate-y-2 group-hover:scale-95 motion-reduce:transition-none motion-reduce:transform-none"
+                >
+                  <img
+                    src={tech.icon}
+                    alt={tech.name}
+                    width={44}
+                    height={44}
+                    loading="lazy"
+                    decoding="async"
+                    className="w-full h-full object-contain"
+                  />
+                </div>
+                <span className="font-mono text-[11px] sm:text-xs uppercase tracking-wider text-[var(--ink-primary)] text-center leading-snug">
+                  {tech.name}
+                </span>
+
+                {/* Signature Mistral Orange Curtain Reveal Overlay (Hover / Focus / Mobile Tap) */}
+                <div
+                  data-testid={`tech-usage-overlay-${tech.id}`}
+                  className={`absolute inset-0 z-10 flex flex-col justify-between p-4 sm:p-5 bg-[var(--surface-brand)] text-white transition-transform duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] motion-reduce:transition-none ${
+                    isPinned
+                      ? "translate-y-0"
+                      : "translate-y-full group-hover:translate-y-0 group-focus-visible:translate-y-0"
+                  }`}
+                >
+                  {/* Subtle Mistral brand film-grain texture */}
+                  <span
+                    aria-hidden="true"
+                    className="brand-grain-overlay pointer-events-none absolute inset-0 opacity-[0.14] mix-blend-overlay"
+                  />
+
+                  {/* Top Eyebrow Bar */}
+                  <div className="relative z-10 flex items-center justify-between gap-2 pb-2 border-b border-white/25">
+                    <span className="font-mono text-[11px] font-bold uppercase tracking-wider text-white truncate">
+                      {tech.name}
+                    </span>
+                    <span className="px-1.5 py-0.5 rounded-[4px] bg-[#09090b] text-white font-mono text-[11px] uppercase tracking-wider shrink-0">
+                      USED IN
+                    </span>
+                  </div>
+
+                  {/* Verified Real Usage List */}
+                  <ul className="relative z-10 my-auto pt-2 space-y-1.5 text-left">
+                    {tech.usedIn.map((project) => (
+                      <li
+                        key={project}
+                        className="flex items-start gap-2 text-xs sm:text-[13px] font-medium leading-snug text-white"
+                      >
+                        <span
+                          aria-hidden="true"
+                          className="mt-1.5 w-1.5 h-1.5 bg-[var(--accent-yellow)] shrink-0"
+                        />
+                        <span>{project}</span>
+                      </li>
+                    ))}
+                  </ul>
+                </div>
               </div>
-              <span className="font-mono text-[11px] sm:text-xs uppercase tracking-wider text-[var(--ink-primary)] text-center leading-snug">
-                {tech.name}
-              </span>
-            </div>
-          ))}
+            );
+          })}
         </div>
       </div>
     </section>

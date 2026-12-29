@@ -1228,21 +1228,175 @@ export const EDUCATION_DATA: EducationData = {
 
 export const TECH_STACK_ITEMS: TechStackItem[] = [
   // Mobile & Multiplatform (8)
-  { id: "kotlin", name: "Kotlin", icon: "/assets/icons/kotlin.svg", category: "mobile" },
-  { id: "jetpack-compose", name: "Jetpack Compose", icon: "/assets/icons/jetpack-compose.png", category: "mobile" },
-  { id: "cmp", name: "Compose Multiplatform", icon: "/assets/icons/cmp.svg", category: "mobile" },
-  { id: "flutter", name: "Flutter", icon: "/assets/icons/flutter.svg", category: "mobile" },
-  { id: "dart", name: "Dart", icon: "/assets/icons/dart.svg", category: "mobile" },
-  { id: "swift", name: "Swift", icon: "/assets/icons/swift.svg", category: "mobile" },
-  { id: "react-native", name: "React Native", icon: "/assets/icons/react-native.png", category: "mobile" },
-  { id: "expo", name: "Expo", icon: "/assets/icons/expo.png", category: "mobile" },
+  {
+    id: "kotlin",
+    name: "Kotlin",
+    icon: "/assets/icons/kotlin.svg",
+    category: "mobile",
+    usedIn: [
+      "QLola Mobile (BRI)",
+      "Kachimen · KokoroSensor · OpeLab",
+      "MuslimPath · MinDTain · Dopalearn",
+    ],
+  },
+  {
+    id: "jetpack-compose",
+    name: "Jetpack Compose",
+    icon: "/assets/icons/jetpack-compose.png",
+    category: "mobile",
+    usedIn: [
+      "MuslimPath",
+      "MinDTain · Bananalyze",
+      "Stuntion · Kapas · PT Otak Kanan",
+    ],
+  },
+  {
+    id: "cmp",
+    name: "Compose Multiplatform",
+    icon: "/assets/icons/cmp.svg",
+    category: "mobile",
+    usedIn: [
+      "Volta (Maven Central)",
+      "Kameleoon KMP Template",
+      "Android · iOS · Desktop Shared UI",
+    ],
+  },
+  {
+    id: "flutter",
+    name: "Flutter",
+    icon: "/assets/icons/flutter.svg",
+    category: "mobile",
+    usedIn: [
+      "QLola Mobile (BRI)",
+      "PT Otak Kanan (GetX)",
+      "E-Wak Client App",
+    ],
+  },
+  {
+    id: "dart",
+    name: "Dart",
+    icon: "/assets/icons/dart.svg",
+    category: "mobile",
+    usedIn: [
+      "QLola Mobile (BRI)",
+      "PT Otak Kanan · E-Wak",
+      "GDSC UB Flutter Modules",
+    ],
+  },
+  {
+    id: "swift",
+    name: "Swift",
+    icon: "/assets/icons/swift.svg",
+    category: "mobile",
+    usedIn: [
+      "QLola Mobile iOS (BRI)",
+      "Isle (SwiftUI + Rust macOS HUD)",
+    ],
+  },
+  {
+    id: "react-native",
+    name: "React Native",
+    icon: "/assets/icons/react-native.png",
+    category: "mobile",
+    usedIn: [
+      "Cross-Platform Mobile Prototypes",
+      "Techie Labs Client Experiments",
+    ],
+  },
+  {
+    id: "expo",
+    name: "Expo",
+    icon: "/assets/icons/expo.png",
+    category: "mobile",
+    usedIn: [
+      "Rapid Cross-Platform Delivery",
+      "Managed Mobile Builds & Previews",
+    ],
+  },
   // Web, Backend & Data (8)
-  { id: "typescript", name: "TypeScript", icon: "/assets/icons/typescript.png", category: "web-backend" },
-  { id: "javascript", name: "JavaScript", icon: "/assets/icons/javascript.svg", category: "web-backend" },
-  { id: "nextjs", name: "Next.js", icon: "/assets/icons/nextjs.png", category: "web-backend" },
-  { id: "react", name: "React", icon: "/assets/icons/reactjs.png", category: "web-backend" },
-  { id: "tailwind", name: "Tailwind CSS", icon: "/assets/icons/tailwind.svg", category: "web-backend" },
-  { id: "ktor", name: "Ktor", icon: "/assets/icons/ktor.svg", category: "web-backend" },
-  { id: "firebase", name: "Firebase", icon: "/assets/icons/firebase.png", category: "web-backend" },
-  { id: "postgresql", name: "PostgreSQL", icon: "/assets/icons/postgresql.png", category: "web-backend" },
+  {
+    id: "typescript",
+    name: "TypeScript",
+    icon: "/assets/icons/typescript.png",
+    category: "web-backend",
+    usedIn: [
+      "Nifia (AI CKD Screening)",
+      "Favorite Gadget",
+      "Portfolio Web Architecture",
+    ],
+  },
+  {
+    id: "javascript",
+    name: "JavaScript",
+    icon: "/assets/icons/javascript.svg",
+    category: "web-backend",
+    usedIn: [
+      "Web Front-End & Client Tooling",
+      "Interactive Browser Workflows",
+    ],
+  },
+  {
+    id: "nextjs",
+    name: "Next.js",
+    icon: "/assets/icons/nextjs.png",
+    category: "web-backend",
+    usedIn: [
+      "Nifia · Techie Labs",
+      "Favorite Gadget Storefront",
+      "Portfolio (App Router)",
+    ],
+  },
+  {
+    id: "react",
+    name: "React",
+    icon: "/assets/icons/reactjs.png",
+    category: "web-backend",
+    usedIn: [
+      "Nifia · MinDTain Web UI",
+      "Favorite Gadget",
+      "Design System Components",
+    ],
+  },
+  {
+    id: "tailwind",
+    name: "Tailwind CSS",
+    icon: "/assets/icons/tailwind.svg",
+    category: "web-backend",
+    usedIn: [
+      "Nifia · Favorite Gadget",
+      "Mistral-Inspired Portfolio System",
+    ],
+  },
+  {
+    id: "ktor",
+    name: "Ktor",
+    icon: "/assets/icons/ktor.svg",
+    category: "web-backend",
+    usedIn: [
+      "Stuntion (Top 100 GSC)",
+      "Kapas (1st MAGE 8 ITS)",
+      "Tangkis Kotlin REST APIs",
+    ],
+  },
+  {
+    id: "firebase",
+    name: "Firebase",
+    icon: "/assets/icons/firebase.png",
+    category: "web-backend",
+    usedIn: [
+      "BRI · Fata Organa · Stealth",
+      "Dopalearn · PT Otak Kanan",
+      "MinDTain · E-Wak · Stuntion",
+    ],
+  },
+  {
+    id: "postgresql",
+    name: "PostgreSQL",
+    icon: "/assets/icons/postgresql.png",
+    category: "web-backend",
+    usedIn: [
+      "Favorite Gadget (Techie Labs)",
+      "Stuntion · Kapas Backends",
+    ],
+  },
 ];

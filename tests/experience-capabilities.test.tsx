@@ -167,12 +167,12 @@ describe("Priority Sections 03, 04 & 05: PersonalWorksSection, CapabilitiesSecti
       let cells = container.querySelectorAll("[data-testid='tech-stack-cell']");
       expect(cells).toHaveLength(16);
 
-      // Every local icon exists on disk and renders inside --surface-logo-plate
+      // Every local icon exists on disk, renders inside --surface-logo-plate, and includes a Mistral orange usage reveal overlay
       TECH_STACK_ITEMS.forEach((tech, idx) => {
         const diskPath = path.join(process.cwd(), "public", tech.icon);
         expect(existsSync(diskPath), `Missing icon ${tech.icon}`).toBe(true);
         const cell = cells[idx] as HTMLElement;
-        expect(within(cell).getByText(tech.name)).toBeInTheDocument();
+        expect(within(cell).getAllByText(tech.name).length).toBeGreaterThanOrEqual(1);
         expect(within(cell).getByAltText(tech.name)).toHaveAttribute(
           "src",
           tech.icon
@@ -180,7 +180,20 @@ describe("Priority Sections 03, 04 & 05: PersonalWorksSection, CapabilitiesSecti
         expect(within(cell).getByTestId("tech-icon-plate").className).toContain(
           "bg-[var(--surface-logo-plate)]"
         );
+        const overlay = within(cell).getByTestId(`tech-usage-overlay-${tech.id}`);
+        expect(overlay.className).toContain("bg-[var(--surface-brand)]");
+        expect(overlay.className).toContain("group-hover:translate-y-0");
+        tech.usedIn.forEach((usage) => {
+          expect(within(overlay).getByText(usage)).toBeInTheDocument();
+        });
       });
+
+      // Clicking/tapping a tech cell pins its orange usage overlay open for mobile/touch users
+      fireEvent.click(cells[0]);
+      expect(cells[0]).toHaveAttribute("data-pinned", "true");
+      expect(
+        screen.getByTestId(`tech-usage-overlay-${TECH_STACK_ITEMS[0].id}`).className
+      ).toContain("translate-y-0");
 
       // Filter to Mobile (8 items)
       const mobileBtn = screen.getByRole("button", { name: "Mobile" });
@@ -188,7 +201,7 @@ describe("Priority Sections 03, 04 & 05: PersonalWorksSection, CapabilitiesSecti
       expect(mobileBtn).toHaveAttribute("aria-pressed", "true");
       cells = container.querySelectorAll("[data-testid='tech-stack-cell']");
       expect(cells).toHaveLength(8);
-      expect(screen.getByText("Kotlin")).toBeInTheDocument();
+      expect(screen.getAllByText("Kotlin").length).toBeGreaterThanOrEqual(1);
       expect(screen.queryByText("PostgreSQL")).not.toBeInTheDocument();
 
       // Filter to Web & Backend (8 items)
@@ -197,7 +210,7 @@ describe("Priority Sections 03, 04 & 05: PersonalWorksSection, CapabilitiesSecti
       expect(webBtn).toHaveAttribute("aria-pressed", "true");
       cells = container.querySelectorAll("[data-testid='tech-stack-cell']");
       expect(cells).toHaveLength(8);
-      expect(screen.getByText("PostgreSQL")).toBeInTheDocument();
+      expect(screen.getAllByText("PostgreSQL").length).toBeGreaterThanOrEqual(1);
       expect(screen.queryByText("Kotlin")).not.toBeInTheDocument();
 
       // Zero invalid Tailwind v3 /opacity modifiers
