@@ -1,0 +1,86 @@
+/* ==========================================================================
+   Mistral Editorial Design System — Semantic CSS Tokens
+   ========================================================================== */
+
+:root {
+  /* Light Theme (Default) */
+  --surface-primary: #fbfbf8;
+  --surface-cream: #fafaf4;
+  --surface-secondary: #f5f4ef;
+  --surface-tertiary: #ebe9e0;
+
+  /* Mistral Warm Tint & Brand Surfaces */
+  --surface-brand: #d93f14;
+  --surface-brand-border: #b32f0b;
+  --surface-warm-tint: #fff4d2;
+  --surface-orange-tint: #f5ece0;
+  --surface-sand: #f2f1e8;
+  --surface-showcase: #f5f4ef;
+
+  --border-hairline: #e4e3de;
+  --border-secondary: #c9c9c4;
+
+  --ink-primary: #18181b;
+  --ink-secondary: #3f3f46;
+  --ink-muted: #63636c;
+  --ink-accent: #c23906;
+  --ink-on-accent: #18181b;
+
+  /* Invariant Light Plate for External Brand Logos */
+  --surface-logo-plate: #fafaf4;
+
+  --cta-bg: #09090b;
+  --cta-ink: #ffffff;
+
+  /* Inverted Band ("Open Source · Desktop & KMP") */
+  --surface-invert: #151524;
+  --surface-invert-hover: #1a1a2c;
+  --surface-invert-code: #0d0d17;
+  --surface-invert-chip: #1e1e30;
+  --border-invert: #31313a;
+  --ink-invert: #fafaf4;
+  --ink-invert-secondary: #e4e4e7;
+  --ink-invert-muted: #a1a1aa;
+
+  /* Signature Mistral 6-Step Warm Accents */
+  --accent-yellow: #ffaf01;
+  --accent-gold: #fec63a;
+  --accent-amber: #ff8204;
+  --accent-orange: #fa500f;
+  --accent-crimson: #e51300;
+  --accent-raspberry: #c4001d;
+
+  /* Geometry & Layout Coordination */
+  --radius-structural: 0px;
+  --radius-control: 6px;
+  --radius-sm: 4px;
+  --radius-lg: 8px;
+  --sticky-rail-top: 3rem;
+}
+
+html.dark {
+  /* Dark Theme (Steel) */
+  --surface-primary: #101013;
+  --surface-cream: #141418;
+  --surface-secondary: #1a1a1e;
+  --surface-tertiary: #27272b;
+
+  /* Mistral Warm Tint & Brand Surfaces (Dark) */
+  --surface-brand: #c8320e;
+  --surface-brand-border: #992408;
+  --surface-warm-tint: #1d1912;
+  --surface-orange-tint: #261b15;
+  --surface-sand: #16161a;
+  --surface-showcase: #1a1a1e;
+
+  --border-hairline: #27272b;
+  --border-secondary: #474754;
+
+  --ink-primary: #fafaf4;
+  --ink-secondary: #e4e4e7;
+  --ink-muted: #a1a1aa;
+  --ink-accent: #fa500f;
+
+  --cta-bg: #fafaf4;
+  --cta-ink: #101013;
+}

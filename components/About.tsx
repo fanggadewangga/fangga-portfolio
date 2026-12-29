@@ -72,25 +72,28 @@ function About({}: Props) {
             FA&apos;IQ ARYA DEWANGGA
           </h2>
           <p className="text-justify">
-            A passionate and dedicated Mobile Developer with a knack for
-            creating sleek and functional mobile applications and currently
-            learn about web development . I am originally from Lamongan,
-            Indonesia, and I hold a degree in Computer Science from University
-            of Brawijaya. My educational background has provided me with a
-            strong foundation in software development and fueled my passion for
-            technology.
+            I am a results-driven Mobile Developer with a strong focus on building
+            high-performance, scalable, and user-centric mobile applications.
+            Currently a Mobile Developer at Bank Rakyat Indonesia (BRI), I contribute
+            to the QLola Mobile ecosystem, where I handle everything from feature
+            development and issue resolution in production to managing releases for
+            both Android and iOS.
           </p>
           <p className="text-justify">
-            With experience in both Android and Flutter, I specialize in
-            building crossplatform solutions that deliver seamless user
-            experiences . I love diving into new technologies and am constantly
-            exploring the latest trends in mobile development. From tackling
-            complex technical challenges to crafting intuitive user interfaces,
-            I am committed to pushing the boundaries of what&apos;s possible.
+            With a solid foundation in Computer Science from the University of
+            Brawijaya, I have mastered Android Native (Kotlin/Jetpack Compose),
+            cross-platform development with Flutter, and iOS (Swift). I am also
+            actively exploring and building with Kotlin Multiplatform (KMP) and
+            Compose Multiplatform to deliver unified experiences across platforms.
+            My experience ranges from working in multinational teams for
+            international projects to leading technical divisions in communities
+            like Raion Community and GDSC UB.
           </p>
           <p className="text-justify">
-            One last thing, I&apos;m available for freelance work, so feel free
-            to reach out and say hello! I promise I don&apos;t bite
+            I am particularly passionate about clean code architecture, developer
+            experience, and the intersection of performance and design. I am
+            committed to pushing boundaries and delivering seamless experiences
+            that provide real value to users worldwide.
           </p>
           <a
             href="https://drive.google.com/file/d/1cLQIT60i8sb0swiFM_nfccPvQbuZt-6c/view?usp=sharing"

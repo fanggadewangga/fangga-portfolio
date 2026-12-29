@@ -21,36 +21,36 @@ function ExperienceItem(experience: Experience) {
           target="_blank"
           rel="noopener noreferrer"
           className="w-full flex flex-row gap-8 justify-center items-center py-8 md:px-6 rounded-xl">
-          <div className="flex flex-col md:flex-row items-center justify-center gap-y-3 md:gap-x-6">
-            <Image
-              src={experience.companyLogo}
-              alt={`${experience.companyName} logo`}
-              width={200}
-              height={200}
-              className="w-48 h-48 hidden md:flex md:w-32 md:h-32 lg:w-56 lg:h-56 object-contain"
-            />
-            <div className="flex flex-col gap-y-2 lg:gap-y-5">
-              <div className="flex flex-col lg:flex-row lg:items-center gap-y-4 gap-x-5 justify-between">
-                <div className="flex gap-x-2 items-center">
-                  <Image
-                    src={experience.companyLogo}
-                    alt={`${experience.companyName} logo`}
-                    width={200}
-                    height={200}
-                    className="w-24 h-24 flex md:hidden object-contain"
-                  />
-                  <h2 className="text-sm lg:text-xl font-bold">
-                    {`${experience.role} at ${experience.companyName}`}
-                  </h2>
-                </div>
-                <p className="text-xs lg:text-basetext-white lg:font-semibold">
+          <div className="w-full flex flex-row items-start gap-x-4 md:gap-x-8">
+            <div className="flex-shrink-0 w-20 h-20 md:w-32 md:h-32 lg:w-48 lg:h-48 relative flex items-center justify-center bg-white/15 rounded-2xl overflow-hidden">
+              <Image
+                src={experience.companyLogo}
+                alt={`${experience.companyName} logo`}
+                fill
+                className="object-contain p-2 md:p-4"
+              />
+            </div>
+            <div className="flex flex-col flex-grow gap-y-2 lg:gap-y-4">
+              <div className="flex flex-col lg:flex-row lg:items-center gap-y-1 lg:gap-x-5 justify-between">
+                <h2 className="text-base lg:text-xl font-bold">
+                  {`${experience.role} at ${experience.companyName}`}
+                </h2>
+                <p className="text-xs lg:text-sm text-white/70 lg:font-semibold whitespace-nowrap">
                   {`${experience.start} - ${experience.end}`}
                 </p>
               </div>
-              <p className="w-full text-sm text-white text-justify mt-2 md:line-clamp-3">
-                {experience.description}
-              </p>
-              <div className="experience-stacks flex-wrap gap-2 mt-2 hidden md:flex">
+              {Array.isArray(experience.description) ? (
+                <ul className="w-full text-xs lg:text-sm text-white/80 text-justify mt-1 list-disc list-outside ml-4 space-y-1">
+                  {experience.description.map((item, index) => (
+                    <li key={index} className="pl-1">{item}</li>
+                  ))}
+                </ul>
+              ) : (
+                <p className="w-full text-xs lg:text-sm text-white/80 text-justify mt-1">
+                  {experience.description}
+                </p>
+              )}
+              <div className="experience-stacks flex flex-wrap gap-2 mt-2">
                 {experience.stacks.map((stack, index) => (
                   <ExperienceStackItem key={index} {...stack} />
                 ))}

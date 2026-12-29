@@ -2,12 +2,89 @@ import { Experience, Project, ProjectType } from "@/types";
 
 export const workExperiences: Experience[] = [
     { 
+        role: 'Mobile Developer',
+        projectUrl: 'https://play.google.com/store/apps/details?id=id.co.bri.biz.app.token&hl=id',
+        companyName: 'Bank Rakyat Indonesia',
+        description: [
+            "Developed and maintained the QLola Mobile application, specifically the Mobile Approval features.",
+            "Implemented Time-Based One-Time Password (TOTP) mechanisms for secure authentication.",
+            "Contributed to mobile application development across Android (Kotlin), Flutter, and iOS (Swift) platforms.",
+            "Collaborated with backend engineers and QA teams to ensure smooth API integration and feature validation.",
+            "Performed debugging and issue resolution in both dev and production to improve application stability.",
+            "Applied clean code principles and actively proposed improvements to enhance development efficiency.",
+            "Managed the application release process for both iOS and Android platforms."
+        ],
+        start: 'August 2025',
+        end: 'Now',
+        companyLogo: '/assets/images/bri.svg',
+        stacks: [
+            {
+                name: 'Kotlin',
+                icon: '/assets/icons/kotlin.svg'
+            },
+            {
+                name: 'Flutter',
+                icon: '/assets/icons/flutter.svg'
+            },
+            {
+                name: 'Swift',
+                icon: '/assets/icons/swift.svg'
+            },
+        ]
+    },
+    { 
+        role: 'Android Developer',
+        projectUrl: 'https://play.google.com/store/apps/details?id=jp.co.cac.kachimen&hl=id',
+        companyName: 'Fata Organa Solusi',
+        description: [
+            "Developed and maintained 'Kachimen', a robust and user-friendly mobile application live in the Japanese market.",
+            "Translated product requirements and high-fidelity designs into scalable and efficient features using Kotlin.",
+            "Identified, debugged, and resolved technical issues in development and production environments to ensure app stability and high-quality releases.",
+            "Collaborated with a cross-functional team to deliver stable and high-quality mobile solutions."
+        ],
+        start: 'June 2025',
+        end: 'Now',
+        companyLogo: '/assets/images/fos.png',
+        stacks: [
+            {
+                name: 'Kotlin',
+                icon: '/assets/icons/kotlin.svg'
+            },
+        ]
+    },
+    { 
+        role: 'Android Developer',
+        projectUrl: 'https://www.linkedin.com/company/stealth-startup-community/',
+        companyName: 'Stealth',
+        description: [
+            "Contributed to the development of a dating application targeted at the Russian market within a multinational team of developers from India, Egypt, and Russia.",
+            "Developed core application features and backend integrations using Kotlin, ensuring precise translation of design specifications into clean code.",
+            "Utilized English as the primary communication language for meetings and collaboration, delivering scalable mobile solutions in a diverse environment."
+        ],
+        start: 'March 2025',
+        end: 'May 2025',
+        companyLogo: '/assets/images/stealth.png',
+        stacks: [
+            {
+                name: 'Kotlin',
+                icon: '/assets/icons/kotlin.svg'
+            },
+            {
+                name: 'Firebase',
+                icon: '/assets/icons/firebase.png'
+            },
+        ]
+    },
+    { 
         role: 'Android Developer',
         projectUrl: 'https://www.dopalearn.com/',
         companyName: 'Little Brain Boosters',
-        description: 'Contributed to the development of Dopalearn, an innovative learning application that replaces traditional advertising systems. The application aims to provide a seamless and engaging learning experience for users by integrating educational content with interactive features.',
+        description: [
+            "Developed the 'Dopalearn' product in a global collaborative environment.",
+            "Translated designs and wireframes into high-quality Kotlin code, ensuring optimal performance and responsiveness of the application."
+        ],
         start: 'August 2023',
-        end: 'July 2024',
+        end: 'December 2024',
         companyLogo: '/assets/images/lbb.png',
         stacks: [
             {
@@ -24,8 +101,12 @@ export const workExperiences: Experience[] = [
         role: 'Mobile Developer',
         projectUrl: 'https://otakkanan.co.id/',
         companyName: 'PT Otak Kanan',
-        description: 'Contributed to developing an internal company project using Flutter and Kotlin. Collaborated with a team of 3 developers to develop the key features, ensuring the project met the company\'s standards and requirements. The project involved creating a robust and scalable mobile application with a focus on user experience.',
-        start: 'February 2023',
+        description: [
+            "Contributed to developing internal company projects using Flutter and Kotlin.",
+            "Implemented WorkManager, notifications, Firebase, and app deep linking.",
+            "Translated designs into high-quality code and ensured application responsiveness."
+        ],
+        start: 'February 2024',
         end: 'June 2024',
         companyLogo: '/assets/images/otak-kanan.png',
         stacks: [
