@@ -1,6 +1,7 @@
 "use client";
 
 import React, { useCallback, useEffect, useRef, useState } from "react";
+import { usePathname } from "next/navigation";
 import { ArrowUpRight, Menu, X } from "lucide-react";
 import {
   MistralSwapArrow,
@@ -138,7 +139,7 @@ const NAV_ITEMS: readonly NavItemConfig[] = [
       {
         id: "nifia",
         label: "Nifia",
-        href: "#freelance",
+        href: "/projects/nifia",
         badge: "ONGOING",
         iconPath: "/assets/store/nifia/logo.svg",
       },
@@ -153,7 +154,7 @@ const NAV_ITEMS: readonly NavItemConfig[] = [
       {
         id: "muslimpath",
         label: "MuslimPath",
-        href: "#personal-works",
+        href: "/projects/muslimpath",
         iconPath: "/assets/store/muslimpath/icon.png",
       },
       {
@@ -297,6 +298,11 @@ function PixelMoonIcon({ className = "" }: { className?: string }) {
 }
 
 export function SiteNavbar() {
+  const pathname = usePathname();
+  const isSubpage = Boolean(pathname && pathname !== "/");
+  const resolveHref = (href: string) =>
+    isSubpage && href.startsWith("#") ? `/${href}` : href;
+
   const themeContext = useOptionalTheme();
   const [fallbackDark, setFallbackDark] = useState(false);
   const [open, setOpen] = useState(false);
@@ -536,7 +542,7 @@ export function SiteNavbar() {
       <div className="h-full w-full mx-auto max-w-7xl xl:border-x xl:border-[var(--border-hairline)] flex items-stretch justify-between">
         {/* Brand cell */}
         <a
-          href="#home"
+          href={isSubpage ? "/" : "#home"}
           onClick={closeMenu}
           className="flex items-center gap-2.5 px-4 sm:px-6 whitespace-nowrap shrink-0 border-r border-[var(--border-hairline)] hover:bg-[var(--surface-primary)] transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-[var(--accent-orange)]"
         >
@@ -567,7 +573,7 @@ export function SiteNavbar() {
                   ref={(el) => {
                     navItemRefs.current[index] = el;
                   }}
-                  href={item.href}
+                  href={resolveHref(item.href)}
                   data-nav-index={index}
                   data-submenu-active={isActive ? "true" : "false"}
                   aria-haspopup={hasSubmenu ? "true" : undefined}
@@ -761,7 +767,7 @@ export function SiteNavbar() {
                 {activeNavConfig.children?.map((child) => (
                   <a
                     key={child.id}
-                    href={child.href}
+                    href={resolveHref(child.href)}
                     target={child.external ? "_blank" : undefined}
                     rel={child.external ? "noopener noreferrer" : undefined}
                     onMouseEnter={() => setNestedFlyoutOpen(false)}
@@ -851,7 +857,7 @@ export function SiteNavbar() {
             className="group/cta relative hidden md:flex items-stretch border-l border-[var(--border-hairline)]"
           >
           <a
-            href="#contact"
+            href={resolveHref("#contact")}
             onClick={closeAllDesktopMenus}
             className="group flex items-center gap-2 px-5 lg:px-6 whitespace-nowrap shrink-0 text-[13px] font-medium bg-[var(--cta-bg)] text-[var(--cta-ink)] hover:opacity-90 transition-opacity focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-[var(--accent-orange)]"
           >
@@ -1033,7 +1039,7 @@ export function SiteNavbar() {
               {activeMobileSubmenu.children?.map((child) => (
                 <a
                   key={child.id}
-                  href={child.href}
+                  href={resolveHref(child.href)}
                   target={child.external ? "_blank" : undefined}
                   rel={child.external ? "noopener noreferrer" : undefined}
                   onClick={closeMenu}
@@ -1068,7 +1074,7 @@ export function SiteNavbar() {
                     className="flex items-stretch justify-between"
                   >
                     <a
-                      href={item.href}
+                      href={resolveHref(item.href)}
                       onClick={closeMenu}
                       className="flex-1 flex items-center min-h-[44px] px-5 py-3 text-sm font-medium text-[var(--ink-primary)] hover:bg-[var(--surface-primary)] transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-[var(--accent-orange)]"
                     >
@@ -1088,7 +1094,7 @@ export function SiteNavbar() {
                 );
               })}
               <a
-                href="#contact"
+                href={resolveHref("#contact")}
                 onClick={closeMenu}
                 className="flex items-center justify-between min-h-[44px] px-5 py-3 text-sm font-medium bg-[var(--cta-bg)] text-[var(--cta-ink)] hover:opacity-90 transition-opacity focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-[var(--accent-orange)]"
               >

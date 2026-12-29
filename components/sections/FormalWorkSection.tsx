@@ -1,7 +1,9 @@
 "use client";
 
 import React, { useEffect, useRef, useState } from "react";
+import Link from "next/link";
 import { FORMAL_EXPERIENCES } from "@/data/portfolio";
+import { APP_ID_TO_CASE_STUDY_SLUG } from "@/data/case-studies";
 import type {
   ArchitectureIconKind,
   ExperienceArchitectureSpec,
@@ -287,6 +289,9 @@ function FormalExperienceCard({
     apps.length > 1 && activeApp
       ? `${activeApp.name} on Play`
       : exp.ctaLabel;
+  const caseStudySlug = activeApp
+    ? APP_ID_TO_CASE_STUDY_SLUG[activeApp.id]
+    : undefined;
 
   const noIO = isEnvironmentWithoutIO();
 
@@ -369,8 +374,24 @@ function FormalExperienceCard({
           </div>
         </div>
 
-        {/* Mistral-style soft neutral hover-swap CTA */}
-        <MistralSwapButton href={ctaHref} label={ctaLabel} />
+        {/* Mistral-style soft neutral hover-swap CTA + optional Case Study link */}
+        <div className="flex flex-wrap items-center gap-2.5">
+          <MistralSwapButton href={ctaHref} label={ctaLabel} />
+          {caseStudySlug && (
+            <Link
+              href={`/projects/${caseStudySlug}`}
+              data-testid={`case-study-link-${caseStudySlug}`}
+              className="group/cs inline-flex items-center gap-2 min-h-[48px] px-4 py-2 rounded-[6px] border border-[var(--border-hairline)] bg-[var(--surface-primary)] hover:bg-[var(--surface-orange-tint)] hover:border-[var(--accent-orange)] text-[var(--ink-primary)] font-display text-sm font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:ring-offset-[var(--surface-primary)] focus-visible:ring-[var(--accent-orange)]"
+            >
+              <span>Case study</span>
+              <PixelChevron
+                direction="right"
+                size={9}
+                className="text-[var(--accent-orange)] transition-transform duration-200 group-hover/cs:translate-x-0.5 motion-reduce:transition-none motion-reduce:transform-none"
+              />
+            </Link>
+          )}
+        </div>
       </div>
 
       {/* Visual Showcase Area (100% width below xl, generous 68% width on xl+) */}

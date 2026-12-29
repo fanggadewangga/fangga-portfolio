@@ -1,9 +1,11 @@
 "use client";
 
 import React, { useRef, useState } from "react";
+import Link from "next/link";
 import { motion } from "framer-motion";
 import { Layers } from "lucide-react";
 import { FREELANCE_PROJECTS } from "@/data/portfolio";
+import { FREELANCE_ID_TO_CASE_STUDY_SLUG } from "@/data/case-studies";
 import {
   DiagonalPixelCascade,
   DraftingArc,
@@ -146,6 +148,7 @@ export function FreelanceSection() {
       activeProject.visualPreview ||
       activeProject.ongoingSpec
   );
+  const caseStudySlug = FREELANCE_ID_TO_CASE_STUDY_SLUG[activeProject.id];
 
   return (
     <section
@@ -367,17 +370,41 @@ export function FreelanceSection() {
                   </div>
                 </div>
 
-                {activeProject.url && activeProject.ctaLabel && (
-                  <a
-                    href={activeProject.url}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="group shrink-0 self-start sm:self-center inline-flex items-center gap-2 min-h-[44px] px-4 py-2 rounded-[6px] bg-[var(--cta-bg)] text-[var(--cta-ink)] text-xs sm:text-sm font-medium hover:opacity-90 transition-opacity focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:ring-offset-[var(--surface-primary)] focus-visible:ring-[var(--accent-orange)]"
-                  >
-                    <span>{activeProject.ctaLabel}</span>
-                    <MistralSwapArrow direction="up-right" size={11} />
-                  </a>
-                )}
+                <div className="flex flex-wrap items-center gap-2 shrink-0 self-start sm:self-center">
+                  {activeProject.url && activeProject.ctaLabel && (
+                    <a
+                      href={activeProject.url}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="group inline-flex items-center gap-2 min-h-[44px] px-4 py-2 rounded-[6px] bg-[var(--cta-bg)] text-[var(--cta-ink)] text-xs sm:text-sm font-medium hover:opacity-90 transition-opacity focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:ring-offset-[var(--surface-primary)] focus-visible:ring-[var(--accent-orange)]"
+                    >
+                      <span>{activeProject.ctaLabel}</span>
+                      <MistralSwapArrow direction="up-right" size={11} />
+                    </a>
+                  )}
+                  {caseStudySlug && (
+                    <Link
+                      href={`/projects/${caseStudySlug}`}
+                      data-testid={`case-study-link-${caseStudySlug}`}
+                      className={`group inline-flex items-center gap-2 min-h-[44px] px-4 py-2 rounded-[6px] text-xs sm:text-sm font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:ring-offset-[var(--surface-primary)] focus-visible:ring-[var(--accent-orange)] ${
+                        activeProject.url && activeProject.ctaLabel
+                          ? "border border-[var(--border-secondary)] bg-[var(--surface-secondary)] hover:bg-[var(--surface-orange-tint)] hover:border-[var(--accent-orange)] text-[var(--ink-primary)]"
+                          : "bg-[var(--cta-bg)] text-[var(--cta-ink)] hover:opacity-90"
+                      }`}
+                    >
+                      <span>Case study</span>
+                      <MistralSwapArrow
+                        direction="right"
+                        size={10}
+                        tone={
+                          activeProject.url && activeProject.ctaLabel
+                            ? "default"
+                            : "invert"
+                        }
+                      />
+                    </Link>
+                  )}
+                </div>
               </div>
 
               {/* Project Showcase Body */}

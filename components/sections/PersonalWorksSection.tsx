@@ -1,5 +1,10 @@
 import React from "react";
+import Link from "next/link";
 import { OPEN_SOURCE_LIBRARIES, PERSONAL_INDIE_APP } from "@/data/portfolio";
+import {
+  APP_ID_TO_CASE_STUDY_SLUG,
+  OSS_ID_TO_CASE_STUDY_SLUG,
+} from "@/data/case-studies";
 import { AppVisualFrame } from "@/components/sections/AppVisualFrame";
 import {
   DiagonalPixelCascade,
@@ -80,15 +85,27 @@ export function PersonalWorksSection() {
               </div>
             </div>
 
-            <a
-              href={indieApp.storeListing.storeUrl}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="group shrink-0 self-start sm:self-center inline-flex items-center gap-2 min-h-[44px] px-4 py-2 rounded-[6px] bg-[var(--cta-bg)] text-[var(--cta-ink)] text-xs sm:text-sm font-medium hover:opacity-90 transition-opacity focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:ring-offset-[var(--surface-primary)] focus-visible:ring-[var(--accent-orange)]"
-            >
-              <span>{indieApp.storeListing.storeLabel}</span>
-              <MistralSwapArrow direction="up-right" size={11} />
-            </a>
+            <div className="flex flex-wrap items-center gap-2 shrink-0 self-start sm:self-center">
+              <a
+                href={indieApp.storeListing.storeUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="group inline-flex items-center gap-2 min-h-[44px] px-4 py-2 rounded-[6px] bg-[var(--cta-bg)] text-[var(--cta-ink)] text-xs sm:text-sm font-medium hover:opacity-90 transition-opacity focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:ring-offset-[var(--surface-primary)] focus-visible:ring-[var(--accent-orange)]"
+              >
+                <span>{indieApp.storeListing.storeLabel}</span>
+                <MistralSwapArrow direction="up-right" size={11} />
+              </a>
+              {APP_ID_TO_CASE_STUDY_SLUG[indieApp.id] && (
+                <Link
+                  href={`/projects/${APP_ID_TO_CASE_STUDY_SLUG[indieApp.id]}`}
+                  data-testid={`case-study-link-${APP_ID_TO_CASE_STUDY_SLUG[indieApp.id]}`}
+                  className="group inline-flex items-center gap-2 min-h-[44px] px-4 py-2 rounded-[6px] border border-[var(--border-secondary)] bg-[var(--surface-secondary)] hover:bg-[var(--surface-orange-tint)] hover:border-[var(--accent-orange)] text-[var(--ink-primary)] text-xs sm:text-sm font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:ring-offset-[var(--surface-primary)] focus-visible:ring-[var(--accent-orange)]"
+                >
+                  <span>Case study</span>
+                  <MistralSwapArrow direction="right" size={10} />
+                </Link>
+              )}
+            </div>
           </div>
 
           {/* Real Play Store Screenshots */}
@@ -247,29 +264,45 @@ export function PersonalWorksSection() {
                     )}
                   </div>
 
-                  {/* Tier 4: View on GitHub CTA */}
-                  {item.url && (
-                    <div className="pt-3 border-t border-[var(--border-invert)]">
-                      <a
-                        href={item.url}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className="group inline-flex w-full min-h-[44px] items-center justify-between gap-2 text-sm font-medium text-[var(--ink-invert)] hover:text-[var(--accent-yellow)] transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent-orange)] rounded-[4px]"
-                      >
-                        <span className="flex flex-col">
-                          <span>View on GitHub</span>
-                          {item.linkLabel && (
-                            <span className="font-mono text-[11px] font-normal text-[var(--ink-invert-muted)] group-hover:text-[var(--ink-invert-secondary)]">
-                              {item.linkLabel}
-                            </span>
-                          )}
-                        </span>
-                        <MistralSwapArrow
-                          direction="up-right"
-                          size={11}
-                          tone="invert"
-                        />
-                      </a>
+                  {/* Tier 4: Case Study + View on GitHub CTAs */}
+                  {(item.url || OSS_ID_TO_CASE_STUDY_SLUG[item.id]) && (
+                    <div className="pt-3 border-t border-[var(--border-invert)] divide-y divide-[var(--border-invert)]">
+                      {OSS_ID_TO_CASE_STUDY_SLUG[item.id] && (
+                        <Link
+                          href={`/projects/${OSS_ID_TO_CASE_STUDY_SLUG[item.id]}`}
+                          data-testid={`case-study-link-${OSS_ID_TO_CASE_STUDY_SLUG[item.id]}`}
+                          className="group inline-flex w-full min-h-[44px] items-center justify-between gap-2 text-sm font-medium text-[var(--accent-yellow)] hover:text-white transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent-orange)] rounded-[4px]"
+                        >
+                          <span>Read case study</span>
+                          <MistralSwapArrow
+                            direction="right"
+                            size={10}
+                            tone="invert"
+                          />
+                        </Link>
+                      )}
+                      {item.url && (
+                        <a
+                          href={item.url}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="group inline-flex w-full min-h-[44px] pt-2 items-center justify-between gap-2 text-sm font-medium text-[var(--ink-invert)] hover:text-[var(--accent-yellow)] transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent-orange)] rounded-[4px]"
+                        >
+                          <span className="flex flex-col">
+                            <span>View on GitHub</span>
+                            {item.linkLabel && (
+                              <span className="font-mono text-[11px] font-normal text-[var(--ink-invert-muted)] group-hover:text-[var(--ink-invert-secondary)]">
+                                {item.linkLabel}
+                              </span>
+                            )}
+                          </span>
+                          <MistralSwapArrow
+                            direction="up-right"
+                            size={11}
+                            tone="invert"
+                          />
+                        </a>
+                      )}
                     </div>
                   )}
                 </article>

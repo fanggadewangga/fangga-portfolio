@@ -391,3 +391,74 @@ export interface SocialLink {
     url: string;
     kind: "github" | "linkedin" | "email" | "instagram";
 }
+
+/* ==========================================================================
+   Dedicated Project Detail / Case Study Interfaces (/projects/[slug])
+   ========================================================================== */
+
+export type CaseStudyCategory =
+    | "Formal Employment"
+    | "Techie Labs · Client"
+    | "Personal & Open Source";
+
+export type CaseStudyVisualKind = "phones" | "screens" | "schematic" | "code";
+
+export type CaseStudyStatusTone = "live" | "ongoing" | "enterprise" | "oss";
+
+export interface CaseStudySpec {
+    label: string;
+    value: string;
+    note?: string;
+}
+
+export interface CaseStudyFlowStep {
+    step: string;
+    title: string;
+    detail: string;
+}
+
+export interface CaseStudyScreen {
+    id: string;
+    label: string;
+    imagePath: string;
+    alt: string;
+}
+
+export interface CaseStudyCta {
+    label: string;
+    url: string;
+    external?: boolean;
+}
+
+export interface ProjectCaseStudy {
+    slug: string;
+    index: string;
+    title: string;
+    subtitle: string;
+    category: CaseStudyCategory;
+    marketTag: string;
+    statusLabel: string;
+    statusTone: CaseStudyStatusTone;
+    role: string;
+    organization: string;
+    period: string;
+    market: string;
+    iconPath?: string;
+    summary: string;
+    challenge: string;
+    approach: string;
+    specs: CaseStudySpec[];
+    roleContributions: RoleContribution[];
+    architectureTitle: string;
+    architectureFlow: CaseStudyFlowStep[];
+    schematicSpec?: SchematicSpec;
+    highlights: string[];
+    visualKind: CaseStudyVisualKind;
+    screens?: CaseStudyScreen[];
+    codeSnippet?: CodeSnippet;
+    stack: string[];
+    ndaNote?: string;
+    primaryCta?: CaseStudyCta;
+    backSectionHref: string;
+    backSectionLabel: string;
+}

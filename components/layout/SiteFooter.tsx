@@ -26,7 +26,11 @@ const FOOTER_NAV_LINKS = [
   { label: "Education", href: "#education" },
 ] as const;
 
-export function SiteFooter() {
+export interface SiteFooterProps {
+  homeHrefPrefix?: string;
+}
+
+export function SiteFooter({ homeHrefPrefix = "" }: SiteFooterProps = {}) {
   const currentYear = new Date().getFullYear();
 
   const emailLink =
@@ -130,7 +134,7 @@ export function SiteFooter() {
               {FOOTER_NAV_LINKS.map((item) => (
                 <li key={item.href}>
                   <a
-                    href={item.href}
+                    href={`${homeHrefPrefix}${item.href}`}
                     className="group flex w-full items-center justify-between min-h-[44px] text-sm text-[var(--ink-secondary)] hover:text-[var(--ink-primary)] transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent-orange)] rounded-[4px]"
                   >
                     <span>{item.label}</span>
