@@ -1,8 +1,12 @@
 import React from "react";
-import { ArrowUpRight } from "lucide-react";
 import { OPEN_SOURCE_LIBRARIES, PERSONAL_INDIE_APP } from "@/data/portfolio";
 import { AppVisualFrame } from "@/components/sections/AppVisualFrame";
-import { DraftingArc, RailPinDots } from "@/components/layout/PixelMotifs";
+import {
+  DiagonalPixelCascade,
+  DraftingArc,
+  MistralSwapArrow,
+  RailPinDots,
+} from "@/components/layout/PixelMotifs";
 import { PixelInlinePhoneSprite } from "@/components/layout/PixelSprites";
 import { RevealBand, RevealItem } from "@/components/motion/MistralMotion";
 
@@ -18,6 +22,10 @@ export function PersonalWorksSection() {
     >
       {/* Part A: Indie Published App on Primary Surface */}
       <div className="relative overflow-hidden border-b border-[var(--border-hairline)]">
+        <div
+          aria-hidden="true"
+          className="mistral-bg-grid pointer-events-none absolute inset-0 opacity-35"
+        />
         <DraftingArc
           corner="top-right"
           size={140}
@@ -71,13 +79,10 @@ export function PersonalWorksSection() {
               href={indieApp.storeListing.storeUrl}
               target="_blank"
               rel="noopener noreferrer"
-              className="group shrink-0 self-start sm:self-center inline-flex items-center gap-1.5 min-h-[44px] px-4 py-2 rounded-[6px] bg-[var(--cta-bg)] text-[var(--cta-ink)] text-xs sm:text-sm font-medium hover:opacity-90 transition-opacity focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:ring-offset-[var(--surface-primary)] focus-visible:ring-[var(--accent-orange)]"
+              className="group shrink-0 self-start sm:self-center inline-flex items-center gap-2 min-h-[44px] px-4 py-2 rounded-[6px] bg-[var(--cta-bg)] text-[var(--cta-ink)] text-xs sm:text-sm font-medium hover:opacity-90 transition-opacity focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:ring-offset-[var(--surface-primary)] focus-visible:ring-[var(--accent-orange)]"
             >
               <span>{indieApp.storeListing.storeLabel}</span>
-              <ArrowUpRight
-                className="w-4 h-4 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5 motion-reduce:transition-none motion-reduce:transform-none"
-                aria-hidden="true"
-              />
+              <MistralSwapArrow direction="up-right" size={11} />
             </a>
           </div>
 
@@ -109,6 +114,10 @@ export function PersonalWorksSection() {
         data-testid="open-source-band"
         className="relative overflow-hidden border-y border-[var(--border-invert)] bg-[var(--surface-invert)] text-[var(--ink-invert)]"
       >
+        <DiagonalPixelCascade
+          variant="invert"
+          className="hidden lg:block absolute top-0 right-0 opacity-85"
+        />
         <DraftingArc
           corner="top-right"
           size={160}
@@ -249,9 +258,10 @@ export function PersonalWorksSection() {
                             </span>
                           )}
                         </span>
-                        <ArrowUpRight
-                          className="w-4 h-4 shrink-0 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5 motion-reduce:transition-none motion-reduce:transform-none"
-                          aria-hidden="true"
+                        <MistralSwapArrow
+                          direction="up-right"
+                          size={11}
+                          tone="invert"
                         />
                       </a>
                     </div>

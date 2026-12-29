@@ -340,3 +340,304 @@ export function SteppedCornerAccent({
     </svg>
   );
 }
+
+/**
+ * Crisp 12x12 integer-snapped pixel diagonal up-right arrow or plus glyph.
+ */
+function PixelGlyph({
+  direction,
+  size = 11,
+}: {
+  direction: "right" | "up-right" | "plus";
+  size?: number;
+}) {
+  if (direction === "right") {
+    return <PixelChevron direction="right" size={size} />;
+  }
+
+  if (direction === "plus") {
+    return (
+      <svg
+        width={size}
+        height={size}
+        viewBox="0 0 10 10"
+        fill="none"
+        shapeRendering="crispEdges"
+        aria-hidden="true"
+      >
+        <rect x="4" y="1" width="2" height="8" fill="currentColor" />
+        <rect x="1" y="4" width="8" height="2" fill="currentColor" />
+      </svg>
+    );
+  }
+
+  // Up-right stepped pixel arrow (↗)
+  return (
+    <svg
+      width={size}
+      height={size}
+      viewBox="0 0 12 12"
+      fill="none"
+      shapeRendering="crispEdges"
+      aria-hidden="true"
+    >
+      <rect x="4" y="2" width="6" height="2" fill="currentColor" />
+      <rect x="8" y="2" width="2" height="6" fill="currentColor" />
+      <rect x="6" y="4" width="2" height="2" fill="currentColor" />
+      <rect x="4" y="6" width="2" height="2" fill="currentColor" />
+      <rect x="2" y="8" width="2" height="2" fill="currentColor" />
+    </svg>
+  );
+}
+
+/**
+ * Signature Mistral dual-sliding pixel arrow/plus slot for buttons & links.
+ * Triggered automatically by parent `.group` hover or focus-visible.
+ */
+export function MistralSwapArrow({
+  direction = "up-right",
+  size = 11,
+  tone = "default",
+  className = "",
+}: {
+  direction?: "right" | "up-right" | "plus";
+  size?: number;
+  tone?: "default" | "invert" | "brand";
+  className?: string;
+}) {
+  const accentClass =
+    tone === "invert"
+      ? "text-[var(--accent-yellow)]"
+      : tone === "brand"
+        ? "text-[#18181b]"
+        : "text-[var(--accent-orange)]";
+
+  if (direction === "plus") {
+    return (
+      <span
+        aria-hidden="true"
+        className={`relative inline-flex items-center justify-center w-4 h-4 shrink-0 overflow-hidden ${className}`}
+      >
+        <span className="transition-transform duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:rotate-90 group-hover:text-[var(--accent-orange)] motion-reduce:transition-none motion-reduce:transform-none">
+          <PixelGlyph direction="plus" size={size} />
+        </span>
+      </span>
+    );
+  }
+
+  const exitClass =
+    direction === "right"
+      ? "group-hover:translate-x-5 group-focus-visible:translate-x-5"
+      : "group-hover:translate-x-4 group-hover:-translate-y-4 group-focus-visible:translate-x-4 group-focus-visible:-translate-y-4";
+
+  const enterStartClass =
+    direction === "right"
+      ? "-translate-x-5 group-hover:translate-x-0 group-focus-visible:translate-x-0"
+      : "-translate-x-4 translate-y-4 group-hover:translate-x-0 group-hover:translate-y-0 group-focus-visible:translate-x-0 group-focus-visible:translate-y-0";
+
+  return (
+    <span
+      aria-hidden="true"
+      className={`relative inline-flex items-center justify-center w-4 h-4 shrink-0 overflow-hidden ${className}`}
+    >
+      <span
+        className={`transition-all duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:opacity-0 group-focus-visible:opacity-0 motion-reduce:transition-none motion-reduce:transform-none motion-reduce:opacity-100 ${exitClass}`}
+      >
+        <PixelGlyph direction={direction} size={size} />
+      </span>
+      <span
+        className={`absolute inset-0 flex items-center justify-center opacity-0 transition-all duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:opacity-100 group-focus-visible:opacity-100 motion-reduce:hidden ${accentClass} ${enterStartClass}`}
+      >
+        <PixelGlyph direction={direction} size={size} />
+      </span>
+    </span>
+  );
+}
+
+/**
+ * Cascading 3-chevron animated pixel arrow trail (`> > >` or `v v v`).
+ */
+export function PixelArrowTrail({
+  direction = "right",
+  size = 8,
+  className = "",
+}: {
+  direction?: "right" | "down";
+  size?: number;
+  className?: string;
+}) {
+  if (direction === "down") {
+    return (
+      <span
+        aria-hidden="true"
+        className={`inline-flex flex-col items-center gap-0.5 select-none ${className}`}
+      >
+        <PixelChevron
+          direction="down"
+          size={size}
+          className="text-[var(--accent-yellow)] pixel-chevron-down-1"
+        />
+        <PixelChevron
+          direction="down"
+          size={size}
+          className="text-[var(--accent-amber)] pixel-chevron-down-2"
+        />
+        <PixelChevron
+          direction="down"
+          size={size}
+          className="text-[var(--accent-orange)] pixel-chevron-down-3"
+        />
+      </span>
+    );
+  }
+
+  return (
+    <span
+      aria-hidden="true"
+      className={`inline-flex items-center gap-0.5 select-none ${className}`}
+    >
+      <PixelChevron
+        direction="right"
+        size={size}
+        className="text-[var(--accent-yellow)] pixel-chevron-wave-1"
+      />
+      <PixelChevron
+        direction="right"
+        size={size}
+        className="text-[var(--accent-amber)] pixel-chevron-wave-2"
+      />
+      <PixelChevron
+        direction="right"
+        size={size}
+        className="text-[var(--accent-orange)] pixel-chevron-wave-3"
+      />
+    </span>
+  );
+}
+
+/**
+ * Signature 4-corner 4x4px registration pin squares (inspired by mistral.ai/research/
+ * & mistral.ai/sovereign-ai/ pinned preview frames).
+ */
+export function PinnedBlueprintCorners({
+  tone = "default",
+}: {
+  tone?: "default" | "invert" | "brand";
+}) {
+  const colorClass =
+    tone === "brand"
+      ? "bg-white"
+      : tone === "invert"
+        ? "bg-[var(--accent-yellow)]"
+        : "bg-[var(--ink-primary)]";
+
+  return (
+    <>
+      <span
+        aria-hidden="true"
+        className={`pointer-events-none select-none absolute top-0 left-0 w-1 h-1 z-20 ${colorClass}`}
+      />
+      <span
+        aria-hidden="true"
+        className={`pointer-events-none select-none absolute top-0 right-0 w-1 h-1 z-20 ${colorClass}`}
+      />
+      <span
+        aria-hidden="true"
+        className={`pointer-events-none select-none absolute bottom-0 left-0 w-1 h-1 z-20 ${colorClass}`}
+      />
+      <span
+        aria-hidden="true"
+        className={`pointer-events-none select-none absolute bottom-0 right-0 w-1 h-1 z-20 ${colorClass}`}
+      />
+    </>
+  );
+}
+
+/**
+ * Stepped diagonal pixel staircase background ornament inspired by mistral.ai/research/
+ * model showcase backdrop — integer-aligned cells with gentle staggered warm pulses.
+ */
+export function DiagonalPixelCascade({
+  variant = "warm",
+  flip = false,
+  className = "",
+}: {
+  variant?: "warm" | "invert" | "brand";
+  flip?: boolean;
+  className?: string;
+}) {
+  const fills =
+    variant === "brand"
+      ? [
+          "rgba(255,255,255,0.22)",
+          "rgba(255,255,255,0.16)",
+          "rgba(255,175,1,0.38)",
+          "rgba(255,255,255,0.28)",
+        ]
+      : variant === "invert"
+        ? [
+            "rgba(255,175,1,0.22)",
+            "rgba(255,130,4,0.18)",
+            "rgba(250,80,15,0.24)",
+            "rgba(255,175,1,0.32)",
+          ]
+        : [
+            "rgba(255,175,1,0.26)",
+            "rgba(255,130,4,0.22)",
+            "rgba(250,80,15,0.20)",
+            "rgba(229,19,0,0.16)",
+          ];
+
+  return (
+    <svg
+      width="160"
+      height="120"
+      viewBox="0 0 160 120"
+      fill="none"
+      shapeRendering="crispEdges"
+      aria-hidden="true"
+      className={`pointer-events-none select-none ${flip ? "-scale-x-100" : ""} ${className}`}
+    >
+      {/* Subtle 20px architectural grid backing */}
+      <path
+        d="M20 0V120M40 0V120M60 0V120M80 0V120M100 0V120M120 0V120M140 0V120M0 20H160M0 40H160M0 60H160M0 80H160M0 100H160"
+        stroke={
+          variant === "brand"
+            ? "rgba(255,255,255,0.12)"
+            : variant === "invert"
+              ? "rgba(255,255,255,0.06)"
+              : "var(--border-hairline)"
+        }
+        strokeWidth="1"
+      />
+      {/* Stepped diagonal pixel stair blocks (exact 20x20 grid cells) */}
+      <rect x="120" y="0" width="20" height="20" fill={fills[0]} />
+      <rect x="100" y="20" width="20" height="20" fill={fills[1]} className="pixel-pulse-step" />
+      <rect x="80" y="40" width="20" height="20" fill={fills[2]} />
+      <rect x="60" y="60" width="20" height="20" fill={fills[1]} className="pixel-pulse-step-delay" />
+      <rect x="40" y="80" width="20" height="20" fill={fills[3]} />
+      {/* Secondary offset stepped accent */}
+      <rect x="140" y="40" width="20" height="20" fill={fills[0]} className="pixel-pulse-step-delay" />
+      <rect x="120" y="60" width="20" height="20" fill={fills[2]} />
+      <rect x="100" y="80" width="20" height="20" fill={fills[0]} />
+      {/* Crisp 4px registration vertices */}
+      <rect
+        x="118"
+        y="18"
+        width="4"
+        height="4"
+        fill={variant === "brand" ? "#ffffff" : "var(--accent-orange)"}
+        className="arc-vertex-pulse"
+      />
+      <rect
+        x="78"
+        y="58"
+        width="4"
+        height="4"
+        fill={variant === "brand" ? "#ffaf01" : "var(--accent-yellow)"}
+        className="arc-vertex-pulse"
+        style={{ animationDelay: "0.9s" }}
+      />
+    </svg>
+  );
+}

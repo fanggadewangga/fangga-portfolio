@@ -56,6 +56,30 @@
   background-size: 160px 160px;
 }
 
+/* Mistral-style architectural drafting grid & micro-dot showcase backdrops */
+.mistral-bg-grid {
+  background-image:
+    linear-gradient(to right, var(--border-hairline) 1px, transparent 1px),
+    linear-gradient(to bottom, var(--border-hairline) 1px, transparent 1px);
+  background-size: 56px 56px;
+}
+
+.mistral-bg-dots {
+  background-image: radial-gradient(
+    circle,
+    var(--border-secondary) 1px,
+    transparent 1px
+  );
+  background-size: 20px 20px;
+}
+
+.mistral-bg-grid-brand {
+  background-image:
+    linear-gradient(to right, rgba(255, 255, 255, 0.14) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(255, 255, 255, 0.14) 1px, transparent 1px);
+  background-size: 56px 56px;
+}
+
 /* ==========================================================================
    Mistral-Style Stepped Pixel & Architectural Motion Keyframes
    ========================================================================== */
@@ -151,6 +175,101 @@
 
 .hero-scroll-cue {
   animation: hero-scroll-cue 2.2s ease-in-out infinite;
+}
+
+/* Mistral-style cascading pixel chevron trail (>>> / vvv) */
+@keyframes pixel-chevron-wave {
+  0%,
+  100% {
+    opacity: 0.22;
+    transform: translate3d(0, 0, 0);
+  }
+  45% {
+    opacity: 1;
+    transform: translate3d(1px, 0, 0);
+  }
+}
+
+@keyframes pixel-chevron-wave-down {
+  0%,
+  100% {
+    opacity: 0.22;
+    transform: translate3d(0, 0, 0);
+  }
+  45% {
+    opacity: 1;
+    transform: translate3d(0, 2px, 0);
+  }
+}
+
+.pixel-chevron-wave-1 {
+  animation: pixel-chevron-wave 1.5s steps(3, end) infinite;
+}
+
+.pixel-chevron-wave-2 {
+  animation: pixel-chevron-wave 1.5s steps(3, end) 0.25s infinite;
+}
+
+.pixel-chevron-wave-3 {
+  animation: pixel-chevron-wave 1.5s steps(3, end) 0.5s infinite;
+}
+
+.pixel-chevron-down-1 {
+  animation: pixel-chevron-wave-down 1.6s steps(3, end) infinite;
+}
+
+.pixel-chevron-down-2 {
+  animation: pixel-chevron-wave-down 1.6s steps(3, end) 0.25s infinite;
+}
+
+.pixel-chevron-down-3 {
+  animation: pixel-chevron-wave-down 1.6s steps(3, end) 0.5s infinite;
+}
+
+/* Die-cut floating pixel engineering stickers (inspired by mistral.ai/research/) */
+@keyframes pixel-sticker-float {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0) rotate(-5deg);
+  }
+  50% {
+    transform: translate3d(0, -6px, 0) rotate(-3deg);
+  }
+}
+
+@keyframes pixel-sticker-float-alt {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0) rotate(5deg);
+  }
+  50% {
+    transform: translate3d(0, -5px, 0) rotate(7deg);
+  }
+}
+
+.pixel-sticker-float {
+  animation: pixel-sticker-float 4.6s ease-in-out infinite;
+}
+
+.pixel-sticker-float-alt {
+  animation: pixel-sticker-float-alt 5.2s ease-in-out 0.6s infinite;
+}
+
+/* Telemetry equalizer bar stepped pulse */
+@keyframes matrix-bar-pulse {
+  0%,
+  100% {
+    transform: scaleY(0.4);
+  }
+  50% {
+    transform: scaleY(1);
+  }
+}
+
+.matrix-bar-pulse {
+  transform-box: fill-box;
+  transform-origin: center bottom;
+  animation: matrix-bar-pulse 1.8s steps(3, end) infinite;
 }
 
 @keyframes hero-crane-lower {
@@ -431,6 +550,15 @@
   .arc-vertex-pulse,
   .kinetic-tag-float,
   .hero-scroll-cue,
+  .pixel-chevron-wave-1,
+  .pixel-chevron-wave-2,
+  .pixel-chevron-wave-3,
+  .pixel-chevron-down-1,
+  .pixel-chevron-down-2,
+  .pixel-chevron-down-3,
+  .pixel-sticker-float,
+  .pixel-sticker-float-alt,
+  .matrix-bar-pulse,
   .hero-crane-assembly,
   .hero-crane-cable,
   .hero-claw-left,

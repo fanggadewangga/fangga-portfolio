@@ -2,15 +2,22 @@
 
 import React, { useRef, useState } from "react";
 import { motion } from "framer-motion";
-import { ArrowUpRight, Layers } from "lucide-react";
+import { Layers } from "lucide-react";
 import { FREELANCE_PROJECTS } from "@/data/portfolio";
 import {
+  DiagonalPixelCascade,
   DraftingArc,
+  MistralSwapArrow,
+  PinnedBlueprintCorners,
   PixelChevron,
   RailPinDots,
   SteppedCornerAccent,
 } from "@/components/layout/PixelMotifs";
-import { PixelBlueprintNodeSprite } from "@/components/layout/PixelSprites";
+import {
+  PixelBlueprintNodeSprite,
+  PixelStickerSparkChip,
+  PixelTelemetryWave,
+} from "@/components/layout/PixelSprites";
 import {
   AppVisualFrame,
   WarmSunsetHairline,
@@ -43,10 +50,15 @@ function ProjectPreviewGallery({ preview }: { preview: ProjectVisualPreview }) {
       data-testid="project-preview-frame"
       className="relative overflow-hidden rounded-none border border-[var(--border-hairline)] bg-[var(--surface-showcase)]"
     >
+      <PinnedBlueprintCorners />
       <WarmSunsetHairline />
-      <div className="p-3 sm:p-5 bg-[var(--surface-showcase)] space-y-3.5">
+      <div className="relative p-3 sm:p-5 bg-[var(--surface-showcase)] space-y-3.5">
+        <div
+          aria-hidden="true"
+          className="mistral-bg-dots pointer-events-none absolute inset-0 opacity-35"
+        />
         {screens.length > 1 && (
-          <div className="flex flex-wrap items-center justify-between gap-2">
+          <div className="relative z-10 flex flex-wrap items-center justify-between gap-2">
             <div
               role="group"
               aria-label="Project screen previews"
@@ -79,7 +91,7 @@ function ProjectPreviewGallery({ preview }: { preview: ProjectVisualPreview }) {
           </div>
         )}
 
-        <div className="rounded-[8px] overflow-hidden border border-[var(--border-secondary)] bg-[var(--surface-logo-plate)]">
+        <div className="relative z-10 rounded-[8px] overflow-hidden border border-[var(--border-secondary)] bg-[var(--surface-logo-plate)]">
           <img
             src={activeScreen.imagePath}
             alt={activeScreen.alt}
@@ -141,6 +153,10 @@ export function FreelanceSection() {
     >
       {/* Editorial Header Band */}
       <div className="relative overflow-hidden border-b border-[var(--border-hairline)]">
+        <DiagonalPixelCascade
+          variant="warm"
+          className="hidden lg:block absolute top-0 right-0 opacity-85"
+        />
         <DraftingArc
           corner="top-right"
           size={148}
@@ -173,9 +189,10 @@ export function FreelanceSection() {
               className="w-5 h-5 rounded-[4px] bg-[var(--surface-logo-plate)] object-contain shrink-0"
             />
             <span>github.com/techie-labs</span>
-            <ArrowUpRight
-              className="w-3.5 h-3.5 text-[var(--ink-secondary)] transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5 motion-reduce:transition-none motion-reduce:transform-none"
-              aria-hidden="true"
+            <MistralSwapArrow
+              direction="up-right"
+              size={10}
+              className="text-[var(--ink-secondary)]"
             />
           </a>
           <RailPinDots position="bottom" />
@@ -270,10 +287,10 @@ export function FreelanceSection() {
             })}
           </div>
 
-          <SteppedCornerAccent
-            corner="bottom-left"
-            className="hidden lg:block m-6 opacity-85"
-          />
+          <div className="hidden lg:flex items-end justify-between p-6">
+            <SteppedCornerAccent corner="bottom-left" className="opacity-85" />
+            <PixelStickerSparkChip size={42} className="pixel-sticker-float" />
+          </div>
         </aside>
 
         {/* Right Detail Column — Full-Height Primary Surface with Sticky Inner Panel */}
@@ -353,13 +370,10 @@ export function FreelanceSection() {
                     href={activeProject.url}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="group shrink-0 self-start sm:self-center inline-flex items-center gap-1.5 min-h-[44px] px-4 py-2 rounded-[6px] bg-[var(--cta-bg)] text-[var(--cta-ink)] text-xs sm:text-sm font-medium hover:opacity-90 transition-opacity focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:ring-offset-[var(--surface-primary)] focus-visible:ring-[var(--accent-orange)]"
+                    className="group shrink-0 self-start sm:self-center inline-flex items-center gap-2 min-h-[44px] px-4 py-2 rounded-[6px] bg-[var(--cta-bg)] text-[var(--cta-ink)] text-xs sm:text-sm font-medium hover:opacity-90 transition-opacity focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:ring-offset-[var(--surface-primary)] focus-visible:ring-[var(--accent-orange)]"
                   >
                     <span>{activeProject.ctaLabel}</span>
-                    <ArrowUpRight
-                      className="w-4 h-4 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5 motion-reduce:transition-none motion-reduce:transform-none"
-                      aria-hidden="true"
-                    />
+                    <MistralSwapArrow direction="up-right" size={11} />
                   </a>
                 )}
               </div>
@@ -416,9 +430,14 @@ export function FreelanceSection() {
                   data-testid="project-schematic-frame"
                   className="relative overflow-hidden rounded-none border border-[var(--border-hairline)] bg-[var(--surface-showcase)]"
                 >
+                  <PinnedBlueprintCorners />
                   <WarmSunsetHairline />
-                  <div className="p-5 sm:p-6 space-y-5">
-                    <div className="flex items-center justify-between gap-3 pb-3 border-b border-[var(--border-hairline)]">
+                  <div className="relative p-5 sm:p-6 space-y-5">
+                    <div
+                      aria-hidden="true"
+                      className="mistral-bg-dots pointer-events-none absolute inset-0 opacity-35"
+                    />
+                    <div className="relative z-10 flex items-center justify-between gap-3 pb-3 border-b border-[var(--border-hairline)]">
                       <div>
                         <p className="font-mono text-[11px] uppercase tracking-wider text-[var(--ink-muted)]">
                           {activeProject.marketTag}
@@ -427,14 +446,10 @@ export function FreelanceSection() {
                           On-Device ML &amp; System Architecture
                         </p>
                       </div>
-                      <div className="flex items-center gap-1" aria-hidden="true">
-                        <span className="w-2 h-2 bg-[var(--accent-yellow)]" />
-                        <span className="w-2 h-2 bg-[var(--accent-amber)]" />
-                        <span className="w-2 h-2 bg-[var(--accent-orange)] pixel-pulse-step" />
-                      </div>
+                      <PixelTelemetryWave />
                     </div>
 
-                    <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
+                    <div className="relative z-10 grid grid-cols-1 sm:grid-cols-3 gap-3">
                       {activeProject.roleContributions.map((item) => (
                         <div
                           key={item.title}

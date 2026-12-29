@@ -3,7 +3,12 @@
 import React, { useState } from "react";
 import { TECH_STACK_ITEMS } from "@/data/portfolio";
 import type { TechStackCategory } from "@/types";
-import { DraftingArc, RailPinDots } from "@/components/layout/PixelMotifs";
+import {
+  DiagonalPixelCascade,
+  DraftingArc,
+  PixelArrowTrail,
+  RailPinDots,
+} from "@/components/layout/PixelMotifs";
 import { PixelMatrixGridSprite } from "@/components/layout/PixelSprites";
 import { RevealBand } from "@/components/motion/MistralMotion";
 
@@ -35,12 +40,20 @@ export function TechStackSection() {
     >
       {/* Editorial Header Band + Clean Mistral Mono Filter Tabs */}
       <div className="relative overflow-hidden border-b border-[var(--border-hairline)]">
+        <div
+          aria-hidden="true"
+          className="mistral-bg-dots pointer-events-none absolute inset-0 opacity-30"
+        />
+        <DiagonalPixelCascade
+          variant="warm"
+          className="hidden lg:block absolute top-0 right-0 opacity-85"
+        />
         <DraftingArc
           corner="top-right"
           size={144}
           className="hidden lg:block pointer-events-none select-none absolute top-0 right-0 opacity-70"
         />
-        <RevealBand className="relative mx-auto max-w-7xl xl:border-x xl:border-[var(--border-hairline)] px-6 sm:px-10 py-14 sm:py-16 flex flex-col md:flex-row md:items-end md:justify-between gap-6">
+        <RevealBand className="relative z-10 mx-auto max-w-7xl xl:border-x xl:border-[var(--border-hairline)] px-6 sm:px-10 py-14 sm:py-16 flex flex-col md:flex-row md:items-end md:justify-between gap-6">
           <div>
             <div className="flex items-center gap-2.5">
               <PixelMatrixGridSprite size={18} />
@@ -51,8 +64,9 @@ export function TechStackSection() {
             <h2 className="mt-3 font-display font-medium tracking-[-0.015em] text-[30px] md:text-[44px] leading-[1.08] text-[var(--ink-primary)]">
               Tech stack.
             </h2>
-            <p className="mt-2 font-mono text-[11px] uppercase tracking-wider text-[var(--ink-muted)]">
-              Hover or tap any card to see where it shipped
+            <p className="mt-2 inline-flex items-center gap-2 font-mono text-[11px] uppercase tracking-wider text-[var(--ink-muted)]">
+              <PixelArrowTrail direction="right" size={7} />
+              <span>Hover or tap any card to see where it shipped</span>
             </p>
           </div>
 

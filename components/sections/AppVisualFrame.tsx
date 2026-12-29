@@ -1,5 +1,6 @@
 import React from "react";
 import type { ShippedApp } from "@/types";
+import { PinnedBlueprintCorners } from "@/components/layout/PixelMotifs";
 
 export interface AppVisualFrameProps {
   app: ShippedApp;
@@ -22,7 +23,7 @@ export function WarmSunsetHairline() {
 
 /**
  * Clean Mistral-framed Google Play Store Screenshot Gallery with spacious,
- * responsive rounded phone mockups and zero noisy package-ID clutter.
+ * responsive rounded phone mockups, subtle dot-matrix canvas, and 4-corner blueprint pins.
  */
 export function AppVisualFrame({ app }: AppVisualFrameProps) {
   const { screenshots } = app.storeListing;
@@ -33,12 +34,17 @@ export function AppVisualFrame({ app }: AppVisualFrameProps) {
       data-testid="store-gallery-frame"
       className="relative overflow-hidden rounded-none border border-[var(--border-hairline)] bg-[var(--surface-showcase)]"
     >
+      <PinnedBlueprintCorners />
       <WarmSunsetHairline />
 
-      {/* Spacious Warm Stone Canvas with Crisp, High-Readability Rounded Phone Mockups */}
-      <div className="p-3 sm:p-4 lg:p-5 bg-[var(--surface-showcase)]">
+      {/* Spacious Warm Stone Canvas with Subtle Mistral Dot Matrix & Rounded Phone Mockups */}
+      <div className="relative p-3 sm:p-4 lg:p-5 bg-[var(--surface-showcase)]">
         <div
-          className={`flex overflow-x-auto snap-x snap-mandatory gap-3.5 pb-1.5 sm:pb-0 sm:overflow-visible sm:grid sm:gap-3.5 lg:gap-4 ${
+          aria-hidden="true"
+          className="mistral-bg-dots pointer-events-none absolute inset-0 opacity-35"
+        />
+        <div
+          className={`relative z-10 flex overflow-x-auto snap-x snap-mandatory gap-3.5 pb-1.5 sm:pb-0 sm:overflow-visible sm:grid sm:gap-3.5 lg:gap-4 ${
             isTwoUp
               ? "sm:grid-cols-2 sm:max-w-[520px] sm:mx-auto sm:gap-5"
               : "sm:grid-cols-3"

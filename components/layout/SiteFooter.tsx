@@ -1,8 +1,10 @@
 import React from "react";
-import { ArrowUpRight, Mail } from "lucide-react";
+import { Mail } from "lucide-react";
 import { HERO_DATA, RESUME_URL, SOCIAL_LINKS } from "@/data/portfolio";
 import {
+  DiagonalPixelCascade,
   DraftingArc,
+  MistralSwapArrow,
   PixelChevron,
   PixelFMark,
   RailPinDots,
@@ -40,11 +42,24 @@ export function SiteFooter() {
         data-testid="footer-brand-cta"
         className="relative overflow-hidden bg-[var(--surface-brand)] text-white border-b border-[var(--surface-brand-border)]"
       >
-        {/* Subtle inline SVG film-grain noise overlay */}
+        {/* Subtle inline SVG film-grain noise + architectural grid + diagonal pixel stairs */}
         <div
           data-testid="footer-brand-grain"
           aria-hidden="true"
           className="brand-grain-overlay pointer-events-none select-none absolute inset-0 opacity-[0.14] mix-blend-overlay"
+        />
+        <div
+          aria-hidden="true"
+          className="mistral-bg-grid-brand pointer-events-none select-none absolute inset-0 opacity-70"
+        />
+        <DiagonalPixelCascade
+          variant="brand"
+          className="hidden md:block absolute top-0 right-0 opacity-95"
+        />
+        <DiagonalPixelCascade
+          variant="brand"
+          flip
+          className="hidden lg:block absolute bottom-0 left-0 opacity-75"
         />
 
         <DraftingArc
@@ -74,10 +89,11 @@ export function SiteFooter() {
           <div className="mt-8 flex flex-wrap items-center gap-3">
             <a
               href={emailLink}
-              className="inline-flex items-center gap-2 min-h-[44px] px-5 py-2.5 rounded-[6px] bg-[var(--surface-logo-plate)] text-[var(--ink-on-accent)] hover:bg-[#f2f1e8] text-sm font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:ring-offset-[var(--surface-brand)] focus-visible:ring-white"
+              className="group inline-flex items-center gap-2 min-h-[44px] px-5 py-2.5 rounded-[6px] bg-[var(--surface-logo-plate)] text-[var(--ink-on-accent)] hover:bg-[#f2f1e8] text-sm font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:ring-offset-[var(--surface-brand)] focus-visible:ring-white"
             >
               <Mail className="w-4 h-4" aria-hidden="true" />
               <span>Email Fa&apos;iq</span>
+              <MistralSwapArrow direction="right" size={9} />
             </a>
 
             <a
@@ -145,13 +161,10 @@ export function SiteFooter() {
                       className="group flex items-center justify-between gap-3 min-h-[44px] text-sm text-[var(--ink-secondary)] hover:text-[var(--ink-primary)] transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent-orange)] rounded-[4px]"
                     >
                       <span>{social.label}</span>
-                      <span className="font-mono text-xs text-[var(--ink-muted)] group-hover:text-[var(--ink-primary)] inline-flex items-center gap-1">
+                      <span className="font-mono text-xs text-[var(--ink-muted)] group-hover:text-[var(--ink-primary)] inline-flex items-center gap-1.5">
                         <span>{social.handle}</span>
                         {isExternal && (
-                          <ArrowUpRight
-                            className="w-3 h-3 shrink-0 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5 motion-reduce:transition-none motion-reduce:transform-none"
-                            aria-hidden="true"
-                          />
+                          <MistralSwapArrow direction="up-right" size={9} />
                         )}
                       </span>
                     </a>

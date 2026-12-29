@@ -1,10 +1,12 @@
 "use client";
 
 import React, { useState } from "react";
-import { ArrowUpRight, Lock } from "lucide-react";
+import { Lock } from "lucide-react";
 import { ARCHIVE_ITEMS } from "@/data/portfolio";
 import {
+  DiagonalPixelCascade,
   DraftingArc,
+  MistralSwapArrow,
   PixelChevron,
   RailPinDots,
 } from "@/components/layout/PixelMotifs";
@@ -33,6 +35,11 @@ export function ArchiveSection() {
     >
       {/* Editorial Header Band */}
       <div className="relative overflow-hidden border-b border-[var(--border-hairline)]">
+        <DiagonalPixelCascade
+          variant="warm"
+          flip
+          className="hidden lg:block absolute top-0 left-0 opacity-75"
+        />
         <DraftingArc
           corner="top-left"
           size={128}
@@ -185,13 +192,10 @@ export function ArchiveSection() {
                             target="_blank"
                             rel="noopener noreferrer"
                             tabIndex={isOpen ? undefined : -1}
-                            className="group inline-flex items-center gap-1.5 min-h-[44px] px-3.5 py-2 rounded-[6px] border border-[var(--border-secondary)] bg-[var(--surface-secondary)] hover:bg-[var(--surface-tertiary)] font-mono text-xs text-[var(--ink-primary)] transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent-orange)]"
+                            className="group inline-flex items-center gap-2 min-h-[44px] px-3.5 py-2 rounded-[6px] border border-[var(--border-secondary)] bg-[var(--surface-secondary)] hover:bg-[var(--surface-tertiary)] font-mono text-xs text-[var(--ink-primary)] transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent-orange)]"
                           >
                             <span>View on GitHub</span>
-                            <ArrowUpRight
-                              className="w-3.5 h-3.5 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5 motion-reduce:transition-none motion-reduce:transform-none"
-                              aria-hidden="true"
-                            />
+                            <MistralSwapArrow direction="up-right" size={10} />
                           </a>
                         ) : (
                           <span className="inline-flex items-center gap-1.5 min-h-[44px] font-mono text-[11px] text-[var(--ink-muted)]">
@@ -215,20 +219,22 @@ export function ArchiveSection() {
               data-testid="archive-toggle-btn"
               aria-expanded={showAll}
               onClick={() => setShowAll((prev) => !prev)}
-              className="inline-flex items-center gap-2 min-h-[44px] px-4 py-2 rounded-[6px] border border-[var(--border-secondary)] bg-[var(--surface-secondary)] hover:bg-[var(--surface-tertiary)] font-mono text-xs text-[var(--ink-primary)] transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent-orange)]"
+              className="group inline-flex items-center gap-2 min-h-[44px] px-4 py-2 rounded-[6px] border border-[var(--border-secondary)] bg-[var(--surface-secondary)] hover:bg-[var(--surface-tertiary)] font-mono text-xs text-[var(--ink-primary)] transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent-orange)]"
             >
               <span>
                 {showAll
                   ? "Show fewer"
                   : `Show ${hiddenCount} more archived builds`}
               </span>
-              <PixelChevron
-                direction="down"
-                size={9}
-                className={`text-[var(--ink-primary)] transition-transform duration-300 motion-reduce:transition-none ${
-                  showAll ? "rotate-180" : ""
-                }`}
-              />
+              {showAll ? (
+                <PixelChevron
+                  direction="down"
+                  size={9}
+                  className="text-[var(--ink-primary)] rotate-180 transition-transform duration-300 motion-reduce:transition-none"
+                />
+              ) : (
+                <MistralSwapArrow direction="plus" size={10} />
+              )}
             </button>
           </div>
         )}

@@ -1,9 +1,8 @@
 "use client";
 
 import React, { useEffect, useRef, useState } from "react";
-import { ArrowUpRight } from "lucide-react";
 import { HERO_DATA, RESUME_URL } from "@/data/portfolio";
-import { PixelChevron } from "@/components/layout/PixelMotifs";
+import { MistralSwapArrow } from "@/components/layout/PixelMotifs";
 import { PixelInlineFlagSprite } from "@/components/layout/PixelSprites";
 import { HeroGraphicArt } from "@/components/layout/HeroGraphicArt";
 import { SunsetBand } from "@/components/layout/SunsetBand";
@@ -132,10 +131,10 @@ export function HeroSection() {
                   </strong>{" "}
                   &middot; Mobile, KMP &amp; Web
                 </span>
-                <PixelChevron
+                <MistralSwapArrow
                   direction="right"
                   size={9}
-                  className="text-[var(--accent-orange)] shrink-0 transition-transform duration-200 group-hover:translate-x-0.5 motion-reduce:transition-none motion-reduce:transform-none"
+                  className="text-[var(--accent-orange)]"
                 />
               </a>
 
@@ -144,12 +143,13 @@ export function HeroSection() {
                 target="_blank"
                 rel="noopener noreferrer"
                 data-testid="hero-resume-cta"
-                className="group inline-flex items-center gap-1.5 min-h-[44px] px-4 py-2 rounded-[6px] border border-[var(--border-secondary)] bg-[var(--surface-primary)] hover:bg-[var(--surface-secondary)] text-xs sm:text-[13px] font-medium text-[var(--ink-primary)] transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:ring-offset-[var(--surface-primary)] focus-visible:ring-[var(--accent-orange)]"
+                className="group inline-flex items-center gap-2 min-h-[44px] px-4 py-2 rounded-[6px] border border-[var(--border-secondary)] bg-[var(--surface-primary)] hover:bg-[var(--surface-secondary)] text-xs sm:text-[13px] font-medium text-[var(--ink-primary)] transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:ring-offset-[var(--surface-primary)] focus-visible:ring-[var(--accent-orange)]"
               >
                 <span>Resume PDF</span>
-                <ArrowUpRight
-                  className="w-4 h-4 text-[var(--ink-secondary)] transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5 motion-reduce:transition-none motion-reduce:transform-none"
-                  aria-hidden="true"
+                <MistralSwapArrow
+                  direction="up-right"
+                  size={11}
+                  className="text-[var(--ink-secondary)]"
                 />
               </a>
             </div>

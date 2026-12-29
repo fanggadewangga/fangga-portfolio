@@ -3,7 +3,9 @@
 import React, { useState } from "react";
 import { EDUCATION_DATA } from "@/data/portfolio";
 import {
+  DiagonalPixelCascade,
   DraftingArc,
+  PinnedBlueprintCorners,
   PixelChevron,
   RailPinDots,
 } from "@/components/layout/PixelMotifs";
@@ -44,8 +46,12 @@ export function EducationSection() {
       id="education"
       className="bg-[var(--surface-sand)] border-b border-[var(--border-hairline)]"
     >
-      {/* Editorial Header Band with Mistral Drafting Arc & Pixel Crest */}
+      {/* Editorial Header Band with Mistral Drafting Arc, Diagonal Cascade & Pixel Crest */}
       <div className="relative overflow-hidden border-b border-[var(--border-hairline)]">
+        <DiagonalPixelCascade
+          variant="warm"
+          className="hidden lg:block absolute top-0 right-0 opacity-85"
+        />
         <DraftingArc
           corner="top-right"
           size={156}
@@ -229,7 +235,8 @@ export function EducationSection() {
         </RevealBand>
 
         {/* Right Column: Face-Safe Captioned Photo Grid with Mistral Accent Hover & Pin */}
-        <div className="lg:col-span-6 bg-[var(--surface-primary)]">
+        <div className="relative lg:col-span-6 bg-[var(--surface-primary)]">
+          <PinnedBlueprintCorners />
           <div className="grid grid-cols-1 sm:grid-cols-2">
             {EDUCATION_DATA.photos.map((photo, idx) => (
               <RevealItem

@@ -9,11 +9,16 @@ import type {
 } from "@/types";
 import { AppVisualFrame } from "@/components/sections/AppVisualFrame";
 import {
+  DiagonalPixelCascade,
   DraftingArc,
+  PinnedBlueprintCorners,
   PixelChevron,
   RailPinDots,
 } from "@/components/layout/PixelMotifs";
-import { PixelBriefcaseSignalSprite } from "@/components/layout/PixelSprites";
+import {
+  PixelBriefcaseSignalSprite,
+  PixelTelemetryWave,
+} from "@/components/layout/PixelSprites";
 import { PanelTransition, RevealBand } from "@/components/motion/MistralMotion";
 
 /** Crisp 16x16 integer-snapped pixelated right-arrow matching Mistral's sticky nav active indicator */
@@ -159,10 +164,15 @@ function ExperienceArchitectureVisual({
   return (
     <div
       data-testid="formal-architecture-visual"
-      className="w-full h-full min-h-[280px] sm:min-h-[320px] bg-[var(--surface-showcase)] border border-[var(--border-hairline)] rounded-none p-5 sm:p-7 flex flex-col justify-between gap-6"
+      className="relative overflow-hidden w-full h-full min-h-[280px] sm:min-h-[320px] bg-[var(--surface-showcase)] border border-[var(--border-hairline)] rounded-none p-5 sm:p-7 flex flex-col justify-between gap-6"
     >
+      <PinnedBlueprintCorners />
+      <div
+        aria-hidden="true"
+        className="mistral-bg-dots pointer-events-none absolute inset-0 opacity-35"
+      />
       {/* Top architectural bar */}
-      <div className="flex items-center justify-between gap-3 pb-4 border-b border-[var(--border-hairline)]">
+      <div className="relative z-10 flex items-center justify-between gap-3 pb-4 border-b border-[var(--border-hairline)]">
         <div className="min-w-0">
           <p className="font-mono text-[11px] uppercase tracking-wider text-[var(--ink-muted)] truncate">
             {spec.eyebrow}
@@ -171,11 +181,7 @@ function ExperienceArchitectureVisual({
             {spec.title}
           </p>
         </div>
-        <div className="flex items-center gap-1 shrink-0" aria-hidden="true">
-          <span className="w-2 h-2 bg-[var(--accent-yellow)]" />
-          <span className="w-2 h-2 bg-[var(--accent-amber)]" />
-          <span className="w-2 h-2 bg-[var(--accent-orange)] pixel-pulse-step" />
-        </div>
+        <PixelTelemetryWave />
       </div>
 
       {/* 3 Pixel-craft delivery pillars inside crisp 1px architectural cells */}
@@ -493,6 +499,10 @@ export function FormalWorkSection() {
           corner="top-left"
           size={156}
           className="hidden md:block pointer-events-none select-none absolute top-0 left-0 opacity-80"
+        />
+        <DiagonalPixelCascade
+          variant="warm"
+          className="hidden lg:block absolute top-0 right-0 opacity-90"
         />
         <DraftingArc
           corner="bottom-right"

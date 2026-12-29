@@ -752,3 +752,165 @@ export function PixelAwardRowIcon({
     </svg>
   );
 }
+
+/**
+ * Die-cut white-bordered floating pixel Mobile Device sticker
+ * inspired by Mistral /research/ hero floating pixel stickers (100% original).
+ */
+export function PixelStickerMobile({
+  size = 52,
+  className = "",
+}: PixelSpriteProps) {
+  return (
+    <svg
+      data-testid="pixel-sticker-mobile"
+      width={size}
+      height={size}
+      viewBox="0 0 20 20"
+      fill="none"
+      shapeRendering="crispEdges"
+      aria-hidden="true"
+      className={`select-none drop-shadow-[0_4px_10px_rgba(24,24,27,0.12)] ${className}`}
+    >
+      {/* Crisp white die-cut sticker outline */}
+      <rect x="4" y="1" width="12" height="18" fill="#ffffff" />
+      <rect x="3" y="2" width="14" height="16" fill="#ffffff" />
+      {/* Device chassis */}
+      <rect x="5" y="2" width="10" height="16" fill="#151524" />
+      {/* Vibrant screen */}
+      <rect x="6" y="4" width="8" height="11" fill="#fafaf4" />
+      {/* App header & warm UI cards */}
+      <rect x="6" y="4" width="8" height="3" fill="#fa500f" />
+      <rect x="7" y="5" width="3" height="1" fill="#ffaf01" />
+      <rect x="7" y="8" width="6" height="2" fill="#2a9afb" />
+      <rect x="7" y="11" width="3" height="3" fill="#ffaf01" />
+      <rect x="11" y="11" width="2" height="3" fill="#44ba82" className="pixel-blink-step" />
+      {/* Home bar */}
+      <rect x="8" y="16" width="4" height="1" fill="#ff8204" />
+    </svg>
+  );
+}
+
+/**
+ * Die-cut white-bordered floating pixel Code Cube sticker (`< >`)
+ * inspired by Mistral /research/ floating geometric pixel stickers.
+ */
+export function PixelStickerCodeCube({
+  size = 52,
+  className = "",
+}: PixelSpriteProps) {
+  return (
+    <svg
+      data-testid="pixel-sticker-code-cube"
+      width={size}
+      height={size}
+      viewBox="0 0 20 20"
+      fill="none"
+      shapeRendering="crispEdges"
+      aria-hidden="true"
+      className={`select-none drop-shadow-[0_4px_10px_rgba(24,24,27,0.12)] ${className}`}
+    >
+      {/* Crisp white die-cut sticker outline */}
+      <rect x="3" y="2" width="14" height="16" fill="#ffffff" />
+      <rect x="2" y="3" width="16" height="14" fill="#ffffff" />
+      {/* Cube frame */}
+      <rect x="4" y="3" width="12" height="14" fill="#151524" />
+      {/* Top warm sunset facet */}
+      <rect x="5" y="4" width="10" height="3" fill="#ffaf01" />
+      <rect x="10" y="4" width="5" height="3" fill="#ff8204" />
+      {/* Front terminal canvas */}
+      <rect x="5" y="7" width="10" height="9" fill="#1d4ed8" />
+      <rect x="5" y="7" width="10" height="2" fill="#2a9afb" />
+      {/* Crisp pixel `< >` brackets */}
+      <rect x="7" y="10" width="1" height="1" fill="#ffffff" />
+      <rect x="6" y="11" width="1" height="1" fill="#ffffff" />
+      <rect x="7" y="12" width="1" height="1" fill="#ffffff" />
+      <rect x="12" y="10" width="1" height="1" fill="#ffffff" />
+      <rect x="13" y="11" width="1" height="1" fill="#ffffff" />
+      <rect x="12" y="12" width="1" height="1" fill="#ffffff" />
+      {/* Blinking center orange spark */}
+      <rect x="9" y="10" width="2" height="3" fill="#fa500f" className="pixel-blink-step" />
+    </svg>
+  );
+}
+
+/**
+ * Die-cut white-bordered pixel Multiplatform Spark Chip sticker for Techie Labs rail.
+ */
+export function PixelStickerSparkChip({
+  size = 44,
+  className = "",
+}: PixelSpriteProps) {
+  return (
+    <svg
+      data-testid="pixel-sticker-spark-chip"
+      width={size}
+      height={size}
+      viewBox="0 0 20 20"
+      fill="none"
+      shapeRendering="crispEdges"
+      aria-hidden="true"
+      className={`select-none drop-shadow-[0_3px_8px_rgba(24,24,27,0.1)] ${className}`}
+    >
+      {/* White die-cut border */}
+      <rect x="3" y="3" width="14" height="14" fill="#ffffff" />
+      {/* Chip pins */}
+      <rect x="6" y="1" width="2" height="2" fill="#ff8204" />
+      <rect x="12" y="1" width="2" height="2" fill="#fa500f" />
+      <rect x="6" y="17" width="2" height="2" fill="#fa500f" />
+      <rect x="12" y="17" width="2" height="2" fill="#ff8204" />
+      <rect x="1" y="6" width="2" height="2" fill="#ffaf01" />
+      <rect x="1" y="12" width="2" height="2" fill="#ff8204" />
+      <rect x="17" y="6" width="2" height="2" fill="#ff8204" />
+      <rect x="17" y="12" width="2" height="2" fill="#ffaf01" />
+      {/* Core body */}
+      <rect x="4" y="4" width="12" height="12" fill="#151524" />
+      <rect x="6" y="6" width="8" height="8" fill="#fa500f" />
+      <rect x="8" y="8" width="4" height="4" fill="#ffaf01" className="pixel-pulse-step" />
+      <rect x="9" y="9" width="2" height="2" fill="#ffffff" />
+    </svg>
+  );
+}
+
+/**
+ * Animated 6-column stepped pixel telemetry equalizer (inspired by Mistral /sovereign-ai/ matrix).
+ */
+export function PixelTelemetryWave({
+  className = "",
+}: {
+  className?: string;
+}) {
+  const bars = [
+    { x: 0, h: 10, fill: "#ffaf01", delay: "0s" },
+    { x: 5, h: 14, fill: "#ff8204", delay: "0.2s" },
+    { x: 10, h: 8, fill: "#fa500f", delay: "0.4s" },
+    { x: 15, h: 16, fill: "#ffaf01", delay: "0.1s" },
+    { x: 20, h: 12, fill: "#fa500f", delay: "0.35s" },
+    { x: 25, h: 14, fill: "#e51300", delay: "0.55s" },
+  ];
+
+  return (
+    <svg
+      width="29"
+      height="16"
+      viewBox="0 0 29 16"
+      fill="none"
+      shapeRendering="crispEdges"
+      aria-hidden="true"
+      className={`shrink-0 select-none ${className}`}
+    >
+      {bars.map((bar) => (
+        <rect
+          key={bar.x}
+          x={bar.x}
+          y={16 - bar.h}
+          width="3"
+          height={bar.h}
+          fill={bar.fill}
+          className="matrix-bar-pulse"
+          style={{ animationDelay: bar.delay }}
+        />
+      ))}
+    </svg>
+  );
+}
