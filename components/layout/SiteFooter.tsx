@@ -203,14 +203,53 @@ export function SiteFooter({ homeHrefPrefix = "" }: SiteFooterProps = {}) {
         <ThemeToggle />
       </div>
 
-      {/* Signature Bottom Anchor: Oversized Pixel-F sitting flush on 5-band Sunset Stripes */}
-      <div className="border-t border-[var(--border-hairline)] bg-[var(--surface-cream)]">
+      {/* Original Engineering Blueprint Sign-Off Anchor (distinct from stacked rainbow stripes) */}
+      <div className="border-t border-[var(--border-invert)] bg-[var(--surface-invert)] text-[var(--ink-invert)]">
         <div
           data-testid="footer-pixel-f"
-          className="pt-8 pb-0 flex items-end justify-center gap-3 leading-none"
+          className="mx-auto max-w-7xl xl:border-x xl:border-[var(--border-invert)] px-6 sm:px-10 py-6 sm:py-7 flex flex-col md:flex-row items-start md:items-center justify-between gap-5"
         >
-          <PixelFMark size={64} flush className="block" />
-          <PixelFooterCompassSprite size={32} className="block mb-1" />
+          {/* Left: Monogram & Identity Lockup */}
+          <div className="flex items-center gap-4">
+            <div className="w-11 h-11 rounded-[6px] border border-[var(--border-invert)] bg-[var(--surface-invert-code)] flex items-center justify-center shrink-0">
+              <PixelFMark size={28} flush className="block" />
+            </div>
+            <div>
+              <p className="font-display font-medium tracking-[0.04em] text-sm sm:text-base text-[var(--ink-invert)]">
+                FA&apos;IQ ARYA DEWANGGA
+              </p>
+              <p className="mt-0.5 font-mono text-[11px] uppercase tracking-wider text-[var(--ink-invert-muted)]">
+                SOFTWARE &amp; MOBILE ENGINEER &middot; FANGGA.MY.ID
+              </p>
+            </div>
+          </div>
+
+          {/* Center: 3-Platform Engineering Telemetry Strip */}
+          <div
+            aria-hidden="true"
+            className="hidden lg:flex items-center gap-4 font-mono text-[11px] uppercase tracking-wider text-[var(--ink-invert-secondary)]"
+          >
+            <span className="inline-flex items-center gap-1.5">
+              <span className="w-2 h-2 bg-[#10b981]" />
+              <span>Android</span>
+            </span>
+            <span className="text-[var(--border-invert)]">/</span>
+            <span className="inline-flex items-center gap-1.5">
+              <span className="w-2 h-2 bg-[#fa500f]" />
+              <span>KMP &amp; iOS</span>
+            </span>
+            <span className="text-[var(--border-invert)]">/</span>
+            <span className="inline-flex items-center gap-1.5">
+              <span className="w-2 h-2 bg-[#2a9afb]" />
+              <span>Web &amp; AI</span>
+            </span>
+          </div>
+
+          {/* Right: Compass Sprite & Lamongan, Indonesia Coordinates */}
+          <div className="flex items-center gap-3 font-mono text-[11px] uppercase tracking-wider text-[var(--ink-invert-muted)]">
+            <PixelFooterCompassSprite size={26} className="block shrink-0" />
+            <span>7.11&deg; S, 112.41&deg; E &middot; ID</span>
+          </div>
         </div>
         <SunsetBand variant="footer-stripes" />
       </div>
