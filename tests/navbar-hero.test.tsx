@@ -55,7 +55,7 @@ describe("Task 3: Mistral Architectural Primitives, Navbar, Hero, Trust Marquee 
       expect(header?.className).not.toContain("bg-[var(--surface-secondary)]/95");
 
       // Brand wordmark with editorial tracking
-      const brandWordmark = screen.getByText(/FANGGA/i);
+      const brandWordmark = screen.getByText("FANGGA");
       expect(brandWordmark).toBeInTheDocument();
       expect(brandWordmark.className).toContain("tracking-[0.04em]");
 
@@ -156,6 +156,87 @@ describe("Task 3: Mistral Architectural Primitives, Navbar, Hero, Trust Marquee 
 
       // Reset scrollY
       Object.defineProperty(window, "scrollY", { value: 0, writable: true, configurable: true });
+    });
+
+    it("opens morphing Mistral desktop submenu on hover, supports nested Shipped Apps flyout, and toggles split CTA menu", () => {
+      render(<SiteNavbar />);
+
+      const desktopNav = screen.getByRole("navigation", {
+        name: /primary navigation/i,
+      });
+
+      // Initially dropdown is closed
+      expect(screen.queryByTestId("nav-dropdown")).not.toBeInTheDocument();
+
+      // Hover Work -> opens morphing dropdown with BRI & PT Otak Kanan
+      fireEvent.mouseEnter(within(desktopNav).getByRole("link", { name: "Work" }));
+      const dropdown = screen.getByTestId("nav-dropdown");
+      expect(dropdown).toHaveAttribute("data-active-nav", "work");
+      expect(within(dropdown).getByText("Bank Rakyat Indonesia")).toBeInTheDocument();
+      expect(within(dropdown).getByText("PT Otak Kanan")).toBeInTheDocument();
+
+      // Hover Freelance -> morphs smoothly to Freelance + nested Shipped Apps flyout
+      fireEvent.mouseEnter(within(desktopNav).getByRole("link", { name: "Freelance" }));
+      expect(screen.getByTestId("nav-dropdown")).toHaveAttribute(
+        "data-active-nav",
+        "freelance"
+      );
+      const nestedTrigger = screen.getByTestId("nav-nested-trigger");
+      expect(nestedTrigger).toHaveTextContent("Shipped Apps");
+      expect(screen.getByTestId("nav-nested-flyout")).toHaveAttribute(
+        "data-drawer-open",
+        "false"
+      );
+
+      // Hover nested trigger -> opens right-expanding Shipped Apps flyout
+      fireEvent.mouseEnter(nestedTrigger);
+      expect(screen.getByTestId("nav-nested-flyout")).toHaveAttribute(
+        "data-drawer-open",
+        "true"
+      );
+      expect(
+        within(screen.getByTestId("nav-nested-flyout")).getByText("QLola Mobile")
+      ).toBeInTheDocument();
+      expect(
+        within(screen.getByTestId("nav-nested-flyout")).getByText("Kachimen (KCM)")
+      ).toBeInTheDocument();
+
+      // Hover direct link Stack -> closes dropdown
+      fireEvent.mouseEnter(within(desktopNav).getByRole("link", { name: "Stack" }));
+      expect(screen.queryByTestId("nav-dropdown")).not.toBeInTheDocument();
+
+      // Split CTA chevron opens quick links menu
+      const splitTrigger = screen.getByTestId("navbar-cta-split-trigger");
+      expect(splitTrigger).toHaveAttribute("aria-expanded", "false");
+      fireEvent.click(splitTrigger);
+      expect(splitTrigger).toHaveAttribute("aria-expanded", "true");
+      const quickMenu = screen.getByTestId("quick-actions-menu");
+      expect(within(quickMenu).getByText("Resume PDF")).toBeInTheDocument();
+      expect(within(quickMenu).getByText("GitHub")).toBeInTheDocument();
+
+      // Escape closes open menus
+      fireEvent.keyDown(window, { key: "Escape" });
+      expect(splitTrigger).toHaveAttribute("aria-expanded", "false");
+    });
+
+    it("supports mobile drill-down submenu panel and back navigation", () => {
+      render(<SiteNavbar />);
+
+      fireEvent.click(
+        screen.getByRole("button", { name: "Toggle navigation menu" })
+      );
+      fireEvent.click(
+        screen.getByRole("button", { name: "Open Freelance submenu" })
+      );
+
+      const subPanel = screen.getByTestId("mobile-submenu-panel");
+      expect(within(subPanel).getByText("QLola Mobile")).toBeInTheDocument();
+      expect(within(subPanel).getByText("MinDTain")).toBeInTheDocument();
+
+      fireEvent.click(screen.getByTestId("mobile-submenu-back"));
+      expect(
+        screen.queryByTestId("mobile-submenu-panel")
+      ).not.toBeInTheDocument();
     });
   });
 
