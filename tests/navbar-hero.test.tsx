@@ -287,8 +287,8 @@ describe("Task 3: Mistral Architectural Primitives, Navbar, Hero, Trust Marquee 
       expect(screen.getByText(/Hi, I'm/i)).toBeInTheDocument();
       expect(screen.getByText(HERO_DATA.name)).toBeInTheDocument();
       const h1 = screen.getByRole("heading", { level: 1 });
-      expect(h1).toHaveTextContent(/Software\s*Engineer\s*building mobile & web products\./i);
-      expect(within(h1).getByTestId("pixel-inline-flag-sprite")).toHaveAttribute(
+      expect(h1).toHaveTextContent(/Software\s*Engineer\s*building mobile & web\s*products\./i);
+      expect(within(h1).getByTestId("pixel-inline-phone-sprite")).toHaveAttribute(
         "shape-rendering",
         "crispEdges"
       );
@@ -503,7 +503,7 @@ describe("Task 3: Mistral Architectural Primitives, Navbar, Hero, Trust Marquee 
       expect(screen.getByText("Panel Body")).toBeVisible();
     });
 
-    it("renders SunsetBand hero-blocks with terrace-clear rooftop scenes, rotated golden diamond, and 5-band footer-stripes", () => {
+    it("renders original Fangga workbench hero-blocks (blueprint plinth, multi-platform telemetry stack) and segmented horizontal footer mosaic", () => {
       const { container } = render(
         <div>
           <SunsetBand variant="hero-blocks" />
@@ -528,29 +528,30 @@ describe("Task 3: Mistral Architectural Primitives, Navbar, Hero, Trust Marquee 
       expect(launchpad).toBeInTheDocument();
       expect(orbit).toBeInTheDocument();
 
-      const diamond = within(heroBlocks as HTMLElement).getByTestId(
-        "sunset-golden-diamond"
+      const plinth = within(heroBlocks as HTMLElement).getByTestId(
+        "hero-blueprint-plinth"
       );
-      expect(diamond.className).toContain("rotate-45");
-      expect(diamond.className).toContain("hero-diamond-rock");
+      expect(plinth).toHaveTextContent(/ID · JP SHIP/i);
 
-      const floorDiamond = within(heroBlocks as HTMLElement).getByTestId(
-        "sunset-floor-diamond"
+      const platformStack = within(heroBlocks as HTMLElement).getByTestId(
+        "hero-platform-stack"
       );
-      expect(floorDiamond.className).toContain("rotate-45");
-      expect(floorDiamond.className).toContain("hero-diamond-rock-alt");
-      expect(heroBlocks?.innerHTML).toContain("hero-block-breathe");
+      expect(platformStack).toHaveTextContent("ANDROID");
+      expect(platformStack).toHaveTextContent("KMP · iOS");
+      expect(platformStack).toHaveTextContent("WEB · AI");
 
       expect(footerStripes).toBeInTheDocument();
+      expect(footerStripes?.className).toContain("flex-row");
 
-      // Verify all 5 sunset stops (#ffaf01 -> #ff8204 -> #fa500f -> #e51300 -> #c4001d)
-      const bands = Array.from(footerStripes?.children ?? []);
-      expect(bands).toHaveLength(5);
-      expect(bands[0]).toHaveStyle({ backgroundColor: "#ffaf01" });
-      expect(bands[1]).toHaveStyle({ backgroundColor: "#ff8204" });
-      expect(bands[2]).toHaveStyle({ backgroundColor: "#fa500f" });
-      expect(bands[3]).toHaveStyle({ backgroundColor: "#e51300" });
-      expect(bands[4]).toHaveStyle({ backgroundColor: "#c4001d" });
+      // Verify horizontal segmented architectural mosaic (distinct from stacked 5-band rainbow stripes)
+      const segments = Array.from(footerStripes?.children ?? []);
+      expect(segments).toHaveLength(6);
+      expect(segments[0]).toHaveStyle({ backgroundColor: "#151524" });
+      expect(segments[1]).toHaveStyle({ backgroundColor: "#ffaf01" });
+      expect(segments[2]).toHaveStyle({ backgroundColor: "#fa500f" });
+      expect(segments[3]).toHaveStyle({ backgroundColor: "#2a9afb" });
+      expect(segments[4]).toHaveStyle({ backgroundColor: "#10b981" });
+      expect(segments[5]).toHaveStyle({ backgroundColor: "#151524" });
     });
   });
 });
