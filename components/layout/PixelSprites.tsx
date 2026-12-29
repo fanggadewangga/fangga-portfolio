@@ -873,6 +873,42 @@ export function PixelStickerSparkChip({
 }
 
 /**
+ * Die-cut white-bordered pixel Spark Star sticker for Hero interactive playground.
+ */
+export function PixelStickerSparkStar({
+  size = 48,
+  className = "",
+}: PixelSpriteProps) {
+  return (
+    <svg
+      data-testid="pixel-sticker-spark-star"
+      width={size}
+      height={size}
+      viewBox="0 0 20 20"
+      fill="none"
+      shapeRendering="crispEdges"
+      aria-hidden="true"
+      className={`select-none drop-shadow-[0_4px_10px_rgba(24,24,27,0.12)] ${className}`}
+    >
+      {/* Crisp white die-cut outline */}
+      <rect x="7" y="1" width="6" height="18" fill="#ffffff" />
+      <rect x="1" y="7" width="18" height="6" fill="#ffffff" />
+      <rect x="4" y="4" width="12" height="12" fill="#ffffff" />
+      {/* Dark pixel border */}
+      <rect x="8" y="2" width="4" height="16" fill="#151524" />
+      <rect x="2" y="8" width="16" height="4" fill="#151524" />
+      <rect x="5" y="5" width="10" height="10" fill="#151524" />
+      {/* Layered warm sunset star rays */}
+      <rect x="9" y="3" width="2" height="14" fill="#ffaf01" />
+      <rect x="3" y="9" width="14" height="2" fill="#fa500f" />
+      <rect x="6" y="6" width="8" height="8" fill="#ff8204" />
+      <rect x="7" y="7" width="6" height="6" fill="#ffaf01" />
+      <rect x="9" y="9" width="2" height="2" fill="#ffffff" className="pixel-blink-step" />
+    </svg>
+  );
+}
+
+/**
  * Animated 6-column stepped pixel telemetry equalizer (inspired by Mistral /sovereign-ai/ matrix).
  */
 export function PixelTelemetryWave({

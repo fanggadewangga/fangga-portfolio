@@ -177,6 +177,31 @@
   animation: hero-scroll-cue 2.2s ease-in-out infinite;
 }
 
+/* Instant crane grab drop when user clicks on the Hero stage */
+@keyframes hero-crane-drop-once {
+  0% {
+    transform: translateY(0px);
+  }
+  40% {
+    transform: translateY(22px);
+  }
+  65% {
+    transform: translateY(22px);
+  }
+  100% {
+    transform: translateY(0px);
+  }
+}
+
+.hero-crane-grab .hero-crane-assembly {
+  animation: hero-crane-drop-once 0.9s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+.hero-crane-grab .hero-crane-cable {
+  transform: scaleY(1.45);
+  transition: transform 0.36s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
 /* Mistral-style cascading pixel chevron trail (>>> / vvv) */
 @keyframes pixel-chevron-wave {
   0%,
@@ -641,6 +666,8 @@
   .mistral-flag-pop,
   .hero-crane-assembly,
   .hero-crane-cable,
+  .hero-crane-grab .hero-crane-assembly,
+  .hero-crane-grab .hero-crane-cable,
   .hero-claw-left,
   .hero-claw-right,
   .nav-drawer-reveal,

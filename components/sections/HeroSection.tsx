@@ -16,8 +16,11 @@ import {
 
 export function HeroSection() {
   const stageRef = useRef<HTMLDivElement | null>(null);
+  const grabTimerRef = useRef<number | null>(null);
   const [craneX, setCraneX] = useState<number | null>(null);
   const [craneInteractive, setCraneInteractive] = useState<boolean>(false);
+  const [craneGrabbing, setCraneGrabbing] = useState<boolean>(false);
+  const [titleCycle, setTitleCycle] = useState<number>(0);
 
   // Initialize pixel-accurate resting right position without triggering a mount glide
   useEffect(() => {
@@ -35,13 +38,36 @@ export function HeroSection() {
     };
     syncInitialCrane();
     window.addEventListener("resize", syncInitialCrane);
-    return () => window.removeEventListener("resize", syncInitialCrane);
+    return () => {
+      window.removeEventListener("resize", syncInitialCrane);
+      if (grabTimerRef.current !== null) {
+        window.clearTimeout(grabTimerRef.current);
+      }
+    };
   }, []);
 
-  // Mistral-style interactive click-to-move top crane claw (ignores clicks on links/buttons)
+  // Zero-re-render pointer parallax for subtle Mistral background tiles & drafting arc
+  const handlePointerMove = (event: React.PointerEvent<HTMLDivElement>) => {
+    const stageEl = stageRef.current;
+    if (!stageEl) return;
+    const rect = stageEl.getBoundingClientRect();
+    const nx = (event.clientX - rect.left) / Math.max(1, rect.width) - 0.5;
+    const ny = (event.clientY - rect.top) / Math.max(1, rect.height) - 0.5;
+    stageEl.style.setProperty("--hx", `${(nx * 24).toFixed(1)}px`);
+    stageEl.style.setProperty("--hy", `${(ny * 18).toFixed(1)}px`);
+  };
+
+  const handlePointerLeave = () => {
+    const stageEl = stageRef.current;
+    if (!stageEl) return;
+    stageEl.style.setProperty("--hx", "0px");
+    stageEl.style.setProperty("--hy", "0px");
+  };
+
+  // Mistral-style interactive click-to-move & drop-grab top crane claw
   const handleStageClick = (event: React.MouseEvent<HTMLDivElement>) => {
     const target = event.target as HTMLElement | null;
-    if (target?.closest("a, button")) return;
+    if (target?.closest("a, button, [data-hero-interactive='true']")) return;
     const stageEl = stageRef.current;
     if (!stageEl) return;
 
@@ -53,6 +79,18 @@ export function HeroSection() {
     );
     setCraneInteractive(true);
     setCraneX(Math.round(clampedX));
+
+    // Trigger drop-and-grab claw cycle once crane arrives
+    if (grabTimerRef.current !== null) {
+      window.clearTimeout(grabTimerRef.current);
+    }
+    setCraneGrabbing(false);
+    grabTimerRef.current = window.setTimeout(() => {
+      setCraneGrabbing(true);
+      grabTimerRef.current = window.setTimeout(() => {
+        setCraneGrabbing(false);
+      }, 950);
+    }, 320);
   };
 
   return (
@@ -64,17 +102,25 @@ export function HeroSection() {
       <div
         ref={stageRef}
         onClick={handleStageClick}
+        onPointerMove={handlePointerMove}
+        onPointerLeave={handlePointerLeave}
         className="relative flex-1 flex flex-col justify-center w-full max-w-7xl mx-auto xl:border-x xl:border-[var(--border-hairline)]"
       >
-        {/* Clean restrained Mistral-inspired pixel ceiling cluster, click-to-move crane claw & scroll cue */}
-        <HeroGraphicArt craneX={craneX} craneAnimate={craneInteractive} />
+        {/* Interactive Mistral-inspired pixel ceiling cluster, click-to-move crane claw, draggable stickers & scroll trail */}
+        <HeroGraphicArt
+          stageRef={stageRef}
+          craneX={craneX}
+          craneAnimate={craneInteractive}
+          craneGrabbing={craneGrabbing}
+        />
 
-        {/* Clean, airy editorial stage with Mistral split-word masked headline choreography */}
-        <div className="relative z-10 flex-1 flex flex-col justify-center px-6 sm:px-10 pt-20 sm:pt-24 lg:pt-28 pb-40 sm:pb-52 lg:pb-56">
+        {/* Clean, airy editorial stage with Mistral split-character vertical slot-roll headline */}
+        <div className="relative z-10 pointer-events-none flex-1 flex flex-col justify-center px-6 sm:px-10 pt-20 sm:pt-24 lg:pt-28 pb-40 sm:pb-52 lg:pb-56">
           <div className="max-w-4xl mx-auto w-full flex flex-col items-center text-center">
             {/* Editorial Mistral-framed Studio Portrait Identity Badge */}
             <motion.div
               data-testid="hero-portrait-badge"
+              data-hero-interactive="true"
               initial={
                 isEnvironmentWithoutIO()
                   ? false
@@ -82,7 +128,7 @@ export function HeroSection() {
               }
               animate={{ opacity: 1, y: 0, scale: 1 }}
               transition={{ duration: 0.5, delay: 0.04, ease: MISTRAL_POP_EASE }}
-              className="mb-5 sm:mb-6 inline-flex items-center gap-3.5 pl-1.5 pr-4 py-1.5 rounded-[8px] border border-[var(--border-hairline)] bg-[var(--surface-secondary)]"
+              className="pointer-events-auto mb-5 sm:mb-6 inline-flex items-center gap-3.5 pl-1.5 pr-4 py-1.5 rounded-[8px] border border-[var(--border-hairline)] bg-[var(--surface-secondary)]"
             >
               <span className="relative block w-11 h-11 sm:w-12 sm:h-12 shrink-0 rounded-[6px] overflow-hidden border border-[var(--border-secondary)] bg-[var(--surface-invert)]">
                 <img
@@ -110,23 +156,32 @@ export function HeroSection() {
               </div>
             </motion.div>
 
-            {/* Monumental Display Headline + Mistral split-character vertical slot-roll reveal */}
+            {/* Monumental Display Headline + Mistral split-character vertical slot-roll reveal (click flag to replay!) */}
             <h1
-              className="font-display font-medium tracking-[-0.025em] text-[38px] sm:text-[58px] lg:text-[78px] leading-[1.05] text-[var(--ink-primary)] max-w-4xl"
+              key={titleCycle}
+              className="pointer-events-auto font-display font-medium tracking-[-0.025em] text-[38px] sm:text-[58px] lg:text-[78px] leading-[1.05] text-[var(--ink-primary)] max-w-4xl"
               style={{ fontKerning: "none" }}
             >
               <span className="inline-flex flex-wrap items-center justify-center gap-x-2.5 sm:gap-x-3.5">
                 <MistralHeroPhrase text="Software" baseDelayMs={110} charStepMs={26} />
                 {" "}
-                <span
-                  className="inline-flex items-center mistral-flag-pop"
+                <button
+                  type="button"
+                  data-hero-interactive="true"
+                  onClick={(e) => {
+                    e.stopPropagation();
+                    setTitleCycle((c) => c + 1);
+                  }}
+                  aria-label="Replay headline kinetic animation"
+                  title="Click to replay headline animation"
+                  className="inline-flex items-center cursor-pointer mistral-flag-pop hover:scale-110 active:scale-95 transition-transform focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent-orange)] rounded-[4px]"
                   style={{ animationDelay: "310ms" }}
                 >
                   <PixelInlineFlagSprite
                     size={48}
                     className="align-middle -mt-1 sm:-mt-1.5 w-8 h-8 sm:w-11 sm:h-11 lg:w-12 lg:h-12"
                   />
-                </span>
+                </button>
                 {" "}
                 <MistralHeroPhrase text="Engineer" baseDelayMs={340} charStepMs={26} />
               </span>{" "}
@@ -146,7 +201,7 @@ export function HeroSection() {
               }
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.56, delay: 0.42, ease: MISTRAL_EASE }}
-              className="mt-9 sm:mt-11 w-full flex flex-wrap items-center justify-center gap-3"
+              className="pointer-events-auto mt-9 sm:mt-11 w-full flex flex-wrap items-center justify-center gap-3"
             >
               <a
                 href="#contact"
