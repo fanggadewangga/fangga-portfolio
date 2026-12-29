@@ -148,8 +148,15 @@ export function FreelanceSection() {
             href="https://github.com/techie-labs"
             target="_blank"
             rel="noopener noreferrer"
-            className="group shrink-0 self-start sm:self-end inline-flex items-center gap-1.5 min-h-[44px] px-3.5 py-2 rounded-[6px] border border-[var(--border-secondary)] bg-[var(--surface-primary)] hover:bg-[var(--surface-secondary)] font-mono text-xs text-[var(--ink-primary)] transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent-orange)]"
+            className="group shrink-0 self-start sm:self-end inline-flex items-center gap-2 min-h-[44px] px-3.5 py-2 rounded-[6px] border border-[var(--border-secondary)] bg-[var(--surface-primary)] hover:bg-[var(--surface-secondary)] font-mono text-xs text-[var(--ink-primary)] transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent-orange)]"
           >
+            <img
+              src="/assets/images/techie-labs.png"
+              alt="Techie Labs logo"
+              width={20}
+              height={20}
+              className="w-5 h-5 rounded-[4px] bg-[var(--surface-logo-plate)] object-contain shrink-0"
+            />
             <span>github.com/techie-labs</span>
             <ArrowUpRight
               className="w-3.5 h-3.5 text-[var(--ink-secondary)] transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5 motion-reduce:transition-none motion-reduce:transform-none"

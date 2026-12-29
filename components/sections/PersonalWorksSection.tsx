@@ -116,7 +116,7 @@ export function PersonalWorksSection() {
                   className="flex flex-col justify-between gap-5 px-6 sm:px-10 py-7 rounded-none w-full hover:bg-[var(--surface-invert-hover)] transition-colors"
                 >
                   <div className="space-y-4">
-                    {/* Tier 1: Eyebrow + Title */}
+                    {/* Tier 1: Eyebrow + Official Project Icon & Title */}
                     <div>
                       <div className="flex items-center gap-2.5">
                         <span
@@ -127,15 +127,49 @@ export function PersonalWorksSection() {
                           {indexLabel} · {item.badge}
                         </span>
                       </div>
-                      <h3 className="mt-2.5 font-display font-medium tracking-[-0.01em] text-2xl text-[var(--ink-invert)]">
-                        {item.title}
-                      </h3>
+                      <div className="mt-3 flex items-center gap-3.5">
+                        {item.iconPath && (
+                          <div
+                            data-testid={`oss-icon-${item.id}`}
+                            className="w-11 h-11 p-1 rounded-[10px] border border-[var(--border-invert)] bg-[var(--surface-invert-code)] flex items-center justify-center shrink-0 overflow-hidden"
+                          >
+                            <img
+                              src={item.iconPath}
+                              alt={`${item.title} icon`}
+                              width={36}
+                              height={36}
+                              loading="lazy"
+                              decoding="async"
+                              className="w-full h-full object-contain rounded-[6px]"
+                            />
+                          </div>
+                        )}
+                        <h3 className="font-display font-medium tracking-[-0.01em] text-2xl text-[var(--ink-invert)]">
+                          {item.title}
+                        </h3>
+                      </div>
                     </div>
 
                     {/* Tier 2: 1 Crisp Sentence Description */}
                     <p className="text-sm leading-[1.55] font-normal text-[var(--ink-invert-muted)]">
                       {item.description}
                     </p>
+
+                    {/* Optional Real App Preview Screenshot (e.g. Isle macOS Dynamic Island HUD) */}
+                    {item.previewImage && (
+                      <div
+                        data-testid={`oss-preview-${item.id}`}
+                        className="border border-[var(--border-invert)] bg-[var(--surface-invert-code)] overflow-hidden rounded-none"
+                      >
+                        <img
+                          src={item.previewImage}
+                          alt={`${item.title} live UI preview`}
+                          loading="lazy"
+                          decoding="async"
+                          className="w-full h-36 object-cover object-top"
+                        />
+                      </div>
+                    )}
 
                     {/* Tier 3: Compact 4-5 Line Code Snippet */}
                     {item.codeSnippet && (

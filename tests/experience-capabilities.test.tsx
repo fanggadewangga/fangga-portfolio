@@ -77,9 +77,14 @@ describe("Priority Sections 03, 04 & 05: PersonalWorksSection, CapabilitiesSecti
       const cols = container.querySelectorAll("[data-testid='oss-library-col']");
       expect(cols).toHaveLength(3);
 
-      // Isle (SwiftUI + Rust macOS app)
+      // Isle (SwiftUI + Rust macOS app) with official AppIcon & live UI preview
       const isleCol = cols[0] as HTMLElement;
       expect(within(isleCol).getByText("Isle")).toBeInTheDocument();
+      expect(within(isleCol).getByAltText("Isle icon")).toHaveAttribute(
+        "src",
+        "/assets/store/isle/icon.png"
+      );
+      expect(within(isleCol).getByTestId("oss-preview-isle")).toBeInTheDocument();
       expect(isleCol.querySelector("ul")).toBeNull();
       expect(
         within(isleCol).getByTestId("code-snippet-frame").className
@@ -97,9 +102,13 @@ describe("Priority Sections 03, 04 & 05: PersonalWorksSection, CapabilitiesSecti
       );
       expect(isleLink.className).toContain("min-h-[44px]");
 
-      // Volta
+      // Volta with official SVG icon
       const voltaCol = cols[1] as HTMLElement;
       expect(within(voltaCol).getByText("Volta")).toBeInTheDocument();
+      expect(within(voltaCol).getByAltText("Volta icon")).toHaveAttribute(
+        "src",
+        "/assets/store/volta/logo.svg"
+      );
       expect(voltaCol.querySelector("ul")).toBeNull();
       expect(
         within(voltaCol).getByTestId("code-snippet-frame").className
@@ -111,9 +120,13 @@ describe("Priority Sections 03, 04 & 05: PersonalWorksSection, CapabilitiesSecti
         within(voltaCol).getByRole("link", { name: /View on GitHub/i })
       ).toHaveAttribute("href", "https://github.com/techie-labs/volta");
 
-      // Kameleoon
+      // Kameleoon with official SVG icon
       const kameleoonCol = cols[2] as HTMLElement;
       expect(within(kameleoonCol).getByText("Kameleoon")).toBeInTheDocument();
+      expect(within(kameleoonCol).getByAltText("Kameleoon icon")).toHaveAttribute(
+        "src",
+        "/assets/store/kameleoon/logo.svg"
+      );
       expect(kameleoonCol.querySelector("ul")).toBeNull();
       expect(
         within(kameleoonCol).getByTestId("code-snippet-frame").className

@@ -327,6 +327,8 @@ export interface OpenSourceAwardItem {
     stack: string[];
     url?: string;
     linkLabel?: string;
+    iconPath?: string;
+    previewImage?: string;
     codeSnippet?: CodeSnippet;
     imageUrl?: string;
     imageCaption?: string;
