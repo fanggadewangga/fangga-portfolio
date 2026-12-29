@@ -90,7 +90,7 @@ describe("ThemeProvider & ThemeToggle", () => {
     expect(systemButton).toHaveAttribute("aria-pressed", "true");
   });
 
-  it("respects OS dark preference when in System mode", () => {
+  it("defaults to Light even when OS prefers dark, and respects OS preference when switched to System mode", () => {
     mockMatchMedia(true);
 
     render(
@@ -99,16 +99,18 @@ describe("ThemeProvider & ThemeToggle", () => {
       </ThemeProvider>
     );
 
-    expect(document.documentElement.classList.contains("dark")).toBe(true);
-
     const lightButton = screen.getByRole("button", { name: /light/i });
-    fireEvent.click(lightButton);
-    expect(document.documentElement.classList.contains("dark")).toBe(false);
-
     const systemButton = screen.getByRole("button", { name: /system/i });
+
+    expect(document.documentElement.classList.contains("dark")).toBe(false);
+    expect(lightButton).toHaveAttribute("aria-pressed", "true");
+
     fireEvent.click(systemButton);
     expect(document.documentElement.classList.contains("dark")).toBe(true);
     expect(localStorage.getItem(THEME_STORAGE_KEY)).toBe("system");
+
+    fireEvent.click(lightButton);
+    expect(document.documentElement.classList.contains("dark")).toBe(false);
   });
 
   it("provides a pre-hydration theme init script referencing fangga-theme", () => {
@@ -150,6 +152,7 @@ describe("ThemeProvider & ThemeToggle", () => {
       </ThemeProvider>
     );
 
+    fireEvent.click(screen.getByRole("button", { name: /system/i }));
     expect(document.documentElement.classList.contains("dark")).toBe(false);
 
     act(() => {

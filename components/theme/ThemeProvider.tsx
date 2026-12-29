@@ -48,19 +48,19 @@ function applyThemeToDocument(mode: ThemeMode): ResolvedTheme {
 }
 
 export function ThemeProvider({ children }: { children: React.ReactNode }) {
-  const [mode, setModeState] = useState<ThemeMode>("system");
+  const [mode, setModeState] = useState<ThemeMode>("light");
   const [resolvedTheme, setResolvedTheme] = useState<ResolvedTheme>("light");
   const [hydrated, setHydrated] = useState(false);
 
   useEffect(() => {
-    let initialMode: ThemeMode = "system";
+    let initialMode: ThemeMode = "light";
     try {
       const stored = window.localStorage.getItem(THEME_STORAGE_KEY);
       if (isThemeMode(stored)) {
         initialMode = stored;
       }
     } catch {
-      initialMode = "system";
+      initialMode = "light";
     }
 
     setModeState(initialMode);
