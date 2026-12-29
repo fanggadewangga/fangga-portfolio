@@ -1,9 +1,14 @@
 "use client";
 
 import React, { useState } from "react";
-import { ArrowUpRight, ChevronDown, ChevronUp, Lock } from "lucide-react";
+import { ArrowUpRight, Lock } from "lucide-react";
 import { ARCHIVE_ITEMS } from "@/data/portfolio";
-import { PixelChevron } from "@/components/layout/PixelMotifs";
+import {
+  DraftingArc,
+  PixelChevron,
+  RailPinDots,
+} from "@/components/layout/PixelMotifs";
+import { PixelArchiveDrawerSprite } from "@/components/layout/PixelSprites";
 import { RevealBand } from "@/components/motion/MistralMotion";
 
 const DEFAULT_VISIBLE_COUNT = 4;
@@ -27,19 +32,36 @@ export function ArchiveSection() {
       className="bg-[var(--surface-secondary)] border-b border-[var(--border-hairline)]"
     >
       {/* Editorial Header Band */}
-      <div className="border-b border-[var(--border-hairline)]">
-        <RevealBand className="mx-auto max-w-7xl xl:border-x xl:border-[var(--border-hairline)] px-6 sm:px-10 py-10 sm:py-12 flex flex-col sm:flex-row sm:items-end sm:justify-between gap-4">
+      <div className="relative overflow-hidden border-b border-[var(--border-hairline)]">
+        <DraftingArc
+          corner="top-left"
+          size={128}
+          className="hidden lg:block pointer-events-none select-none absolute top-0 left-0 opacity-70"
+        />
+        <RevealBand className="relative mx-auto max-w-7xl xl:border-x xl:border-[var(--border-hairline)] px-6 sm:px-10 py-10 sm:py-12 flex flex-col sm:flex-row sm:items-end sm:justify-between gap-4">
           <div>
-            <p className="font-mono text-xs uppercase tracking-widest text-[var(--ink-muted)]">
-              EARLIER PERSONAL &amp; COMPETITION BUILDS
-            </p>
+            <div className="flex items-center gap-2">
+              <PixelArchiveDrawerSprite size={18} />
+              <p className="font-mono text-xs uppercase tracking-widest text-[var(--ink-muted)]">
+                EARLIER PERSONAL &amp; COMPETITION BUILDS
+              </p>
+            </div>
             <h2 className="mt-3 font-display font-medium tracking-[-0.015em] text-[24px] md:text-[34px] leading-[1.1] text-[var(--ink-primary)]">
               Selected earlier builds.
             </h2>
           </div>
-          <p className="font-mono text-xs uppercase tracking-wider text-[var(--ink-muted)]">
-            {String(ARCHIVE_ITEMS.length).padStart(2, "0")} ARCHIVED &middot; CLICK TO EXPAND
-          </p>
+          <div className="flex items-center gap-3">
+            <span className="flex items-center gap-0.5" aria-hidden="true">
+              <span className="w-1.5 h-1.5 bg-[#ffaf01]" />
+              <span className="w-1.5 h-1.5 bg-[#ff8204]" />
+              <span className="w-1.5 h-1.5 bg-[#fa500f]" />
+              <span className="w-1.5 h-1.5 bg-[#e51300]" />
+            </span>
+            <p className="font-mono text-xs uppercase tracking-wider text-[var(--ink-muted)]">
+              {String(ARCHIVE_ITEMS.length).padStart(2, "0")} ARCHIVED &middot; CLICK TO EXPAND
+            </p>
+          </div>
+          <RailPinDots position="bottom" />
         </RevealBand>
       </div>
 
@@ -58,12 +80,19 @@ export function ArchiveSection() {
               key={item.id}
               data-testid="archive-row"
               data-expanded={isOpen ? "true" : "false"}
-              className={`transition-colors ${
+              className={`group relative transition-colors ${
                 isOpen
                   ? "bg-[var(--surface-primary)]"
                   : "bg-[var(--surface-secondary)] hover:bg-[var(--surface-primary)]"
               }`}
             >
+              {/* Mistral 2px left edge active/hover bar */}
+              <span
+                aria-hidden="true"
+                className={`pointer-events-none absolute top-0 bottom-0 left-0 w-[2px] bg-[var(--accent-orange)] origin-top transition-transform duration-200 motion-reduce:transition-none ${
+                  isOpen ? "scale-y-100" : "scale-y-0 group-hover:scale-y-100"
+                }`}
+              />
               {/* Crisp Single-Line Accordion Trigger */}
               <button
                 type="button"
@@ -77,7 +106,7 @@ export function ArchiveSection() {
                   <span className="font-mono text-xs text-[var(--ink-muted)] shrink-0">
                     {indexLabel}
                   </span>
-                  <span className="font-mono text-[11px] text-[var(--ink-muted)] shrink-0 hidden sm:inline">
+                  <span className="font-mono text-[11px] text-[var(--ink-muted)] shrink-0">
                     {item.year}
                   </span>
                   <span className="font-display font-medium text-sm sm:text-base text-[var(--ink-primary)] truncate">
@@ -193,11 +222,13 @@ export function ArchiveSection() {
                   ? "Show fewer"
                   : `Show ${hiddenCount} more archived builds`}
               </span>
-              {showAll ? (
-                <ChevronUp className="w-4 h-4" aria-hidden="true" />
-              ) : (
-                <ChevronDown className="w-4 h-4" aria-hidden="true" />
-              )}
+              <PixelChevron
+                direction="down"
+                size={9}
+                className={`text-[var(--ink-primary)] transition-transform duration-300 motion-reduce:transition-none ${
+                  showAll ? "rotate-180" : ""
+                }`}
+              />
             </button>
           </div>
         )}

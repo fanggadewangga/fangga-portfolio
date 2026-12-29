@@ -584,3 +584,171 @@ export function PixelTopClusterScene({ className = "" }: { className?: string })
     </svg>
   );
 }
+
+/** Compact 20x20 Mistral-style pixel server/work badge crest for Formal Employment */
+export function PixelBriefcaseSignalSprite({
+  size = 20,
+  className = "",
+}: PixelSpriteProps) {
+  return (
+    <svg
+      width={size}
+      height={size}
+      viewBox="0 0 16 16"
+      fill="none"
+      shapeRendering="crispEdges"
+      aria-hidden="true"
+      className={`inline-block shrink-0 select-none ${className}`}
+    >
+      <rect x="5" y="2" width="6" height="2" fill="var(--ink-primary)" />
+      <rect x="2" y="4" width="12" height="10" fill="var(--ink-primary)" />
+      <rect x="3" y="5" width="10" height="3" fill="#fa500f" />
+      <rect x="3" y="9" width="10" height="4" fill="var(--surface-cream)" />
+      <rect x="7" y="7" width="2" height="2" fill="#ffaf01" />
+      <rect x="4" y="10" width="2" height="2" fill="#ff8204" className="pixel-blink-step" />
+    </svg>
+  );
+}
+
+/** Compact 22x18 Mistral-style pixel blueprint drafting node for Techie Labs */
+export function PixelBlueprintNodeSprite({
+  size = 22,
+  className = "",
+}: PixelSpriteProps) {
+  return (
+    <svg
+      width={size}
+      height={Math.round((size * 16) / 20)}
+      viewBox="0 0 20 16"
+      fill="none"
+      shapeRendering="crispEdges"
+      aria-hidden="true"
+      className={`inline-block shrink-0 select-none ${className}`}
+    >
+      <rect x="1" y="2" width="12" height="12" fill="var(--ink-primary)" />
+      <rect x="3" y="4" width="8" height="8" fill="var(--surface-primary)" />
+      <rect x="4" y="5" width="4" height="2" fill="#fa500f" />
+      <rect x="4" y="8" width="6" height="2" fill="#ffaf01" />
+      <rect x="13" y="7" width="3" height="2" fill="var(--border-secondary)" />
+      <rect x="16" y="6" width="3" height="4" fill="#fa500f" className="pixel-pulse-step" />
+    </svg>
+  );
+}
+
+/** Compact 18x18 Mistral-style pixel archive index drawer for Earlier Builds */
+export function PixelArchiveDrawerSprite({
+  size = 18,
+  className = "",
+}: PixelSpriteProps) {
+  return (
+    <svg
+      width={size}
+      height={size}
+      viewBox="0 0 16 16"
+      fill="none"
+      shapeRendering="crispEdges"
+      aria-hidden="true"
+      className={`inline-block shrink-0 select-none ${className}`}
+    >
+      <rect x="2" y="2" width="12" height="12" fill="var(--ink-primary)" />
+      <rect x="3" y="3" width="10" height="4" fill="var(--surface-cream)" />
+      <rect x="3" y="9" width="10" height="4" fill="var(--surface-cream)" />
+      <rect x="6" y="4" width="4" height="2" fill="#ff8204" />
+      <rect x="6" y="10" width="4" height="2" fill="#fa500f" className="pixel-blink-step" />
+    </svg>
+  );
+}
+
+/** Compact 20x20 Mistral-style 3x3 animated modular pixel matrix for Tech Stack */
+export function PixelMatrixGridSprite({
+  size = 20,
+  className = "",
+}: PixelSpriteProps) {
+  return (
+    <svg
+      width={size}
+      height={size}
+      viewBox="0 0 16 16"
+      fill="none"
+      shapeRendering="crispEdges"
+      aria-hidden="true"
+      className={`inline-block shrink-0 select-none ${className}`}
+    >
+      <rect x="1" y="1" width="4" height="4" fill="#ffaf01" />
+      <rect x="6" y="1" width="4" height="4" fill="#ff8204" className="pixel-pulse-step" />
+      <rect x="11" y="1" width="4" height="4" fill="var(--ink-primary)" />
+      <rect x="1" y="6" width="4" height="4" fill="#fa500f" className="pixel-pulse-step-delay" />
+      <rect x="6" y="6" width="4" height="4" fill="var(--ink-primary)" />
+      <rect x="11" y="6" width="4" height="4" fill="#ffaf01" />
+      <rect x="1" y="11" width="4" height="4" fill="var(--ink-primary)" />
+      <rect x="6" y="11" width="4" height="4" fill="#e51300" />
+      <rect x="11" y="11" width="4" height="4" fill="#fa500f" className="pixel-blink-step" />
+    </svg>
+  );
+}
+
+/** Compact 20x20 Mistral-style pixel trophy crest for Education & Awards */
+export function PixelLaurelAwardSprite({
+  size = 20,
+  className = "",
+}: PixelSpriteProps) {
+  return (
+    <svg
+      width={size}
+      height={size}
+      viewBox="0 0 16 16"
+      fill="none"
+      shapeRendering="crispEdges"
+      aria-hidden="true"
+      className={`inline-block shrink-0 select-none ${className}`}
+    >
+      <rect x="4" y="2" width="8" height="6" fill="#ffaf01" />
+      <rect x="2" y="3" width="2" height="3" fill="#ff8204" />
+      <rect x="12" y="3" width="2" height="3" fill="#ff8204" />
+      <rect x="6" y="3" width="2" height="2" fill="#fff4d2" className="pixel-blink-step" />
+      <rect x="6" y="8" width="4" height="2" fill="#fa500f" />
+      <rect x="7" y="10" width="2" height="2" fill="#fa500f" />
+      <rect x="4" y="12" width="8" height="2" fill="var(--ink-primary)" />
+    </svg>
+  );
+}
+
+/** Crisp 16x16 pixel award/community row icon replacing generic icons in Education */
+export function PixelAwardRowIcon({
+  kind,
+  className = "",
+}: {
+  kind: "trophy" | "award" | "users";
+  className?: string;
+}) {
+  if (kind === "trophy") {
+    return (
+      <svg width="16" height="16" viewBox="0 0 16 16" fill="none" shapeRendering="crispEdges" aria-hidden="true" className={className}>
+        <rect x="4" y="2" width="8" height="6" fill="#ffaf01" />
+        <rect x="2" y="3" width="2" height="3" fill="#ff8204" />
+        <rect x="12" y="3" width="2" height="3" fill="#ff8204" />
+        <rect x="6" y="8" width="4" height="2" fill="#fa500f" />
+        <rect x="4" y="12" width="8" height="2" fill="var(--ink-primary)" />
+        <rect x="7" y="10" width="2" height="2" fill="#fa500f" />
+      </svg>
+    );
+  }
+  if (kind === "award") {
+    return (
+      <svg width="16" height="16" viewBox="0 0 16 16" fill="none" shapeRendering="crispEdges" aria-hidden="true" className={className}>
+        <rect x="4" y="2" width="8" height="7" fill="#fa500f" />
+        <rect x="6" y="4" width="4" height="3" fill="#ffaf01" />
+        <rect x="5" y="9" width="2" height="5" fill="#ff8204" />
+        <rect x="9" y="9" width="2" height="5" fill="#ff8204" />
+      </svg>
+    );
+  }
+  return (
+    <svg width="16" height="16" viewBox="0 0 16 16" fill="none" shapeRendering="crispEdges" aria-hidden="true" className={className}>
+      <rect x="3" y="3" width="4" height="4" fill="#ffaf01" />
+      <rect x="9" y="3" width="4" height="4" fill="#fa500f" />
+      <rect x="2" y="8" width="6" height="5" fill="var(--ink-primary)" />
+      <rect x="8" y="8" width="6" height="5" fill="#ff8204" />
+    </svg>
+  );
+}

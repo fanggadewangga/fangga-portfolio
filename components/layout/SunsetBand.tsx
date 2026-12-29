@@ -101,7 +101,7 @@ export function SunsetBand({ variant, className = "" }: SunsetBandProps) {
       <div className="absolute left-0 bottom-0 w-48 h-40 sm:w-64 sm:h-52 lg:w-80 lg:h-64 overflow-hidden">
         {/* Bottom-left coral-orange base square (slides off-left on beats 3-4) */}
         <div
-          className={`hero-block-breathe-delay absolute bottom-0 left-0 w-[var(--hero-cell)] h-[var(--hero-cell)] rounded-none origin-bottom-left ${smoothTransition}`}
+          className={`absolute bottom-0 left-0 w-[var(--hero-cell)] h-[var(--hero-cell)] rounded-none origin-bottom-left ${smoothTransition}`}
           style={{
             backgroundColor: "#ff5229",
             transform: leftBaseSlidOut
@@ -112,7 +112,7 @@ export function SunsetBand({ variant, className = "" }: SunsetBandProps) {
 
         {/* Upper-left golden-yellow square (drops 1 full cell down when base slides out) */}
         <div
-          className={`hero-block-breathe absolute bottom-[var(--hero-cell)] left-0 w-[var(--hero-cell)] h-[var(--hero-cell)] rounded-none origin-bottom-left ${smoothTransition}`}
+          className={`${beat === 0 ? "hero-block-breathe" : ""} absolute bottom-[var(--hero-cell)] left-0 w-[var(--hero-cell)] h-[var(--hero-cell)] rounded-none origin-bottom-left ${smoothTransition}`}
           style={{
             backgroundColor: "#ffaf01",
             transform: leftBaseSlidOut
@@ -150,7 +150,7 @@ export function SunsetBand({ variant, className = "" }: SunsetBandProps) {
       </div>
 
       {/* Bottom-right Mistral modular column + collapsing support + morphing 45deg coral diamonds + PixelDeviceOrbitScene */}
-      <div className="absolute right-0 bottom-0 w-52 h-48 sm:w-72 sm:h-64 lg:w-96 lg:h-72 overflow-hidden">
+      <div className="absolute right-0 bottom-0 w-52 h-48 sm:w-72 sm:h-64 lg:w-96 lg:h-80 overflow-hidden">
         {/* Bottom-right amber anchor square */}
         <div
           className={`absolute bottom-0 right-0 w-[var(--hero-cell)] h-[var(--hero-cell)] rounded-none origin-bottom-right ${smoothTransition}`}

@@ -3,6 +3,8 @@
 import React, { useState } from "react";
 import { TECH_STACK_ITEMS } from "@/data/portfolio";
 import type { TechStackCategory } from "@/types";
+import { DraftingArc, RailPinDots } from "@/components/layout/PixelMotifs";
+import { PixelMatrixGridSprite } from "@/components/layout/PixelSprites";
 import { RevealBand } from "@/components/motion/MistralMotion";
 
 type FilterValue = "all" | TechStackCategory;
@@ -32,12 +34,20 @@ export function TechStackSection() {
       className="bg-[var(--surface-primary)] border-b border-[var(--border-hairline)]"
     >
       {/* Editorial Header Band + Clean Mistral Mono Filter Tabs */}
-      <div className="border-b border-[var(--border-hairline)]">
-        <RevealBand className="mx-auto max-w-7xl xl:border-x xl:border-[var(--border-hairline)] px-6 sm:px-10 py-14 sm:py-16 flex flex-col md:flex-row md:items-end md:justify-between gap-6">
+      <div className="relative overflow-hidden border-b border-[var(--border-hairline)]">
+        <DraftingArc
+          corner="top-right"
+          size={144}
+          className="hidden lg:block pointer-events-none select-none absolute top-0 right-0 opacity-70"
+        />
+        <RevealBand className="relative mx-auto max-w-7xl xl:border-x xl:border-[var(--border-hairline)] px-6 sm:px-10 py-14 sm:py-16 flex flex-col md:flex-row md:items-end md:justify-between gap-6">
           <div>
-            <p className="font-mono text-xs uppercase tracking-widest text-[var(--ink-muted)]">
-              04 · TECH STACK
-            </p>
+            <div className="flex items-center gap-2.5">
+              <PixelMatrixGridSprite size={18} />
+              <p className="font-mono text-xs uppercase tracking-widest text-[var(--ink-muted)]">
+                04 · TECH STACK
+              </p>
+            </div>
             <h2 className="mt-3 font-display font-medium tracking-[-0.015em] text-[30px] md:text-[44px] leading-[1.08] text-[var(--ink-primary)]">
               Tech stack.
             </h2>
@@ -62,7 +72,7 @@ export function TechStackSection() {
                     setFilter(tab.value);
                     setPinnedId(null);
                   }}
-                  className={`min-h-[40px] sm:min-h-[36px] px-3.5 rounded-[4px] font-mono text-[11px] uppercase tracking-wider transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent-orange)] ${
+                  className={`min-h-[44px] lg:min-h-[38px] px-3.5 rounded-[4px] font-mono text-[11px] uppercase tracking-wider transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent-orange)] ${
                     isActive
                       ? "bg-[var(--cta-bg)] text-[var(--cta-ink)] font-medium"
                       : "text-[var(--ink-secondary)] hover:text-[var(--ink-primary)]"
@@ -77,7 +87,9 @@ export function TechStackSection() {
       </div>
 
       {/* Mistral /brand/-style 4-Column Square-Well Grid with Orange Curtain Usage Reveal */}
-      <div className="mx-auto max-w-7xl xl:border-x xl:border-[var(--border-hairline)] bg-[var(--border-hairline)]">
+      <div className="relative mx-auto max-w-7xl xl:border-x xl:border-[var(--border-hairline)] bg-[var(--border-hairline)]">
+        <RailPinDots position="top" />
+        <RailPinDots position="bottom" />
         <div
           data-testid="tech-stack-grid"
           className="grid grid-cols-2 sm:grid-cols-4 gap-px bg-[var(--border-hairline)]"
@@ -107,7 +119,7 @@ export function TechStackSection() {
                 {/* Quiet corner orange pixel dot hinting at hover/tap reveal */}
                 <span
                   aria-hidden="true"
-                  className="pointer-events-none absolute top-3 right-3 w-1.5 h-1.5 bg-[var(--accent-orange)] opacity-45 group-hover:opacity-0 transition-opacity duration-200"
+                  className="pointer-events-none absolute top-3 right-3 w-1.5 h-1.5 bg-[var(--accent-orange)] opacity-45 group-hover:opacity-0 transition-opacity duration-200 motion-reduce:transition-none"
                 />
 
                 {/* Resting Icon + Label */}
@@ -144,12 +156,12 @@ export function TechStackSection() {
                     className="brand-grain-overlay pointer-events-none absolute inset-0 opacity-[0.14] mix-blend-overlay"
                   />
 
-                  {/* Top Eyebrow Bar */}
-                  <div className="relative z-10 flex items-center justify-between gap-2 pb-2 border-b border-white/25">
-                    <span className="font-mono text-[11px] font-bold uppercase tracking-wider text-white truncate">
+                  {/* Top Eyebrow Bar (wraps cleanly on narrow mobile/tablet cells — zero title clipping) */}
+                  <div className="relative z-10 flex items-start justify-between gap-2 pb-2 border-b border-white/25">
+                    <span className="font-mono text-[11px] font-bold uppercase tracking-wider text-white leading-snug">
                       {tech.name}
                     </span>
-                    <span className="px-1.5 py-0.5 rounded-[4px] bg-[#09090b] text-white font-mono text-[11px] uppercase tracking-wider shrink-0">
+                    <span className="hidden lg:inline-flex px-1.5 py-0.5 rounded-[4px] bg-[#09090b] text-white font-mono text-[11px] uppercase tracking-wider shrink-0">
                       USED IN
                     </span>
                   </div>

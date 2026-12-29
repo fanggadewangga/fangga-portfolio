@@ -68,7 +68,7 @@ describe("ThemeProvider & ThemeToggle", () => {
     const systemButton = screen.getByRole("button", { name: /system/i });
 
     expect(darkButton.className).toContain("min-h-[44px]");
-    expect(darkButton.className).toContain("sm:min-h-[36px]");
+    expect(darkButton.className).toContain("lg:min-h-[38px]");
     expect(darkButton.className).toContain("px-3");
 
     // Click Dark

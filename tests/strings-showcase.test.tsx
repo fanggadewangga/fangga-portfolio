@@ -42,7 +42,7 @@ describe("StringsShowcaseSection (Mistral-style tethered cards)", () => {
     expect(
       screen.getByRole("heading", {
         level: 2,
-        name: /One engineer across every layer of your/i,
+        name: /One engineer across every product layer\./i,
       })
     ).toBeInTheDocument();
 

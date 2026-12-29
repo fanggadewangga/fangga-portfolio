@@ -8,6 +8,8 @@ import {
 export interface HeroGraphicArtProps {
   /** Optional horizontal click target (px relative to container left) for Mistral click-to-move crane */
   craneX?: number | null;
+  /** Enables 1.5s horizontal glide transition only after user interaction (prevents initial hydration glide) */
+  craneAnimate?: boolean;
 }
 
 /**
@@ -18,7 +20,10 @@ export interface HeroGraphicArtProps {
  * - Upper-right interactive click-to-move 8-bit mechanical pixel crane claw (28:34 exact proportion)
  * - Bottom-center quiet scroll-down graphic cue
  */
-export function HeroGraphicArt({ craneX = null }: HeroGraphicArtProps) {
+export function HeroGraphicArt({
+  craneX = null,
+  craneAnimate = false,
+}: HeroGraphicArtProps) {
   return (
     <div
       data-testid="hero-graphic-art"
@@ -38,9 +43,9 @@ export function HeroGraphicArt({ craneX = null }: HeroGraphicArtProps) {
       {/* Upper-right interactive Mistral click-to-move pixel crane claw (exact 28:34 ratio) */}
       <div
         data-testid="hero-crane-track"
-        className={`absolute top-0 transition-transform duration-[1500ms] ease-in-out motion-reduce:transition-none ${
-          craneX !== null ? "left-0" : "right-4 sm:right-10"
-        }`}
+        className={`absolute top-0 motion-reduce:transition-none ${
+          craneAnimate ? "transition-transform duration-[1500ms] ease-in-out" : ""
+        } ${craneX !== null ? "left-0" : "right-4 sm:right-10"}`}
         style={
           craneX !== null
             ? { transform: `translate3d(${craneX}px, 0, 0)` }

@@ -101,7 +101,7 @@ export function PixelChevron({
 export interface DraftingArcProps {
   corner?: "top-left" | "top-right" | "bottom-left" | "bottom-right";
   size?: number;
-  tone?: "default" | "brand";
+  tone?: "default" | "brand" | "invert";
   className?: string;
 }
 
@@ -122,12 +122,21 @@ export function DraftingArc({
   };
 
   const isBrand = tone === "brand";
-  const arcStroke = isBrand ? "#ffffff" : "var(--border-hairline)";
+  const isInvert = tone === "invert";
+  const arcStroke = isBrand
+    ? "#ffffff"
+    : isInvert
+      ? "var(--border-invert)"
+      : "var(--border-hairline)";
   const arcOpacity = isBrand ? 0.35 : 1;
-  const vertexFill = isBrand ? "#ffffff" : "var(--border-secondary)";
+  const vertexFill = isBrand
+    ? "#ffffff"
+    : isInvert
+      ? "var(--border-invert)"
+      : "var(--border-secondary)";
   const vertexOpacity = isBrand ? 0.7 : 1;
-  const accentFill = isBrand ? "#ffaf01" : "var(--accent-orange)";
-  const accentOpacity = isBrand ? 0.95 : 0.65;
+  const accentFill = isBrand || isInvert ? "#ffaf01" : "var(--accent-orange)";
+  const accentOpacity = isBrand ? 0.95 : isInvert ? 0.85 : 0.65;
 
   return (
     <svg
@@ -258,6 +267,76 @@ export function PixelBadgeIcon({
           <rect x="2" y="8" width="8" height="2" fill="currentColor" />
         </>
       )}
+    </svg>
+  );
+}
+
+/**
+ * Signature 4x4px Mistral architectural intersection registration pins
+ * aligned to the outer xl:border-x hairline rails.
+ */
+export function RailPinDots({
+  position = "bottom",
+  tone = "default",
+}: {
+  position?: "top" | "bottom";
+  tone?: "default" | "invert" | "brand";
+}) {
+  const yClass = position === "top" ? "-top-[2px]" : "-bottom-[2px]";
+  const colorClass =
+    tone === "brand"
+      ? "bg-white"
+      : tone === "invert"
+        ? "bg-[var(--accent-yellow)]"
+        : "bg-[var(--ink-primary)]";
+
+  return (
+    <>
+      <span
+        aria-hidden="true"
+        className={`hidden xl:block pointer-events-none select-none absolute ${yClass} -left-[2px] w-1 h-1 z-20 ${colorClass}`}
+      />
+      <span
+        aria-hidden="true"
+        className={`hidden xl:block pointer-events-none select-none absolute ${yClass} -right-[2px] w-1 h-1 z-20 ${colorClass}`}
+      />
+    </>
+  );
+}
+
+/**
+ * Restrained 3-step integer pixel warm sunset corner L-accent (24x24).
+ */
+export function SteppedCornerAccent({
+  corner = "bottom-left",
+  className = "",
+}: {
+  corner?: "top-left" | "top-right" | "bottom-left" | "bottom-right";
+  className?: string;
+}) {
+  const rotationMap = {
+    "bottom-left": "rotate(0 12 12)",
+    "top-left": "rotate(90 12 12)",
+    "top-right": "rotate(180 12 12)",
+    "bottom-right": "rotate(270 12 12)",
+  } as const;
+
+  return (
+    <svg
+      width="24"
+      height="24"
+      viewBox="0 0 24 24"
+      fill="none"
+      shapeRendering="crispEdges"
+      aria-hidden="true"
+      className={`pointer-events-none select-none ${className}`}
+    >
+      <g transform={rotationMap[corner]}>
+        <rect x="0" y="16" width="8" height="8" fill="#fa500f" />
+        <rect x="0" y="8" width="6" height="8" fill="#ff8204" />
+        <rect x="8" y="18" width="8" height="6" fill="#ffaf01" />
+        <rect x="16" y="20" width="4" height="4" fill="#ffaf01" className="pixel-pulse-step" />
+      </g>
     </svg>
   );
 }

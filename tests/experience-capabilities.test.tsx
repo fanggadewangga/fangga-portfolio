@@ -266,6 +266,15 @@ describe("Priority Sections 03, 04 & 05: PersonalWorksSection, CapabilitiesSecti
       );
       expect(achievementRows).toHaveLength(3);
 
+      // Recognition rows start collapsed and expand cleanly on click
+      const firstAwardTrigger = screen.getByTestId(
+        "education-award-trigger-gsc-hackfest"
+      );
+      expect(firstAwardTrigger).toHaveAttribute("aria-expanded", "false");
+      fireEvent.click(firstAwardTrigger);
+      expect(firstAwardTrigger).toHaveAttribute("aria-expanded", "true");
+      expect(achievementRows[0]).toHaveAttribute("data-expanded", "true");
+
       // Deleted duplicate Base/Availability and Resume CTAs
       expect(screen.queryByText(/Download Resume PDF/i)).not.toBeInTheDocument();
       expect(

@@ -1,6 +1,8 @@
 "use client";
 
 import React, { useCallback, useEffect, useRef, useState } from "react";
+import { DraftingArc } from "@/components/layout/PixelMotifs";
+import { WarmSunsetHairline } from "@/components/sections/AppVisualFrame";
 
 type StringIconKind = "phone" | "cube" | "window" | "spark" | "terminal";
 
@@ -175,7 +177,7 @@ function StringPixelIcon({ kind }: { kind: StringIconKind }) {
           <rect x="5" y="2" width="6" height="10" fill="#fa500f" />
           <rect x="6" y="3" width="4" height="3" fill="#ffaf01" />
           <rect x="6" y="7" width="4" height="2" fill="#fff4d2" />
-          <rect x="6" y="10" width="2" height="1" fill="#ff8204" />
+          <rect x="6" y="10" width="2" height="1" fill="#ff8204" className="pixel-blink-step" />
           <rect x="7" y="13" width="2" height="1" fill="#fafaf4" />
         </svg>
       );
@@ -256,7 +258,7 @@ function StringPixelIcon({ kind }: { kind: StringIconKind }) {
           <rect x="3" y="7" width="2" height="1" fill="#ffaf01" />
           <rect x="5" y="8" width="2" height="1" fill="#ffaf01" />
           <rect x="3" y="9" width="2" height="1" fill="#ffaf01" />
-          <rect x="8" y="9" width="4" height="1" fill="#fa500f" />
+          <rect x="8" y="9" width="4" height="1" fill="#fa500f" className="pixel-blink-step" />
           <rect x="3" y="11" width="6" height="1" fill="#e4e4e7" />
         </svg>
       );
@@ -726,14 +728,29 @@ export function StringsShowcaseSection() {
       aria-labelledby="strings-showcase-heading"
       className="relative overflow-hidden bg-[var(--surface-secondary)] border-b border-[var(--border-hairline)] pt-16 sm:pt-20 md:pt-24 pb-10 md:pb-6"
     >
+      {/* Mistral architectural corner drafting arcs */}
+      <DraftingArc
+        corner="top-left"
+        size={140}
+        className="hidden lg:block pointer-events-none select-none absolute top-0 left-0 opacity-75"
+      />
+      <DraftingArc
+        corner="bottom-right"
+        size={140}
+        className="hidden lg:block pointer-events-none select-none absolute bottom-0 right-0 opacity-75"
+      />
+
       {/* Static centered Mistral-style display headline */}
       <div className="relative z-10 mx-auto max-w-2xl px-6 text-center md:pointer-events-none md:absolute md:top-20 md:left-1/2 md:-translate-x-1/2 md:w-full">
         <h2
           id="strings-showcase-heading"
           className="font-display font-medium tracking-[-0.015em] text-[30px] sm:text-[42px] md:text-[50px] lg:text-[54px] leading-[1.08] text-[var(--ink-primary)]"
         >
-          One engineer across every layer of your
+          One engineer across every product layer.
         </h2>
+        <div className="md:hidden mx-auto mt-4 w-20 overflow-hidden">
+          <WarmSunsetHairline />
+        </div>
       </div>
 
       {/* Interactive 4-row tethered string stage (desktop absolute physics, mobile wrap stack) */}
@@ -828,7 +845,7 @@ export function StringsShowcaseSection() {
             aria-hidden="true"
             className="hidden md:block pointer-events-none absolute bottom-5 left-1/2 -translate-x-1/2 font-mono text-[11px] uppercase tracking-widest text-[var(--ink-muted)]"
           >
-            DRAG ANY NODE TO PULL THE STRINGS
+            DRAG ANY NODE
           </p>
         )}
       </div>

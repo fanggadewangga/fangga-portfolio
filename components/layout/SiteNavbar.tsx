@@ -188,25 +188,6 @@ const NAV_ITEMS: readonly NavItemConfig[] = [
     id: "education",
     label: "Education",
     href: "#education",
-    dropdownWidth: 252,
-    children: [
-      {
-        id: "ub",
-        label: "Universitas Brawijaya",
-        href: "#education",
-        badge: "3.99 GPA",
-      },
-      {
-        id: "idcamp",
-        label: "IDCamp 2023",
-        href: "#education",
-      },
-      {
-        id: "honors",
-        label: "Honors & Talks",
-        href: "#education",
-      },
-    ],
   },
 ] as const;
 
@@ -214,7 +195,7 @@ const QUICK_CTA_LINKS = [
   {
     id: "resume",
     label: "Resume PDF",
-    meta: "CV · 2026",
+    meta: "PDF · Resume",
     href: RESUME_URL,
     external: true,
   },
@@ -751,7 +732,7 @@ export function SiteNavbar() {
               setNestedFlyoutOpen(false);
               setCtaMenuOpen((prev) => !prev);
             }}
-            className="w-10 h-full flex items-center justify-center border-l border-[var(--border-secondary)] bg-[var(--cta-bg)] text-[var(--cta-ink)] hover:opacity-90 transition-opacity cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-[var(--accent-orange)]"
+            className="w-11 h-full flex items-center justify-center border-l border-[var(--border-secondary)] bg-[var(--cta-bg)] text-[var(--cta-ink)] hover:opacity-90 transition-opacity cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-[var(--accent-orange)]"
           >
             {/* Mistral dual stacked chevron slide micro-animation */}
             <span className="relative w-4 h-4 overflow-hidden flex items-center justify-center">

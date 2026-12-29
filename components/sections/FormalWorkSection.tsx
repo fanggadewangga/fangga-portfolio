@@ -8,27 +8,32 @@ import type {
   FormalExperienceItem,
 } from "@/types";
 import { AppVisualFrame } from "@/components/sections/AppVisualFrame";
-import { PixelChevron } from "@/components/layout/PixelMotifs";
+import {
+  DraftingArc,
+  PixelChevron,
+  RailPinDots,
+} from "@/components/layout/PixelMotifs";
+import { PixelBriefcaseSignalSprite } from "@/components/layout/PixelSprites";
 import { PanelTransition, RevealBand } from "@/components/motion/MistralMotion";
 
-/** Crisp 15x15 pixelated right-arrow matching Mistral's sticky nav active indicator */
+/** Crisp 16x16 integer-snapped pixelated right-arrow matching Mistral's sticky nav active indicator */
 function PixelArrowRight({ className = "" }: { className?: string }) {
   return (
     <svg
       width="15"
       height="15"
-      viewBox="0 0 15 15"
+      viewBox="0 0 16 16"
       fill="none"
       shapeRendering="crispEdges"
       aria-hidden="true"
       className={`shrink-0 ${className}`}
     >
-      <rect x="2" y="7" width="9" height="1.5" fill="currentColor" />
-      <rect x="8" y="4" width="1.5" height="1.5" fill="currentColor" />
-      <rect x="9.5" y="5.5" width="1.5" height="1.5" fill="currentColor" />
-      <rect x="11" y="7" width="1.5" height="1.5" fill="currentColor" />
-      <rect x="9.5" y="8.5" width="1.5" height="1.5" fill="currentColor" />
-      <rect x="8" y="10" width="1.5" height="1.5" fill="currentColor" />
+      <rect x="2" y="7" width="10" height="2" fill="currentColor" />
+      <rect x="8" y="3" width="2" height="2" fill="currentColor" />
+      <rect x="10" y="5" width="2" height="2" fill="currentColor" />
+      <rect x="12" y="7" width="2" height="2" fill="currentColor" />
+      <rect x="10" y="9" width="2" height="2" fill="currentColor" />
+      <rect x="8" y="11" width="2" height="2" fill="currentColor" />
     </svg>
   );
 }
@@ -169,7 +174,7 @@ function ExperienceArchitectureVisual({
         <div className="flex items-center gap-1 shrink-0" aria-hidden="true">
           <span className="w-2 h-2 bg-[var(--accent-yellow)]" />
           <span className="w-2 h-2 bg-[var(--accent-amber)]" />
-          <span className="w-2 h-2 bg-[var(--accent-orange)]" />
+          <span className="w-2 h-2 bg-[var(--accent-orange)] pixel-pulse-step" />
         </div>
       </div>
 
@@ -178,8 +183,12 @@ function ExperienceArchitectureVisual({
         {spec.modules.map((mod) => (
           <div
             key={mod.id}
-            className="min-w-0 bg-[var(--surface-primary)] border border-[var(--border-hairline)] p-3.5 sm:p-4 flex flex-col justify-between gap-3.5"
+            className="group relative min-w-0 bg-[var(--surface-primary)] border border-[var(--border-hairline)] p-3.5 sm:p-4 flex flex-col justify-between gap-3.5 transition-transform duration-200 hover:-translate-y-0.5 motion-reduce:transition-none motion-reduce:transform-none"
           >
+            <span
+              aria-hidden="true"
+              className="pointer-events-none absolute top-0 left-0 right-0 h-[2px] bg-[var(--accent-orange)] scale-x-0 group-hover:scale-x-100 origin-left transition-transform duration-300 motion-reduce:transition-none motion-reduce:transform-none"
+            />
             <div className="w-10 h-10 rounded-[4px] border border-[var(--border-hairline)] bg-[var(--surface-secondary)] flex items-center justify-center shrink-0">
               <ArchitecturePixelIcon kind={mod.iconKind} />
             </div>
@@ -272,7 +281,7 @@ function FormalExperienceCard({
       ref={cardRef}
       data-exp-id={exp.id}
       data-testid={`formal-card-${exp.id}`}
-      className="scroll-mt-20 border-b border-[var(--border-hairline)] p-5 sm:p-7 lg:p-8 flex flex-col xl:flex-row xl:items-center gap-6 xl:gap-7 bg-[var(--surface-primary)]"
+      className="scroll-mt-36 lg:scroll-mt-20 border-b border-[var(--border-hairline)] p-5 sm:p-7 lg:p-8 flex flex-col xl:flex-row xl:items-center gap-6 xl:gap-7 bg-[var(--surface-primary)]"
     >
       {/* Text + Metadata + CTA Column (stacks cleanly above visual on <1280px, alternates zigzag on xl+) */}
       <div
@@ -361,7 +370,7 @@ function FormalExperienceCard({
                       data-testid={`formal-app-tab-${app.id}`}
                       aria-pressed={isSelected}
                       onClick={() => setSelectedAppId(app.id)}
-                      className={`min-h-[36px] px-3 rounded-[4px] font-mono text-[11px] uppercase tracking-wider transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent-orange)] ${
+                      className={`min-h-[44px] sm:min-h-[40px] px-3 rounded-[4px] font-mono text-[11px] uppercase tracking-wider transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent-orange)] ${
                         isSelected
                           ? "bg-[var(--cta-bg)] text-[var(--cta-ink)] font-medium"
                           : "text-[var(--ink-secondary)] hover:text-[var(--ink-primary)]"
@@ -479,14 +488,28 @@ export function FormalWorkSection() {
       className="bg-[var(--surface-primary)] border-b border-[var(--border-hairline)]"
     >
       {/* Top Centered Editorial Headline Band (mirrors "Mistral lets you decide how AI works in your organization.") */}
-      <div className="border-b border-[var(--border-hairline)]">
-        <RevealBand className="mx-auto max-w-7xl px-6 sm:px-10 pt-16 sm:pt-20 lg:pt-28 pb-12 sm:pb-16 text-center">
-          <p className="font-mono text-xs uppercase tracking-widest text-[var(--ink-muted)]">
-            01 · FORMAL EMPLOYMENT
-          </p>
+      <div className="relative overflow-hidden border-b border-[var(--border-hairline)]">
+        <DraftingArc
+          corner="top-left"
+          size={156}
+          className="hidden md:block pointer-events-none select-none absolute top-0 left-0 opacity-80"
+        />
+        <DraftingArc
+          corner="bottom-right"
+          size={136}
+          className="hidden lg:block pointer-events-none select-none absolute bottom-0 right-0 opacity-70"
+        />
+        <RevealBand className="relative mx-auto max-w-7xl px-6 sm:px-10 pt-16 sm:pt-20 lg:pt-24 pb-12 sm:pb-14 text-center">
+          <div className="inline-flex items-center justify-center gap-2.5">
+            <PixelBriefcaseSignalSprite size={18} />
+            <p className="font-mono text-xs uppercase tracking-widest text-[var(--ink-muted)]">
+              01 · FORMAL EMPLOYMENT
+            </p>
+          </div>
           <h2 className="mt-4 mx-auto max-w-3xl font-display font-medium tracking-[-0.015em] text-[32px] sm:text-[44px] lg:text-[52px] leading-[1.08] text-[var(--ink-primary)]">
             Full-time, part-time &amp; remote engineering roles.
           </h2>
+          <RailPinDots position="bottom" />
         </RevealBand>
       </div>
 
@@ -522,13 +545,13 @@ export function FormalWorkSection() {
             />
           </button>
 
-          {/* Rounded Mistral Summary Navigation Card */}
+          {/* Rounded Mistral Summary Navigation Card (overlay on < lg to prevent scroll-jump layout shift) */}
           <nav
             id="formal-nav-list"
             aria-label="Formal employment roles"
             className={`${
               mobileMenuOpen ? "block" : "hidden"
-            } lg:block bg-[var(--surface-primary)] border border-t-0 lg:border-t border-[var(--border-hairline)] rounded-b-[12px] lg:rounded-[12px] overflow-hidden shadow-[0_1px_2px_rgba(24,24,27,0.04)]`}
+            } lg:block absolute left-0 right-0 top-[calc(100%-0.75rem)] z-30 lg:static bg-[var(--surface-primary)] border border-t-0 lg:border-t border-[var(--border-hairline)] rounded-b-[12px] lg:rounded-[12px] overflow-hidden shadow-[0_12px_28px_rgba(24,24,27,0.12)] lg:shadow-[0_1px_2px_rgba(24,24,27,0.04)]`}
           >
             <ul className="divide-y divide-[var(--border-hairline)]">
               {FORMAL_EXPERIENCES.map((exp) => {
@@ -569,6 +592,31 @@ export function FormalWorkSection() {
               })}
             </ul>
           </nav>
+
+          {/* Compact Mistral step-progress telemetry bar below sticky nav (lg+) */}
+          <div
+            aria-hidden="true"
+            className="hidden lg:flex items-center justify-between gap-2 mt-3 px-1.5 font-mono text-[11px] text-[var(--ink-muted)]"
+          >
+            <span>
+              {activeExp.index} / {String(FORMAL_EXPERIENCES.length).padStart(2, "0")}
+            </span>
+            <div className="flex items-center gap-1">
+              {FORMAL_EXPERIENCES.map((exp) => {
+                const active = exp.id === activeId;
+                return (
+                  <span
+                    key={exp.id}
+                    className={`h-1.5 transition-all duration-300 motion-reduce:transition-none ${
+                      active
+                        ? "w-4 bg-[var(--accent-orange)]"
+                        : "w-1.5 bg-[var(--border-secondary)]"
+                    }`}
+                  />
+                );
+              })}
+            </div>
+          </div>
         </aside>
 
         {/* Right Stacked Editorial Bordered Cards (zero vertical gap, alternating zigzag on xl+) */}

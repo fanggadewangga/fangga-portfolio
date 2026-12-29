@@ -418,6 +418,10 @@
     display: none;
   }
 
+  .trust-marquee-track {
+    will-change: auto;
+  }
+
   .pixel-bob-step,
   .pixel-bob-step-slow,
   .pixel-blink-step,

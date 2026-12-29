@@ -1,7 +1,12 @@
 import React from "react";
 import { ArrowUpRight, Mail } from "lucide-react";
 import { HERO_DATA, RESUME_URL, SOCIAL_LINKS } from "@/data/portfolio";
-import { DraftingArc, PixelFMark } from "@/components/layout/PixelMotifs";
+import {
+  DraftingArc,
+  PixelChevron,
+  PixelFMark,
+  RailPinDots,
+} from "@/components/layout/PixelMotifs";
 import { PixelFooterCompassSprite } from "@/components/layout/PixelSprites";
 import { SunsetBand } from "@/components/layout/SunsetBand";
 import { ThemeToggle } from "@/components/theme/ThemeToggle";
@@ -85,6 +90,7 @@ export function SiteFooter() {
               <span>Download Resume PDF</span>
             </a>
           </div>
+          <RailPinDots position="bottom" tone="brand" />
         </RevealBand>
       </div>
 
@@ -97,6 +103,7 @@ export function SiteFooter() {
         />
 
         <div className="relative z-10 mx-auto max-w-7xl xl:border-x xl:border-[var(--border-hairline)] grid grid-cols-1 md:grid-cols-2 divide-y md:divide-y-0 md:divide-x divide-[var(--border-hairline)]">
+          <RailPinDots position="bottom" />
           {/* Column 1: Navigation */}
           <div className="px-6 sm:px-10 py-8">
             <h3 className="font-mono text-xs uppercase tracking-widest text-[var(--ink-muted)]">
@@ -107,9 +114,14 @@ export function SiteFooter() {
                 <li key={item.href}>
                   <a
                     href={item.href}
-                    className="inline-flex items-center min-h-[44px] text-sm text-[var(--ink-secondary)] hover:text-[var(--ink-primary)] transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent-orange)] rounded-[4px]"
+                    className="group flex w-full items-center justify-between min-h-[44px] text-sm text-[var(--ink-secondary)] hover:text-[var(--ink-primary)] transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent-orange)] rounded-[4px]"
                   >
-                    {item.label}
+                    <span>{item.label}</span>
+                    <PixelChevron
+                      direction="right"
+                      size={8}
+                      className="text-[var(--accent-orange)] opacity-0 -translate-x-1 group-hover:opacity-100 group-hover:translate-x-0 transition-all duration-200 motion-reduce:transition-none motion-reduce:transform-none"
+                    />
                   </a>
                 </li>
               ))}

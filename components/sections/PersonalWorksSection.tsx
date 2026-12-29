@@ -2,7 +2,11 @@ import React from "react";
 import { ArrowUpRight } from "lucide-react";
 import { OPEN_SOURCE_LIBRARIES, PERSONAL_INDIE_APP } from "@/data/portfolio";
 import { AppVisualFrame } from "@/components/sections/AppVisualFrame";
+import { DraftingArc, RailPinDots } from "@/components/layout/PixelMotifs";
+import { PixelInlinePhoneSprite } from "@/components/layout/PixelSprites";
 import { RevealBand, RevealItem } from "@/components/motion/MistralMotion";
+
+const OSS_HOVER_STOPS = ["#ffaf01", "#ff8204", "#fa500f"] as const;
 
 export function PersonalWorksSection() {
   const indieApp = PERSONAL_INDIE_APP;
@@ -13,14 +17,26 @@ export function PersonalWorksSection() {
       className="bg-[var(--surface-primary)] border-b border-[var(--border-hairline)]"
     >
       {/* Part A: Indie Published App on Primary Surface */}
-      <div className="border-b border-[var(--border-hairline)]">
-        <RevealBand className="mx-auto max-w-7xl xl:border-x xl:border-[var(--border-hairline)] px-6 sm:px-10 py-12 sm:py-14">
-          <p className="font-mono text-xs uppercase tracking-widest text-[var(--ink-muted)]">
-            03 · PERSONAL WORKS &amp; OPEN SOURCE
-          </p>
-          <h2 className="mt-3 font-display font-medium tracking-[-0.015em] text-[30px] md:text-[44px] leading-[1.08] text-[var(--ink-primary)] max-w-3xl">
-            Independent apps &amp; developer libraries.
-          </h2>
+      <div className="relative overflow-hidden border-b border-[var(--border-hairline)]">
+        <DraftingArc
+          corner="top-right"
+          size={140}
+          className="hidden md:block pointer-events-none select-none absolute top-0 right-0 opacity-75"
+        />
+        <RevealBand className="relative mx-auto max-w-7xl xl:border-x xl:border-[var(--border-hairline)] px-6 sm:px-10 py-12 sm:py-14 flex items-end justify-between gap-4">
+          <div>
+            <p className="font-mono text-xs uppercase tracking-widest text-[var(--ink-muted)]">
+              03 · PERSONAL WORKS &amp; OPEN SOURCE
+            </p>
+            <h2 className="mt-3 font-display font-medium tracking-[-0.015em] text-[30px] md:text-[44px] leading-[1.08] text-[var(--ink-primary)] max-w-3xl">
+              Independent apps &amp; developer libraries.
+            </h2>
+          </div>
+          <PixelInlinePhoneSprite
+            size={36}
+            className="hidden sm:inline-block shrink-0"
+          />
+          <RailPinDots position="bottom" />
         </RevealBand>
       </div>
 
@@ -91,30 +107,44 @@ export function PersonalWorksSection() {
       {/* Part B: Inverted #151524 Dark Navy Band — Open Source Desktop & KMP */}
       <div
         data-testid="open-source-band"
-        className="border-y border-[var(--border-invert)] bg-[var(--surface-invert)] text-[var(--ink-invert)]"
+        className="relative overflow-hidden border-y border-[var(--border-invert)] bg-[var(--surface-invert)] text-[var(--ink-invert)]"
       >
+        <DraftingArc
+          corner="top-right"
+          size={160}
+          tone="invert"
+          className="hidden lg:block pointer-events-none select-none absolute top-0 right-0 opacity-80"
+        />
         <div className="border-b border-[var(--border-invert)]">
-          <RevealBand className="mx-auto max-w-7xl xl:border-x xl:border-[var(--border-invert)] px-6 sm:px-10 py-5 flex items-center gap-2.5">
+          <RevealBand className="relative mx-auto max-w-7xl xl:border-x xl:border-[var(--border-invert)] px-6 sm:px-10 py-5 flex items-center gap-2.5">
             <span
               aria-hidden="true"
-              className="w-2 h-2 bg-[var(--accent-orange)] shrink-0"
+              className="w-2 h-2 bg-[var(--accent-orange)] pixel-blink-step shrink-0"
             />
             <p className="font-mono text-xs uppercase tracking-widest text-[var(--accent-yellow)]">
               OPEN SOURCE · DESKTOP &amp; KMP
             </p>
+            <RailPinDots position="bottom" tone="invert" />
           </RevealBand>
         </div>
 
         <div className="mx-auto max-w-7xl xl:border-x xl:border-[var(--border-invert)] grid grid-cols-1 lg:grid-cols-3 divide-y lg:divide-y-0 lg:divide-x divide-[var(--border-invert)]">
           {OPEN_SOURCE_LIBRARIES.map((item, idx) => {
             const indexLabel = String(idx + 1).padStart(2, "0");
+            const hoverBarColor = OSS_HOVER_STOPS[idx % OSS_HOVER_STOPS.length];
+            const isVectorBanner = item.previewImage?.endsWith(".svg");
 
             return (
               <RevealItem key={item.id} delay={idx * 0.08} className="flex">
                 <article
                   data-testid="oss-library-col"
-                  className="flex flex-col justify-between gap-5 px-6 sm:px-10 py-7 rounded-none w-full hover:bg-[var(--surface-invert-hover)] transition-colors"
+                  className="group relative flex flex-col justify-between gap-5 px-6 sm:px-8 xl:px-10 py-7 rounded-none w-full hover:bg-[var(--surface-invert-hover)] transition-colors"
                 >
+                  <span
+                    aria-hidden="true"
+                    style={{ backgroundColor: hoverBarColor }}
+                    className="pointer-events-none absolute top-0 left-0 right-0 h-[2px] scale-x-0 group-hover:scale-x-100 origin-left transition-transform duration-300 motion-reduce:transition-none motion-reduce:transform-none"
+                  />
                   <div className="space-y-4">
                     {/* Tier 1: Eyebrow + Official Project Icon & Title */}
                     <div>
@@ -155,7 +185,7 @@ export function PersonalWorksSection() {
                       {item.description}
                     </p>
 
-                    {/* Optional Real App Preview Screenshot (e.g. Isle macOS Dynamic Island HUD) */}
+                    {/* Optional Real App Preview Screenshot / Vector Banner (object-contain on SVG banners prevents 1024px cropping) */}
                     {item.previewImage && (
                       <div
                         data-testid={`oss-preview-${item.id}`}
@@ -166,7 +196,11 @@ export function PersonalWorksSection() {
                           alt={`${item.title} live UI preview`}
                           loading="lazy"
                           decoding="async"
-                          className="w-full h-36 object-cover object-top"
+                          className={`w-full h-36 ${
+                            isVectorBanner
+                              ? "object-contain p-1.5"
+                              : "object-cover object-center"
+                          }`}
                         />
                       </div>
                     )}
@@ -181,8 +215,12 @@ export function PersonalWorksSection() {
                           <span className="font-mono text-[11px] text-[var(--ink-invert-secondary)]">
                             {item.codeSnippet.filename}
                           </span>
-                          <span className="font-mono text-[11px] uppercase tracking-wider text-[var(--accent-yellow)]">
-                            {item.codeSnippet.language}
+                          <span className="inline-flex items-center gap-1.5 font-mono text-[11px] uppercase tracking-wider text-[var(--accent-yellow)]">
+                            <span>{item.codeSnippet.language}</span>
+                            <span
+                              aria-hidden="true"
+                              className="w-1.5 h-3 bg-[var(--accent-yellow)] pixel-blink-step"
+                            />
                           </span>
                         </div>
                         <pre className="p-3.5 font-code text-[11px] leading-relaxed text-[var(--ink-invert-secondary)] whitespace-pre-wrap break-words">

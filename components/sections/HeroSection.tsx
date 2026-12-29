@@ -11,8 +11,9 @@ import { SunsetBand } from "@/components/layout/SunsetBand";
 export function HeroSection() {
   const stageRef = useRef<HTMLDivElement | null>(null);
   const [craneX, setCraneX] = useState<number | null>(null);
+  const [craneInteractive, setCraneInteractive] = useState<boolean>(false);
 
-  // Initialize pixel-accurate resting right position so the very first click glides smoothly px -> px
+  // Initialize pixel-accurate resting right position without triggering a mount glide
   useEffect(() => {
     const syncInitialCrane = () => {
       const stageEl = stageRef.current;
@@ -44,6 +45,7 @@ export function HeroSection() {
       16,
       Math.min(rect.width - clawHalf * 2 - 16, event.clientX - rect.left - clawHalf)
     );
+    setCraneInteractive(true);
     setCraneX(Math.round(clampedX));
   };
 
@@ -59,7 +61,7 @@ export function HeroSection() {
         className="relative flex-1 flex flex-col justify-center w-full max-w-7xl mx-auto xl:border-x xl:border-[var(--border-hairline)]"
       >
         {/* Clean restrained Mistral-inspired pixel ceiling cluster, click-to-move crane claw & scroll cue */}
-        <HeroGraphicArt craneX={craneX} />
+        <HeroGraphicArt craneX={craneX} craneAnimate={craneInteractive} />
 
         {/* Clean, airy editorial stage with immediate LCP visibility (zero opacity-0 delay) */}
         <div className="relative z-10 flex-1 flex flex-col justify-center px-6 sm:px-10 pt-20 sm:pt-24 lg:pt-28 pb-40 sm:pb-52 lg:pb-56">
@@ -90,7 +92,7 @@ export function HeroSection() {
                   </span>
                 </p>
                 <p className="mt-0.5 font-mono text-[11px] uppercase tracking-wider text-[var(--ink-muted)]">
-                  MOBILE &amp; SOFTWARE ENGINEER &middot; ID
+                  INDONESIA &middot; 5 SHIPPED APPS
                 </p>
               </div>
             </div>

@@ -4,7 +4,13 @@ import React, { useRef, useState } from "react";
 import { motion } from "framer-motion";
 import { ArrowUpRight, Layers } from "lucide-react";
 import { FREELANCE_PROJECTS } from "@/data/portfolio";
-import { PixelChevron } from "@/components/layout/PixelMotifs";
+import {
+  DraftingArc,
+  PixelChevron,
+  RailPinDots,
+  SteppedCornerAccent,
+} from "@/components/layout/PixelMotifs";
+import { PixelBlueprintNodeSprite } from "@/components/layout/PixelSprites";
 import {
   AppVisualFrame,
   WarmSunsetHairline,
@@ -55,7 +61,7 @@ function ProjectPreviewGallery({ preview }: { preview: ProjectVisualPreview }) {
                     data-testid={`preview-screen-tab-${screen.id}`}
                     aria-pressed={isSelected}
                     onClick={() => setSelectedId(screen.id)}
-                    className={`min-h-[34px] px-3 rounded-[4px] font-mono text-[11px] uppercase tracking-wider transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent-orange)] ${
+                    className={`min-h-[44px] sm:min-h-[38px] px-3 rounded-[4px] font-mono text-[11px] uppercase tracking-wider transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent-orange)] ${
                       isSelected
                         ? "bg-[var(--cta-bg)] text-[var(--cta-ink)] font-medium"
                         : "text-[var(--ink-secondary)] hover:text-[var(--ink-primary)]"
@@ -67,7 +73,8 @@ function ProjectPreviewGallery({ preview }: { preview: ProjectVisualPreview }) {
               })}
             </div>
             <span className="font-mono text-[11px] uppercase tracking-wider text-[var(--ink-muted)]">
-              {preview.metadataRight}
+              {String(screens.findIndex((s) => s.id === activeScreen.id) + 1).padStart(2, "0")} /{" "}
+              {String(screens.length).padStart(2, "0")}
             </span>
           </div>
         )}
@@ -133,12 +140,20 @@ export function FreelanceSection() {
       className="bg-[var(--surface-sand)] border-b border-[var(--border-hairline)]"
     >
       {/* Editorial Header Band */}
-      <div className="border-b border-[var(--border-hairline)]">
-        <RevealBand className="mx-auto max-w-7xl xl:border-x xl:border-[var(--border-hairline)] px-6 sm:px-10 py-12 sm:py-14 flex flex-col sm:flex-row sm:items-end sm:justify-between gap-4">
+      <div className="relative overflow-hidden border-b border-[var(--border-hairline)]">
+        <DraftingArc
+          corner="top-right"
+          size={148}
+          className="hidden lg:block pointer-events-none select-none absolute top-0 right-0 opacity-75"
+        />
+        <RevealBand className="relative mx-auto max-w-7xl xl:border-x xl:border-[var(--border-hairline)] px-6 sm:px-10 py-12 sm:py-14 flex flex-col sm:flex-row sm:items-end sm:justify-between gap-4">
           <div>
-            <p className="font-mono text-xs uppercase tracking-widest text-[var(--ink-muted)]">
-              02 · CLIENT PROJECTS · TECHIE LABS
-            </p>
+            <div className="flex items-center gap-2.5">
+              <PixelBlueprintNodeSprite size={22} />
+              <p className="font-mono text-xs uppercase tracking-widest text-[var(--ink-muted)]">
+                02 · CLIENT PROJECTS · TECHIE LABS
+              </p>
+            </div>
             <h2 className="mt-3 font-display font-medium tracking-[-0.015em] text-[30px] md:text-[44px] leading-[1.08] text-[var(--ink-primary)] max-w-3xl">
               Client software built through Techie Labs.
             </h2>
@@ -163,6 +178,7 @@ export function FreelanceSection() {
               aria-hidden="true"
             />
           </a>
+          <RailPinDots position="bottom" />
         </RevealBand>
       </div>
 
@@ -172,7 +188,7 @@ export function FreelanceSection() {
         className="mx-auto max-w-7xl xl:border-x xl:border-[var(--border-hairline)] grid grid-cols-1 lg:grid-cols-12"
       >
         {/* Left Full-Height Border Rail */}
-        <aside className="lg:col-span-4 lg:border-r lg:border-[var(--border-hairline)] bg-[var(--surface-sand)]">
+        <aside className="relative lg:col-span-4 lg:border-r lg:border-[var(--border-hairline)] bg-[var(--surface-sand)] flex flex-col justify-between">
           {/* Mobile Tab Counter Strip (< lg only) */}
           <div
             data-testid="freelance-mobile-counter"
@@ -253,6 +269,11 @@ export function FreelanceSection() {
               );
             })}
           </div>
+
+          <SteppedCornerAccent
+            corner="bottom-left"
+            className="hidden lg:block m-6 opacity-85"
+          />
         </aside>
 
         {/* Right Detail Column — Full-Height Primary Surface with Sticky Inner Panel */}
@@ -365,12 +386,12 @@ export function FreelanceSection() {
                       backgroundSize: "24px 24px",
                     }}
                   >
-                    <div className="border border-[var(--border-secondary)] bg-[var(--surface-primary)] p-5 sm:p-6 space-y-3">
+                    <div className="relative border border-[var(--border-secondary)] bg-[var(--surface-primary)] p-5 sm:p-6 space-y-3">
                       <div className="flex flex-wrap items-center justify-between gap-2">
                         <span className="inline-flex items-center gap-2 px-2.5 py-1 rounded-[4px] bg-[var(--accent-yellow)] text-[var(--ink-on-accent)] font-mono text-[11px] font-bold uppercase tracking-widest">
                           <span
                             aria-hidden="true"
-                            className="w-1.5 h-1.5 bg-[var(--ink-on-accent)]"
+                            className="w-1.5 h-1.5 bg-[var(--ink-on-accent)] pixel-blink-step"
                           />
                           {activeProject.ongoingSpec.statusLabel}
                         </span>
@@ -382,10 +403,61 @@ export function FreelanceSection() {
                       <p className="font-display text-base sm:text-lg font-medium text-[var(--ink-primary)]">
                         {activeProject.ongoingSpec.headline}
                       </p>
+                      <SteppedCornerAccent
+                        corner="bottom-right"
+                        className="absolute bottom-2 right-2 opacity-75"
+                      />
                     </div>
                   </div>
                 </div>
-              ) : null}
+              ) : (
+                /* Mistral Architectural ML / System Schematic Fallback (e.g. Bananalyze — zero empty visual void) */
+                <div
+                  data-testid="project-schematic-frame"
+                  className="relative overflow-hidden rounded-none border border-[var(--border-hairline)] bg-[var(--surface-showcase)]"
+                >
+                  <WarmSunsetHairline />
+                  <div className="p-5 sm:p-6 space-y-5">
+                    <div className="flex items-center justify-between gap-3 pb-3 border-b border-[var(--border-hairline)]">
+                      <div>
+                        <p className="font-mono text-[11px] uppercase tracking-wider text-[var(--ink-muted)]">
+                          {activeProject.marketTag}
+                        </p>
+                        <p className="mt-0.5 font-display text-sm font-medium text-[var(--ink-primary)]">
+                          On-Device ML &amp; System Architecture
+                        </p>
+                      </div>
+                      <div className="flex items-center gap-1" aria-hidden="true">
+                        <span className="w-2 h-2 bg-[var(--accent-yellow)]" />
+                        <span className="w-2 h-2 bg-[var(--accent-amber)]" />
+                        <span className="w-2 h-2 bg-[var(--accent-orange)] pixel-pulse-step" />
+                      </div>
+                    </div>
+
+                    <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
+                      {activeProject.roleContributions.map((item) => (
+                        <div
+                          key={item.title}
+                          className="min-w-0 bg-[var(--surface-primary)] border border-[var(--border-hairline)] p-4 flex flex-col justify-between gap-3"
+                        >
+                          <span
+                            aria-hidden="true"
+                            className="w-2 h-2 bg-[var(--accent-orange)]"
+                          />
+                          <div>
+                            <p className="font-mono text-[11px] uppercase tracking-wider text-[var(--ink-muted)]">
+                              {item.tag}
+                            </p>
+                            <p className="mt-1 font-display text-sm font-medium text-[var(--ink-primary)]">
+                              {item.title}
+                            </p>
+                          </div>
+                        </div>
+                      ))}
+                    </div>
+                  </div>
+                </div>
+              )}
 
               {/* Concise Role Summary Stacked Above Compact Stack Pills */}
               <div className="flex flex-col gap-3">
