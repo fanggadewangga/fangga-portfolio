@@ -335,6 +335,20 @@ describe("Task 3: Mistral Architectural Primitives, Navbar, Hero, Trust Marquee 
         expect(screen.getAllByText(logo.market).length).toBeGreaterThanOrEqual(2);
         expect(within(primaryTrack).getByText(logo.name)).toBeInTheDocument();
 
+        const overlay = within(primaryTrack).getByTestId(
+          `trust-hover-overlay-${logo.id}`
+        );
+        expect(overlay.className).toContain("bg-[var(--surface-brand)]");
+        expect(overlay.className).toContain("translate-y-full");
+        expect(overlay.className).toContain("group-hover:translate-y-0");
+        expect(within(overlay).getByText(logo.countryName)).toBeInTheDocument();
+        expect(within(overlay).getByText(logo.roleSummary)).toBeInTheDocument();
+        expect(
+          within(overlay).getByTestId(
+            `country-flag-${logo.countryCode.toLowerCase()}`
+          )
+        ).toBeInTheDocument();
+
         if (logo.url) {
           const cardLink = screen.getByRole("link", {
             name: `${logo.name} — ${logo.market} (opens in new tab)`,

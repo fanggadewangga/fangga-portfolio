@@ -371,10 +371,15 @@ export interface HeroData {
     }[];
 }
 
+export type TrustCountryCode = "ID" | "JP" | "RU" | "NL";
+
 export interface TrustLogo {
     id: string;
     name: string;
     market: string;
+    countryCode: TrustCountryCode;
+    countryName: string;
+    roleSummary: string;
     logoPath: string;
     url?: string;
 }
